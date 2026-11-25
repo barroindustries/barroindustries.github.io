@@ -1592,6 +1592,7 @@ async function decideQuoteApproval(o){
     if(!(d.approvalStatus === 'pending_review' || d.status === 'pending_approval')){
       Notifs.showToast(d.approvalStatus === 'approved' ? 'This quote is already approved.'
         : d.approvalStatus === 'needs_revision' ? 'This quote was already returned. Wait for the new submission.'
+        : (d.status === 'superseded' || d.approvalStatus === 'superseded') ? 'A newer revision of this quote was filed' + (d.supersededByNumber ? ' (' + d.supersededByNumber + ')' : '') + '. Review that one instead.'
         : 'This quote is not waiting for approval.', 'info');
       return { ok:false, reason:'state', state: d.approvalStatus || d.status || '' };
     }

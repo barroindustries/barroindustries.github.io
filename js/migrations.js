@@ -663,3 +663,52 @@ window.migrateCaDeductRequests = async function () {
   }
   return { moved };
 };
+
+// ── One-time: supersede stale older quote revisions + backfill missing approval requests (owner ruling 2026-11-25) ──
+// window.QuoteSupersede.planMigration (js/sales-flow-core.js) decides everything as data; this only reads and writes. President only.
+//   runQuoteSupersedeMigration()                 -> DRY RUN (the default): reads bk_quotes, bs_quotes and the pending approval_requests, writes NOTHING, returns the plan.
+//   runQuoteSupersedeMigration({ dryRun:false }) -> applies it: (1) supersedes each older revision (quote patch), (2) closes its pending requests,
+//                                                   (3) creates the ONE missing approval request of each newest-revision pending quote that has none.
+// Parallel chains of one client and duplicate pending requests are only LISTED (plan.parallel, plan.duplicates): the President decides those.
+// Per-doc writes, each in its own try, so a re-run is safe (a superseded quote is never picked again; a quote with a pending request is never backfilled).
+window.runQuoteSupersedeMigration = async function (opts) {
+  opts = opts || {};
+  const dryRun = opts.dryRun !== false;
+  if (typeof isPresident === 'function' && !isPresident()) throw new Error('President only');
+  const QS = window.QuoteSupersede;
+  if (!QS) throw new Error('QuoteSupersede core not loaded');
+  const quotes = [];
+  for (const coll of ['bk_quotes', 'bs_quotes']) {
+    const snap = await db.collection(coll).get();
+    snap.docs.forEach(d => quotes.push({ coll, id: d.id, ...d.data() }));
+  }
+  const rq = await db.collection('approval_requests').where('status', '==', 'pending').get();
+  const requests = rq.docs.map(d => ({ id: d.id, ...d.data() }));
+  const plan = QS.planMigration(quotes, requests);
+  const result = { dryRun, plan, applied: { superseded: 0, requestsClosed: 0, backfilled: 0 }, errors: [] };
+  if (dryRun) return result;
+  const FV = firebase.firestore.FieldValue, at = FV.serverTimestamp();
+  const byKey = new Map(quotes.map(q => [q.coll + '/' + q.id, q]));
+  for (const s of plan.supersede) {
+    const q = byKey.get(s.coll + '/' + s.id);
+    try { await db.collection(s.coll).doc(s.id).update(QS.quotePatch(q, { id: s.by, quoteNumber: s.byNumber }, at)); result.applied.superseded++; }
+    catch (err) { result.errors.push({ step: 'supersede', id: s.id, error: String(err && (err.message || err.code)) }); }
+  }
+  for (const r of plan.closeRequests) {
+    try { await db.collection('approval_requests').doc(r.id).update(QS.requestPatch(r.by, at)); result.applied.requestsClosed++; }
+    catch (err) { result.errors.push({ step: 'close-request', id: r.id, error: String(err && (err.message || err.code)) }); }
+  }
+  for (const b of plan.backfill) {
+    const q = byKey.get(b.coll + '/' + b.id) || {};
+    try {
+      await db.collection('approval_requests').add({
+        type: 'bs_quote', quoteId: b.id, quoteColl: b.coll, quoteNumber: b.quoteNumber, clientName: b.clientName, total: b.total,
+        agentName: b.agentName || 'Sales', agentId: b.createdBy || currentUser.uid, status: 'pending',
+        createdAt: q.reviewRequestedAt || q.createdAt || at,
+      });
+      result.applied.backfilled++;
+    } catch (err) { result.errors.push({ step: 'backfill', id: b.id, error: String(err && (err.message || err.code)) }); }
+  }
+  if (typeof dbCacheInvalidate === 'function') { dbCacheInvalidate('approvals-pending:approval_requests-pending'); dbCacheInvalidate('all-quotes'); }
+  return result;
+};

@@ -57,9 +57,9 @@ function makeDb(opts) {
     set: async (b) => { ops.push('set ' + coll + '/' + id); store.set(coll + '/' + id, b); },
     delete: async () => { ops.push('delete ' + coll + '/' + id); store.delete(coll + '/' + id); },
   });
-  const db = { collection: (coll) => ({
-    doc: (id) => docRef(coll, id),
-    add: async (data) => { ops.push('add ' + coll); const id = 'qdNEW' + String(++seq).padStart(15, '0'); adds.push({ coll, id, data }); store.set(coll + '/' + id, data); return docRef(coll, id); },
+  const db = { batch: () => { const w = []; return { set: (ref, data) => { w.push([ref, data]); }, commit: async () => { for (const [ref, data] of w) await db.collection(ref.__coll).add(data, ref.id); } }; }, collection: (coll) => ({
+    doc: (id) => (id === undefined ? Object.assign(docRef(coll, 'qdNEW' + String(++seq).padStart(15, '0')), { __coll: coll }) : docRef(coll, id)),
+    add: async (data, given) => { ops.push('add ' + coll); const id = given || 'qdNEW' + String(++seq).padStart(15, '0'); adds.push({ coll, id, data }); store.set(coll + '/' + id, data); return docRef(coll, id); },
     where: (f, o, v) => { const filters = [[f, o, v]]; const q = {
       where: (f2, o2, v2) => { filters.push([f2, o2, v2]); return q; },
       get: async () => { queries.push({ coll, filters: filters.map((x) => x.slice()) }); if (opts.failChain && (coll === 'bk_quotes' || coll === 'bs_quotes')) throw new Error('chain read failed');
@@ -228,7 +228,7 @@ describe('5 · the builder bridge with the President\'s figures (js/app.js, list
     return APP.slice(start, end + 4);
   })();
   const CODE = [cfgPiece('quoteApprovalRefOf'), piece(APP, /^const QB_SOURCE_REF_RE = .*;$/m, 'QB_SOURCE_REF_RE'),
-    ...['_qbCleanSourceRef', '_qbCleanEstimateCheck', '_qbCleanApprovalWhy', '_qbCleanPriceCheck', '_qbChainQuotes', '_qbRevOf', '_qbGateText', '_qbFiguresNote', '_qbChainGate'].map(appFn),
+    ...['_qbCleanSourceRef', '_qbCleanEstimateCheck', '_qbCleanApprovalWhy', '_qbCleanPriceCheck', '_qbChainQuotes', '_qbRevOf', '_qbGateText', '_qbFiguresNote', '_qbChainGate', '_qbSupersedeOlder', '_qbFileForApproval'].map(appFn),
     piece(SVC, /^window\.QuoteThread = \{[\s\S]*?\n\};/m, 'window.QuoteThread'), LISTENER].join('\n');
   const AT = '2026-11-20T01:00:00.000Z', APPROVED_AT = '2026-11-10T02:00:00.000Z';
   // the chain: the root (approved by him earlier) and R2, which he RETURNED with his own prices on line 0 (1000 -> 1200) with the carry on

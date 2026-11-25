@@ -78,6 +78,7 @@
   // 'pending' (waiting for the President) | 'approved' | 'returned' | 'other'
   function stateOf(q) {
     const ap = str(q.approvalStatus), st = str(q.status);
+    if (st === 'superseded' || ap === 'superseded' || q.supersededBy) return 'superseded';   // owner 2026-11-25: a newer revision was filed; history only
     if (ap === 'pending_review' || st === 'pending_approval') return 'pending';
     if (ap === 'approved') return 'approved';
     if (ap === 'needs_revision' || st === 'needs_revision') return 'returned';
@@ -87,6 +88,7 @@
     if (state === 'pending') return { label: 'Pending approval', cls: 'badge-orange' };
     if (state === 'approved') return { label: 'Approved', cls: 'badge-green' };
     if (state === 'returned') return { label: 'Returned', cls: 'badge-orange' };
+    if (state === 'superseded') return { label: 'Superseded' + (str(q.supersededByNumber) ? ' by ' + str(q.supersededByNumber) : ''), cls: 'badge-gray' };
     const st = str(q.approvalStatus || q.status);
     if (st === 'filed') return { label: 'Filed', cls: 'badge-blue' };
     if (st === 'rejected') return { label: 'Rejected', cls: 'badge-red' };
@@ -449,6 +451,8 @@
     } else if (state === 'returned') {
       const at = fmtTs(q.returnedAt);
       banners.push({ kind: 'state', text: 'Returned' + (at ? ' on ' + at : '') + '. Waiting for Sales to revise.' });
+    } else if (state === 'superseded') {
+      banners.push({ kind: 'state', text: 'Superseded: a newer revision' + (trim(q.supersededByNumber) ? ' (' + trim(q.supersededByNumber) + ')' : '') + ' was filed. This one is kept for history and is not waiting for approval.' });
     } else if (state === 'other') {
       banners.push({ kind: 'state', text: 'This quote is not waiting for approval.' });
     }

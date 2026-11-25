@@ -5226,6 +5226,53 @@ async function _qbChainQuotes(coll, rootId) {
   if (!byId.has(rootId)) { const r = await db.collection(coll).doc(rootId).get(); if (r && r.exists) byId.set(rootId, { id: rootId, ...r.data() }); }
   return Array.from(byId.values());
 }
+// Owner ruling 2026-11-25 — a newly filed revision SUPERSEDES the older revisions of its chain (window.QuoteSupersede, js/sales-flow-core.js: the chain key is the
+// quote number minus its R suffix, never across a client's parallel chains). Each older quote gets status 'superseded' + supersededBy / supersededAt, and its pending
+// approval_requests close the same way, so it leaves the President's queue and every "waiting" list. Best-effort and AFTER the new quote is saved: a failure here never
+// fails the filing (the one-time sweep, window.runQuoteSupersedeMigration, catches anything left). A non-admin reads only their own quotes (rules), so the query is
+// narrowed to createdBy and the chain is picked client-side. -> the ids superseded.
+async function _qbSupersedeOlder(coll, fresh) {
+  const QS = window.QuoteSupersede;
+  if (!QS || !fresh || !fresh.id || !QS.chainBase(fresh.quoteNumber)) return [];
+  const done = [];
+  try {
+    const admin = ['president', 'manager', 'secretary'].indexOf(currentRole) >= 0;
+    const nums = QS.chainNumbers(fresh.quoteNumber);
+    const snap = admin ? await db.collection(coll).where('quoteNumber', 'in', nums).get()
+                       : await db.collection(coll).where('createdBy', '==', currentUser.uid).get();
+    const cands = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+    const older = QS.olderRevisions({ id: fresh.id, quoteNumber: fresh.quoteNumber }, cands);
+    const at = firebase.firestore.FieldValue.serverTimestamp();
+    for (const q of older) {
+      try { await db.collection(coll).doc(q.id).update(QS.quotePatch(q, fresh, at)); done.push(q.id); }
+      catch (err) { console.warn('[QB bridge] could not supersede', q.id, err); }
+    }
+    if (done.length) {
+      const rq = await db.collection('approval_requests').where('quoteId', 'in', done.slice(0, 30)).get();
+      for (const r of rq.docs) {
+        const x = r.data() || {};
+        if (x.status !== 'pending' || (x.quoteColl && x.quoteColl !== coll)) continue;
+        try { await db.collection('approval_requests').doc(r.id).update(QS.requestPatch(fresh.id, at)); }
+        catch (err) { console.warn('[QB bridge] could not close the approval request of a superseded quote', r.id, err); }
+      }
+      if (typeof dbCacheInvalidate === 'function') { dbCacheInvalidate('approvals-pending:approval_requests-pending'); dbCacheInvalidate('all-quotes'); }
+    }
+  } catch (err) { console.warn('[QB bridge] superseding the older revisions failed (non-blocking)', err); }
+  return done;
+}
+// Owner ruling 2026-11-25 — a quote sent for approval and its approval_requests doc are written in ONE batch, so a quote can never sit in pending_review without the
+// request that puts it on the President's Approvals screen (BKLUFB261120-007R1: the request used to be the LAST of six awaited steps after the quote was saved).
+// `data` gets the new doc's id as rootQuoteId when it starts a chain. -> the new quote's ref.
+async function _qbFileForApproval(coll, data, request) {
+  const qRef = db.collection(coll).doc();
+  const rRef = db.collection('approval_requests').doc();
+  if (!data.rootQuoteId) data.rootQuoteId = qRef.id;
+  const b = db.batch();
+  b.set(qRef, data);
+  b.set(rRef, Object.assign({}, request, { quoteId: qRef.id }));
+  await b.commit();
+  return qRef;
+}
 // "BKxx-007R2" -> 2 (0 when the number carries no revision suffix).
 function _qbRevOf(no) { const m = /R(\d+)\s*(?:\(\d+\))?$/i.exec(String(no || '').trim()); return m ? Number(m[1]) : 0; }
 // The reasons of a gate result in one plain sentence for the review page and the notification (the R style, no "Rev.").
@@ -5808,6 +5855,7 @@ window.addEventListener('message', async (e) => {
       data.clientId = await upsertClient();        // FK stamped BEFORE the quote is written
       const docRef = await db.collection(coll).add(data);
       await stampRoot(docRef);
+      await _qbSupersedeOlder(coll, { id: docRef.id, quoteNumber: data.quoteNumber });   // owner 2026-11-25: older revisions of this chain are superseded (best-effort)
       // §8.1 — link the filed quote back onto its website request / brief (best-effort: never fails the filing)
       await window.linkQuoteToRequest(data.sourceRef, { docId: docRef.id, coll, quoteNumber: data.fileName, version: data.version, total: data.total, status: data.status, byName: agentName });
       await saveCostSidecar(coll, docRef.id);   // QUOTE-COSTS — the filed quote's cost basis, stored privately
@@ -5852,26 +5900,25 @@ window.addEventListener('message', async (e) => {
       // the gate's reasons join the builder's sentence (§6.6): the review page and the notification say WHY it came back to Neil
       if (gateText) data.approvalWhy = _qbCleanApprovalWhy(Object.assign({ reasons: [], text: '', ticked: false }, data.approvalWhy, { text: [data.approvalWhy && data.approvalWhy.text, gateText].filter(Boolean).join(' ') }));
       data.clientId = await upsertClient();        // FK stamped BEFORE the quote is written
-      const docRef = await db.collection(coll).add(data);
-      await stampRoot(docRef);
+      // Owner 2026-11-25: the quote and its approval request are ONE batch (_qbFileForApproval) — never a pending quote without its request.
+      const docRef = await _qbFileForApproval(coll, data, {
+        type: 'bs_quote',            // legacy type value kept — readers filter on it
+        quoteColl: coll,             // NEW (WS31 decision 14) — 'bk_quotes' | 'bs_quotes'
+        quoteNumber: data.quoteNumber,
+        clientName: data.clientName,
+        total: Number(data.total) || 0,
+        agentName,
+        agentId: currentUser.uid,
+        status: 'pending',
+        createdAt: firebase.firestore.FieldValue.serverTimestamp()
+      });
+      await _qbSupersedeOlder(coll, { id: docRef.id, quoteNumber: data.quoteNumber });   // owner 2026-11-25: older revisions of this chain are superseded (best-effort)
       // §8.1 — a quote sent for approval is linked too (status 'pending_approval'); best-effort, never fails the request for approval
       await window.linkQuoteToRequest(data.sourceRef, { docId: docRef.id, coll, quoteNumber: data.fileName, version: data.version, total: data.total, status: data.status, byName: agentName });
       await saveCostSidecar(coll, docRef.id);   // QUOTE-COSTS — same private store on the approval path
       await deleteDraftSlot();
       await deleteNamedDraft();
       await noteApplied(docRef.id);
-      await db.collection('approval_requests').add({
-        type: 'bs_quote',            // legacy type value kept — readers filter on it
-        quoteId: docRef.id,
-        quoteColl: coll,             // NEW (WS31 decision 14) — 'bk_quotes' | 'bs_quotes'
-        quoteNumber: payload.quoteNumber,
-        clientName: payload.clientName,
-        total: payload.total || 0,
-        agentName,
-        agentId: currentUser.uid,
-        status: 'pending',
-        createdAt: firebase.firestore.FieldValue.serverTimestamp()
-      });
       // QUOTE-APPROVAL-LINK-SPEC-2026-11-20 §5.1 — the first entry of this quote's approval thread (the builder's own sentence says why it was sent), written
       // best-effort: a refused write (rules not deployed yet) is logged and never fails the request for approval.
       const approvalRef = window.quoteApprovalRefOf(coll, docRef.id);

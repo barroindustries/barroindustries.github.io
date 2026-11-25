@@ -305,4 +305,137 @@ if (typeof window === 'undefined') globalThis.window = globalThis;
   };
 })();
 
+
+// ═══════════════════════════════════════════════════════════════════════════
+//  window.QuoteSupersede — quote revisions supersede the older ones (owner ruling 2026-11-25). Pure: no DOM, no Firestore, no clock.
+//
+//  THE CHAIN KEY is the quote number minus its revision suffix ("BKLUFB261120-007R2" -> "BKLUFB261120-007"; "-R2" and a trailing " (2)" too),
+//  compared case-insensitively and per collection. rootQuoteId is NOT used: it is not set consistently on older quotes. Two chains of the same
+//  client (different base numbers) are PARALLEL chains, never revisions of each other: nothing here supersedes across them.
+//  When a newer revision of a chain is filed, every OLDER revision of that chain is superseded:
+//    • status 'superseded', supersededBy (the new doc id), supersededByNumber, supersededAt;
+//    • approvalStatus 'superseded' too — EXCEPT on a revision the President APPROVED: that one keeps approvalStatus 'approved', because the price
+//      gate (js/app.js _qbChainGate, PriceGate.lastApprovedFromChain) and the rules (C3 carriedApprovalOk) read the chain's approved docs;
+//    • its pending approval_requests close the same way (status 'superseded', supersededBy, supersededAt).
+//  Never superseded: a won quote (salesOrderId, won, accepted), a lost / rejected one, a draft, one already superseded, a NEWER revision.
+//  A superseded quote stays readable in history; it drops out of every "waiting for approval" list (isPendingApproval is false for it).
+// ═══════════════════════════════════════════════════════════════════════════
+(function () {
+  'use strict';
+  const str = function (x) { return x === null || x === undefined ? '' : String(x).trim(); };
+  const REV_RE = /-?R(\d+)\s*(?:\(\d+\))?$/i;
+  function numberOf(q) { return str(q && (q.quoteNumber || (q.editableState && q.editableState.quoteNo))); }
+  // "BKxx-007R2" -> 2; no suffix -> 0
+  function revOf(no) { const m = REV_RE.exec(str(no)); return m ? Number(m[1]) : 0; }
+  // "BKxx-007R2 (3)" -> "BKXX-007"; '' for an unnumbered quote (it is its own chain)
+  function chainBase(no) { return str(no).replace(/\s*\(\d+\)\s*$/, '').replace(/-?R\d+$/i, '').trim().toUpperCase(); }
+  function ms(t) {
+    if (!t) return 0;
+    if (typeof t.toMillis === 'function') return t.toMillis();
+    if (typeof t.seconds === 'number') return t.seconds * 1000 + Math.floor((t.nanoseconds || 0) / 1e6);
+    if (typeof t._seconds === 'number') return t._seconds * 1000;
+    const d = Date.parse(t); return isFinite(d) ? d : 0;
+  }
+  function isSuperseded(q) { return !!q && (q.status === 'superseded' || q.approvalStatus === 'superseded' || !!q.supersededBy); }
+  // Waiting for the President: pending review and NOT superseded.
+  function isPendingApproval(q) { return !!q && !isSuperseded(q) && (q.approvalStatus === 'pending_review' || q.status === 'pending_approval'); }
+  function isDraft(q, id) { return !q || !q.status || q.status === 'draft' || /^draft_/.test(str(id || q.id)); }
+  function isClosed(q) { return !!(q.salesOrderId || ['won', 'accepted', 'lost', 'rejected'].indexOf(q.status) >= 0 || q.approvalStatus === 'rejected'); }
+  // The quote numbers a chain's older revisions can carry up to `rev` (Firestore `in` takes 30): base, baseR1.., base-R1..
+  function chainNumbers(no) {
+    const raw = str(no).replace(/\s*\(\d+\)\s*$/, '');
+    const base = raw.replace(/-?R\d+$/i, '').trim();
+    if (!base) return [];
+    const rev = Math.min(revOf(raw), 14), out = [base];
+    for (let i = 1; i <= rev; i++) out.push(base + 'R' + i, base + '-R' + i);
+    return out.slice(0, 30);
+  }
+  // Is `a` an older revision than `b` (same chain)? Lower revision number; same number -> created earlier.
+  function olderThan(a, b) {
+    const ra = revOf(numberOf(a)), rb = revOf(numberOf(b));
+    if (ra !== rb) return ra < rb;
+    return ms(a.createdAt) < ms(b.createdAt);
+  }
+  // The older revisions `fresh` supersedes among `candidates` (same collection). fresh = { id, quoteNumber, createdAt? }; when fresh has no
+  // createdAt (just filed) every same-number doc that is not fresh itself counts as older.
+  function olderRevisions(fresh, candidates) {
+    const base = chainBase(numberOf(fresh));
+    if (!base) return [];
+    const rf = revOf(numberOf(fresh)), justFiled = !ms(fresh.createdAt);
+    return (candidates || []).filter(function (c) {
+      if (!c || c.id === fresh.id || chainBase(numberOf(c)) !== base) return false;
+      if (isDraft(c, c.id) || isClosed(c) || isSuperseded(c)) return false;
+      const rc = revOf(numberOf(c));
+      if (rc !== rf) return rc < rf;
+      return justFiled ? true : olderThan(c, fresh);
+    });
+  }
+  // The patch for a superseded quote. `at` is the caller's timestamp (serverTimestamp in the app).
+  function quotePatch(q, fresh, at) {
+    const p = { status: 'superseded', supersededBy: str(fresh.id), supersededByNumber: numberOf(fresh), supersededAt: at, supersededPrevStatus: str(q.status) || null };
+    if (q.approvalStatus !== 'approved') { p.approvalStatus = 'superseded'; p.supersededPrevApprovalStatus = str(q.approvalStatus) || null; }
+    return p;
+  }
+  function requestPatch(freshId, at) { return { status: 'superseded', supersededBy: str(freshId), supersededAt: at }; }
+
+  // The one-time migration, as data. quotes: [{ coll, id, ...data }] of bk_quotes + bs_quotes; requests: [{ id, ...data }] of approval_requests
+  // with status 'pending'. -> { supersede:[{coll,id,quoteNumber,clientName,total,status,approvalStatus,by,byNumber}], closeRequests:[{id,quoteId,quoteNumber,by}],
+  // backfill:[{coll,id,quoteNumber,clientName,total,createdBy,agentName}], duplicates:[{quoteId,requestIds}], parallel:[{client,chains:[{coll,base,quoteNumber,id,status,total}]}] }
+  function planMigration(quotes, requests) {
+    const all = (quotes || []).filter(function (q) { return q && !isDraft(q, q.id); });
+    const chains = new Map();
+    all.forEach(function (q) {
+      const base = chainBase(numberOf(q)); const k = q.coll + '|' + (base || ('id:' + q.id));
+      if (!chains.has(k)) chains.set(k, []); chains.get(k).push(q);
+    });
+    const supersede = [], latestOf = new Map();
+    chains.forEach(function (list, k) {
+      let latest = null;
+      list.forEach(function (q) { if (!latest || olderThan(latest, q)) latest = q; });
+      latestOf.set(k, latest);
+      if (!chainBase(numberOf(latest))) return;
+      olderRevisions(latest, list).forEach(function (q) {
+        supersede.push({ coll: q.coll, id: q.id, quoteNumber: numberOf(q), clientName: str(q.clientName), total: Number(q.total) || 0,
+          status: str(q.status), approvalStatus: str(q.approvalStatus), by: latest.id, byNumber: numberOf(latest) });
+      });
+    });
+    const goneIds = new Set(supersede.map(function (s) { return s.coll + '/' + s.id; }));
+    const byId = new Map(all.map(function (q) { return [q.id, q]; }));
+    const supersededBy = new Map(supersede.map(function (s) { return [s.id, s]; }));
+    const pendingReqs = (requests || []).filter(function (r) { return r && r.status === 'pending' && r.type === 'bs_quote' && r.quoteId; });
+    const closeRequests = [];
+    const reqsByQuote = new Map();
+    pendingReqs.forEach(function (r) {
+      const s = supersededBy.get(r.quoteId); const q = byId.get(r.quoteId);
+      if (s && (!r.quoteColl || r.quoteColl === s.coll)) { closeRequests.push({ id: r.id, quoteId: r.quoteId, quoteNumber: str(r.quoteNumber), by: s.by }); return; }
+      if (q && isSuperseded(q)) { closeRequests.push({ id: r.id, quoteId: r.quoteId, quoteNumber: str(r.quoteNumber), by: str(q.supersededBy) }); return; }
+      if (!reqsByQuote.has(r.quoteId)) reqsByQuote.set(r.quoteId, []); reqsByQuote.get(r.quoteId).push(r.id);
+    });
+    const backfill = [];
+    latestOf.forEach(function (q) {
+      if (!isPendingApproval(q) || goneIds.has(q.coll + '/' + q.id) || reqsByQuote.has(q.id)) return;
+      backfill.push({ coll: q.coll, id: q.id, quoteNumber: numberOf(q), clientName: str(q.clientName), total: Number(q.total) || 0, createdBy: str(q.createdBy), agentName: str(q.agentName || q.createdByName) });
+    });
+    const duplicates = [];
+    reqsByQuote.forEach(function (ids, quoteId) { if (ids.length > 1) duplicates.push({ quoteId: quoteId, requestIds: ids.slice() }); });
+    // Parallel chains: one client, more than one OPEN chain (its newest revision not won, lost or rejected). Listed for the President, never touched.
+    const byClient = new Map();
+    latestOf.forEach(function (q) {
+      if (!q || isClosed(q) || !chainBase(numberOf(q))) return;
+      const ck = str(q.clientName).toLowerCase().replace(/\s+/g, ' ');
+      if (!ck) return;
+      if (!byClient.has(ck)) byClient.set(ck, { client: str(q.clientName), chains: [] });
+      byClient.get(ck).chains.push({ coll: q.coll, base: chainBase(numberOf(q)), quoteNumber: numberOf(q), id: q.id, status: str(q.approvalStatus || q.status), total: Number(q.total) || 0 });
+    });
+    const parallel = Array.from(byClient.values()).filter(function (c) { return c.chains.length > 1; })
+      .sort(function (a, b) { return b.chains.length - a.chains.length || a.client.localeCompare(b.client); });
+    return { supersede: supersede, closeRequests: closeRequests, backfill: backfill, duplicates: duplicates, parallel: parallel };
+  }
+
+  window.QuoteSupersede = {
+    revOf: revOf, chainBase: chainBase, chainNumbers: chainNumbers, isSuperseded: isSuperseded, isPendingApproval: isPendingApproval,
+    olderRevisions: olderRevisions, quotePatch: quotePatch, requestPatch: requestPatch, planMigration: planMigration,
+  };
+})();
+
 if (typeof module !== 'undefined' && module.exports) module.exports = window.SalesFlow;

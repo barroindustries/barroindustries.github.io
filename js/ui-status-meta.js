@@ -42,6 +42,7 @@
     { id: 'won',               label: 'Won',               badge: 'badge-green'  },
     { id: 'lost',              label: 'Lost',              badge: 'badge-gray'   },
     { id: 'expired',           label: 'Expired',           badge: 'badge-red'    },
+    { id: 'superseded',        label: 'Superseded',        badge: 'badge-gray'   },   // owner 2026-11-25: a newer revision was filed
   ];
 
   // ── IT domains ──────────────────────────────────────────────────────

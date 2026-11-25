@@ -133,12 +133,12 @@ function makeDb(opts) {
     set: async (b) => { ops.push('set ' + coll + '/' + id); store.set(coll + '/' + id, b); },
     delete: async () => { ops.push('delete ' + coll + '/' + id); store.delete(coll + '/' + id); },
   });
-  const db = { collection: (coll) => ({
-    doc: (id) => docRef(coll, id),
-    add: async (data) => {
+  const db = { batch: () => { const w = []; return { set: (ref, data) => { w.push([ref, data]); }, commit: async () => { for (const [ref, data] of w) await db.collection(ref.__coll).add(data, ref.id); } }; }, collection: (coll) => ({
+    doc: (id) => (id === undefined ? Object.assign(docRef(coll, 'qd' + String(++seq + (coll === 'bk_quotes' || coll === 'bs_quotes' ? 0 : 100)).padStart(18, '0')), { __coll: coll }) : docRef(coll, id)),
+    add: async (data, given) => {
       ops.push('add ' + coll);
       if (refused(coll)) throw Object.assign(new Error('Missing or insufficient permissions.'), { code: 'permission-denied' });
-      const id = 'qd' + String(++seq + (coll === 'bk_quotes' || coll === 'bs_quotes' ? 0 : 100)).padStart(18, '0');
+      const id = given || 'qd' + String(++seq + (coll === 'bk_quotes' || coll === 'bs_quotes' ? 0 : 100)).padStart(18, '0');
       adds.push({ coll, id, data }); store.set(coll + '/' + id, data); return docRef(coll, id);
     },
     where: (field, op, value) => {
@@ -169,7 +169,7 @@ describe('3 · the builder bridge (js/app.js, listener lifted whole)', () => {
     return APP.slice(start, end + 4);
   })();
   const CODE = [cfgPiece('quoteApprovalRefOf'), piece(APP, /^const QB_SOURCE_REF_RE = .*;$/m, 'QB_SOURCE_REF_RE'), appFn('_qbCleanSourceRef'), appFn('_qbCleanEstimateCheck'), appFn('_qbCleanApprovalWhy'),
-    appFn('_qbCleanPriceCheck'), appFn('_qbChainQuotes'), appFn('_qbRevOf'), appFn('_qbGateText'), appFn('_qbFiguresNote'), appFn('_qbChainGate'),
+    appFn('_qbCleanPriceCheck'), appFn('_qbChainQuotes'), appFn('_qbRevOf'), appFn('_qbGateText'), appFn('_qbFiguresNote'), appFn('_qbChainGate'), appFn('_qbSupersedeOlder'), appFn('_qbFileForApproval'),
     piece(SVC, /^window\.QuoteThread = \{[\s\S]*?\n\};/m, 'window.QuoteThread'), LISTENER].join('\n');
 
   function makeBridge(opts) {

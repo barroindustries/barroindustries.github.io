@@ -1029,7 +1029,8 @@ window.isQuoteWon  = q => !!(q && (q.salesOrderId || q.status === 'won' || q.sta
 // mutually exclusive; isQuoteOpen's own won/lost exclusion is unaffected.
 // 'lost' (Sales quick fixes 2026-11-19): a quote Sales marked Lost, with a reason, from the quote card.
 window.isQuoteLost = q => !!(q && (q.status === 'rejected' || q.status === 'lost') && !window.isQuoteWon(q));
-window.isQuoteOpen = q => !!q && !window.isQuoteWon(q) && !window.isQuoteLost(q);
+// A superseded revision (owner 2026-11-25: a newer revision of its chain was filed) is history, never open.
+window.isQuoteOpen = q => !!q && !window.isQuoteWon(q) && !window.isQuoteLost(q) && q.status !== 'superseded' && q.approvalStatus !== 'superseded';
 // THE one client-name normalizer — every join and dedupe uses this, nothing else.
 window.clientNameKey = s => (s || '').trim().toLowerCase().replace(/\s+/g, ' ');
 

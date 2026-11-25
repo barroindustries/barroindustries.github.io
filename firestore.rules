@@ -1605,10 +1605,25 @@ service cloud.firestore {
         ]) &&
         isNonNegNumber(request.resource.data.get('amount', 0));
       // [RN-95] v12 WS19: the client's APPROVAL_CAPS table already hides m -> docs/firestore-rules-notes.md#rn-95
+      // Owner ruling 2026-11-25: filing a newer revision supersedes the older one's PENDING request. Whoever filed the newer quote may close it,
+      // and only that way: pending -> superseded, naming that newer quote (it must exist in the request's own quote collection and be theirs).
+      function supersedeByFilerOk() {
+        let coll = resource.data.get('quoteColl', 'bs_quotes');
+        let by = request.resource.data.get('supersededBy', '');
+        return resource.data.get('type', '') == 'bs_quote'
+          && resource.data.get('status', '') == 'pending'
+          && request.resource.data.get('status', '') == 'superseded'
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status', 'supersededBy', 'supersededAt'])
+          && coll in ['bk_quotes', 'bs_quotes']
+          && by is string && by.size() > 0 && by.size() <= 64 && by != resource.data.get('quoteId', '')
+          && exists(/databases/$(database)/documents/$(coll)/$(by))
+          && get(/databases/$(database)/documents/$(coll)/$(by)).data.get('createdBy', '') == request.auth.uid;
+      }
       allow update: if isAuth() && (
         isSeniorAdmin() ||
         (isAdmin() && resource.data.get('type', '') in
           ['signup', 'attendance', 'submission', 'review-task', 'leave'])
+        || supersedeByFilerOk()
       );
       allow delete: if isAuth() && isAdmin();
     }

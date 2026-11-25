@@ -48,7 +48,8 @@ const configPiece = (name) => { const m = CONFIG.match(new RegExp(`^window\\.${n
 const LINK_CODE = [
   piece(/^const QB_SOURCE_REF_RE = .*;$/m, 'QB_SOURCE_REF_RE'), fnPiece('_qbCleanSourceRef'), fnPiece('_qbCleanEstimateCheck'), fnPiece('_qbCleanApprovalWhy'),
   // Phase 3 (price gate): not what this file is about — the bridge's gate steps aside (its own tests: tests/quote-carry.test.mjs)
-  'function _qbCleanPriceCheck() { return null; } async function _qbChainGate() { return { mode: "none" }; } function _qbRevOf() { return 0; } async function _qbChainQuotes() { return []; } function _qbGateText() { return ""; } function _qbFiguresNote() { return ""; }',
+  'function _qbCleanPriceCheck() { return null; } async function _qbChainGate() { return { mode: "none" }; } function _qbRevOf() { return 0; } async function _qbChainQuotes() { return []; } function _qbGateText() { return ""; } function _qbFiguresNote() { return ""; } async function _qbSupersedeOlder() { return []; }',
+  piece(/^async function _qbFileForApproval\([\s\S]*?\n\}/m, '_qbFileForApproval'),
   winPiece('linkQuoteToRequest'), winPiece('openQuoteSource'), winPiece('qbStateForDoc'), winPiece('reopenQuoteFromDoc'),
   fnPiece('_qbIsAuthoritativeLoad'), fnPiece('_qbReopenStripLabel'),
   piece(/^function isBrilliantOnly\(\) \{.*\}$/m, 'isBrilliantOnly'),
@@ -86,9 +87,9 @@ function makeApp(opts) {
       delete: async () => { ops.push('delete ' + key); store.delete(key); },
     };
   };
-  const db = { collection: (coll) => ({
-    doc: (id) => docRef(coll, id),
-    add: async (data) => { const id = 'qd' + String(++seq).padStart(18, '0'); ops.push('add ' + coll); adds.push({ coll, id, data }); store.set(coll + '/' + id, data); return docRef(coll, id); },
+  const db = { batch: () => { const w = []; return { set: (ref, data) => { w.push([ref, data]); }, commit: async () => { for (const [ref, data] of w) await db.collection(ref.__coll).add(data, ref.id); } }; }, collection: (coll) => ({
+    doc: (id) => (id === undefined ? Object.assign(docRef(coll, 'qd' + String(++seq).padStart(18, '0')), { __coll: coll }) : docRef(coll, id)),
+    add: async (data, given) => { const id = given || 'qd' + String(++seq).padStart(18, '0'); ops.push('add ' + coll); adds.push({ coll, id, data }); store.set(coll + '/' + id, data); return docRef(coll, id); },
     where: () => ({ get: async () => ({ docs: Array.from({ length: opts.priorFiled || 0 }, () => ({ data: () => ({ quoteNumber: opts.priorNumber || '' }) })) }) }),
   }) };
   const FRAME = {};
@@ -374,7 +375,8 @@ describe('the bridge — the three filing paths carry the link and never fail on
     const p = req(S)[0];
     assert.equal(p.status, 'quoted'); assert.equal(plain(p.quotes[0]).status, 'pending_approval');
     assert.ok(S.ops.includes('add approval_requests') && S.ops.includes('notify owner'), 'the approval request and the owner notification still happen');
-    assert.ok(S.ops.indexOf(`update ${RAW_QR}`) < S.ops.indexOf('add approval_requests'));
+    // owner 2026-11-25: the approval request is written WITH the quote (one batch), before any best-effort step such as this link
+    assert.ok(S.ops.indexOf('add approval_requests') < S.ops.indexOf(`update ${RAW_QR}`));
   });
 
   it('a CIR source links onto the brief (client_info_requests), a Brilliant Steel quote to bs_quotes', async () => {
