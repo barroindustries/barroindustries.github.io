@@ -62,7 +62,7 @@ const FONTS_URL = 'https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9
 
 // ── the pages ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
 const SERVICE_SLUGS = ['commercial-kitchen-fit-out', 'stainless-steel-fabrication', 'exhaust-and-fresh-air-systems', 'lpg-gas-line-installation', 'kitchen-fire-suppression', 'institutional-and-government-supply'];
-const WORK_SLUGS = ['ispsc-2026', 'dmmmsu-2022-2023'];
+const WORK_SLUGS = ['baguio-restaurant-2026', 'ispsc-2026', 'dmmmsu-2022-2023'];
 const PAGE_PATHS = ['/services/', ...SERVICE_SLUGS.map((s) => `/services/${s}/`), '/work/', ...WORK_SLUGS.map((w) => `/work/${w}/`), '/areas-we-serve/', '/faq/'];
 const kindOf = (p) => (p === '/services/' ? 'hub-services' : p === '/work/' ? 'hub-work' : p.startsWith('/services/') ? 'service' : p.startsWith('/work/') ? 'work' : p === '/areas-we-serve/' ? 'areas' : 'faq');
 
@@ -202,7 +202,7 @@ const REG_ICON = '<svg class="regs-ic" viewBox="0 0 24 24" width="16" height="16
 describe('the 12 pages exist, and nothing else lives in their folders', () => {
   it('has an index.html for every page the owner asked for', () => {
     for (const p of PAGES) assert.ok(p.html.length > 5000, `${p.file} is missing or empty`);
-    assert.equal(PAGES.length, 12);
+    assert.equal(PAGES.length, 13);
   });
 
   it('keeps the four folders to exactly those pages (no stray file, no per-town page) and adds nothing to the private /projects/ portal', () => {
@@ -290,12 +290,12 @@ describe('<head>: title, description, canonical, Open Graph, Twitter, CSP, fonts
     const dir = fs.readdirSync(path.join(ROOT, 'site/img/pages')).sort();
     const og = PAGES.map((p) => p.meta('og:image').split('/').pop());
     const heroes = [...new Set(PAGES.flatMap((p) => p.imgs.filter((e) => e.attrs.srcset).flatMap((e) => e.attrs.srcset.split(',').map((c) => c.trim().split(/\s+/)[0]).filter((u) => u.startsWith('/site/img/pages/')))))].map((u) => u.split('/').pop());
-    assert.ok(heroes.length >= 8 && heroes.every((h) => /^hero-(ispsc|dmmmsu)-\d\d\.webp$/.test(h)), `hero candidates: ${heroes}`);
+    assert.ok(heroes.length >= 8 && heroes.every((h) => /^hero-(baguio|ispsc|dmmmsu)-\d\d\.webp$/.test(h)), `hero candidates: ${heroes}`);
     assert.deepEqual(dir, [...og, ...heroes].sort(), 'site/img/pages holds a file no page uses, or a page uses a file that is not there');
     for (const f of dir) assert.ok(fs.statSync(path.join(ROOT, 'site/img/pages', f)).size < 160 * 1024, `${f} is heavy`);
     for (const h of heroes) assert.deepEqual(Object.values(webpSize(`site/img/pages/${h}`)), [1000, 750], `${h} is not 1000x750`);
     const count = []; (function walk(d) { for (const e of fs.readdirSync(d, { withFileTypes: true })) (e.isDirectory() ? walk(path.join(d, e.name)) : count.push(e.name)); })(path.join(ROOT, 'site/img/projects'));
-    assert.equal(count.length, 26, 'the 13 project photos and their thumbs are the only files in site/img/projects');
+    assert.equal(count.length, 40, 'the 20 project photos and their thumbs are the only files in site/img/projects');
   });
 
   it('has a CSP that allows the site\'s own files, the one inline stylesheet by its sha256 and the two font hosts, and nothing else (no unsafe-*, no connections)', () => {
@@ -376,7 +376,7 @@ describe('markup: one H1, a logical heading order, unique ids, every image sized
       let high = 0;
       for (const { attrs: a } of imgs) {
         assert.ok(a.alt && a.alt.trim().length >= 10, `${p.path}: an image has no alt text (${a.src})`);
-        assert.match(a.src, /^\/site\/img\/(barro-kitchens-96\.webp|projects\/(ispsc|dmmmsu)\/\d\d(-thumb)?\.webp|products\/[a-z0-9-]+\.webp)$/, `${p.path}: unexpected image ${a.src}`);
+        assert.match(a.src, /^\/site\/img\/(barro-kitchens-96\.webp|projects\/(baguio|ispsc|dmmmsu)\/\d\d(-thumb)?\.webp|products\/[a-z0-9-]+\.webp)$/, `${p.path}: unexpected image ${a.src}`);
         assert.ok(exists(a.src.slice(1)), `${p.path}: ${a.src} does not exist`);
         const { w, h } = webpSize(a.src.slice(1));
         if (a.src === '/site/img/barro-kitchens-96.webp') assert.deepEqual([a.width, a.height, w, h], ['36', '36', 96, 96], `${p.path}: the logo is shown at 36px from the 96px file`);
@@ -397,12 +397,12 @@ describe('markup: one H1, a logical heading order, unique ids, every image sized
 
   it('uses, for every project photo, an alt text the homepage already uses for that same file (no new claim in an alt)', () => {
     const homeAlts = {};
-    for (const m of home.matchAll(/<img\b[^>]*?\bsrc="(site\/img\/projects\/(?:ispsc|dmmmsu)\/\d\d)(?:-thumb)?\.webp"[^>]*?\balt="([^"]*)"/g)) (homeAlts[m[1]] ||= new Set()).add(decode(m[2]));
-    for (const m of home.matchAll(/<img\b[^>]*?\balt="([^"]*)"[^>]*?\bsrc="(site\/img\/projects\/(?:ispsc|dmmmsu)\/\d\d)(?:-thumb)?\.webp"/g)) (homeAlts[m[2]] ||= new Set()).add(decode(m[1]));
+    for (const m of home.matchAll(/<img\b[^>]*?\bsrc="(site\/img\/projects\/(?:baguio|ispsc|dmmmsu)\/\d\d)(?:-thumb)?\.webp"[^>]*?\balt="([^"]*)"/g)) (homeAlts[m[1]] ||= new Set()).add(decode(m[2]));
+    for (const m of home.matchAll(/<img\b[^>]*?\balt="([^"]*)"[^>]*?\bsrc="(site\/img\/projects\/(?:baguio|ispsc|dmmmsu)\/\d\d)(?:-thumb)?\.webp"/g)) (homeAlts[m[2]] ||= new Set()).add(decode(m[1]));
     assert.ok(Object.keys(homeAlts).length >= 13, 'the homepage alt texts could not be read');
     each((p) => {
       for (const { attrs: a } of p.imgs) {
-        const m = (a.src || '').match(/^\/(site\/img\/projects\/(?:ispsc|dmmmsu)\/\d\d)(?:-thumb)?\.webp$/);
+        const m = (a.src || '').match(/^\/(site\/img\/projects\/(?:baguio|ispsc|dmmmsu)\/\d\d)(?:-thumb)?\.webp$/);
         if (!m) continue;
         assert.ok(homeAlts[m[1]] && [...homeAlts[m[1]]].some((x) => x === decode(a.alt)), `${p.path}: the alt of ${a.src} is not one the homepage uses: "${a.alt}"`);
       }
@@ -1063,14 +1063,14 @@ describe('links: every internal link resolves, the hubs list every child, every 
       assert.ok(h.includes('/services/'), `${p.path}: no link to the hub`);
       const others = [...new Set(h.filter((u) => /^\/services\/[a-z-]+\/$/.test(u) && u !== p.path))];
       assert.ok(others.length >= 3 && others.length <= 7, `${p.path}: related service links ${others.length}`);
-      assert.ok(h.some((u) => /^\/work\/(ispsc|dmmmsu)/.test(u)), `${p.path}: no link to a project`);
+      assert.ok(h.some((u) => /^\/work\/(baguio|ispsc|dmmmsu)/.test(u)), `${p.path}: no link to a project`);
       assert.ok(h.some((u) => /^\/catalogue\/#cat-/.test(u)), `${p.path}: no link to a catalogue category`);
     }
     for (const p of PAGES.filter((x) => x.kind === 'work')) {
       const h = hrefs(p);
       assert.ok(h.includes('/work/'));
       assert.ok(h.filter((u) => /^\/services\/[a-z-]+\/$/.test(u)).length >= 3);
-      assert.ok(h.filter((u) => /^\/work\/[a-z0-9-]+\/$/.test(u) && u !== p.path).length === 1, `${p.path}: link to the other project`);
+      assert.ok(h.filter((u) => /^\/work\/[a-z0-9-]+\/$/.test(u) && u !== p.path).length === 2, `${p.path}: links to the other projects`);
       assert.ok(h.includes('/areas-we-serve/'));
     }
     assert.ok(hrefs(byPath('/areas-we-serve/')).includes('/work/') && hrefs(byPath('/areas-we-serve/')).includes('/services/') && hrefs(byPath('/areas-we-serve/')).includes('/faq/'));
@@ -1286,7 +1286,7 @@ describe('"Message us": the Messenger chat is linked from every public footer, t
   const section = (html, re) => (html.match(re) || [''])[0];
 
   it('has the link in the footer of the homepage, the catalogue and all 12 content pages: right after Facebook, before "Get a quote" and "Team portal" (which stays last), written exactly as the shared markup', () => {
-    assert.equal(ALL.length, 14);
+    assert.equal(ALL.length, 15);
     for (const [p, html] of ALL) {
       const r = row(html);
       assert.deepEqual(msgAnchors(r), [msgLink('', 'Message us')], `${p}: the footer's Messenger link`);

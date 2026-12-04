@@ -1447,20 +1447,20 @@ describe('the committed homepage (index.html): a business feature first, NO prod
     assert.equal((sm.match(/<lastmod>\d{4}-\d{2}-\d{2}<\/lastmod>/g) || []).length, locs.length);
   });
 
-  it('the 13 project photos exist (26 files), every one is used in #projects, and every image the homepage references exists', () => {
+  it('the 20 project photos exist (40 files), every one is used in #projects, and every image the homepage references exists', () => {
     const files = [];
     (function walk(d) { for (const e of fs.readdirSync(d, { withFileTypes: true })) (e.isDirectory() ? walk(path.join(d, e.name)) : files.push(path.join(d, e.name))); })(path.join(ROOT, 'site/img/projects'));
-    assert.equal(files.length, 26);
+    assert.equal(files.length, 40);
     const projects = homeSite.slice(homeSite.indexOf('<section id="projects"'), homeSite.indexOf('</section>', homeSite.indexOf('<section id="projects"')));
     const used = new Set(imageRefs(projects));
     for (const f of files) assert.ok(used.has(path.relative(ROOT, f)), `${path.relative(ROOT, f)} is not used in #projects`);
     const all = imageRefs(homeSite);
     assert.ok(all.length > used.size);
     for (const r of all) assert.ok(exists(r), `missing ${r}`);
-    assert.ok((projects.match(/<li class="is-lead">/g) || []).length === 2, 'each project has exactly one lead image');
-    // the 13 photos are the items of the two galleries (the registration pills under "Trusted by" are list items too, so count the galleries only)
+    assert.ok((projects.match(/<li class="is-lead">/g) || []).length === 3, 'each project has exactly one lead image');
+    // the 20 photos are the items of the three galleries (the registration pills under "Trusted by" are list items too, so count the galleries only)
     const galleryItems = [...projects.matchAll(/<ul class="proj-gallery">([\s\S]*?)<\/ul>/g)].reduce((n, m) => n + (m[1].match(/<li/g) || []).length, 0);
-    assert.equal(galleryItems, 13);
+    assert.equal(galleryItems, 20);
   });
 });
 

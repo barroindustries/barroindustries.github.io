@@ -134,7 +134,7 @@ function problems(html, sources, readCss) {
 describe('which pages: every standalone public page except the homepage and /catalogue/, found on disk and in sitemap.xml', () => {
   it('finds the 28 pages the first-paint work covers (13 product and fresh-air pages, 12 older content pages, 3 guides) and none is missing on disk', () => {
     for (const must of ['/products/', '/products/stainless-steel-sinks/', '/services/fresh-air-systems/', '/services/', '/services/commercial-kitchen-fit-out/', '/services/stainless-steel-fabrication/', '/services/exhaust-and-fresh-air-systems/',
-      '/services/lpg-gas-line-installation/', '/services/kitchen-fire-suppression/', '/services/institutional-and-government-supply/', '/work/', '/work/ispsc-2026/', '/work/dmmmsu-2022-2023/', '/areas-we-serve/', '/faq/',
+      '/services/lpg-gas-line-installation/', '/services/kitchen-fire-suppression/', '/services/institutional-and-government-supply/', '/work/', '/work/baguio-restaurant-2026/', '/work/ispsc-2026/', '/work/dmmmsu-2022-2023/', '/areas-we-serve/', '/faq/',
       '/guides/', '/guides/commissary-kitchen-requirements-philippines/', '/guides/ss304-vs-ss316-stainless-steel/']) assert.ok(PATHS.includes(must), `${must} is not found by the page discovery`);
     assert.ok(PATHS.length >= 28, `only ${PATHS.length} pages found`);
     for (const p of PAGES) assert.ok(p.html && p.html.length > 5000, `${p.file}: listed in sitemap.xml (or found on disk) but missing`);
