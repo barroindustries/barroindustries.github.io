@@ -712,7 +712,7 @@ describe('guides: markup — one H1, a logical heading order, unique ids, sized 
       assert.ok(!/login/i.test(p.header));
       const row = p.footer.match(/<p class="foot-links">([\s\S]*?)<\/p>/)[1];
       const foot = [...row.replace(/<svg[\s\S]*?<\/svg>/g, '').matchAll(/<a\b[^>]*href="([^"]+)"[^>]*>([^<]+)<\/a>/g)].map((m) => [m[1], m[2]]);
-      assert.deepEqual(foot.filter((n) => !NEWER.has(n[0])), [['/', 'Home'], ['/services/', 'Services'], ['/catalogue/', 'Products'], ['/work/', 'Our work'], ['/areas-we-serve/', 'Areas we serve'], ['/faq/', 'FAQ'], [FB, 'Facebook'], [MSGR, 'Message us'], ['/catalogue/?quote=1', 'Get a quote'], ['/#login', 'Team portal']]);
+      assert.deepEqual(foot.filter((n) => !NEWER.has(n[0])), [['/', 'Home'], ['/services/', 'Services'], ['/catalogue/', 'Products'], ['/work/', 'Our work'], ['/areas-we-serve/', 'Areas we serve'], ['/faq/', 'FAQ'], ['/after-sales/', 'After-sales'], [FB, 'Facebook'], [MSGR, 'Message us'], ['/catalogue/?quote=1', 'Get a quote'], ['/#login', 'Team portal']]);
       assert.ok(row.includes(`<a href="${MSGR}" rel="noopener" target="_blank" data-brand>${MSG_ICON}Message us</a>`) && row.includes(`<a href="${FB}" rel="noopener" target="_blank">Facebook</a>`));
       assert.ok(row.endsWith('<a class="foot-portal" href="/#login">Team portal</a>'));
       assert.ok(p.footer.includes(`<p>by Barro Industries OPC<br>${ADDRESS}</p>`) && p.footer.includes('<p class="foot-name">Barro Kitchens</p>'));

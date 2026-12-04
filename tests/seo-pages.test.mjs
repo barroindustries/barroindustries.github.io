@@ -878,7 +878,7 @@ describe('header and footer: the same on every page, "Get a quote" top right and
 
   it('has the footer links to Home, the hubs, the FAQ, the catalogue, Facebook, "Message us" (Messenger), "Get a quote" and the discreet "Team portal"', () => {
     const f = byPath('/faq/').footer;
-    assert.ok(f.includes(`<p class="foot-links"><a href="/">Home</a><a href="/services/">Services</a><a href="/catalogue/">Products</a><a href="/work/">Our work</a><a href="/areas-we-serve/">Areas we serve</a><a href="/faq/">FAQ</a><a href="/guides/">The Kitchen Guide</a><a href="https://www.facebook.com/barrokitchens" rel="noopener" target="_blank">Facebook</a>${msgLink('', 'Message us')}<a href="/catalogue/?quote=1">Get a quote</a><a class="foot-portal" href="/#login">Team portal</a></p>`));
+    assert.ok(f.includes(`<p class="foot-links"><a href="/">Home</a><a href="/services/">Services</a><a href="/catalogue/">Products</a><a href="/work/">Our work</a><a href="/areas-we-serve/">Areas we serve</a><a href="/faq/">FAQ</a><a href="/after-sales/">After-sales</a><a href="/guides/">The Kitchen Guide</a><a href="https://www.facebook.com/barrokitchens" rel="noopener" target="_blank">Facebook</a>${msgLink('', 'Message us')}<a href="/catalogue/?quote=1">Get a quote</a><a class="foot-portal" href="/#login">Team portal</a></p>`));
   });
 });
 
@@ -964,7 +964,7 @@ describe('the homepage and the catalogue are wired to the 12 pages (the pages li
   it('has one footer link row on the catalogue and the 12 pages (Home, Services, Products, Our work, Areas we serve, FAQ, Catalogue, Facebook, Message us, Get a quote, Team portal) and the homepage\'s without Home — "Team portal" last everywhere', () => {
     // the Message us link carries an inline icon: take the <svg> out so the row reads as its words
     const rows = (html) => [...footLinks(html).replace(/<svg[\s\S]*?<\/svg>/g, '').matchAll(/<a\b[^>]*href="([^"]+)"[^>]*>([^<]+)<\/a>/g)].map((m) => [m[1], m[2]]);
-    const FULL = [['/', 'Home'], ['/services/', 'Services'], ['/catalogue/', 'Products'], ['/work/', 'Our work'], ['/areas-we-serve/', 'Areas we serve'], ['/faq/', 'FAQ'], ['/guides/', 'The Kitchen Guide'], [FB, 'Facebook'], [MSGR, 'Message us'], ['/catalogue/?quote=1', 'Get a quote'], ['/#login', 'Team portal']];
+    const FULL = [['/', 'Home'], ['/services/', 'Services'], ['/catalogue/', 'Products'], ['/work/', 'Our work'], ['/areas-we-serve/', 'Areas we serve'], ['/faq/', 'FAQ'], ['/after-sales/', 'After-sales'], ['/guides/', 'The Kitchen Guide'], [FB, 'Facebook'], [MSGR, 'Message us'], ['/catalogue/?quote=1', 'Get a quote'], ['/#login', 'Team portal']];
     assert.deepEqual(rows(catalogue), FULL);
     assert.deepEqual(rows(homeHtml), FULL.slice(1));
     for (const p of PAGES) assert.deepEqual(rows(p.html), FULL, p.path);
