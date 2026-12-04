@@ -289,7 +289,7 @@ const SWP_PERIODS = [
 function salesWonByPerson(projects, quoteById, period, now) {
   const manila = d => new Date(d.getTime() + 8 * 3600 * 1000);
   const toDate = v => { const d = v && typeof v.toDate === 'function' ? v.toDate() : (v ? new Date(v) : null); return d && !isNaN(d) ? d : null; };
-  const nowM = manila(now instanceof Date ? now : new Date());
+  const nowM = manila(toDate(now) || new Date());   // any date-like value (a Date from another realm, ISO string, Firestore Timestamp), else today
   const inPeriod = p => {
     if (period === 'all') return true;
     const d = toDate(p.createdAt); if (!d) return false;

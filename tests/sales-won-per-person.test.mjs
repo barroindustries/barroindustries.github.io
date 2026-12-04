@@ -60,6 +60,14 @@ describe('salesWonByPerson', () => {
     assert.equal(ana.jobs, 2);
     assert.equal(ana.contract, 101_111 + 88_888);
   });
+  it('uses the "now" it is given, even a Date from another realm or an ISO string — never silently today', () => {
+    const a = run(projects, quotes, 'month', new Date('2026-11-25T03:00:00Z'));
+    const b = run(projects, quotes, 'month', '2026-11-25T03:00:00Z');
+    assert.deepEqual(a, b);
+    assert.equal(a.find(x => x.name === 'Ana Reyes').jobs, 2);
+    const dec = run(projects, quotes, 'month', '2026-12-04T03:00:00Z');
+    assert.equal(dec.length, 0, 'nothing in the fixtures was won in December');
+  });
   it('all time includes last year', () => {
     const r = run(projects, quotes, 'all', NOW);
     assert.ok(r.find(x => x.name === 'Cora Dela Paz' && x.jobs === 1 && x.balance === 44_444));
