@@ -144,8 +144,8 @@
          CSS beside new JS and a shipped CSS change looked like it never landed.
          A new version = a new cache key, so even a stale SW must hit the network.
          Keep these in lockstep with sw.js's PRECACHE entries (ci-invariants #2). -->
-    <link rel="stylesheet" href="css/tokens.css?v=15.0.63"/>
-    <link rel="stylesheet" href="css/styles.css?v=15.0.63"/>
+    <link rel="stylesheet" href="css/tokens.css?v=15.0.64"/>
+    <link rel="stylesheet" href="css/styles.css?v=15.0.64"/>
 
     <!-- All scripts deferred — download in parallel, execute in order after HTML parse.
          Every local js/ src carries the same ?v= CACHE-BUST as the stylesheets above
@@ -191,51 +191,51 @@
   <!-- v12 WS16 — Chart.js loads on demand via window.ensureChart() (config.js), not eagerly here.
        The CDN URL stays in sw.js's PRECACHE list so the on-demand fetch is instant/offline-safe. -->
   <script defer src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js" integrity="sha384-uTYyvsSSUZeaPhb5RbKlQa0zY/WpX/QHfvg2mczXyBQOpkWPEDy9lczyp+w7SKXu" crossorigin="anonymous"></script>
-  <script defer src="js/firebase-config.js?v=15.0.63"></script>
+  <script defer src="js/firebase-config.js?v=15.0.64"></script>
   <!-- v13 Phase 8 — client error logging. Loads right after firebase-config.js
        so window.onerror/onunhandledrejection catch boot errors too. -->
-  <script defer src="js/errlog.js?v=15.0.63"></script>
-  <script defer src="js/config.js?v=15.0.63"></script>
+  <script defer src="js/errlog.js?v=15.0.64"></script>
+  <script defer src="js/config.js?v=15.0.64"></script>
   <!-- v13 WS-H Phase 121-122 — renderEmptyState/withLoadingAndError. Uses window.emojiIcon/
        window.escHtml only at CALL time; placed right after config.js for clarity. -->
-  <script defer src="js/ui-states.js?v=15.0.63"></script>
+  <script defer src="js/ui-states.js?v=15.0.64"></script>
   <!-- v13 Part E Phase 40/115/116 — statusBadge2()/STATUS_META. Needs window.escHtml
        (config.js) only; must load before departments.js, the first consumer. -->
-  <script defer src="js/ui-status-meta.js?v=15.0.63"></script>
-  <script defer src="js/statutory-tables.js?v=15.0.63"></script>
-  <script defer src="js/print-docs.js?v=15.0.63"></script>
-  <script defer src="js/finance-ledger.js?v=15.0.63"></script>
-  <script defer src="js/drive.js?v=15.0.63"></script>
-  <script defer src="js/notifications.js?v=15.0.63"></script>
+  <script defer src="js/ui-status-meta.js?v=15.0.64"></script>
+  <script defer src="js/statutory-tables.js?v=15.0.64"></script>
+  <script defer src="js/print-docs.js?v=15.0.64"></script>
+  <script defer src="js/finance-ledger.js?v=15.0.64"></script>
+  <script defer src="js/drive.js?v=15.0.64"></script>
+  <script defer src="js/notifications.js?v=15.0.64"></script>
   <!-- Meetings + in-system calendar (owner request). MUST load after
        notifications.js: window.Meetings sends invites through Notifs.send at
        RUN time. Everything it touches is a runtime reference, never parse-time,
        so this position is about intent, not a hard parse dependency. -->
-  <script defer src="js/meetings.js?v=15.0.63"></script>
+  <script defer src="js/meetings.js?v=15.0.64"></script>
   <!-- COMPANY-AND-CALENDAR-SPEC-2026-08-12 §2 — window.CalendarFeed, the ONE
        calendar data source for both the dashboard mini calendar and the drawer
        Calendar page. Must load right after meetings.js: it consumes
        window.Meetings._h (the Manila date helpers) at call time. -->
-  <script defer src="js/calendar-feed.js?v=15.0.63"></script>
+  <script defer src="js/calendar-feed.js?v=15.0.64"></script>
   <!-- v13 Phase 35 — Approvals write-path registry (window.Approvals). Must load
        before departments.js, which calls Approvals.dispatch() from renderApprovals. -->
-  <script defer src="js/svc-approvals.js?v=15.0.63"></script>
+  <script defer src="js/svc-approvals.js?v=15.0.64"></script>
   <!-- v13 Phase 45 — generic finance CRUD table component; departments.js's
        Taxes/Records tabs call window.renderFinanceCrudTable. -->
-  <script defer src="js/ui-crud-table.js?v=15.0.63"></script>
+  <script defer src="js/ui-crud-table.js?v=15.0.64"></script>
   <!-- v14 Wave 2 Batch A — pure money-math (vatSplit, computePayLine), split out
        of departments.js so it's independently unit-tested (tests/money.test.mjs).
        Must load before departments.js, which calls these via window.*. -->
-  <script defer src="js/money-core.js?v=15.0.63"></script>
+  <script defer src="js/money-core.js?v=15.0.64"></script>
   <!-- Sales flow core (SALES-QUICK-FIXES-SPEC-2026-11-19) — pure: payment validation + the one-post confirmation.
        Reads window.vatSplit, so it loads right after money-core.js and before departments.js. -->
-  <script defer src="js/sales-flow-core.js?v=15.0.63"></script>
+  <script defer src="js/sales-flow-core.js?v=15.0.64"></script>
   <!-- P1 price gate (SALES-FLOW-SPEC-2026-11-19 §6; Phase 3) — pure. The builder bridge in app.js and decideQuoteApproval (approvals.js) call window.PriceGate,
        so it is eager now (it used to load on demand). Needs nothing; loads right after js/sales-flow-core.js. -->
-  <script defer src="js/price-gate-core.js?v=15.0.63"></script>
+  <script defer src="js/price-gate-core.js?v=15.0.64"></script>
   <!-- Sales Manager KPI core (SALES-MANAGER-KPI-SPEC-2026-11-20, rollout steps 2-5) — pure: confirmed sales + client rating -> the KPI. Reads window.bizDate and
        window.isInternalQuoteCompany (config.js, already loaded) at call time only. Display only until rollout step 6: nothing in payroll calls it yet. -->
-  <script defer src="js/sales-kpi-core.js?v=15.0.63"></script>
+  <script defer src="js/sales-kpi-core.js?v=15.0.64"></script>
   <!-- PERF-WAVE1 WP1 — js/pay-policy.js and js/statutory-status.js (formerly
        here, load-bearing before js/payroll.js/js/departments.js/js/screens/*)
        are now lazy-loaded as part of the payroll compute-engine bundle
@@ -246,8 +246,8 @@
   <!-- Type-B (Production, weekly) self-service attendance — pure geofencing
        math (haversineMeters/siteMatch), independently unit-tested
        (tests/geo.test.mjs). No dependencies; loads early like money-core.js. -->
-  <script defer src="js/geo-core.js?v=15.0.63"></script>
-  <script defer src="js/departments.js?v=15.0.63"></script>
+  <script defer src="js/geo-core.js?v=15.0.64"></script>
+  <script defer src="js/departments.js?v=15.0.64"></script>
   <!-- PERF-WAVE1 WP1 (2026-08-24) — js/screens/design.js, tasks.js, sales.js,
        crm.js, ventures.js, hr.js, employee-profile.js, js/payroll-weekly.js,
        js/payroll.js, js/screens/payroll.js, js/screens/payroll-backfill.js,
@@ -277,9 +277,9 @@
        departments' "Budgeting" subtab — bundling this file into all nine
        PAGE_SCRIPTS entries individually was strictly worse than its ~62KB
        eager cost. See js/config.js's PAGE_SCRIPTS comment. -->
-  <script defer src="js/screens/dept-budgets.js?v=15.0.63"></script>
-  <script defer src="js/app.js?v=15.0.63"></script>
-  <script defer src="js/modules.js?v=15.0.63"></script>
+  <script defer src="js/screens/dept-budgets.js?v=15.0.64"></script>
+  <script defer src="js/app.js?v=15.0.64"></script>
+  <script defer src="js/modules.js?v=15.0.64"></script>
   <!-- v14 Wave 7 Pass 9 — Dashboard + core-page screens (the 6 role dashboards,
        System Health, Audit Log, Product Database, SOPs, Personal Finance +
        the KPI/attendance-score cluster, Progress Reports, Company, Departments,
@@ -298,8 +298,8 @@
        file (dashboards.js) and js/chat.js below stay eager: dashboards.js's
        own performance fixes are PERF-WAVE1 WP3's package, not this one's, and
        chat.js's one lazy-file reach (openTaskDetail, tasks.js) is WP4's. -->
-  <script defer src="js/screens/dashboards.js?v=15.0.63"></script>
-  <script defer src="js/chat.js?v=15.0.63"></script>
+  <script defer src="js/screens/dashboards.js?v=15.0.64"></script>
+  <script defer src="js/chat.js?v=15.0.64"></script>
   </template>
   <script>(function(){
     var root = document.documentElement;
@@ -379,7 +379,7 @@
        It comes AFTER the app kit above, so in the app views its #site rules still win ties against css/styles.css exactly
        as the old <link> did. Nothing here is versioned (the old link was not either): the stylesheet now travels with the
        page, so the two can never be out of step. -->
-<!-- SITE-CSS:START generated from css/site.css by scripts/inline-site-css.js — DO NOT HAND-EDIT: edit css/site.css, then run  node scripts/inline-site-css.js -->
+<!-- SITE-CSS:START generated from css/site.css + css/home.css by scripts/inline-site-css.js — DO NOT HAND-EDIT: edit those files, then run  node scripts/inline-site-css.js -->
 <style id="site-css">
 /* css/site.css — PUBLIC WEBSITE (PUBLIC-WEBSITE-SPEC.md §5.4, premium pass 2026-10-21).
    Scoped to #site (and #login-site-back); loads AFTER styles.css on the homepage and on its own
@@ -885,6 +885,30 @@ html[data-view="site"]::-webkit-scrollbar-thumb:hover,html[data-view="site"] ::-
 }
 @media (max-width:359px){#site-cbar .cbar-btn svg{display:none}#site-cbar .cbar-btn{font-size:13px}}
 @media print{#site-cbar{display:none !important}}
+/* css/home.css — rules ONLY the homepage uses (owner, 2026-12-04). scripts/inline-site-css.js inlines css/site.css and then this
+   file into index.html's <style id="site-css">; nothing links it and no other page inlines it. css/site.css is also inlined into
+   every content page and guide (scripts/inline-page-css.js), and the guides sit at their 80 KB inline budget, so a homepage-only
+   section's rules go here, not in site.css. Same #site scope and --site-* tokens as site.css. */
+
+/* The Barro Kitchens Standard: a navy band of written commitments, between "Selected projects" and "How we work" */
+#site .std{background:var(--site-navy);color:#fff}
+#site .std .eyebrow{color:var(--site-gold-lite)}
+#site .std h2{color:#fff}
+#site .std .site-lead{color:rgba(255,255,255,.88)}
+#site .std-list{display:grid;grid-template-columns:minmax(0,1fr);gap:0 clamp(24px,3vw,44px);list-style:none;counter-reset:std}
+#site .std-item{position:relative;padding:22px 0 22px 52px;border-top:1px solid var(--site-line-gold);counter-increment:std}
+#site .std-item::before{content:counter(std,decimal-leading-zero);position:absolute;left:0;top:24px;color:var(--site-gold-lite);font:500 1.05rem/1 var(--site-serif);letter-spacing:.02em}
+#site .std-item h3{margin:0 0 8px;color:#fff;font-size:clamp(1.2rem,.6vw + 1rem,1.4rem);line-height:1.2}
+#site .std-item p{max-width:30em;color:rgba(255,255,255,.84);font-size:1rem;line-height:1.55}
+#site .std a{color:#fff;text-decoration-color:var(--site-gold);text-underline-offset:3px}
+@media (min-width:700px){
+  #site .std-list{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (min-width:1024px){
+  #site .std-list{grid-template-columns:repeat(3,minmax(0,1fr))}
+  #site .std-item{padding:26px 0 30px;}
+  #site .std-item::before{position:static;display:block;margin-bottom:14px}
+}
 </style>
 <!-- SITE-CSS:END -->
   <!-- The public website's two typefaces, in ONE request: the display serif for its headings (Fraunces 500-600) and its
@@ -1255,6 +1279,54 @@ html[data-view="site"]::-webkit-scrollbar-thumb:hover,html[data-view="site"] ::-
   </div>
 </section>
 
+<section id="standard" class="site-sec std" aria-labelledby="std-h">
+  <div class="site-wrap">
+    <header class="sec-head reveal">
+      <p class="eyebrow">Since 2003</p>
+      <h2 id="std-h">The Barro Kitchens Standard</h2>
+      <p class="site-lead">What you can expect when Barro Kitchens designs and builds your kitchen.</p>
+    </header>
+    <ol class="std-list reveal" role="list">
+      <li class="std-item">
+        <h3>We reply within 1 hour</h3>
+        <p>Message or call us Monday to Saturday and we reply within the hour.</p>
+      </li>
+      <li class="std-item">
+        <h3>We measure before we design</h3>
+        <p>Every kitchen starts with a site visit and measurements, so the layout fits your space.</p>
+      </li>
+      <li class="std-item">
+        <h3>Drawings before fabrication</h3>
+        <p>We prepare drawings of your kitchen before anything is fabricated.</p>
+      </li>
+      <li class="std-item">
+        <h3>SS304 food grade as standard</h3>
+        <p>Laboratory-grade SS316 on request, with seams welded and ground smooth.</p>
+      </li>
+      <li class="std-item">
+        <h3>Hairline finish as standard</h3>
+        <p>Brushed, mirror or satin on request.</p>
+      </li>
+      <li class="std-item">
+        <h3>Built by our own team</h3>
+        <p>Your equipment is built by our team and installed on site by our own installers.</p>
+      </li>
+      <li class="std-item">
+        <h3>The lead time, in writing</h3>
+        <p>Your quotation states the lead time for your order.</p>
+      </li>
+      <li class="std-item">
+        <h3>12-month warranty on workmanship</h3>
+        <p>Full-kitchen projects can add 12 months of preventive maintenance service.</p>
+      </li>
+      <li class="std-item">
+        <h3>After-sales reply within 24 hours</h3>
+        <p>Report a problem and we reply within 24 hours. <a href="/after-sales/">How to report a problem</a></p>
+      </li>
+    </ol>
+  </div>
+</section>
+
 <section id="process" class="site-sec site-sec-paper" aria-labelledby="process-h">
   <div class="site-wrap">
     <header class="sec-head reveal">
@@ -1518,7 +1590,7 @@ html[data-view="site"]::-webkit-scrollbar-thumb:hover,html[data-view="site"] ::-
       <div id="reset-sent" class="success-msg hidden">Password reset email sent. Check your inbox.</div>
     </div>
 
-    <div class="login-version" id="login-version-str">v15.0.63 · Barro Industries</div>
+    <div class="login-version" id="login-version-str">v15.0.64 · Barro Industries</div>
   </div>
 </div>
 

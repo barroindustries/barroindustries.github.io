@@ -1,0 +1,24 @@
+/* css/home.css — rules ONLY the homepage uses (owner, 2026-12-04). scripts/inline-site-css.js inlines css/site.css and then this
+   file into index.html's <style id="site-css">; nothing links it and no other page inlines it. css/site.css is also inlined into
+   every content page and guide (scripts/inline-page-css.js), and the guides sit at their 80 KB inline budget, so a homepage-only
+   section's rules go here, not in site.css. Same #site scope and --site-* tokens as site.css. */
+
+/* The Barro Kitchens Standard: a navy band of written commitments, between "Selected projects" and "How we work" */
+#site .std{background:var(--site-navy);color:#fff}
+#site .std .eyebrow{color:var(--site-gold-lite)}
+#site .std h2{color:#fff}
+#site .std .site-lead{color:rgba(255,255,255,.88)}
+#site .std-list{display:grid;grid-template-columns:minmax(0,1fr);gap:0 clamp(24px,3vw,44px);list-style:none;counter-reset:std}
+#site .std-item{position:relative;padding:22px 0 22px 52px;border-top:1px solid var(--site-line-gold);counter-increment:std}
+#site .std-item::before{content:counter(std,decimal-leading-zero);position:absolute;left:0;top:24px;color:var(--site-gold-lite);font:500 1.05rem/1 var(--site-serif);letter-spacing:.02em}
+#site .std-item h3{margin:0 0 8px;color:#fff;font-size:clamp(1.2rem,.6vw + 1rem,1.4rem);line-height:1.2}
+#site .std-item p{max-width:30em;color:rgba(255,255,255,.84);font-size:1rem;line-height:1.55}
+#site .std a{color:#fff;text-decoration-color:var(--site-gold);text-underline-offset:3px}
+@media (min-width:700px){
+  #site .std-list{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (min-width:1024px){
+  #site .std-list{grid-template-columns:repeat(3,minmax(0,1fr))}
+  #site .std-item{padding:26px 0 30px;}
+  #site .std-item::before{position:static;display:block;margin-bottom:14px}
+}

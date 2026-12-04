@@ -286,12 +286,15 @@ describe('3 · what the website view fetches: site.js, fonts and images — no a
 
 // ═════════════════════════════════════════════════════════════════════════════════════════════════════════════
 describe('4 · the inline website stylesheet (scripts/inline-site-css.js, CHECK 11)', () => {
-  it('is css/site.css, verbatim, between the two markers — once — and the old render-blocking <link> is gone', () => {
+  it('is css/site.css then css/home.css (the homepage-only rules, owner 2026-12-04), verbatim, between the two markers — once — and the old render-blocking <link> is gone', () => {
     assert.equal(html.split(INLINE.START).length - 1, 1);
     assert.equal(html.split(INLINE.END).length - 1, 1);
-    assert.equal(INLINE.build(html, siteCss), html, 'the inline block is stale: run  node scripts/inline-site-css.js');
+    assert.deepEqual(INLINE.SOURCES, ['css/site.css', 'css/home.css']);
+    assert.equal(INLINE.sourceCss(ROOT), siteCss.replace(/\s+$/, '') + '\n' + read('css/home.css').replace(/\s+$/, '') + '\n');
+    assert.equal(INLINE.build(html, INLINE.sourceCss(ROOT)), html, 'the inline block is stale: run  node scripts/inline-site-css.js');
+    assert.ok(!/<link[^>]+href="\/?css\/home\.css"/.test(html), 'index.html links css/home.css');
     assert.ok(!/<link[^>]+href="css\/site\.css"/.test(html), 'index.html still links css/site.css');
-    assert.ok(!/<\/style/i.test(siteCss));
+    assert.ok(!/<\/style/i.test(siteCss) && !/<\/style/i.test(read('css/home.css')));
     const i = html.indexOf(INLINE.START);
     assert.ok(i > html.indexOf('</template>') && i < html.indexOf('</head>'), 'the inline stylesheet must come AFTER the app kit (so #site rules win ties) and inside the head');
   });
@@ -311,6 +314,7 @@ describe('4 · the inline website stylesheet (scripts/inline-site-css.js, CHECK 
       fs.mkdirSync(path.join(tmp, 'scripts')); fs.mkdirSync(path.join(tmp, 'css'));
       fs.copyFileSync(path.join(ROOT, 'scripts/inline-site-css.js'), path.join(tmp, 'scripts/inline-site-css.js'));
       fs.writeFileSync(path.join(tmp, 'css/site.css'), 'a{b:c}\n');
+      fs.writeFileSync(path.join(tmp, 'css/home.css'), 'h{i:j}\n');
       fs.writeFileSync(path.join(tmp, 'index.html'), page);
       const run = (...a) => spawnSync(process.execPath, [path.join(tmp, 'scripts/inline-site-css.js'), ...a], { encoding: 'utf8' });
       assert.equal(run('--check').status, 1, 'a stale copy must fail --check');
@@ -318,6 +322,10 @@ describe('4 · the inline website stylesheet (scripts/inline-site-css.js, CHECK 
       assert.equal(run('--check').status, 0);
       fs.writeFileSync(path.join(tmp, 'css/site.css'), 'a{b:d}\n');
       assert.equal(run('--check').status, 1, 'editing css/site.css without re-running the script must fail --check');
+      assert.equal(run().status, 0);
+      assert.ok(fs.readFileSync(path.join(tmp, 'index.html'), 'utf8').includes('<style id="site-css">\na{b:d}\nh{i:j}\n</style>'), 'site.css then home.css, joined by a newline');
+      fs.writeFileSync(path.join(tmp, 'css/home.css'), 'h{i:k}\n');
+      assert.equal(run('--check').status, 1, 'editing css/home.css without re-running the script must fail --check');
     } finally { fs.rmSync(tmp, { recursive: true, force: true }); }
   });
 
