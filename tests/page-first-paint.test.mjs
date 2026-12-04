@@ -60,7 +60,9 @@ const fromDisk = CONTENT_DIRS.filter((d) => exists(d)).flatMap(walk).map((f) => 
 const fromSitemap = [...read('sitemap.xml').matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]).filter((u) => u.startsWith(BASE + '/')).map((u) => u.slice(BASE.length)).filter((p) => !EXEMPT.has(p));
 const PATHS = [...new Set([...fromDisk, ...fromSitemap])].sort();
 // what a page's marker must list: the stylesheets its <link> lines used to load, in that order
-const sourcesFor = (p) => (p.startsWith('/guides/') ? ['css/site.css', 'css/pages.css', 'css/guides.css'] : ['css/site.css', 'css/pages.css']);
+// a project page that shows a video adds css/project-video.css (owner 2026-12-04: the ISPSC clips); the guides never carry it (their 80 KB budget)
+const VIDEO_PAGES = new Set(['/work/ispsc-2026/']);
+const sourcesFor = (p) => (p.startsWith('/guides/') ? ['css/site.css', 'css/pages.css', 'css/guides.css'] : VIDEO_PAGES.has(p) ? ['css/site.css', 'css/pages.css', 'css/project-video.css'] : ['css/site.css', 'css/pages.css']);
 const fileOf = (p) => p.slice(1) + 'index.html';
 const PAGES = PATHS.map((p) => ({ path: p, file: fileOf(p), sources: sourcesFor(p), html: exists(fileOf(p)) ? read(fileOf(p)) : null }));
 
@@ -285,7 +287,7 @@ describe('the generator and the commit gate keep every copy current', () => {
       const pages = { guide: 'guides/ss304-vs-ss316-stainless-steel/index.html', faq: 'faq/index.html' };
       for (const d of ['scripts', 'css', 'guides/ss304-vs-ss316-stainless-steel', 'faq']) fs.mkdirSync(path.join(tmp, d), { recursive: true });
       fs.copyFileSync(path.join(ROOT, 'scripts/inline-page-css.js'), path.join(tmp, 'scripts/inline-page-css.js'));
-      for (const c of ['site', 'pages', 'guides']) fs.writeFileSync(path.join(tmp, `css/${c}.css`), read(`css/${c}.css`));
+      for (const c of ['site', 'pages', 'guides', 'project-video']) fs.writeFileSync(path.join(tmp, `css/${c}.css`), read(`css/${c}.css`));
       const put = (k, html) => fs.writeFileSync(path.join(tmp, pages[k]), html);
       const get = (k) => fs.readFileSync(path.join(tmp, pages[k]), 'utf8');
       const good = { guide: read(pages.guide), faq: read(pages.faq) };
@@ -353,7 +355,7 @@ describe('the generator and the commit gate keep every copy current', () => {
       for (const d of ['scripts', 'css', 'js']) fs.mkdirSync(path.join(tmp, d), { recursive: true });
       fs.copyFileSync(path.join(ROOT, 'scripts/inline-page-css.js'), path.join(tmp, 'scripts/inline-page-css.js'));
       fs.copyFileSync(path.join(ROOT, 'js/late-fonts.js'), path.join(tmp, 'js/late-fonts.js'));
-      for (const c of ['site', 'pages', 'guides']) fs.writeFileSync(path.join(tmp, `css/${c}.css`), read(`css/${c}.css`));
+      for (const c of ['site', 'pages', 'guides', 'project-video']) fs.writeFileSync(path.join(tmp, `css/${c}.css`), read(`css/${c}.css`));
       for (const p of PAGES) { fs.mkdirSync(path.dirname(path.join(tmp, p.file)), { recursive: true }); fs.writeFileSync(path.join(tmp, p.file), p.html); }
       const run = () => { const r = spawnSync('bash', ['-c', script], { cwd: tmp, encoding: 'utf8' }); return r.stdout + r.stderr; };
       const good = run();

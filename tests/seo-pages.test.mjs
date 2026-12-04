@@ -323,8 +323,9 @@ describe('<head>: title, description, canonical, Open Graph, Twitter, CSP, fonts
       assert.deepEqual(blocking.map((e) => e.attrs.href), [], `${p.path}: a render-blocking stylesheet link`);
       assert.ok(p.html.includes(`<noscript><link rel="stylesheet" href="${FONTS_URL}"></noscript>`), `${p.path}: the <noscript> fonts link`);
       assert.ok(p.html.includes('<link rel="preconnect" href="https://fonts.googleapis.com">') && p.html.includes('<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>'));
-      assert.equal(p.html.split(marker('css/site.css css/pages.css')).length, 2, `${p.path}: the PAGE-CSS marker must list css/site.css then css/pages.css`);
-      assert.equal(p.html.match(STYLE_RE)[1], '\n' + [read('css/site.css'), pagesCss].map((c) => c.replace(/\s+$/, '')).join('\n') + '\n', `${p.path}: the inline stylesheet is stale — run  node scripts/inline-page-css.js`);
+      const extra = p.path === '/work/ispsc-2026/' ? ['css/project-video.css'] : []; // the page with videos (owner 2026-12-04) adds its own file
+      assert.equal(p.html.split(marker(['css/site.css', 'css/pages.css', ...extra].join(' '))).length, 2, `${p.path}: the PAGE-CSS marker must list css/site.css then css/pages.css${extra.length ? ' then css/project-video.css' : ''}`);
+      assert.equal(p.html.match(STYLE_RE)[1], '\n' + [read('css/site.css'), pagesCss, ...extra.map(read)].map((c) => c.replace(/\s+$/, '')).join('\n') + '\n', `${p.path}: the inline stylesheet is stale — run  node scripts/inline-page-css.js`);
     });
     assert.ok(catalogue.includes('family=Fraunces:opsz,wght@9..144,500..600&family=Inter:wght@400;500;600&display=swap'), 'the catalogue page loads different fonts');
   });
@@ -682,7 +683,18 @@ describe('the owner\'s content rules (every page: text, alt text, meta, JSON-LD,
     // images: only the brand mark, the project photos and the catalogue's representative pictures; nothing that is an agency logo or a seal
     each((p) => {
       for (const { attrs: a } of p.imgs.filter((e) => e.attrs.src)) assert.ok(!/\b(sec|dti|philgeps|bir|bureau|seal|certificate|accreditation|iso|badge|partner|client)\b/i.test(a.src.replace(/\.webp$/, '').replace(/[-/]/g, ' ') + ' ' + (a.alt || '').replace(/Barro Industries logo/, '')), `${p.path}: an agency-style image ${a.src}`);
-      assert.ok(!/<(object|embed|iframe|picture|canvas|video|audio)\b/i.test(p.html));
+      assert.ok(!/<(object|embed|iframe|picture|canvas|audio)\b/i.test(p.html));
+      // video: only the project pages the owner gave clips for (ISPSC 2026, 2026-12-04), self-hosted under /site/video/, never autoplaying,
+      // muted, preload="none" with a poster (nothing downloads until play), each with a VideoObject in the JSON-LD
+      const vids = [...p.html.matchAll(/<video\b([^>]*)>([\s\S]*?)<\/video>/g)];
+      if (p.path !== '/work/ispsc-2026/') { assert.equal(vids.length, 0, `${p.path}: a <video>`); return; }
+      assert.equal(vids.length, 2);
+      for (const [, a, inner] of vids) {
+        assert.ok(/\bpreload="none"/.test(a) && /\bmuted\b/.test(a) && /\bplaysinline\b/.test(a) && /\bcontrols\b/.test(a) && !/\bautoplay\b/.test(a), `${p.path}: video attributes ${a}`);
+        const poster = (a.match(/\bposter="([^"]+)"/) || [])[1], src = (inner.match(/<source src="([^"]+)" type="video\/mp4">/) || [])[1];
+        assert.ok(/^\/site\/video\/ispsc\/[a-z-]+-poster\.webp$/.test(poster || '') && /^\/site\/video\/ispsc\/[a-z-]+\.mp4$/.test(src || ''), `${p.path}: video files ${poster} ${src}`);
+        assert.ok(p.graph.some((n) => n['@type'] === 'VideoObject' && n.contentUrl === 'https://barroindustries.com' + src && n.thumbnailUrl === 'https://barroindustries.com' + poster), `${p.path}: no VideoObject for ${src}`);
+      }
     });
   });
 

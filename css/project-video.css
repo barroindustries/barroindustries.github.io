@@ -1,0 +1,11 @@
+/* css/project-video.css — the videos on a project page (ISPSC 2026, owner 2026-12-04). Its own file, inlined ONLY by the pages that
+   show a video (their PAGE-CSS marker lists css/site.css css/pages.css css/project-video.css): the guides inline css/pages.css and sit at
+   their 80 KB budget, so CSS no guide uses does not go there. Vertical phone clips, two side by side on every width; self-hosted,
+   preload="none" + a poster, so a visit downloads nothing until the play button is pressed. */
+#site .proj-videos{margin-top:clamp(28px,4vw,44px)}
+#site .proj-videos-h{font-family:var(--site-serif);font-size:clamp(1.15rem,1.6vw,1.35rem);font-weight:600;color:var(--site-navy);margin:0 0 14px}
+#site .proj-video-grid{display:grid;grid-template-columns:repeat(2,minmax(0,300px));gap:clamp(10px,2vw,24px);justify-content:start}
+#site .proj-video{margin:0}
+#site .proj-video video{display:block;width:100%;height:auto;aspect-ratio:720/1558;background:#0B1B3F;border-radius:3px}
+#site .proj-video figcaption{margin-top:8px;font-size:.88rem;line-height:1.45;color:var(--site-muted)}
+#site .proj-video-len{white-space:nowrap;color:var(--site-gold-ink);font-weight:600}

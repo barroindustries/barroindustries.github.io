@@ -937,7 +937,7 @@ else
   fi
 fi
 PUBLIC_FILES="$CAT_PAGE robots.txt sitemap.xml css/site.css js/site.js css/catalogue.css js/catalogue.js css/quote-request.css js/quote-request.js js/qr-def.js js/product-families.js js/qr-families.js js/qr-preview.js"
-PUBLIC_FILES="$PUBLIC_FILES css/pages.css css/guides.css js/late-fonts.js llms.txt $SEO_PAGES $PRODUCT_PAGES"
+PUBLIC_FILES="$PUBLIC_FILES css/pages.css css/guides.css css/project-video.css js/late-fonts.js llms.txt $SEO_PAGES $PRODUCT_PAGES"
 PUBLIC_FILES="$PUBLIC_FILES $BRIEF_PAGE css/project-brief.css js/project-brief.js"
 [ -f scripts/product-photos.json ] && PUBLIC_FILES="$PUBLIC_FILES scripts/product-photos.json"
 [ -f scripts/public-categories.json ] && PUBLIC_FILES="$PUBLIC_FILES scripts/public-categories.json"
