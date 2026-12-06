@@ -240,6 +240,8 @@ document.addEventListener('DOMContentLoaded', () => {
         Session.addCleanup(() => clearTimeout(_phoneTimer));
       }
     } else {
+      // A session that actually ran (not a signed-out page load, not the wrong-portal gate) is ending.
+      const endedSession = _bootstrappedUid !== null;
       _bootstrappedUid = null;
       // Session boundary (2026-11-20 review): the in-memory read cache holds the old user's reads
       // ('users' with payroll merged in, 'ca-pending', ledger, tasks…) for 30-60 s and Sign Out does not
@@ -261,6 +263,12 @@ document.addEventListener('DOMContentLoaded', () => {
       // PUBLIC-WEBSITE-SPEC.md §5.2 — was showLogin(). Installed PWA / a visitor who asked
       // for login -> login screen; a signed-out browser visitor -> the public website.
       showSignedOut();
+      // SEC 2026-12-06 — wipe this user's offline Firestore copy from the device (reloads the page).
+      if (endedSession && typeof window.wipeOfflineCache === 'function') {
+        const notice = window._signoutNotice || '';
+        window._signoutNotice = null;
+        window.wipeOfflineCache(notice);
+      }
     }
   });
 });
@@ -332,6 +340,7 @@ function startForceLogoutListener(uid) {
       if (data?.excludeUid !== uid) {
         Notifs.stopListener();
         window.resetSessionOverlays();   // session boundary — see resetSessionOverlays
+        window._signoutNotice = 'You have been signed out by an administrator.';   // shown again after the wipe's reload
         auth.signOut();
         Notifs.showToast('You have been signed out by an administrator.', 'info');
       }
@@ -570,6 +579,7 @@ function resetLogoutTimer() {
   logoutTimer = setTimeout(() => {
     Notifs.stopListener();
     window.resetSessionOverlays();   // session boundary — see resetSessionOverlays
+    window._signoutNotice = 'Signed out due to inactivity.';   // shown again after the wipe's reload
     auth.signOut();
     Notifs.info('Signed out due to inactivity.');
   }, window.AUTO_LOGOUT_MS);
@@ -758,6 +768,11 @@ function showLogin() {
   // profile with no auth behind it. Every signed-out path funnels through here,
   // so this is the one place that reliably undoes all three.
   if (_reqPhotoTimer) { clearTimeout(_reqPhotoTimer); _reqPhotoTimer = 0; }
+  // SEC 2026-12-06 — the sign-out notice that rode across the offline-wipe reload (js/firebase-config.js).
+  try {
+    const _notice = sessionStorage.getItem('bi-signout-notice');
+    if (_notice) { sessionStorage.removeItem('bi-signout-notice'); setTimeout(() => { if (window.Notifs) Notifs.info(_notice); }, 400); }
+  } catch (_) {}
   document.getElementById('req-photo-overlay')?.remove();
   // Session boundary: the "continue without a photo" deferral and its attempt
   // counter die with the session, so the next sign-in asks again.

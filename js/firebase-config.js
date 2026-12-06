@@ -197,3 +197,29 @@ if (typeof db.enablePersistence === 'function') {
 } else {
   console.warn('[Firestore] enablePersistence not available on this SDK version — skipping offline persistence.');
 }
+
+// SEC 2026-12-06 — wipe the offline copy when a session ends. Persistence (above) keeps every
+// document this user read (payroll, finance, clients…) in IndexedDB, and Sign Out alone left it
+// on the device for the next person. clearPersistence() only works on a stopped Firestore, and a
+// stopped Firestore can't be restarted in this page (`db` is a const every script uses), so:
+// stop it, wipe, reload. Called from the signed-out branch in js/app.js, only when a bootstrapped
+// session ends (never on a plain signed-out page load, never on the wrong-portal gate). `notice`
+// (e.g. "Signed out due to inactivity.") rides across the reload and showLogin() shows it.
+window.wipeOfflineCache = async function (notice) {
+  if (window._offlineWipeRunning) return;
+  window._offlineWipeRunning = true;
+  try { if (notice) sessionStorage.setItem('bi-signout-notice', String(notice).slice(0, 200)); } catch (_) {}
+  try { await db.terminate(); }
+  catch (e) {
+    console.warn('[Firestore] could not stop Firestore to wipe the offline copy:', (e && (e.code || e.message)) || e);
+    window._offlineWipeRunning = false;
+    return;
+  }
+  try { await db.clearPersistence(); }
+  catch (e) {
+    // failed-precondition: another tab of the app still holds it (synchronizeTabs). That tab's own
+    // sign-out (auth state is shared) runs this too; the last one to close wipes it.
+    console.warn('[Firestore] offline copy not wiped:', (e && (e.code || e.message)) || e);
+  }
+  location.reload();
+};
