@@ -4050,7 +4050,18 @@ window.deleteSalesOrder = async function(o, onDone) {
         description: `REVERSAL — sales order deleted (${o.clientName || ''}${o.quoteNumber ? ' ' + o.quoteNumber : ''}) by ${who}`,
         amount: Number(ledgerRow.amount) || 0,
         source: 'Finance', projectId: o.projectId || null,
-        extra: { reversalOf: ledgerRef, reversedBy: who }
+        // Mirror the original's bank leg with the flow flipped, so the bank balance
+        // reverses too (an untagged reversal left the receipt in the bank forever).
+        ...(ledgerRow.bankAccountId && (ledgerRow.bankFlow === 'in' || ledgerRow.bankFlow === 'out') ? {
+          bankAccountId: ledgerRow.bankAccountId, bankAccountName: ledgerRow.bankAccountName || null
+        } : {}),
+        // `reversalOf` makes every income/VAT total SUBTRACT this row (window.ledgerSign,
+        // js/config.js). vatAmount copies the original's, so output VAT nets to zero exactly.
+        extra: Object.assign({ reversalOf: ledgerRef, reversedBy: who },
+          ledgerRow.vatAmount != null ? { vatAmount: ledgerRow.vatAmount } : {},
+          ledgerRow.vatTreatment ? { vatTreatment: ledgerRow.vatTreatment } : {},
+          ledgerRow.bankAccountId && (ledgerRow.bankFlow === 'in' || ledgerRow.bankFlow === 'out')
+            ? { bankFlow: ledgerRow.bankFlow === 'in' ? 'out' : 'in' } : {})
       });
     }
 

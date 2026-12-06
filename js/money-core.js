@@ -815,8 +815,17 @@ window.payWeekDays = function (mondayIso) {
  */
 window.payWeekMonth = function (mondayIso) { return String(mondayIso).slice(0, 7); };
 
+// ── Ledger reversal sign (2026-12-06, additive) ─────────────────────────────────────────────────────────────────────
+// A ledger row that REVERSES another carries `reversalOf` (e.g. the deleted-sales-order reversal in js/departments.js;
+// owner ruling 2026-08-10: reverse, never delete). Every income / expense / VAT total must count it AGAINST its account
+// so the pair nets to zero. Before this, every total ADDED the reversal: deleting a recorded order doubled its revenue
+// and its output VAT. Rows without `reversalOf` are unchanged (sign +1). Pinned by tests/review-fixes-2026-12-06.test.mjs.
+window.ledgerSign = function (row) { return (row && row.reversalOf) ? -1 : 1; };
+window.ledgerAmount = function (row) { return window.ledgerSign(row) * ((row && Number(row.amount)) || 0); };
+
 if (typeof module !== 'undefined' && module.exports) {
   module.exports = {
+    ledgerSign: window.ledgerSign, ledgerAmount: window.ledgerAmount,
     vatSplit: window.vatSplit,
     resolveStatutoryEE: window.resolveStatutoryEE,
     computePayLine: window.computePayLine,

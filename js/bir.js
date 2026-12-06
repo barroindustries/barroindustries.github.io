@@ -81,10 +81,11 @@ window.computeVatSummary = function (rows) {
   let vatableSales = 0, exemptSales = 0, outputVat = 0;
   salesRows.forEach(e => {
     const amt = e.amount || 0;
+    const sg = window.ledgerSign(e);   // a reversal row subtracts (js/config.js)
     const v = (e.vatAmount != null) ? e.vatAmount : (amt - amt / 1.12);   // legacy fallback
-    if (v > 0) { outputVat += v; vatableSales += amt - v; } else exemptSales += amt;
+    if (v > 0) { outputVat += sg * v; vatableSales += sg * (amt - v); } else exemptSales += sg * amt;
   });
-  const inputVat = expense.reduce((s, e) => s + (e.inputVat || 0), 0);
+  const inputVat = expense.reduce((s, e) => s + window.ledgerSign(e) * (e.inputVat || 0), 0);
   return { vatableSales, exemptSales, outputVat, inputVat, netVat: outputVat - inputVat };
 };
 
@@ -934,8 +935,8 @@ window.birRenderFSBody = async function (bodyEl, state) {
   // 1. Income Statement (period)
   const income = rows.filter(e => ledgerKind(e) === 'income');
   const expense = rows.filter(e => ledgerKind(e) === 'expense');
-  const byCat = arr => { const m = {}; arr.forEach(e => { const k = e.category || e.account || 'Other'; m[k] = (m[k] || 0) + (e.amount || 0); }); return Object.entries(m).sort((a, b) => b[1] - a[1]); };
-  const totIncome = income.reduce((s, e) => s + (e.amount || 0), 0), totExpense = expense.reduce((s, e) => s + (e.amount || 0), 0);
+  const byCat = arr => { const m = {}; arr.forEach(e => { const k = e.category || e.account || 'Other'; m[k] = (m[k] || 0) + window.ledgerAmount(e); }); return Object.entries(m).sort((a, b) => b[1] - a[1]); };
+  const totIncome = income.reduce((s, e) => s + window.ledgerAmount(e), 0), totExpense = expense.reduce((s, e) => s + window.ledgerAmount(e), 0);
   const netIncome = totIncome - totExpense;
   const incCats = byCat(income), expCats = byCat(expense);
 
@@ -954,8 +955,8 @@ window.birRenderFSBody = async function (bodyEl, state) {
     if (!perAccount[key]) perAccount[key] = { kind, acct, net: 0 };
     perAccount[key].net += (r.type === 'debit' ? (r.amount || 0) : -(r.amount || 0));
   });
-  const cumIncome = cumRows.filter(r => ledgerKind(r) === 'income').reduce((s, e) => s + (e.amount || 0), 0);
-  const cumExpense = cumRows.filter(r => ledgerKind(r) === 'expense').reduce((s, e) => s + (e.amount || 0), 0);
+  const cumIncome = cumRows.filter(r => ledgerKind(r) === 'income').reduce((s, e) => s + window.ledgerAmount(e), 0);
+  const cumExpense = cumRows.filter(r => ledgerKind(r) === 'expense').reduce((s, e) => s + window.ledgerAmount(e), 0);
   const retainedEarnings = cumIncome - cumExpense;
   const assetRows = Object.values(perAccount).filter(a => a.kind === 'asset');
   const liabRows = Object.values(perAccount).filter(a => a.kind === 'liability');
@@ -1036,8 +1037,8 @@ window.finCashAsOf = async function (asOfDate) {
     .filter(r => !r.bankAccountId && r.date && r.date <= asOfDate)
     .reduce((s, r) => {
       const k = window.ledgerKind(r);
-      if (k === 'income') return s + (r.amount || 0);
-      if (k === 'expense') return s - (r.amount || 0);
+      if (k === 'income') return s + window.ledgerAmount(r);
+      if (k === 'expense') return s - window.ledgerAmount(r);
       return s;
     }, 0);
   return { accounts, per, taggedTotal, unassigned, total: taggedTotal + unassigned };
@@ -1230,8 +1231,8 @@ window.birRenderCFBody = async function (bodyEl, state) {
   const totalOut = tagged.filter(r => r.bankFlow === 'out').reduce((s, r) => s + (r.amount || 0), 0);
   const untaggedNet = rangeRows.filter(r => !r.bankAccountId).reduce((s, r) => {
     const k = window.ledgerKind(r);
-    if (k === 'income') return s + (r.amount || 0);
-    if (k === 'expense') return s - (r.amount || 0);
+    if (k === 'income') return s + window.ledgerAmount(r);
+    if (k === 'expense') return s - window.ledgerAmount(r);
     return s;
   }, 0);
 

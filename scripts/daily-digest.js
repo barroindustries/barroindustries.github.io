@@ -60,7 +60,8 @@ async function getMtdCashFlow() {
   let inFlow = 0, outFlow = 0;
   snap.docs.forEach(d => {
     const r = d.data();
-    const amt = +(r.amount || 0);
+    // A reversal row (`reversalOf`) subtracts — mirrors window.ledgerSign (js/config.js).
+    const amt = (r.reversalOf ? -1 : 1) * +(r.amount || 0);
     // Mirrors window.ledgerKind(config.js:863-870), legacy-category map omitted:
     // MTD rows post-date WS13 and always carry accountType.
     if (r.accountType === 'income') { inFlow += amt; return; }

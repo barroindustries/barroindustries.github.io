@@ -140,7 +140,7 @@ describe('planConfirmation (§8.3)', () => {
     const pl = plan(claim(), project());
     assert.equal(pl.ok, true);
     assert.deepEqual(pl.ledgerEntry, {
-      ref: 'PAY-clm1', date: '2026-11-20', kind: 'credit', accountType: 'income', account: 'Sales Revenue', category: 'Sales Revenue',
+      ref: 'PAY-clm1', date: '2026-11-19', kind: 'credit', accountType: 'income', account: 'Sales Revenue', category: 'Sales Revenue',
       description: 'Project JP-2611-001 — Acme Foods (Balance)', amount: 35000, source: 'Sales', projectId: 'prj1',
       extra: { net: 31250, vatAmount: 3750, vatTreatment: 'inclusive', confirmedBy: 'Neil Barro', bankAccountId: 'ba1' },
     });

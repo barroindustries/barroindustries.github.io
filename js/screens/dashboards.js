@@ -1054,11 +1054,11 @@ async function renderPresidentDashboard() {
 
     // Month-to-date financials (ledger: credit = income, debit = expense) for remote oversight
     const mtdLedger  = ledgerSnap.docs.map(d=>d.data());     // already this-month-bounded
-    const mtdNet = mtdLedger.filter(e=>ledgerKind(e)==='income').reduce((s,e)=>s+(e.amount||0),0)
-                 - mtdLedger.filter(e=>ledgerKind(e)==='expense').reduce((s,e)=>s+(e.amount||0),0);
+    const mtdNet = mtdLedger.filter(e=>ledgerKind(e)==='income').reduce((s,e)=>s+window.ledgerAmount(e),0)
+                 - mtdLedger.filter(e=>ledgerKind(e)==='expense').reduce((s,e)=>s+window.ledgerAmount(e),0);
     const prevLedger = prevLedSnap.docs.map(d=>d.data());    // already prev-month-bounded
-    const prevNet = prevLedger.filter(e=>ledgerKind(e)==='income').reduce((s,e)=>s+(e.amount||0),0)
-                  - prevLedger.filter(e=>ledgerKind(e)==='expense').reduce((s,e)=>s+(e.amount||0),0);
+    const prevNet = prevLedger.filter(e=>ledgerKind(e)==='income').reduce((s,e)=>s+window.ledgerAmount(e),0)
+                  - prevLedger.filter(e=>ledgerKind(e)==='expense').reduce((s,e)=>s+window.ledgerAmount(e),0);
     // Inventory low-stock count
     const lowStock = invSnap.docs.map(d=>d.data()).filter(i=>(i.reorderLevel||0)>0 && (i.qty||0)<=(i.reorderLevel||0)).length;
     // Receivables outstanding (+ 90+ day overdue) — owner cash-flow visibility.
@@ -1510,13 +1510,13 @@ async function renderFinanceDashboard() {
     const payrollNet = payrollGross - payrollDeduct;
 
     const periodLedger = ledgerSnap.docs.map(d=>d.data());   // already period-bounded — no re-filter
-    const mtdIncome  = periodLedger.filter(e=>ledgerKind(e)==='income').reduce((s,e)=>s+(e.amount||0),0);
-    const mtdExpense = periodLedger.filter(e=>ledgerKind(e)==='expense').reduce((s,e)=>s+(e.amount||0),0);
+    const mtdIncome  = periodLedger.filter(e=>ledgerKind(e)==='income').reduce((s,e)=>s+window.ledgerAmount(e),0);
+    const mtdExpense = periodLedger.filter(e=>ledgerKind(e)==='expense').reduce((s,e)=>s+window.ledgerAmount(e),0);
     const mtdNet = mtdIncome - mtdExpense;
     // Previous calendar month net — for a month-over-month indicator on the net card.
     const _prevL = prevLedSnap.docs.map(d=>d.data());         // already prev-month-bounded
-    const prevNet = _prevL.filter(e=>ledgerKind(e)==='income').reduce((s,e)=>s+(e.amount||0),0)
-                  - _prevL.filter(e=>ledgerKind(e)==='expense').reduce((s,e)=>s+(e.amount||0),0);
+    const prevNet = _prevL.filter(e=>ledgerKind(e)==='income').reduce((s,e)=>s+window.ledgerAmount(e),0)
+                  - _prevL.filter(e=>ledgerKind(e)==='expense').reduce((s,e)=>s+window.ledgerAmount(e),0);
 
     // ── Receivables aging (v12 WS40 decision 2 — ONE shared window.arAging() helper,
     // invoice-due-date anchor with project-age fallback; rewired here off the old
@@ -1542,7 +1542,7 @@ async function renderFinanceDashboard() {
     // Expense by category — from the LEDGER (single source of truth), so it always
     // reconciles with the Expense KPI above (payroll, COS, disbursements, approved expenses).
     const byCat = {};
-    periodLedger.filter(e=>ledgerKind(e)==='expense').forEach(e=>{ const k=e.category||'Other'; byCat[k]=(byCat[k]||0)+(e.amount||0); });
+    periodLedger.filter(e=>ledgerKind(e)==='expense').forEach(e=>{ const k=e.category||'Other'; byCat[k]=(byCat[k]||0)+window.ledgerAmount(e); });
     const catRows = Object.entries(byCat).sort((a,b)=>b[1]-a[1]);
     const catMax = catRows.reduce((m,[,v])=>Math.max(m,v),0)||1;
     const monthExpTotal = catRows.reduce((s,[,v])=>s+v,0);
@@ -5936,8 +5936,8 @@ async function renderAnalytics() {
   // turns: Spec 4b, Finance-tab-only lazy fetch) and preserved across re-syncs.
   const buildMetricsSync = () => {
     const anPeriod = window._AN_PERIOD || 'ytd';
-    const ledInP  = sum(ledger.filter(l=>ledgerKind(l)==='income'&&finPeriodMatch(l.date,anPeriod)), l=>l.amount);
-    const ledOutP = sum(ledger.filter(l=>ledgerKind(l)==='expense'&&finPeriodMatch(l.date,anPeriod)), l=>l.amount);
+    const ledInP  = sum(ledger.filter(l=>ledgerKind(l)==='income'&&finPeriodMatch(l.date,anPeriod)), l=>window.ledgerAmount(l));
+    const ledOutP = sum(ledger.filter(l=>ledgerKind(l)==='expense'&&finPeriodMatch(l.date,anPeriod)), l=>window.ledgerAmount(l));
     const wonQuotesP = sum(chainAllQuotes.filter(q=>q.status==='accepted'&&finPeriodMatch(ymOf(q.createdAt),anPeriod)), q=>q.total);
     const revP = ledInP || wonQuotesP;
     const netP = revP - ledOutP;
@@ -6021,8 +6021,8 @@ async function renderAnalytics() {
     // ledgerKind() classifies income/expense (v12 WS13) — asset/liability rows
     // (e.g. the Inventory leg) are excluded automatically instead of being
     // swept into "expense" by a raw type==='debit' check.
-    const ledIn  = ym => sum(ledger.filter(l=>ledgerKind(l)==='income'&&(l.date||'').slice(0,7)===ym), l=>l.amount);
-    const ledOut = ym => sum(ledger.filter(l=>ledgerKind(l)==='expense'&&(l.date||'').slice(0,7)===ym), l=>l.amount);
+    const ledIn  = ym => sum(ledger.filter(l=>ledgerKind(l)==='income'&&(l.date||'').slice(0,7)===ym), l=>window.ledgerAmount(l));
+    const ledOut = ym => sum(ledger.filter(l=>ledgerKind(l)==='expense'&&(l.date||'').slice(0,7)===ym), l=>window.ledgerAmount(l));
     // sales-based revenue fallback for months where the ledger is still sparse (accepted quotes by createdAt month)
     const wonQuotesMonth = ym => sum(chainAllQuotes.filter(q=>q.status==='accepted'&&ymOf(q.createdAt)===ym), q=>q.total);
     // period-aware totals (This Month / Since Jan 1 / All Time) — v12 WS40: computed
@@ -6320,18 +6320,18 @@ async function renderAnalytics() {
     // income/expense (v12 WS13) so asset/liability legs (e.g. Inventory) don't
     // silently inflate this total.
     const ledDebits=ledger.filter(l=>ledgerKind(l)==='expense');
-    const totalExp=ledDebits.reduce((s,l)=>s+(l.amount||0),0);
-    const expThisMonth=ledDebits.filter(l=>Period.match(l.date,finAnPeriod)).reduce((s,l)=>s+(l.amount||0),0);
+    const totalExp=ledDebits.reduce((s,l)=>s+window.ledgerAmount(l),0);
+    const expThisMonth=ledDebits.filter(l=>Period.match(l.date,finAnPeriod)).reduce((s,l)=>s+window.ledgerAmount(l),0);
     const payslipsThisMonth=payslips.filter(p=>inMonth(p));
     // loadFinanceExtras() ran a line ago, so _denied is current by now — this is
     // the lazy read whose denial the old once-written banner could never name.
     // "Payslips — This Month (0) / No payslips this month" is a factual claim
     // about payroll; it must never be produced by a refused read.
     const _psHidden = _isDenied('payslips');
-    const finIn = ym => sum(ledger.filter(l=>ledgerKind(l)==='income'&&(l.date||'').slice(0,7)===ym),l=>l.amount);
-    const finOut= ym => sum(ledger.filter(l=>ledgerKind(l)==='expense'&&(l.date||'').slice(0,7)===ym),l=>l.amount);
-    const finInP  = sum(ledger.filter(l=>ledgerKind(l)==='income'&&Period.match(l.date,finAnPeriod)),l=>l.amount);
-    const finOutP = sum(ledger.filter(l=>ledgerKind(l)==='expense'&&Period.match(l.date,finAnPeriod)),l=>l.amount);
+    const finIn = ym => sum(ledger.filter(l=>ledgerKind(l)==='income'&&(l.date||'').slice(0,7)===ym), l=>window.ledgerAmount(l));
+    const finOut= ym => sum(ledger.filter(l=>ledgerKind(l)==='expense'&&(l.date||'').slice(0,7)===ym), l=>window.ledgerAmount(l));
+    const finInP  = sum(ledger.filter(l=>ledgerKind(l)==='income'&&Period.match(l.date,finAnPeriod)), l=>window.ledgerAmount(l));
+    const finOutP = sum(ledger.filter(l=>ledgerKind(l)==='expense'&&Period.match(l.date,finAnPeriod)), l=>window.ledgerAmount(l));
     const netMTD=finInP-finOutP, netPrev=finIn(lastMonth)-finOut(lastMonth);
     // v12 WS40 Spec 2a/4e/RE-GROUNDED 2 — shared formula, DIFFERENT denominator than
     // Overview's M.payrollRatio (finInP = pure ledger income here, not revMTD's
@@ -6422,7 +6422,7 @@ async function renderAnalytics() {
     const monthLedger = (ledSnap.docs || []).map(d => (d && d.data ? { id: d.id, ...d.data() } : d));
     const incomeRows  = monthLedger.filter(l => ledgerKind(l) === 'income');
     const expenseRows = monthLedger.filter(l => ledgerKind(l) === 'expense');
-    const income = sum(incomeRows, l => l.amount);
+    const income = sum(incomeRows, l => window.ledgerAmount(l));
 
     // {cat:{income,expense}} — same shape/build as renderBreakevenTab's own
     // `bump`, so beResolveClassification resolves every category exactly as
@@ -6431,7 +6431,7 @@ async function renderAnalytics() {
     const _bump = (arr, field) => arr.forEach(e => {
       const k = e.category || 'Other';
       const b = byCategory[k] || (byCategory[k] = { income: 0, expense: 0 });
-      b[field] += (e.amount || 0);
+      b[field] += window.ledgerAmount(e);
     });
     _bump(expenseRows, 'expense');
     _bump(incomeRows, 'income');

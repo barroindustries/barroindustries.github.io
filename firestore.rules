@@ -1340,7 +1340,10 @@ service cloud.firestore {
       allow read: if isAuth() && (
         resource.data.createdBy == request.auth.uid || isMoneyAdmin()
       );
-      allow create: if isAuth() && hasProfile() && request.resource.data.createdBy == request.auth.uid;
+      // 2026-12-06 review F7: a new expense is always 'pending' (or has no status yet). Before, the filer could create it
+      // already 'approved', and the journal backfill (js/migrations.js) books every approved expense into the ledger.
+      allow create: if isAuth() && hasProfile() && request.resource.data.createdBy == request.auth.uid
+        && request.resource.data.get('status', 'pending') == 'pending';
       // [RN-90] Owners may edit their own expense details but not approve -> docs/firestore-rules-notes.md#rn-90
       allow update: if isAuth() && (
         isMoneyAdmin() ||

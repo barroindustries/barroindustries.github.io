@@ -158,8 +158,11 @@ if (typeof window === 'undefined') globalThis.window = globalThis;
     const ref = 'PAY-' + claim.id;
     const category = fee ? 'Site Visit Fee' : 'Sales Revenue';
 
+    // 2026-12-06: book the income on the day the money was RECEIVED (the recorded payment date), not the day it was
+    // confirmed — a 31-Dec payment confirmed on 2-Jan belongs to December's P&L and VAT. A missing, malformed or future
+    // date falls back to today. A date in a closed month is refused by Ledger.post (reopen the month first).
     const ledgerEntry = {
-      ref: ref, date: ctx.today, kind: 'credit', accountType: 'income',
+      ref: ref, date: sf().receivedDate(claim.paymentDate, ctx.today), kind: 'credit', accountType: 'income',
       account: 'Sales Revenue', category: category,
       description: 'Project ' + projectNo + ' — ' + (claim.clientName || '') + ' (' + typeLabel + ')',
       amount: amount, source: 'Sales', projectId: claim.projectId || null,

@@ -1631,9 +1631,14 @@ function makeOnQuoteWonHandler(collectionName) {
       const jobCostsRef = db.collection('job_costs').doc(id);
       const existing = await jobCostsRef.get();
 
-      const revenue = Number(after.total) || 0;
-      const project = (after.client || '') + (after.qno ? ' — ' + after.qno : '');
-      const quoteRef = after.qno || '';
+      // 2026-12-06 review Q1: quotes are stored as clientName / quoteNumber (js/app.js QUOTE_FILED). This read only
+      // `client` / `qno`, so every job_costs doc seeded on a win had a blank client, project and quote reference.
+      // The old names stay as a fallback for any legacy doc; total falls back to grandTotal like window.quoteWinStats.
+      const clientName = after.clientName || after.client || '';
+      const quoteNo = after.quoteNumber || after.qno || '';
+      const revenue = Number(after.total) || Number(after.grandTotal) || 0;
+      const project = clientName + (quoteNo ? ' — ' + quoteNo : '');
+      const quoteRef = quoteNo;
       const hasCapital = (Number(after.capitalMaterials) || 0) > 0 || (Number(after.capitalLabor) || 0) > 0;
 
       if (existing.exists) {
@@ -1642,7 +1647,7 @@ function makeOnQuoteWonHandler(collectionName) {
         await jobCostsRef.set({
           quoteId: id,
           quoteNumber: quoteRef,
-          clientName: after.client || '',
+          clientName,
           project,
           quoteRef,
           revenue,
@@ -1655,7 +1660,7 @@ function makeOnQuoteWonHandler(collectionName) {
         await jobCostsRef.set({
           quoteId: id,
           quoteNumber: quoteRef,
-          clientName: after.client || '',
+          clientName,
           project,
           quoteRef,
           revenue,
@@ -1782,13 +1787,18 @@ exports.respondToQuote = functions
         // still match, so a stale/re-shared mirror can't reveal a moved quote's
         // account.
         let revealedBank = '';
-        if (action === 'accept') {
-          const src = cur.src || {};
-          const scoll = (src.coll === 'bs_quotes' || src.coll === 'bk_quotes') ? src.coll : null;
-          if (scoll && src.id) {
-            const qSnap = await tx.get(db.collection(scoll).doc(src.id));
-            if (qSnap.exists && qSnap.data().shareToken === token) revealedBank = qSnap.data().bankDetails || '';
-          }
+        const src = cur.src || {};
+        const scoll = (src.coll === 'bs_quotes' || src.coll === 'bk_quotes') ? src.coll : null;
+        const qSnap = (scoll && typeof src.id === 'string' && src.id) ? await tx.get(db.collection(scoll).doc(src.id)) : null;
+        // 2026-12-06 review Q2: a quote the team marked Lost (or Rejected) is closed. Before, its link still took an
+        // answer and flipped the quote to 'accepted' with the lost reason still on it. Checked for BOTH actions, on
+        // the source quote this link still belongs to (shareToken match), inside the transaction.
+        if (qSnap && qSnap.exists && qSnap.data().shareToken === token
+            && ['lost', 'rejected'].includes(qSnap.data().status)) {
+          throw new functions.https.HttpsError('failed-precondition', 'This quotation is no longer open. Please contact us for an updated quote.');
+        }
+        if (action === 'accept' && qSnap && qSnap.exists && qSnap.data().shareToken === token) {
+          revealedBank = qSnap.data().bankDetails || '';
         }
         const mirrorUpdate = {
           status: newStatus,

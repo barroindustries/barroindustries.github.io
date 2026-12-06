@@ -65,8 +65,16 @@ if (typeof window === 'undefined') globalThis.window = globalThis;
   function canMarkSent(q, superseded) {
     return !!q && !superseded && !q.salesOrderId && !q.sentAt && ['filed', 'approved'].includes(q.status);
   }
+  // 2026-12-06 review Q5: a quote whose CLIENT asked for changes (needs_revision + clientResponse 'changes_requested')
+  // can be marked Lost too: a client who asks for changes and goes quiet was otherwise stuck open forever. A quote the
+  // President returned for revision (needs_revision without a client response) stays out: it was never with the client.
+  // Reopen restores needs_revision (lostPrevStatus, js/screens/sales.js).
+  function clientAskedForChanges(q) {
+    return !!q && q.status === 'needs_revision' && !!q.clientResponse && q.clientResponse.status === 'changes_requested';
+  }
   function canMarkLost(q, superseded) {
-    return !!q && !superseded && !q.salesOrderId && ['filed', 'approved', 'accepted', 'sent'].includes(q.status);
+    return !!q && !superseded && !q.salesOrderId
+      && (['filed', 'approved', 'accepted', 'sent'].includes(q.status) || clientAskedForChanges(q));
   }
   function canReopenLost(q) {
     return !!q && q.status === 'lost' && !q.salesOrderId;
@@ -157,6 +165,13 @@ if (typeof window === 'undefined') globalThis.window = globalThis;
     };
   }
 
+  // The ledger date for a received payment (2026-12-06): the recorded payment date when it is a real YYYY-MM-DD on or
+  // before today, else today. Income belongs to the day the money was received, not the day someone confirmed it.
+  function receivedDate(paymentDate, today) {
+    const d = String(paymentDate || '');
+    return (/^\d{4}-\d{2}-\d{2}$/.test(d) && d <= String(today || '')) ? d : today;
+  }
+
   // ── Confirmation plan (§4.1) — pure: every number and every written object, as data ───────────────────────────
   // ctx = { today, nowIso, who, whoUid, acct:{bankAccountId,bankAccountName}, bankTag:{}, viewer, sanitize? }
   // Returns { ok:false, code[, error] } or the plan. Refusal order: not-allowed (checked FIRST, so a stale screen
@@ -186,8 +201,10 @@ if (typeof window === 'undefined') globalThis.window = globalThis;
     const bankAccountName = acct.bankAccountName || null;
 
     const ref = 'SO-' + o.id;
+    // 2026-12-06: book the income on the day the money was RECEIVED (o.paymentDate), not the confirmation day — a
+    // 31-Dec payment confirmed on 2-Jan belongs to December's P&L and VAT (receivedDate, above).
     const ledgerEntry = {
-      ref: ref, date: ctx.today, kind: 'credit', accountType: 'income',
+      ref: ref, date: receivedDate(o.paymentDate, ctx.today), kind: 'credit', accountType: 'income',
       account: 'Sales Revenue', category: 'Sales Revenue',
       description: 'Sales order — ' + (o.clientName || '') + (o.quoteNumber ? ' (' + o.quoteNumber + ')' : ''),
       amount: amount, source: 'Sales', projectId: o.projectId || null,
@@ -283,6 +300,7 @@ if (typeof window === 'undefined') globalThis.window = globalThis;
     decisionStamp: decisionStamp,
     hasHandoffDrawing: hasHandoffDrawing,
     planConfirmation: planConfirmation,
+    receivedDate: receivedDate,
     runConfirmation: runConfirmation,
   };
 })();

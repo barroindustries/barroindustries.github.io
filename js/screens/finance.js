@@ -656,8 +656,8 @@ async function loadFinStatement(periodKey) {
   rows = rows.filter(e => window.Period.match(e.date, parsed));
   const income  = rows.filter(e=>ledgerKind(e)==='income');
   const expense = rows.filter(e=>ledgerKind(e)==='expense');
-  const totIncome  = income.reduce((s,e)=>s+(e.amount||0),0);
-  const totExpense = expense.reduce((s,e)=>s+(e.amount||0),0);
+  const totIncome  = income.reduce((s,e)=>s+window.ledgerAmount(e),0);   // reversal rows subtract
+  const totExpense = expense.reduce((s,e)=>s+window.ledgerAmount(e),0);
   return { parsed, rows, income, expense, totIncome, totExpense };
 }
 
@@ -737,7 +737,7 @@ window.renderFinancialReports = async function(container, currentUser, currentRo
     const m = {};
     arr.forEach(e => { const k = e.category || 'Other'; (m[k] = m[k] || []).push(e); });
     return Object.entries(m)
-      .map(([k, rs]) => [k, rs.reduce((s,e)=>s+(e.amount||0),0), rs])
+      .map(([k, rs]) => [k, rs.reduce((s,e)=>s+window.ledgerAmount(e),0), rs])
       .sort((a,b) => b[1]-a[1]);
   };
   const incCats = byCatWithRows(income), expCats = byCatWithRows(expense);   // [category, total, rows]
@@ -755,7 +755,7 @@ window.renderFinancialReports = async function(container, currentUser, currentRo
         loadFinStatement(keys.prevKey),
         loadFinStatement(keys.yoyKey)
       ]);
-      const catTotalMap = arr => { const m={}; arr.forEach(e=>{const k=e.category||'Other'; m[k]=(m[k]||0)+(e.amount||0);}); return m; };
+      const catTotalMap = arr => { const m={}; arr.forEach(e=>{const k=e.category||'Other'; m[k]=(m[k]||0)+window.ledgerAmount(e);}); return m; };
       cmp = {
         prevLabel: window.Period.parse(keys.prevKey).label,
         yoyLabel:  window.Period.parse(keys.yoyKey).label,
@@ -808,7 +808,7 @@ window.renderFinancialReports = async function(container, currentUser, currentRo
   const emptyRow = (text) => `<tr><td style="padding-left:24px;color:var(--text-muted)">${text}</td><td style="text-align:right">₱0.00</td>${cmpCols?'<td></td><td></td><td></td>':''}</tr>`;
 
   const salesRows = income.filter(e=>(e.category||'')==='Sales Revenue');
-  const sales = salesRows.reduce((s,e)=>s+(e.amount||0),0);
+  const sales = salesRows.reduce((s,e)=>s+window.ledgerAmount(e),0);
   // Output/Input VAT — ONE shared computation (window.computeVatSummary, js/bir.js,
   // v12 WS39) so Reports and the 2550 worksheet can never drift from each other.
   const vatSummary = window.computeVatSummary(all);
@@ -956,7 +956,7 @@ window.renderFinancialReports = async function(container, currentUser, currentRo
 // Income Statement, because both numbers come from the identical array.
 window.openFinCategoryDrill = function(category, kind, rows, periodLabel) {
   const sorted = (rows || []).slice().sort((a,b)=>(b.date||'').localeCompare(a.date||''));
-  const total = sorted.reduce((s,e)=>s+(e.amount||0),0);
+  const total = sorted.reduce((s,e)=>s+window.ledgerAmount(e),0);
   const vatFlag = e => e.vatTreatment==='exempt' ? 'Exempt' : (((e.vatAmount||0)>0 || (e.inputVat||0)>0) ? 'VATable' : '—');
 
   // Same self-contained openPage-print pattern as openPayrollReconciliation
@@ -1150,7 +1150,7 @@ async function renderBreakevenTab(container, currentUser, currentRole, periodKey
   const bump = (arr, field) => arr.forEach(e => {
     const k = e.category || 'Other';
     const b = byCategory[k] || (byCategory[k] = { income:0, expense:0 });
-    b[field] += (e.amount || 0);
+    b[field] += window.ledgerAmount(e);
   });
   bump(expense, 'expense');
   bump(income, 'income');

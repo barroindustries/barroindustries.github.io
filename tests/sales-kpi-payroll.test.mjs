@@ -1312,7 +1312,8 @@ describe('D · the hr.js "Edit Payroll" working, the Team table and the screens\
 describe('E · js/money-core.js is untouched, and the wiring is exactly where it is meant to be', () => {
   it('js/money-core.js is byte-identical to HEAD ab30055 (sha256 pinned). A deliberate, additive edit to it needs its own tests and a new hash here, in the same commit', () => {
     const sha = crypto.createHash('sha256').update(fs.readFileSync(path.join(ROOT, 'js/money-core.js'))).digest('hex');
-    assert.equal(sha, '4cbc8f49fd02aebdc132b6b0ee03a009f6f23d1cf8c67850a942e7c4db386168');
+    // 2026-12-06: additive — window.ledgerSign / ledgerAmount (reversal rows subtract), tests/review-fixes-2026-12-06.test.mjs.
+    assert.equal(sha, '78cab76692418c9ff16cf8861643722aa1d14e2a6a51565cd3b67f25af2b7210');
   });
   it('money-core and the weekly (Operations) engine never mention the Sales KPI: the maths still takes ctx.kpiScore and nothing else changed', () => {
     for (const f of ['js/money-core.js', 'js/payroll-weekly.js']) assert.ok(!/SalesKpi|sales_kpi|sales-kpi|salesKpi/.test(read(f)), f);

@@ -49,7 +49,7 @@ describe('the module itself', () => {
   it('exposes exactly the documented members (§4 + the two A1 additions) and nothing else', () => {
     assert.deepEqual(Object.keys(SF).sort(), [
       'LOST_REASONS', 'ORDER_STATE_META', 'canConfirmPayment', 'canGenerate', 'canMarkLost', 'canMarkSent', 'canReopenLost',
-      'decisionStamp', 'dpPercentOf', 'hasHandoffDrawing', 'lostReasonLabel', 'orderState', 'planConfirmation', 'quoteTotal',
+      'decisionStamp', 'dpPercentOf', 'hasHandoffDrawing', 'lostReasonLabel', 'orderState', 'planConfirmation', 'quoteTotal', 'receivedDate',
       'runConfirmation', 'salesMayEditPayment', 'transferBlockReason', 'validateLost', 'validatePayment',
     ]);
     assert.equal(globalThis.window.SalesFlow, SF);
@@ -354,7 +354,7 @@ describe('planConfirmation (§4.1)', () => {
     assert.equal(p.ledgerEntry.account, 'Sales Revenue');
     assert.equal(p.ledgerEntry.category, 'Sales Revenue');
     assert.equal(p.ledgerEntry.source, 'Sales');
-    assert.equal(p.ledgerEntry.date, '2026-11-19', 'the ledger date is the posting day, not the payment date');
+    assert.equal(p.ledgerEntry.date, '2026-11-18', 'the ledger date is the day the money was received (paymentDate), not the confirmation day (review 2026-12-06 F3)');
     assert.equal(p.ledgerEntry.amount, 65000);
     assert.equal(p.ledgerEntry.projectId, 'prj1');
     assert.equal(p.ledgerEntry.description, 'Sales order — Acme Foods (BK-260101-001)');

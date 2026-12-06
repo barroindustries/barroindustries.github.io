@@ -449,7 +449,7 @@ describe('The confirmation sheet (§5.4, §14.2.3): one tap, one post', () => {
     await s.$('pc-confirm').click();
     same([...env.db.store.ledger.keys()], ['SO-o1']);
     const row = env.db.store.ledger.get('SO-o1');
-    same([row.amount, row.type, row.source, row.date, row.projectId, row.confirmedBy, row.confirmedByRole], [65000, 'credit', 'Sales', '2026-11-19', 'prj1', 'Neil Barro', 'president']);
+    same([row.amount, row.type, row.source, row.date, row.projectId, row.confirmedBy, row.confirmedByRole], [65000, 'credit', 'Sales', '2026-11-18', 'prj1', 'Neil Barro', 'president']);
     const pr = env.db.store.job_projects.get('prj1');
     same([pr.amountCollected, pr.arBalance], [65000, 35000]);
     assert.equal(pr.stage, 'won', 'confirming a payment never changes the job\'s stage');

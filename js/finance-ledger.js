@@ -260,7 +260,8 @@ if (typeof window === 'undefined') {
     var vat = (typeof window.computeVatSummary === 'function')
       ? window.computeVatSummary([row])
       : { outputVat: 0, inputVat: 0 };
-    var amount = row.amount || 0;
+    // A reversal row (`reversalOf`) subtracts — see window.ledgerSign (js/config.js).
+    var amount = (typeof window.ledgerAmount === 'function') ? window.ledgerAmount(row) : (row.amount || 0);
     return {
       month: _rollupMonth(row.date),
       category: row.category || 'Other',
