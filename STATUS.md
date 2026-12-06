@@ -356,7 +356,7 @@ _Last updated: **2026-12-06**_
 
 ## Pending deploys & one-time actions
 
-- [ ] **Deploy functions for the new email-signature address (2026-12-06).** `bash scripts/release.sh functions` — functions/portal-core.js now signs with Valenzuela City; until deployed, emails still show the QC address.
+- [x] **(done 2026-12-06, owner OK) Deploy functions for the new email-signature address.** `release.sh functions` ran clean; every function updated; emails now sign with Valenzuela City.
 - [ ] **Google Business Profile still shows the Quezon City location (owner, 2026-12-06).** Only the owner can change it (temporary Valenzuela facility; decide whether to move or hide the address).
 - [ ] **President's figures — rules first, then the app (owner's yes, 2026-11-20).** `bash scripts/release.sh rules` (additive: `figuresWriteOk` / `figuresCarryOk` in bk_quotes and bs_quotes, `lines` + kinds `figures` / `applied` in quote_comments), then `release.sh push` (the new lazy file `js/quote-figures-core.js` is precached; the builder tutorial is 54). Old clients keep working after the rules land. Owner preview checklist: spec section 14 (desktop and phone, as the President and as Sales).
 - [ ] **Rebuild rollups once (President, after v15.0.24+ is live, 2026-11-20).** Finance → Tools → "Rebuild rollups". Manual cash-advance repayments' interest rows (`CA-<id>-REPAY-<pid>-INT`, Other Income) never reached `finance_rollup`, so Finance Overview under-reported CA interest (review item F3). New ones are now synced when posted, and the CA delete cascade subtracts them; this one rebuild folds in the older rows so the totals and the cascade agree. Safe to run any time (full ledger rescan).
