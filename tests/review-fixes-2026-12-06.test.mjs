@@ -150,7 +150,7 @@ describe('F7 — a new expense is always pending', () => {
     const rules = read('firestore.rules');
     const i = rules.indexOf('match /expenses/{docId}');
     const block = rules.slice(i, i + 2600);
-    assert.match(block, /allow create: if isAuth\(\) && request\.resource\.data\.createdBy == request\.auth\.uid\s*\n\s*&& request\.resource\.data\.get\('status', 'pending'\) == 'pending';/);
+    assert.match(block, /allow create: if isAuth\(\) && hasProfile\(\) && request\.resource\.data\.createdBy == request\.auth\.uid\s*\n\s*&& request\.resource\.data\.get\('status', 'pending'\) == 'pending';/);
   });
 });
 
