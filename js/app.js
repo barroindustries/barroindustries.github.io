@@ -5896,8 +5896,10 @@ window.addEventListener('message', async (e) => {
     }
   } catch(err) {
     console.error('[QB bridge]', err);
-    // Fable review F3 (2026-11-20): the builder already shows FILED; a refused or failed write must never be silent.
-    try { Notifs.showToast('The quote was NOT saved: ' + ((err && (err.message || err.code)) || 'unknown error') + '. Try again, or tell Neil.', 'error'); } catch (_) {}
+    // Fable review F3 (2026-11-20): a failed write must never be silent. 2026-12-06: the builder is told to undo FILED / Pending.
+    const msg = (err && (err.message || err.code)) || 'unknown error';
+    try { Notifs.showToast('The quote was NOT saved: ' + msg + '. Try again, or tell Neil.', 'error'); } catch (_) {}
+    try { (e.source || document.getElementById('qb-frame')?.contentWindow)?.postMessage({ type: 'QUOTE_SUBMIT_FAILED', kind: type, message: msg }, window.location.origin); } catch(_) {}
   }
 });
 

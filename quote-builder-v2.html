@@ -855,6 +855,14 @@ body.body-agent .lh-docmeta{font-size:8.5pt;font-weight:800;letter-spacing:1px;c
   .section{box-shadow:none;border:none;margin-bottom:6px;padding:3px 0 6px;border-radius:0;
     border-bottom:1px solid #e3e7ef;page-break-inside:avoid;break-inside:avoid;}
   #itemsSection{page-break-inside:auto;break-inside:auto;}
+  /* Owner 2026-12-06 ("minimize the pages … all content must be preserved"): Terms & Conditions holds the payment schedule,
+     the bank details, every term and the signatures — close to a page on its own, so keeping it whole always pushed it to a
+     new page and left the one before it part-empty. It now breaks BETWEEN its parts; each part (the payment tables, each
+     term, the signature row) still never splits, and a section heading never sits alone at the foot of a page.
+     Brilliant Steel quotations are left exactly as they were (owner ruling 2026-11-05 #6). */
+  body:not(.co-bs) #termsSection{page-break-inside:auto;break-inside:auto;}
+  body:not(.co-bs) .sec-title{page-break-after:avoid;break-after:avoid;}
+  body:not(.co-bs) .terms-block{page-break-inside:avoid;break-inside:avoid;}
   .sec-title{font-size:8.5pt;color:#1E3A5F;border-bottom:1.5px solid #1E3A5F;margin-bottom:5px;padding-bottom:2px;letter-spacing:.6px;}
   .main{padding:0;max-width:100%;}
   .print-header{display:none!important;}
@@ -933,9 +941,12 @@ body.body-agent .lh-docmeta{font-size:8.5pt;font-weight:800;letter-spacing:1px;c
      header-footer"). Chrome's print engine doesn't reliably support GCPM
      total-page counters, so a position:fixed footer (a well-supported trick)
      repeats this identifier on every physical printed page instead. */
-  /* the "Our standard" page prints as its own page, only when it has content (the same guard #photoAnnex uses: an empty block must never force a blank page) */
+  /* "Our standard" prints only when it has content (the same guard #photoAnnex uses: an empty block must never force a blank page).
+     Owner 2026-12-06 ("minimize the pages … all content must be preserved"): it no longer starts a new page. It follows the
+     signatures on the same page; its heading stays with its first block, and no block splits across a page. */
   #standardPage{display:none!important;}
-  #standardPage.has-std{display:block!important;page-break-before:always;break-before:page;}
+  #standardPage.has-std{display:block!important;margin-top:14px;}
+  #standardPage .std-hdr,.photo-annex-hdr{page-break-after:avoid;break-after:avoid;}
   .print-run-footer{display:block!important;position:fixed;bottom:2mm;left:10mm;right:10mm;
     font-size:7pt;color:#888;text-align:center;border-top:.5px solid #ddd;padding-top:1.5mm;}
   @page{size:A4 portrait;margin:11mm 10mm 7mm;}
@@ -1079,7 +1090,10 @@ body.body-workforce #costMarginWrap{display:none!important;}
 .photo-uploading{font-size:10px;color:var(--gray-dark);}
 
 /* ── PHOTO REFERENCE ANNEX (print-only) ── */
-#photoAnnex.has-photos{page-break-before:always;}
+/* Owner 2026-12-06: the annex follows on (no forced new page); a photo card never splits across pages.
+   Brilliant Steel keeps its annex on a page of its own, as before (owner ruling 2026-11-05 #6). */
+#photoAnnex.has-photos{margin-top:14px;}
+body.co-bs #photoAnnex.has-photos{page-break-before:always;}
 .photo-annex-hdr{display:flex;justify-content:space-between;align-items:flex-start;
   margin-bottom:10px;padding-bottom:7px;border-bottom:2.5px solid #1E3A5F;}
 .photo-annex-title{font-size:15px;font-weight:800;color:#1E3A5F;letter-spacing:.5px;}
@@ -1226,7 +1240,7 @@ body:not(.co-bs) .qb-doc-sheet .items-table th:nth-child(6){width:16%!important;
 .qb-doc-sheet .totals-tbl{margin-left:auto;}
 .qb-doc-sheet #standardPage:not(.has-std){display:none!important;}
 .qb-doc-sheet #standardPage.has-std{margin-top:22px;padding-top:18px;border-top:2px dashed #c9d3e2;}
-.qb-doc-sheet #photoAnnex.has-photos{margin-top:22px;padding-top:18px;border-top:2px dashed #c9d3e2;}   /* a page of its own on paper: a rule between it and the thank-you block above it on screen */
+.qb-doc-sheet #photoAnnex.has-photos{margin-top:22px;padding-top:18px;border-top:2px dashed #c9d3e2;}   /* a rule between it and the thank-you block above it on screen (on paper it follows on, owner 2026-12-06) */
 @media(max-width:700px){
   /* the mobile "td{font-size:11px!important}" rule would otherwise reach the spec sheet's own cells inside the preview */
   .qb-doc-sheet .spec-sheet td{padding:1px 4px 1px 0!important;font-size:10.5px!important;}
@@ -2006,7 +2020,7 @@ body.d7-on #verifyModal .verify-val label{text-transform:none;letter-spacing:nor
   <div class="pf-creds" id="pfCreds"></div>
 </div>
 
-<!-- ── OUR STANDARD (print only) — its own page after the terms, closed by the thank-you block (layoutDocTail() puts the footer behind it); rendered by renderStandardPage(); empty (and never printed) when off or on Brilliant Steel ── -->
+<!-- ── OUR STANDARD (print only) — follows the terms and signatures on the same page (owner 2026-12-06, no forced new page), closed by the thank-you block (layoutDocTail() puts the footer behind it); rendered by renderStandardPage(); empty (and never printed) when off or on Brilliant Steel ── -->
 <div class="print-only" id="standardPage"></div>
 
 <!-- ── INTERNAL PANEL (Labor & Timeline + Cost & Margin) ── moved below Terms &
@@ -2092,7 +2106,7 @@ body.d7-on #verifyModal .verify-val label{text-transform:none;letter-spacing:nor
   </div><!-- /costMarginWrap -->
 </div>
 
-<!-- ── PHOTO REFERENCE ANNEX (print only — trailing page, see specs/quote-builder-photos-spec.md) ── -->
+<!-- ── PHOTO REFERENCE ANNEX (print only — last, follows on without a forced new page since 2026-12-06; Brilliant Steel keeps its own page; see specs/quote-builder-photos-spec.md) ── -->
 <div class="print-only" id="photoAnnex"></div>
 
 <!-- ── AGENT COMMISSION BOX (agent copy print only) ── -->
@@ -3289,7 +3303,7 @@ function qbDocSourceIds(){
   return QB_DOC_SOURCE_IDS;
 }
 // The printed order is the DOM order. Barro Kitchens / Barro Industries: terms → "Our standard" page → the thank-you and company details → annex. The thank-you CLOSES the Standard page: left
-// right after the signatures it landed alone on a page of its own whenever the signatures ended the page above (the Standard page starts a page of its own). With no Standard page
+// right after the signatures it landed alone on a page of its own whenever the signatures ended the page above (the Standard page used to start a page of its own; since 2026-12-06 it follows on). With no Standard page
 // (unticked, or a quote with no lines) it follows the terms directly: terms → thank-you → annex. Brilliant Steel: the order it always had — the footer after the annex and the agent box.
 function layoutDocTail(){
   const terms=document.getElementById('termsSection'), foot=document.getElementById('printFooter'), std=document.getElementById('standardPage');
@@ -6351,8 +6365,8 @@ function summaryState(){
     warrantyOn:warrantyIsDefault(), warrantyPlan:getWarrantyPlan()
   };
 }
-// The "Our standard" page: materials & finishes, the standard construction of the configured lines on THIS quote, warranty, how we work, references, registrations. A page of its own after the
-// terms and signatures, closed by the thank-you + company details block (layoutDocTail()); printed only when ticked (and never on Brilliant Steel). A heading is always its human label, never an id.
+// The "Our standard" page: materials & finishes, the standard construction of the configured lines on THIS quote, warranty, how we work, references, registrations. Printed after the
+// terms and signatures (on the same page since 2026-12-06, no forced page break), closed by the thank-you + company details block (layoutDocTail()); printed only when ticked (and never on Brilliant Steel). A heading is always its human label, never an id.
 function renderStandardPage(){
   const box=document.getElementById('standardPage'); if(!box) return;
   const on=docSheetOn() && items.some(i=>i && i.id!=='MISCFEE') && document.getElementById('showStandardPage')?.checked!==false;
@@ -9028,7 +9042,9 @@ function loadFromStorage(){
 let _draftSnapshot=null;
 function captureDraftSnapshot(){
   try{
-    if(localStorage.getItem('bkqb_status')==='filed'){ _draftSnapshot=null; return; } // already-filed isn't an "unsaved draft"
+    // already-filed isn't an "unsaved draft" — nor is one already sent for approval (resuming it gave a locked quote whose only way out re-submitted a duplicate)
+    const st0=localStorage.getItem('bkqb_status');
+    if(st0==='filed'||st0==='pending_approval'){ _draftSnapshot=null; return; }
     const client=JSON.parse(localStorage.getItem('bkqb_client')||'{}');
     const draftItems=JSON.parse(localStorage.getItem('bkqb_items')||'[]');
     const hasItems=Array.isArray(draftItems)&&draftItems.length>0;
@@ -9605,6 +9621,8 @@ async function fileQuotation(){
   if(_isFiling) return; // double-tap guard — see note above canFile()
   // Fable review F2 (2026-11-20): opened on its own (not inside the app) the page is its own parent, so a filed quote would be posted to nobody while the badge said FILED.
   if(window.parent===window){ showToast('Filing needs the app — open the builder from Sales › Quote Builder. Nothing was filed; your work is still kept on this device.','error'); return; }
+  // Already sent to the President: a second submit used to file a duplicate quote + a second approval request.
+  if(quoteStatus==='pending_approval'){ showToast('This quote is already waiting for the President\'s approval.','error'); return; }
   // Belt-and-braces: canFile() already covers this and the button is disabled,
   // but fileQuotation() is also reachable programmatically — never let a quote
   // whose milestones don't total the contract price reach Firestore.
@@ -10052,6 +10070,16 @@ function qbOnMessage(d){
   // QUOTE-PRESIDENT-FIGURES-SPEC 2.3 / 7.2 — the review page's engine asks for the totals at his prices; Sales' builder is handed the figures a returned quote carries
   if(d.type==='APPLY_FIGURES' && QB_ENGINE) engineApply(d);
   if(d.type==='PRESIDENT_FIGURES' && d.payload && !QB_ENGINE) presidentFiguresArrived(d.payload);
+  // The app could not save a File / Submit-for-approval (rules, offline…): the builder had already shown FILED / Pending —
+  // undo that so the quote is editable and can be sent again, instead of a silent, locked "success".
+  if(d.type==='QUOTE_SUBMIT_FAILED'){
+    quoteStatus='draft'; filedAt=''; _isFiling=false;
+    try{ updateFiledSig(); }catch(e){}
+    const fb=document.getElementById('filedBadge'); if(fb){ fb.classList.remove('show'); fb.textContent='✓ FILED'; fb.style.background=''; }
+    const fbtn=document.getElementById('fileBtn'); if(fbtn){ fbtn.disabled=false; fbtn.style.opacity=''; }
+    saveToStorage();
+    showToast((d.kind==='QUOTE_APPROVAL_REQUESTED'?'Not sent for approval':'Not filed')+' — '+(d.message||'the save failed')+'. Your quote is still here; try again.','error');
+  }
   // Host (president review mode) asks for the current edited state to save it back
   // to the original quote without going through the File flow. The cost record rides the envelope (QUOTE-PRESIDENT-FIGURES-SPEC 6.4: "Save edits & Approve" stores it with the prices it saves).
   if(d.type==='REQUEST_STATE'){ try{ window.parent.postMessage({ type:'QUOTE_STATE', payload: buildQuotePayload(), costSidecar: buildCostSidecar() }, window.location.origin); }catch(e){} }
@@ -10323,8 +10351,37 @@ function updatePrintRunFooter(){
   try{ document.documentElement.style.setProperty('--run-id','"'+text.replace(/[\u0000-\u001f\u007f]/g,' ').replace(/\\/g,'\\\\').replace(/"/g,'\\"')+'"'); }catch(e){}
 }
 
+// Owner report 2026-11-27 "images attached are blank in the PDF": window.print() snapshots the page at once, and the
+// photo annex is print-only (display:none on screen) with Storage photos that take 1.5–4 s to download, so the PDF
+// caught them still loading. Wait (max ~8 s) for every image the document prints, then print. Already-loaded pages
+// print synchronously, exactly as before.
+function pendingPrintImages(){
+  return Array.from(document.querySelectorAll('#photoAnnex img, #lhPrintHeader img, #phLogo, #itemsSection img'))
+    .filter(img=>img.getAttribute('src') && !(img.complete && img.naturalWidth>0));
+}
+function printWhenImagesReady(run){
+  const pending=pendingPrintImages();
+  if(!pending.length){ run(); return; }
+  showToast('Preparing '+pending.length+' photo'+(pending.length>1?'s':'')+' for the PDF…');
+  const waits=pending.map(img=>{
+    img.loading='eager';
+    return new Promise(res=>{
+      if(img.complete && img.naturalWidth>0) return res();
+      img.addEventListener('load',()=>res(),{once:true});
+      img.addEventListener('error',()=>res(),{once:true});
+    }).then(()=>img.decode ? img.decode().catch(()=>{}) : null);
+  });
+  Promise.race([Promise.all(waits), new Promise(r=>setTimeout(r,8000))]).then(()=>{
+    const still=pendingPrintImages().length;
+    if(still) showToast(still+' photo'+(still>1?'s':'')+' could not load — check the connection and print again.','error');
+    run();
+  });
+}
+
 function doPrint(){
   if (DB && DB.pricesUnavailable){ showToast('Prices are unavailable — this is the offline catalogue. Reconnect and reload the database before printing a priced quote.','error'); return; }
+  // A quote waiting for the President must not reopen Verify & File here — that re-submitted it as a duplicate.
+  if(quoteStatus==='pending_approval'){ showToast('This quote is waiting for the President\'s approval — you can print it once it is approved (open it from Quotations).','error'); return; }
   // Ensure the letterhead is rebuilt in CLIENT-copy state (no agent tag) —
   // reordered ahead of applyLetterheadHeader() so a print right after an
   // agent-copy print (body-agent still set, e.g. its cleanup timeout hasn't
@@ -10344,8 +10401,10 @@ function doPrint(){
   }
   const prev=document.title;
   document.title=quoteFileName('');
-  window.print();
-  setTimeout(()=>{document.title=prev;},800);
+  printWhenImagesReady(()=>{
+    window.print();
+    setTimeout(()=>{document.title=prev;},800);
+  });
 }
 
 // Owner request 2026-09-21: a crew copy with NO prices — item details, qty
@@ -10361,12 +10420,14 @@ function doPrintWorkforce(){
   updatePrintRunFooter();
   const prev=document.title;
   document.title=quoteFileName('Workforce Copy');
-  window.print();
-  setTimeout(()=>{
-    document.body.classList.remove('body-workforce');
-    applyLetterheadHeader();   // restore the client-copy letterhead for next time
-    document.title=prev;
-  },800);
+  printWhenImagesReady(()=>{
+    window.print();
+    setTimeout(()=>{
+      document.body.classList.remove('body-workforce');
+      applyLetterheadHeader();   // restore the client-copy letterhead for next time
+      document.title=prev;
+    },800);
+  });
 }
 
 function doPrintAgent(){
@@ -10380,13 +10441,15 @@ function doPrintAgent(){
   updatePrintRunFooter();
   const prev=document.title;
   document.title=quoteFileName('Agent Copy');
-  window.print();
-  setTimeout(()=>{
-    document.body.classList.remove('body-agent');
-    document.getElementById('phAgentTag').style.display='none';
-    applyLetterheadHeader();   // restore the client-copy letterhead for next time
-    document.title=prev;
-  },800);
+  printWhenImagesReady(()=>{
+    window.print();
+    setTimeout(()=>{
+      document.body.classList.remove('body-agent');
+      document.getElementById('phAgentTag').style.display='none';
+      applyLetterheadHeader();   // restore the client-copy letterhead for next time
+      document.title=prev;
+    },800);
+  });
 }
 
 // ═══════════════════════════════════════════════════════════════════
@@ -10498,12 +10561,17 @@ function getEmbeddedDB(){
 // TUTORIAL_VERSION + prepend a WHATS_NEW entry on every user-visible
 // quote-builder change): .claude/skills/quote-builder-tutorial/SKILL.md
 
-const TUTORIAL_VERSION = 54;   // integer; bump on every user-visible quote-builder change
+const TUTORIAL_VERSION = 55;   // integer; bump on every user-visible quote-builder change
 // CONFIGURATOR §7 — what the Verify & File modal does when the quote's total sits outside the estimate range the client saw online.
 // 'warn' (the owner's default, 2026-10-28) shows the difference and never blocks; 'reason' asks for at least 10 characters on why, files
 // them in estimateCheck.reason, and holds File until they are typed. One word to change, no other code.
 const ESTIMATE_RANGE_MODE = 'warn';
 const WHATS_NEW = [           // newest first; plain user language, no dev jargon. An entry with kc:true is the configurators' own and is shown only while they are on for this person (kcWhatsNewOn(), Addendum 2 B5).
+  { ver:55, date:'2026-12-06', kc:true, items:[
+    'Photos print in the PDF: Print now waits a moment for attached photos to finish loading (a “Preparing photos…” note shows) instead of printing blank boxes.',
+    'Fewer pages, nothing left out: Terms & Conditions, “Our standard” and the photo annex no longer each start a new page — they follow on, so pages are not left half empty. No part is ever split across two pages.',
+    'Approvals: a quote waiting for the President can no longer be submitted twice. If the send fails you are told, and the quote stays editable so you can send it again.',
+  ]},
   { ver:54, date:'2026-11-20', kc:true, items:[
     'When the President returns a quote with his own prices, the builder shows them beside each line with his notes. Tap Apply President\'s figures to fill them in, then send again: a quote sent at his prices is filed as approved. A quote he approved at his own prices opens with those prices and is ready to send as a PDF.'
   ]},

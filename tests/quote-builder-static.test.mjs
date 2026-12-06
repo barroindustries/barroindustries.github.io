@@ -255,8 +255,13 @@ describe('static — the script tags, the tutorial, the letterhead', () => {
 
   it('TUTORIAL_VERSION is 52: the newest What\'s New entry is version 52 (the approval link to the quote itself, QUOTE-APPROVAL-LINK-SPEC-2026-11-20), then 51 (the Barro Kitchens configurators in the live builder, dated the day they open), then 50 (Preview\'s Back to the form stays on screen, owner Q70); entry 49 (the timeline rule, quotations "as issued", the printed page tail), 48 (the selling document) and 47 (the 316 percentage), 46 (the line titles and the staff-only Material row), 45 (five more configurable products), 44 (the partner portal is retired) and 43 stay as history', () => {
     const b = makeEnv();
-    assert.equal(b.run('TUTORIAL_VERSION'), 54);
+    assert.equal(b.run('TUTORIAL_VERSION'), 55);
     const wn52 = b.plain('WHATS_NEW');
+    // 55 — 2026-12-06: photos print, fewer pages with nothing left out, approval submit fixes. Plain language, no figure.
+    assert.equal(wn52[0].ver, 55); assert.equal(wn52[0].date, '2026-12-06'); assert.equal(wn52[0].items.length, 3);
+    for (const must of ['Photos print in the PDF', 'Fewer pages, nothing left out', 'No part is ever split across two pages', 'can no longer be submitted twice']) assert.ok(wn52[0].items.join(' ').includes(must), `What's New 55 does not say: ${must}`);
+    assert.equal(/₱\s*\d|PHP\s*\d|\bpesos?\b|Firestore|rules|CSS/i.test(wn52[0].items.join(' ')), false, 'What\'s New 55: plain user language, no figure');
+    wn52.shift();
     // 54 — QUOTE-PRESIDENT-FIGURES-SPEC-2026-11-20: the President's own prices on a returned or approved quote. One item, plain language, no figure; kc:true like 52 and 53.
     assert.equal(wn52[0].ver, 54, 'the President\'s figures note is the newest entry'); assert.equal(wn52[0].kc, true); assert.equal(wn52[0].date, '2026-11-20'); assert.equal(wn52[0].items.length, 1);
     for (const must of ['returns a quote with his own prices', 'beside each line with his notes', 'Apply President\'s figures', 'send again', 'filed as approved', 'ready to send as a PDF']) assert.ok(wn52[0].items[0].includes(must), `What's New 54 does not say "${must}"`);
@@ -3011,8 +3016,10 @@ describe('SELLING QUOTE — the markup, the loader and the constants', () => {
     assert.match(HTML, /terms\.insertBefore\(el, anchor\)/);
   });
 
-  it('the print CSS: the Standard page is its own page and only when it has content; the sheet\'s cells keep their own two columns; the room for the sheet is Barro Kitchens / Barro Industries only; the alignment fix stays', () => {
-    assert.match(HTML, /#standardPage\{display:none!important;\}\n\s*#standardPage\.has-std\{display:block!important;page-break-before:always;break-before:page;\}/);
+  it('the print CSS: the Standard page prints only when it has content and follows on (no forced page, owner 2026-12-06); the sheet\'s cells keep their own two columns; the room for the sheet is Barro Kitchens / Barro Industries only; the alignment fix stays', () => {
+    // owner 2026-12-06: the Standard section no longer forces a new page; it follows on and its heading stays with its first block
+    assert.match(HTML, /#standardPage\{display:none!important;\}\n\s*#standardPage\.has-std\{display:block!important;margin-top:14px;\}/);
+    assert.match(HTML, /#standardPage \.std-hdr,\.photo-annex-hdr\{page-break-after:avoid;break-after:avoid;\}/);
     assert.match(HTML, /\.items-table \.spec-sheet td\.ss-l\{width:24mm!important;\}\n\s*\.items-table \.spec-sheet td\.ss-v\{width:auto!important;\}/);
     assert.match(HTML, /body:not\(\.co-bs\) \.items-table th:nth-child\(2\)\{width:54%!important;\}/);
     assert.match(HTML, /body:not\(\.co-bs\) \.items-table th:nth-child\(3\),\n\s*body:not\(\.co-bs\) \.items-table th:nth-child\(4\)\{width:7%!important;\}/);
