@@ -72,7 +72,7 @@ const MSGR = 'https://m.me/barrokitchens';
 const HUB_CONSTRUCTION = 'Made-to-order tables, sinks and stoves have a 1.5 mm (16 gauge) top plate; bodies and shelving are 1.2 mm; floor-standing pieces stand on square-tube posts with adjustable bullet feet.';
 const LLMS_CONSTRUCTION = '- Construction: made-to-order tables, sinks and stoves have a 1.5 mm (16 gauge) top plate; bodies and shelving 1.2 mm; square-tube posts with adjustable bullet feet.';
 const FB = 'https://www.facebook.com/barrokitchens';
-const PLACES = ['Ilocos Sur', 'La Union', 'Baguio', 'La Trinidad', 'Tarlac', 'Pampanga', 'Bulacan', 'Iba', 'Subic', 'Manila', 'Cavite', 'Laguna', 'Batangas', 'Cebu'];   // Cebu: owner 2026-12-06
+const PLACES = ['Ilocos Sur', 'La Union', 'Baguio', 'La Trinidad', 'Tarlac', 'Pampanga', 'Bulacan', 'Candelaria', 'Iba', 'Subic', 'Manila', 'Cavite', 'Laguna', 'Batangas', 'Cebu'];   // Cebu: owner 2026-12-06
 // pages another agent is building now (2026-10-22): they may not exist yet, but links to them are intended
 const PLANNED = new Set(['/products/', '/products/stainless-steel-sinks/', '/products/stainless-steel-work-tables/', '/products/commercial-gas-stoves/', '/products/stainless-steel-cabinets/', '/products/stainless-steel-shelving/', '/products/stainless-steel-racks/', '/services/fresh-air-systems/']);
 

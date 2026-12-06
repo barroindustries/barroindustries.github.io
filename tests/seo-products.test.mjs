@@ -221,7 +221,7 @@ const FB = 'https://www.facebook.com/barrokitchens';
 const MSGR = 'https://m.me/barrokitchens';
 const PLACE_URL = 'https://www.google.com/maps/place/Barro+Industries/@14.6852336,121.0376564,17z/data=!3m1!4b1!4m6!3m5!1s0x3397b7e5c5101e17:0x43c0f9fffeef237!8m2!3d14.6852336!4d121.0376564!16s%2Fg%2F11p24zhgfq';
 const ALT_NAMES = ['Barro Industries', 'Barro Kitchens by Barro Industries'];
-const PLACES = ['Ilocos Sur', 'La Union', 'Baguio', 'La Trinidad', 'Tarlac', 'Pampanga', 'Bulacan', 'Iba, Zambales', 'Subic', 'Manila', 'Cavite', 'Laguna', 'Batangas', 'Cebu'];   // Cebu: owner 2026-12-06, our first project in the Visayas
+const PLACES = ['Ilocos Sur', 'La Union', 'Baguio', 'La Trinidad', 'Tarlac', 'Pampanga', 'Bulacan', 'Candelaria, Zambales', 'Iba, Zambales', 'Subic', 'Manila', 'Cavite', 'Laguna', 'Batangas', 'Cebu'];   // Cebu: owner 2026-12-06, our first project in the Visayas
 const ADDRESS = 'Valenzuela City, Metro Manila, Philippines';
 const MSG_ICON = '<svg class="msg-ic" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>';
 const msgLink = (cls, text) => `<a ${cls ? `class="${cls}" ` : ''}href="${MSGR}" rel="noopener" target="_blank" data-brand>${MSG_ICON}${text}</a>`;

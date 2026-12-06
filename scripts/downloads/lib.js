@@ -127,7 +127,7 @@ function luzonMap() {
 }
 const LUZON = [
   ['North Luzon', ['Ilocos Sur', 'La Union', 'Baguio', 'La Trinidad']],
-  ['Central Luzon', ['Tarlac', 'Pampanga', 'Bulacan', 'Iba, Zambales', 'Subic']],
+  ['Central Luzon', ['Tarlac', 'Pampanga', 'Bulacan', 'Candelaria, Zambales', 'Iba, Zambales', 'Subic']],
   ['Metro Manila & South', ['Manila', 'Cavite', 'Laguna', 'Batangas']],
   ['Visayas', ['Cebu']],
 ];

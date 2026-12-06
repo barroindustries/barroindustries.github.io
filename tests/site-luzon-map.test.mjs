@@ -56,13 +56,13 @@ const PLACE_URL = 'https://www.google.com/maps/place/Barro+Industries/@14.685233
 const PLACES = [
   ['ilocos-sur', 'Ilocos Sur', 17.57, 120.39], ['la-union', 'La Union', 16.62, 120.32], ['baguio', 'Baguio', 16.41, 120.60],
   ['la-trinidad', 'La Trinidad', 16.46, 120.59], ['tarlac', 'Tarlac', 15.48, 120.59], ['pampanga', 'Pampanga', 15.03, 120.69],
-  ['bulacan', 'Bulacan', 14.84, 120.81], ['iba-zambales', 'Iba, Zambales', 15.33, 119.98], ['subic', 'Subic', 14.88, 120.23],
+  ['bulacan', 'Bulacan', 14.84, 120.81], ['candelaria-zambales', 'Candelaria, Zambales', 15.63, 119.93], ['iba-zambales', 'Iba, Zambales', 15.33, 119.98], ['subic', 'Subic', 14.88, 120.23],
   ['manila', 'Manila', 14.60, 120.98], ['cavite', 'Cavite', 14.43, 120.94], ['laguna', 'Laguna', 14.28, 121.42], ['batangas', 'Batangas', 13.76, 121.06],
   ['cebu', 'Cebu', 10.31, 123.89],   // owner 2026-12-06: our first project in the Visayas
 ];
 const GROUPS = [
   ['North Luzon', ['ilocos-sur', 'la-union', 'baguio', 'la-trinidad']],
-  ['Central Luzon', ['tarlac', 'pampanga', 'bulacan', 'iba-zambales', 'subic']],
+  ['Central Luzon', ['tarlac', 'pampanga', 'bulacan', 'candelaria-zambales', 'iba-zambales', 'subic']],
   ['Metro Manila & South', ['manila', 'cavite', 'laguna', 'batangas']],
   ['Visayas', ['cebu']],
 ];
@@ -100,14 +100,14 @@ describe('Projects across Luzon: the section and its words', () => {
     assert.match(luzon, /<h2 id="luzon-h">Projects across the Philippines<\/h2>/);
     assert.match(luzon, /<p class="site-lead">From Ilocos Sur in the north to Cebu in the Visayas, we have projects across the Philippines\. We keep reaching new places, and we deliver Barro Kitchens equipment to the kitchens there\.<\/p>/);
     assert.match(luzon, /<figcaption>Schematic map, not to scale<\/figcaption>/);
-    assert.ok(t.includes('14 locations across the Philippines'));
+    assert.ok(t.includes('15 locations across the Philippines'));
   });
 
   it('keeps the ISPSC and DMMMSU galleries', () => {
     assert.ok(projects.includes('id="proj-ispsc-2026"') && projects.includes('id="proj-dmmmsu-2022-2023"'));
   });
 
-  it('lists the same 14 places in plain HTML, in four groups, each carrying data-pin', () => {
+  it('lists the same 15 places in plain HTML, in four groups, each carrying data-pin', () => {
     const groups = [...luzon.matchAll(/<div class="luzon-group">\s*<h3>([^<]+)<\/h3>\s*<ul>([\s\S]*?)<\/ul>/g)];
     assert.equal(groups.length, 4);
     groups.forEach((g, i) => {
@@ -116,7 +116,7 @@ describe('Projects across Luzon: the section and its words', () => {
       assert.deepEqual(items.map(m => m[1]), GROUPS[i][1]);
       assert.deepEqual(items.map(m => decode(m[2])), GROUPS[i][1].map(id => PLACES.find(p => p[0] === id)[1]));
     });
-    assert.equal([...luzon.matchAll(/<li data-pin=/g)].length, 14);
+    assert.equal([...luzon.matchAll(/<li data-pin=/g)].length, 15);
   });
 
   it('is a real list: the places are text in the document, not only drawn in the picture', () => {
@@ -131,14 +131,14 @@ describe('Projects across Luzon: the SVG is an accessible, honest picture', () =
     const [, t, d] = svg.match(/aria-labelledby="(\S+) (\S+)"/);
     assert.match(svg, new RegExp(`<title id="${t}">Map of the Philippines[^<]*</title>`));
     const desc = svg.match(new RegExp(`<desc id="${d}">([^<]+)</desc>`))[1];
-    for (const name of ['Ilocos Sur', 'La Union', 'Baguio', 'La Trinidad', 'Tarlac', 'Pampanga', 'Bulacan', 'Iba', 'Zambales', 'Subic', 'Manila', 'Cavite', 'Laguna', 'Batangas', 'Cebu', 'Visayas', 'Mindanao']) assert.ok(desc.includes(name), `desc misses ${name}`);
-    assert.ok(/not to scale/.test(desc) && desc.includes('14 project locations'));
+    for (const name of ['Ilocos Sur', 'La Union', 'Baguio', 'La Trinidad', 'Tarlac', 'Pampanga', 'Bulacan', 'Candelaria', 'Iba', 'Zambales', 'Subic', 'Manila', 'Cavite', 'Laguna', 'Batangas', 'Cebu', 'Visayas', 'Mindanao']) assert.ok(desc.includes(name), `desc misses ${name}`);
+    assert.ok(/not to scale/.test(desc) && desc.includes('15 project locations'));
   });
 
-  it('has exactly 14 pins, one label each, and a pin/label/list-item trio per place (the data-pin hover link)', () => {
+  it('has exactly 15 pins, one label each, and a pin/label/list-item trio per place (the data-pin hover link)', () => {
     const pins = [...svg.matchAll(/<g class="lz-pin" data-pin="([^"]+)"/g)].map(m => m[1]);
     assert.deepEqual(pins.slice().sort(), PLACES.map(p => p[0]).sort());
-    assert.equal(new Set(pins).size, 14);
+    assert.equal(new Set(pins).size, 15);
     for (const [id] of PLACES) {
       assert.equal((svg.match(new RegExp(`<text class="lz-label" data-pin="${id}"`, 'g')) || []).length, 1, `${id}: label count`);
       assert.equal((luzon.match(new RegExp(`<li data-pin="${id}">`, 'g')) || []).length, 1, `${id}: list item count`);
@@ -221,7 +221,7 @@ describe('Projects across Luzon: the coastline reads as Luzon', () => {
   it('keeps every project pin on land, and the coastal ones close to the shore', () => {
     for (const [id, , lat, lon] of PLACES.filter(p => p[0] !== 'cebu')) assert.ok(inLand([lat, lon]), `${id} pin is in the sea`);   // Cebu: the Visayas block below
     const shore = ([lat, lon]) => { const [x, y] = project(lat, lon); let best = 1e9; for (let i = 0; i < coast.length; i++) { const [ax, ay] = coast[i], [bx, by] = coast[(i + 1) % coast.length]; const dx = bx - ax, dy = by - ay; const t = Math.max(0, Math.min(1, ((x - ax) * dx + (y - ay) * dy) / (dx * dx + dy * dy || 1))); best = Math.min(best, Math.hypot(x - ax - t * dx, y - ay - t * dy)); } return best / P.k * kmPerDeg; };
-    for (const id of ['ilocos-sur', 'la-union', 'iba-zambales', 'manila', 'bulacan', 'batangas', 'cavite', 'subic']) { const p = PLACES.find(q => q[0] === id); assert.ok(shore([p[2], p[3]]) < 9, `${id} is ${shore([p[2], p[3]]).toFixed(1)} km from the drawn shore`); }
+    for (const id of ['ilocos-sur', 'la-union', 'candelaria-zambales', 'iba-zambales', 'manila', 'bulacan', 'batangas', 'cavite', 'subic']) { const p = PLACES.find(q => q[0] === id); assert.ok(shore([p[2], p[3]]) < 9, `${id} is ${shore([p[2], p[3]]).toFixed(1)} km from the drawn shore`); }
   });
 
   it('draws Laguna de Bay as a lake of about the right size, with Talim Island, and the Laguna pin on its shore, not in it', () => {
@@ -285,9 +285,9 @@ describe('Projects across Luzon: no label collides with another label or a pin',
   });
   const pins = PLACES.map(([id, , lat, lon]) => ({ id, ...(() => { const [x, y] = project(lat, lon); return { x, y }; })() }));
 
-  it('has the label font size in the stylesheet and 14 labels in the picture', () => {
+  it('has the label font size in the stylesheet and 15 labels in the picture', () => {
     assert.ok(FONT >= 12 && FONT <= 14);
-    assert.equal(labels.length, 14);
+    assert.equal(labels.length, 15);
   });
 
   it('keeps every label inside the viewBox', () => {
@@ -342,9 +342,9 @@ describe('Projects across Luzon: look, behaviour, motion and layout', () => {
   });
 });
 
-describe('JSON-LD: the 14 areas served, the verified Google Maps place, and nothing unverified', () => {
-  it('lists the 14 places as areaServed (Place names), in list order, and leaves the business address untouched', () => {
-    assert.ok(Array.isArray(ld.areaServed) && ld.areaServed.length === 14);
+describe('JSON-LD: the 15 areas served, the verified Google Maps place, and nothing unverified', () => {
+  it('lists the 15 places as areaServed (Place names), in list order, and leaves the business address untouched', () => {
+    assert.ok(Array.isArray(ld.areaServed) && ld.areaServed.length === 15);
     assert.ok(ld.areaServed.every(a => a['@type'] === 'Place' && Object.keys(a).sort().join() === '@type,name'));
     assert.deepEqual(ld.areaServed.map(a => a.name), GROUPS.flatMap(g => g[1]).map(id => PLACES.find(p => p[0] === id)[1]));
     assert.deepEqual(ld.address, { '@type': 'PostalAddress', addressLocality: 'Valenzuela City', addressRegion: 'Metro Manila', addressCountry: 'PH' });

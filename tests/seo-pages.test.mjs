@@ -195,8 +195,8 @@ const MSGR = 'https://m.me/barrokitchens';   // the Messenger chat (owner 2026-1
 const MSG_ICON = '<svg class="msg-ic" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>';
 const msgLink = (cls, text) => `<a ${cls ? `class="${cls}" ` : ''}href="${MSGR}" rel="noopener" target="_blank" data-brand>${MSG_ICON}${text}</a>`;
 const ADDRESS ='Valenzuela City, Metro Manila, Philippines';
-const PLACES = ['Ilocos Sur', 'La Union', 'Baguio', 'La Trinidad', 'Tarlac', 'Pampanga', 'Bulacan', 'Iba, Zambales', 'Subic', 'Manila', 'Cavite', 'Laguna', 'Batangas', 'Cebu'];   // Cebu: owner 2026-12-06, our first project in the Visayas
-const GROUPS = [['North Luzon', ['ilocos-sur', 'la-union', 'baguio', 'la-trinidad']], ['Central Luzon', ['tarlac', 'pampanga', 'bulacan', 'iba-zambales', 'subic']], ['Metro Manila & South', ['manila', 'cavite', 'laguna', 'batangas']], ['Visayas', ['cebu']]];
+const PLACES = ['Ilocos Sur', 'La Union', 'Baguio', 'La Trinidad', 'Tarlac', 'Pampanga', 'Bulacan', 'Candelaria, Zambales', 'Iba, Zambales', 'Subic', 'Manila', 'Cavite', 'Laguna', 'Batangas', 'Cebu'];   // Cebu: owner 2026-12-06, our first project in the Visayas
+const GROUPS = [['North Luzon', ['ilocos-sur', 'la-union', 'baguio', 'la-trinidad']], ['Central Luzon', ['tarlac', 'pampanga', 'bulacan', 'candelaria-zambales', 'iba-zambales', 'subic']], ['Metro Manila & South', ['manila', 'cavite', 'laguna', 'batangas']], ['Visayas', ['cebu']]];
 const BADGES = ['PhilGEPS-registered', 'SEC-registered', 'VAT-registered'];
 const STEP3_NEW = 'Built to order in SS304 or SS316, finished hairline as standard, with seams welded and ground smooth.';
 const REG_ICON = '<svg class="regs-ic" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 5 6v5.2c0 4.3 2.9 7.7 7 9.8 4.1-2.1 7-5.5 7-9.8V6l-7-3Z"/><path d="m9 12 2.2 2.2L15.5 10"/></svg>';
@@ -1222,7 +1222,7 @@ describe('the homepage\'s own words, kept: the projects, the process, the warran
     assert.deepEqual(PAGES.filter((x) => x.html.includes('id="process"')).map((x) => x.path), ['/services/', ...SERVICE_SLUGS.map((x) => `/services/${x}/`)]);
   });
 
-  it('copies the Philippines map and the 14 places from the homepage byte for byte (same projection, same pins, same labels) and groups them North / Central / Metro Manila & South / Visayas', () => {
+  it('copies the Philippines map and the 15 places from the homepage byte for byte (same projection, same pins, same labels) and groups them North / Central / Metro Manila & South / Visayas', () => {
     const svg = (h) => h.match(/<svg class="lz-svg"[\s\S]*?<\/svg>/)[0];
     const areas = byPath('/areas-we-serve/');
     assert.equal(svg(areas.html), svg(home), 'the map differs from the homepage\'s');
@@ -1235,8 +1235,8 @@ describe('the homepage\'s own words, kept: the projects, the process, the warran
     });
     const homeList = [...home.matchAll(/<li data-pin="([^"]+)">([^<]+)<\/li>/g)].map((m) => [m[1], decode(m[2])]);
     assert.deepEqual([...areas.html.matchAll(/<li data-pin="([^"]+)">([^<]+)<\/li>/g)].map((m) => [m[1], decode(m[2])]), homeList);
-    assert.deepEqual(homeList.map((x) => x[1]), GROUPS.flatMap((g) => g[1]).map((id) => PLACES[['ilocos-sur', 'la-union', 'baguio', 'la-trinidad', 'tarlac', 'pampanga', 'bulacan', 'iba-zambales', 'subic', 'manila', 'cavite', 'laguna', 'batangas', 'cebu'].indexOf(id)]));
-    assert.ok(areas.body.includes('14 locations, four regions') && areas.body.includes('Schematic map, not to scale'));
+    assert.deepEqual(homeList.map((x) => x[1]), GROUPS.flatMap((g) => g[1]).map((id) => PLACES[['ilocos-sur', 'la-union', 'baguio', 'la-trinidad', 'tarlac', 'pampanga', 'bulacan', 'candelaria-zambales', 'iba-zambales', 'subic', 'manila', 'cavite', 'laguna', 'batangas', 'cebu'].indexOf(id)]));
+    assert.ok(areas.body.includes('15 locations, four regions') && areas.body.includes('Schematic map, not to scale'));
     const claims = visibleText(areas.main);
     assert.ok(/we have completed projects/i.test(claims));
     assert.ok(!/\b(offices?|branch(?:es)?|showrooms?|warehouses?|branches|stores?|dealers?|resellers?|distributors?)\b/i.test(claims.replace('Our office is in Tandang Sora', '').replace('Our office:', '')), 'a claim beyond "we have completed projects in these areas"');
