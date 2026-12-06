@@ -10,7 +10,7 @@
      from the JSON-LD data block below) and no style attribute. The scripts are the shared /js/site.js (phone menu) and /js/late-fonts.js. Not in the service
      worker's PRECACHE. Edit the text in the page, then keep the title, description, canonical, Open Graph, JSON-LD (the FAQ and the breadcrumb) and the visible
      text in step: tests/content-assets.test.mjs pins all of them. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com https://connect.facebook.net; style-src 'self' 'sha256-wr4//gmTYh2Xq32nyG30EUxCihpAEfGjaYMYaBClDr4=' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://www.google.com https://googleads.g.doubleclick.net https://www.googleadservices.com https://www.facebook.com; connect-src 'self' https://www.google.com https://googleads.g.doubleclick.net https://www.googleadservices.com https://*.google.com https://www.facebook.com https://connect.facebook.net; frame-src https://td.doubleclick.net https://www.googletagmanager.com; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com https://connect.facebook.net; style-src 'self' 'sha256-1UuzAD+DAYYJsgjZ9N6LTBkkjCLPvVuSpsx0/SUmKfY=' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://www.google.com https://googleads.g.doubleclick.net https://www.googleadservices.com https://www.facebook.com; connect-src 'self' https://www.google.com https://googleads.g.doubleclick.net https://www.googleadservices.com https://*.google.com https://www.facebook.com https://connect.facebook.net; frame-src https://td.doubleclick.net https://www.googletagmanager.com; object-src 'none'; base-uri 'self'; form-action 'self'">
 <title>Commercial Kitchen Sink Guide, Philippines | Barro Kitchens</title>
 <meta name="description" content="Commercial kitchen sink guide: bowls, drainboards, dish tables, hand-wash and pot-wash sinks, sizing and drainage. A guide from Barro Kitchens (Barro Industries).">
 <link rel="canonical" href="https://barroindustries.com/guides/commercial-kitchen-sink-guide/">
@@ -198,7 +198,7 @@
           "name": "How many bowls should a commercial kitchen sink have?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "A pot-wash sink usually has two or three bowls: wash, rinse and, as general good practice, sanitise. A preparation sink often needs one or two. Our sink tables come with one to four sinks, so tell us what you wash and we will plan them with you."
+            "text": "A pot-wash sink usually has two or three bowls: wash, rinse and, as general good practice, sanitise. A preparation sink often needs one or two. A sink table can have one to four bowls, so choose the number by what you wash."
           }
         },
         {
@@ -214,7 +214,7 @@
           "name": "How big should a commercial kitchen sink be?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Big enough to take your largest pot or tray flat, with room for your hands, and long enough for the bowls plus a drainboard. Our sinks are made to your length, width and height."
+            "text": "Big enough to take your largest pot or tray flat, with room for your hands, and long enough for the bowls plus a drainboard. A made-to-order sink can be built to your length, width and height."
           }
         },
         {
@@ -222,15 +222,15 @@
           "name": "What thickness should a stainless steel sink top be?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "It varies by maker, so ask for the figure. Our made-to-order sink tables have a 1.5 mm (16 gauge) top plate, with 1.2 mm for the undershelf, upper shelf and panels."
+            "text": "It varies by maker, so ask for the figure for the top plate and for the undershelf, upper shelf and panels, and get it in writing."
           }
         },
         {
           "@type": "Question",
-          "name": "Can you make and install a commercial kitchen sink to my size?",
+          "name": "Can a commercial kitchen sink be made and installed to my size?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Yes. We design, fabricate, deliver and install sink tables made to your length, width and height, in food-grade SS304 stainless steel as standard or laboratory-grade SS316 on request. Configure a sink in the catalogue or send a project brief to start."
+            "text": "A fabricator can design, fabricate, deliver and install sink tables made to your length, width and height, in food-grade SS304 or laboratory-grade SS316 stainless steel. Start by giving the fabricator your sizes, the number of bowls you need and the size of your largest pot."
           }
         }
       ]
@@ -1052,7 +1052,7 @@ body{margin:0;background:#fff;color:#0E1116}
 #site .art p,#site .art li{color:var(--site-ink);font-size:1.0625rem;line-height:1.72}
 #site .art h2{margin-top:clamp(44px,5.4vw,64px);margin-bottom:0;font-size:clamp(1.75rem,1.5vw + 1.25rem,2.35rem);scroll-margin-top:calc(var(--site-head) + 12px)}
 #site .art h2+*{margin-top:16px}
-#site .art h3{margin-top:34px;margin-bottom:0;font-size:clamp(1.25rem,.6vw + 1.1rem,1.5rem);line-height:1.25}
+#site .art h3{margin-top:34px;margin-bottom:0;font-size:clamp(1.25rem,.6vw + 1.1rem,1.5rem);line-height:1.25}#site .art .pg-card h3{margin:0 0 8px}
 #site .art h3+*{margin-top:10px}
 #site .art a{color:var(--site-navy);text-decoration-color:var(--site-gold);text-underline-offset:3px}
 #site .art a:hover{text-decoration-thickness:2px}
@@ -1073,6 +1073,8 @@ body{margin:0;background:#fff;color:#0E1116}
 #site .art-keys li{font-size:1.0625rem}
 #site .art-note{padding:16px 20px;border-left:3px solid var(--site-gold);background:var(--site-paper);color:var(--site-muted)}
 #site .art-note p{color:var(--site-muted);font-size:1rem;line-height:1.65}
+/* the one quiet note about Barro Kitchens at the end of every guide (owner 2026-12-06: the guide informs; scripts/guide-endnote.js) */
+#site .art-endnote{margin-top:32px}#site .art-endnote p{margin:0;color:var(--site-muted);font-size:.875rem;line-height:1.6}#site .art-endnote a{color:inherit;text-decoration-color:var(--site-line-gold);text-underline-offset:2px}
 
 /* ── a table inside the article: the same stacked-card table as the service pages, set a little tighter ── */
 #site .art .pg-table-wrap{margin-top:22px}
@@ -1313,7 +1315,7 @@ body{margin:0;background:#fff;color:#0E1116}
       <p class="site-lead">A commercial kitchen runs on several sinks, each with its own job. Here is how many bowls to choose, where drainboards fit, and how to size, build and care for them.</p>
       <p class="art-meta"><span>By Barro Kitchens</span><span aria-hidden="true">·</span><time datetime="2026-11-19">November 2026</time><span aria-hidden="true">·</span><span>6 min read</span></p>
       <p class="art-meta-note"><a href="/guides/editorial-standards/">How we research and cite</a></p>
-      <p class="pg-hero-cta"><a class="site-btn site-btn-primary" href="/catalogue/?quote=1">Get a quote</a><a class="site-btn site-btn-outline" href="#jobs">Start with the sink jobs</a></p>
+      <p class="pg-hero-cta"><a class="site-btn site-btn-primary" href="#jobs">Start with the sink jobs</a></p>
     </div>
     <figure class="pg-hero-media">
       <img src="/site/img/guides/commercial-kitchen-sink-guide.webp" srcset="/site/img/guides/commercial-kitchen-sink-guide-thumb.webp 600w, /site/img/guides/commercial-kitchen-sink-guide-1000.webp 1000w, /site/img/guides/commercial-kitchen-sink-guide.webp 1600w" sizes="(min-width:900px) 520px, 70vw" width="1600" height="1200" alt="A stainless-steel prep sink and a smaller hand-wash sink with wall-mounted taps in a commercial kitchen" fetchpriority="high" decoding="async">
@@ -1338,7 +1340,7 @@ body{margin:0;background:#fff;color:#0E1116}
           <li><a href="#sizing">Sizing to pot and room</a></li>
           <li><a href="#build">How a stainless steel sink is built</a></li>
           <li><a href="#drainage-care">Drainage, grease and care</a></li>
-          <li><a href="#help">How we can help</a></li>
+          <li><a href="#before-you-buy">Before you buy</a></li>
           <li><a href="#faq">Questions and answers</a></li>
       </ol>
     </nav>
@@ -1354,7 +1356,7 @@ body{margin:0;background:#fff;color:#0E1116}
 
       <section id="jobs" aria-labelledby="jobs-h">
         <h2 id="jobs-h">What each commercial kitchen sink is for</h2>
-        <p>Most kitchens use a set of sinks, not one. Each has its own job and is kept apart, so that food, hands and grease never share a bowl. Our <a href="/guides/how-to-plan-a-commercial-kitchen-layout/">kitchen layout guide</a> and <a href="/guides/commercial-kitchen-equipment-checklist/">equipment list</a> show where each one belongs.</p>
+        <p>Most kitchens use a set of sinks, not one. Each has its own job and is kept apart, so that food, hands and grease never share a bowl. The <a href="/guides/how-to-plan-a-commercial-kitchen-layout/">kitchen layout guide</a> and <a href="/guides/commercial-kitchen-equipment-checklist/">equipment list</a> show where each one belongs.</p>
         <div class="pg-table-wrap">
         <table class="pg-table">
         <caption>The four sink jobs</caption>
@@ -1372,7 +1374,7 @@ body{margin:0;background:#fff;color:#0E1116}
 
       <section id="bowls" aria-labelledby="bowls-h">
         <h2 id="bowls-h">How many bowls: one to four</h2>
-        <p>Our <a href="/products/stainless-steel-sinks/">sinks page</a> counts bowls as sinks: one table can have one, two, three or four. Choose the number by the job, not by the space.</p>
+        <p>A sink table can have one, two, three or four bowls. Choose the number by the job, not by the space.</p>
         <div class="art-pick">
         <div>
         <h3>One bowl</h3>
@@ -1384,31 +1386,31 @@ body{margin:0;background:#fff;color:#0E1116}
         </div>
         <div>
         <h3>Three bowls</h3>
-        <p>The usual pot-wash line, as general good practice: wash, rinse, sanitise, one bowl each (Minnesota Department of Health, n.d.). Our equipment list suggests two or three compartments.</p>
+        <p>The usual pot-wash line, as general good practice: wash, rinse, sanitise, one bowl each (Minnesota Department of Health, n.d.).</p>
         </div>
         <div>
         <h3>Four bowls</h3>
-        <p>For a busy line with a pre-soak or a spare bowl. Our sinks page describes longer tables with three or four sinks for commissary kitchens.</p>
+        <p>For a busy line with a pre-soak or a spare bowl. A commissary kitchen may want a longer table with three or four sinks.</p>
         </div>
         </div>
       </section>
 
       <section id="drainboards" aria-labelledby="drainboards-h">
         <h2 id="drainboards-h">Drainboards and dish tables</h2>
-        <p>A drainboard is the top beside the bowls where items rest. Soiled pots stack on one side and washed ones drain on the other, so dirty and clean never meet. On a sink table, the sink position (centred, left-aligned or right-aligned) decides which side or sides have it. Put a <a href="/products/stainless-steel-racks/">rack</a> at the clean end, so washed pots and trays can drain and dry.</p>
-        <p>If you wash with a machine, add dish tables either side of the dishwasher. The soiled table is where dirty dishes are loaded, and the clean table is where washed dishes land. Our <a href="/products/stainless-steel-dish-tables/">dish tables</a> suit the machine on the left or the right, and a pre-rinse sink with a spray faucet is available on the soiled side only. The machine is not in our catalogue.</p>
+        <p>A drainboard is the top beside the bowls where items rest. Soiled pots stack on one side and washed ones drain on the other, so dirty and clean never meet. On a sink table, the sink position (centred, left-aligned or right-aligned) decides which side or sides have it. Put a rack at the clean end, so washed pots and trays can drain and dry.</p>
+        <p>If you wash with a machine, add dish tables either side of the dishwasher. The soiled table is where dirty dishes are loaded, and the clean table is where washed dishes land. Decide whether the machine sits to the left or the right of the tables, and put any pre-rinse sink with a spray faucet on the soiled side only. The machine is separate equipment.</p>
       </section>
 
       <section id="shelves-faucets" aria-labelledby="shelves-faucets-h">
         <h2 id="shelves-faucets-h">Shelves and faucets</h2>
-        <p>On our sink tables each shelf is optional, and the faucet is a gooseneck or a pre-rinse spray.</p>
+        <p>A sink table can have an undershelf and an upper shelf, and a faucet that is a gooseneck or a pre-rinse spray.</p>
         <ul>
         <li><strong>Undershelf.</strong> Keeps clean pots and tools off the floor.</li>
         <li><strong>Upper shelf.</strong> Holds what you reach for while you wash.</li>
         <li><strong>Gooseneck.</strong> A tall spout that swings over the bowls.</li>
         <li><strong>Pre-rinse spray.</strong> A hose and spray head for rinsing scraps off first.</li>
         </ul>
-        <p>Need something the options do not cover, such as a backsplash? Add it as a note on your request and we will confirm it in the quotation.</p>
+        <p>Need something the options do not cover, such as a backsplash? Ask for it to be written into the quotation.</p>
       </section>
 
       <section id="sizing" aria-labelledby="sizing-h">
@@ -1417,8 +1419,8 @@ body{margin:0;background:#fff;color:#0E1116}
         <ul>
         <li><strong>Your largest pot or tray.</strong> Measure its length, width and depth. A bowl should take it flat, with room for your hands.</li>
         <li><strong>Your tallest pot.</strong> Check the clear height under the faucet.</li>
-        <li><strong>Working height.</strong> About 850 to 900&nbsp;mm for tables (Occupational Health and Safety Agency for Healthcare in British Columbia, 2003). Our dish tables use a working height of 850&nbsp;mm.</li>
-        <li><strong>Length.</strong> Add the bowls, a drainboard on one or both sides and the rack. The configurator checks that the length is enough for the number of sinks you choose.</li>
+        <li><strong>Working height.</strong> About 850 to 900&nbsp;mm for tables (Occupational Health and Safety Agency for Healthcare in British Columbia, 2003).</li>
+        <li><strong>Length.</strong> Add the bowls, a drainboard on one or both sides and the rack, and check that the total is enough for the number of sinks you choose.</li>
         <li><strong>The room.</strong> Measure the narrowest door the sink must pass, and leave an aisle so others can pass the person washing.</li>
         </ul>
         <figure class="art-fig">
@@ -1431,29 +1433,26 @@ body{margin:0;background:#fff;color:#0E1116}
         <h2 id="build-h">How a stainless steel sink is built</h2>
         <p>Stainless kitchen sinks take water, heat, knocks and cleaners daily (International Stainless Steel Forum, n.d.). Ask any sink fabricator how theirs is made:</p>
         <ul>
-        <li><strong>Top plate.</strong> Ours is 1.5&nbsp;mm (16&nbsp;gauge), with 1.2&nbsp;mm for the undershelf, upper shelf and panels.</li>
-        <li><strong>Seams.</strong> Ours are welded and ground smooth, so food and moisture have no joints to collect in.</li>
-        <li><strong>Posts and feet.</strong> Ours stand on square-tube posts with adjustable bullet feet, so the sink can be levelled.</li>
-        <li><strong>Grade and finish.</strong> Food-grade SS304 stainless steel as standard, laboratory-grade SS316 on request. Hairline finish as standard; brushed, mirror or satin on request. See our <a href="/guides/ss304-vs-ss316-stainless-steel/">SS304 vs SS316 guide</a>.</li>
+        <li><strong>Top plate.</strong> Ask for the thickness of the top plate and of the undershelf, upper shelf and panels.</li>
+        <li><strong>Seams.</strong> Look for seams that are welded and ground smooth, so food and moisture have no joints to collect in.</li>
+        <li><strong>Posts and feet.</strong> Look for square-tube posts with adjustable bullet feet, so the sink can be levelled.</li>
+        <li><strong>Grade and finish.</strong> Ask for the grade and the finish in writing: food-grade SS304 or laboratory-grade SS316, and hairline, brushed, mirror or satin. See the <a href="/guides/ss304-vs-ss316-stainless-steel/">SS304 vs SS316 guide</a>.</li>
         </ul>
       </section>
 
       <section id="drainage-care" aria-labelledby="drainage-care-h">
         <h2 id="drainage-care-h">Drainage, grease and care</h2>
         <p>A sink needs water in, a waste line out and a floor that drains. Settle the supply, waste outlets, floor drain and grease trap with your plumber before the sink is built. Pot-wash water carries fat, so ask the city or municipal building office what it expects for a grease trap. Scrape plates and wipe pans first, to keep grease out of the waste (FOGwise, 2023).</p>
-        <p>Each day, wipe the bowls, drainboards and faucet with warm water, mild detergent and a soft cloth, along the grain. Rinse and dry. Avoid chlorine bleach and steel wool. If your sanitiser contains chlorine, follow its label, rinse and dry the steel straight away (British Stainless Steel Association, 2001). Our <a href="/guides/how-to-clean-and-care-for-stainless-steel/">cleaning guide</a> has the full routine.</p>
+        <p>Each day, wipe the bowls, drainboards and faucet with warm water, mild detergent and a soft cloth, along the grain. Rinse and dry. Avoid chlorine bleach and steel wool. If your sanitiser contains chlorine, follow its label, rinse and dry the steel straight away (British Stainless Steel Association, 2001). The <a href="/guides/how-to-clean-and-care-for-stainless-steel/">cleaning guide</a> has the full routine.</p>
       </section>
-
-      <section id="help" aria-labelledby="help-h">
-        <h2 id="help-h">How Barro Kitchens can help</h2>
-        <p>We are based in Quezon City and work across Metro Manila and Luzon. We design, fabricate, deliver and install <a href="/products/stainless-steel-sinks/">sinks</a>, <a href="/products/stainless-steel-dish-tables/">dish tables</a> and <a href="/products/stainless-steel-work-tables/">work tables</a>. Each is made to order and built to your exact dimensions. We start with a consultation and a site visit. See our <a href="/work/ispsc-2026/">ISPSC project</a> and <a href="/services/commercial-kitchen-fit-out/">kitchen fit-outs</a>. Before you send a brief, settle these:</p>
+      <section id="before-you-buy" aria-labelledby="before-you-buy-h">
+        <h2 id="before-you-buy-h">What to settle before you buy</h2>
         <ul class="art-check">
         <li>Which sinks you need, and where each stands.</li>
         <li>Bowls per table, sink position, shelves and faucet.</li>
         <li>Your largest pot, and the length, width and height.</li>
         <li>Grade, finish, and the water and drain points.</li>
         </ul>
-        <p>The quickest way to start is the <a href="/sales/clientinformationrequest/">project brief</a>. Or configure a sink in the <a href="/catalogue/#cat-washing">catalogue</a> and request a quote online: an estimated range appears, then our team sends the final quotation. We give a 12-month warranty on workmanship, and full-kitchen projects can add 12 months of preventive maintenance service (PMS) with KitchenShield™.</p>
       </section>
 
 <section id="faq" aria-labelledby="faq-h">
@@ -1461,7 +1460,7 @@ body{margin:0;background:#fff;color:#0E1116}
     <div class="faq-list">
       <div class="faq-item">
         <h3>How many bowls should a commercial kitchen sink have?</h3>
-        <p>A pot-wash sink usually has two or three bowls: wash, rinse and, as general good practice, sanitise. A preparation sink often needs one or two. Our sink tables come with one to four sinks, so tell us what you wash and we will plan them with you.</p>
+        <p>A pot-wash sink usually has two or three bowls: wash, rinse and, as general good practice, sanitise. A preparation sink often needs one or two. A sink table can have one to four bowls, so choose the number by what you wash.</p>
       </div>
       <div class="faq-item">
         <h3>What is the difference between a hand-wash sink and a preparation sink?</h3>
@@ -1469,18 +1468,21 @@ body{margin:0;background:#fff;color:#0E1116}
       </div>
       <div class="faq-item">
         <h3>How big should a commercial kitchen sink be?</h3>
-        <p>Big enough to take your largest pot or tray flat, with room for your hands, and long enough for the bowls plus a drainboard. Our sinks are made to your length, width and height.</p>
+        <p>Big enough to take your largest pot or tray flat, with room for your hands, and long enough for the bowls plus a drainboard. A made-to-order sink can be built to your length, width and height.</p>
       </div>
       <div class="faq-item">
         <h3>What thickness should a stainless steel sink top be?</h3>
-        <p>It varies by maker, so ask for the figure. Our made-to-order sink tables have a 1.5 mm (16 gauge) top plate, with 1.2 mm for the undershelf, upper shelf and panels.</p>
+        <p>It varies by maker, so ask for the figure for the top plate and for the undershelf, upper shelf and panels, and get it in writing.</p>
       </div>
       <div class="faq-item">
-        <h3>Can you make and install a commercial kitchen sink to my size?</h3>
-        <p>Yes. We design, fabricate, deliver and install sink tables made to your length, width and height, in food-grade SS304 stainless steel as standard or laboratory-grade SS316 on request. Configure a sink in the catalogue or send a project brief to start.</p>
+        <h3>Can a commercial kitchen sink be made and installed to my size?</h3>
+        <p>A fabricator can design, fabricate, deliver and install sink tables made to your length, width and height, in food-grade SS304 or laboratory-grade SS316 stainless steel. Start by giving the fabricator your sizes, the number of bowls you need and the size of your largest pot.</p>
       </div>
     </div>
   </section>
+      <aside class="art-endnote" aria-label="About The Kitchen Guide">
+        <p>The Kitchen Guide is written by Barro Kitchens, a stainless-steel kitchen fabricator in Quezon City that makes <a href="/products/stainless-steel-sinks/">sinks</a>, <a href="/products/stainless-steel-dish-tables/">dish tables</a>, <a href="/products/stainless-steel-work-tables/">work tables</a> and <a href="/services/commercial-kitchen-fit-out/">complete kitchens</a>. Planning a kitchen? <a href="/sales/clientinformationrequest/">Send us a brief</a>.</p>
+      </aside>
       <p class="art-copy">© 2026 Barro Industries OPC. All rights reserved. The text and designs on this page are our own work and may not be copied or reused without written permission. Photographs are credited where they appear.</p>
     </article>
   </div>
@@ -1532,21 +1534,6 @@ body{margin:0;background:#fff;color:#0E1116}
   </div>
 </section>
 
-<section class="pg-cta" id="get-a-quote" aria-labelledby="cta-h">
-  <div class="site-wrap pg-cta-in">
-    <div>
-      <p class="eyebrow">Get started</p>
-      <h2 id="cta-h">Tell us about your project</h2>
-      <p class="site-lead">Tell us what you need and we will come back with a quotation. No account needed.</p>
-    </div>
-    <div class="pg-cta-actions">
-      <a class="site-btn site-btn-primary" href="/sales/clientinformationrequest/">Send a project brief</a>
-      <a class="site-btn site-btn-outline" href="/catalogue/?quote=1">Get a quote</a>
-      <a class="site-btn site-btn-outline" href="https://m.me/barrokitchens" rel="noopener" target="_blank" data-brand><svg class="msg-ic" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>Message us</a>
-      <p class="pg-cta-or">Sales inquiries: <a href="tel:+639208018475">0920 801 8475</a><br>or call <a href="tel:+639276836300">0927 683 6300</a><br>or email <a href="mailto:hello@barroindustries.com">hello@barroindustries.com</a></p>
-    </div>
-  </div>
-</section>
 </main>
 
 <footer id="site-footer">

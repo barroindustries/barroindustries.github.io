@@ -10,7 +10,7 @@
      from the JSON-LD data block below) and no style attribute. The scripts are the shared /js/site.js (phone menu) and /js/late-fonts.js. Not in the service
      worker's PRECACHE. Edit the text in the page, then keep the title, description, canonical, Open Graph, JSON-LD (the FAQ and the breadcrumb) and the visible
      text in step: tests/content-assets.test.mjs pins all of them. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com https://connect.facebook.net; style-src 'self' 'sha256-wr4//gmTYh2Xq32nyG30EUxCihpAEfGjaYMYaBClDr4=' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://www.google.com https://googleads.g.doubleclick.net https://www.googleadservices.com https://www.facebook.com; connect-src 'self' https://www.google.com https://googleads.g.doubleclick.net https://www.googleadservices.com https://*.google.com https://www.facebook.com https://connect.facebook.net; frame-src https://td.doubleclick.net https://www.googletagmanager.com; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com https://connect.facebook.net; style-src 'self' 'sha256-1UuzAD+DAYYJsgjZ9N6LTBkkjCLPvVuSpsx0/SUmKfY=' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://www.google.com https://googleads.g.doubleclick.net https://www.googleadservices.com https://www.facebook.com; connect-src 'self' https://www.google.com https://googleads.g.doubleclick.net https://www.googleadservices.com https://*.google.com https://www.facebook.com https://connect.facebook.net; frame-src https://td.doubleclick.net https://www.googletagmanager.com; object-src 'none'; base-uri 'self'; form-action 'self'">
 <title>Pot Racks and Overshelves for Kitchens | Barro Kitchens</title>
 <meta name="description" content="Plan a pot rack, a table overshelf and a kitchen wall shelf in stainless steel: heights, depth, loads and fixings. By Barro Kitchens (Barro Industries).">
 <link rel="canonical" href="https://barroindustries.com/guides/pot-rack-and-overshelf-guide/">
@@ -188,7 +188,7 @@
           "name": "How high should an overshelf be above the work table?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "High enough to clear the tallest item you use on the table, with room to lift it, and low enough for your shortest cook to reach the top shelf. Test it with a person at the table. We build to the heights you give us."
+            "text": "High enough to clear the tallest item you use on the table, with room to lift it, and low enough for your shortest cook to reach the top shelf. Test it with a person at the table. A fabricator can build to the height you give."
           }
         },
         {
@@ -196,7 +196,7 @@
           "name": "Can an overshelf be added to an existing table?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Sometimes. It depends on the table, its frame and where it stands. Send photographs and measurements through a project brief and we tell you what is possible, then confirm it in the quotation."
+            "text": "Sometimes. It depends on the table, its frame and where it stands. Show the fabricator photographs and measurements, and ask what is possible."
           }
         },
         {
@@ -204,15 +204,15 @@
           "name": "Should a kitchen wall shelf be solid or slotted?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Solid suits small items that could fall through. Slotted is open, so water drains through, which suits washed dishes and containers. Our wall shelving comes in one to three tiers, solid or slotted, to your length and depth."
+            "text": "Solid suits small items that could fall through. Slotted is open, so water drains through, which suits washed dishes and containers."
           }
         },
         {
           "@type": "Question",
-          "name": "Do you make stainless steel pot racks and overshelves in the Philippines?",
+          "name": "Who makes stainless steel pot racks and overshelves in the Philippines?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Our own team makes table upper shelves, sink upper shelves and wall shelving to order. A rack with hooks is not in our catalogue, but we can fabricate stainless-steel items to your drawing. Request a quote online or send a project brief."
+            "text": "A stainless-steel fabricator can make table upper shelves, sink upper shelves, wall shelving and a rack with hooks to order, to your drawing. Give the fabricator a sketch with the sizes."
           }
         }
       ]
@@ -1034,7 +1034,7 @@ body{margin:0;background:#fff;color:#0E1116}
 #site .art p,#site .art li{color:var(--site-ink);font-size:1.0625rem;line-height:1.72}
 #site .art h2{margin-top:clamp(44px,5.4vw,64px);margin-bottom:0;font-size:clamp(1.75rem,1.5vw + 1.25rem,2.35rem);scroll-margin-top:calc(var(--site-head) + 12px)}
 #site .art h2+*{margin-top:16px}
-#site .art h3{margin-top:34px;margin-bottom:0;font-size:clamp(1.25rem,.6vw + 1.1rem,1.5rem);line-height:1.25}
+#site .art h3{margin-top:34px;margin-bottom:0;font-size:clamp(1.25rem,.6vw + 1.1rem,1.5rem);line-height:1.25}#site .art .pg-card h3{margin:0 0 8px}
 #site .art h3+*{margin-top:10px}
 #site .art a{color:var(--site-navy);text-decoration-color:var(--site-gold);text-underline-offset:3px}
 #site .art a:hover{text-decoration-thickness:2px}
@@ -1055,6 +1055,8 @@ body{margin:0;background:#fff;color:#0E1116}
 #site .art-keys li{font-size:1.0625rem}
 #site .art-note{padding:16px 20px;border-left:3px solid var(--site-gold);background:var(--site-paper);color:var(--site-muted)}
 #site .art-note p{color:var(--site-muted);font-size:1rem;line-height:1.65}
+/* the one quiet note about Barro Kitchens at the end of every guide (owner 2026-12-06: the guide informs; scripts/guide-endnote.js) */
+#site .art-endnote{margin-top:32px}#site .art-endnote p{margin:0;color:var(--site-muted);font-size:.875rem;line-height:1.6}#site .art-endnote a{color:inherit;text-decoration-color:var(--site-line-gold);text-underline-offset:2px}
 
 /* ── a table inside the article: the same stacked-card table as the service pages, set a little tighter ── */
 #site .art .pg-table-wrap{margin-top:22px}
@@ -1295,7 +1297,7 @@ body{margin:0;background:#fff;color:#0E1116}
       <p class="site-lead">Most kitchens run out of floor before they run out of height. An overshelf, a pot rack or a wall shelf puts the space above your tables to work.</p>
       <p class="art-meta"><span>By Barro Kitchens</span><span aria-hidden="true">·</span><time datetime="2026-11-19">November 2026</time><span aria-hidden="true">·</span><span>6 min read</span></p>
       <p class="art-meta-note"><a href="/guides/editorial-standards/">How we research and cite</a></p>
-      <p class="pg-hero-cta"><a class="site-btn site-btn-primary" href="/catalogue/?quote=1">Get a quote</a><a class="site-btn site-btn-outline" href="#options">The three options</a></p>
+      <p class="pg-hero-cta"><a class="site-btn site-btn-primary" href="#options">The three options</a></p>
     </div>
     <figure class="pg-hero-media">
       <img src="/site/img/guides/pot-rack-and-overshelf-guide.webp" srcset="/site/img/guides/pot-rack-and-overshelf-guide-thumb.webp 600w, /site/img/guides/pot-rack-and-overshelf-guide-1000.webp 1000w, /site/img/guides/pot-rack-and-overshelf-guide.webp 1600w" sizes="(min-width:900px) 520px, 70vw" width="1600" height="1165" alt="A pan and wire strainers hanging from a rail on a white-tiled wall above stock pots" fetchpriority="high" decoding="async">
@@ -1319,7 +1321,6 @@ body{margin:0;background:#fff;color:#0E1116}
           <li><a href="#pot-rack">Pot racks and rails</a></li>
           <li><a href="#load">Load and fixings</a></li>
           <li><a href="#measure">Before you order</a></li>
-          <li><a href="#help">How we can help</a></li>
           <li><a href="#faq">Questions and answers</a></li>
       </ol>
     </nav>
@@ -1351,16 +1352,16 @@ body{margin:0;background:#fff;color:#0E1116}
         <p>One to three tiers fixed to the wall, solid or slotted, for pots, containers and dishes.</p>
         </div>
         </div>
-        <p>Keep heavy stock on floor racks: see our <a href="/guides/commercial-storage-rack-guide/">storage rack guide</a>.</p>
+        <p>Keep heavy stock on floor racks: see the <a href="/guides/commercial-storage-rack-guide/">storage rack guide</a>.</p>
       </section>
 
       <section id="overshelf" aria-labelledby="overshelf-h">
         <h2 id="overshelf-h">The table overshelf: height, depth and who works there</h2>
-        <p>Our <a href="/products/stainless-steel-work-tables/">work tables</a> take none, one or two upper shelves, and our <a href="/products/stainless-steel-sinks/">sink tables</a> take an upper shelf, with or without. Upper shelves are 1.2&nbsp;mm stainless steel, built to the length, width and height you give us. Our ISPSC project (March 2026) includes a sink station and a range, each with an overhead shelf.</p>
+        <p>A work table or a sink table can carry an upper shelf, built to the length, width and height you give the fabricator.</p>
         <ul>
         <li><strong>Height.</strong> The lowest edge must clear the tallest thing you use on the table, with room to lift it out. The top shelf must be within reach of your shortest cook (Health and Safety Executive [HSE], 2020). Test both with a person at the table, not on paper.</li>
         <li><strong>Depth.</strong> A shallow shelf is easy to reach into. A deep one hides things at the back. Size it to your largest container.</li>
-        <li><strong>Sight lines.</strong> Skip it on a table that two people work across, so they can see each other, as our <a href="/guides/stainless-steel-work-table-guide/">work table guide</a> advises.</li>
+        <li><strong>Sight lines.</strong> Skip it on a table that two people work across, so they can see each other, as the <a href="/guides/stainless-steel-work-table-guide/">work table guide</a> advises.</li>
         </ul>
         <figure class="art-fig">
         <img src="/site/img/projects/ispsc/06.webp" srcset="/site/img/projects/ispsc/06-thumb.webp 450w, /site/img/projects/ispsc/06.webp 1200w" sizes="(min-width:1024px) 704px, 100vw" width="1200" height="1600" alt="ISPSC 2026 — sink station with an overhead shelf" loading="lazy" decoding="async">
@@ -1370,7 +1371,7 @@ body{margin:0;background:#fff;color:#0E1116}
 
       <section id="wall-shelf" aria-labelledby="wall-shelf-h">
         <h2 id="wall-shelf-h">Wall shelves: solid or slotted</h2>
-        <p>A kitchen wall shelf is fixed to the wall. Our <a href="/products/stainless-steel-shelving/">wall shelving</a> has one, two or three tiers, made to your length and depth.</p>
+        <p>A kitchen wall shelf is fixed to the wall and made to your length and depth.</p>
         <ul>
         <li><strong>Solid</strong> suits small items that could fall through, and a spill stays where you can wipe it up.</li>
         <li><strong>Slotted</strong> is open, so water drains through. It suits washed dishes and containers, but drips fall to whatever is below, so keep it away from food (FDA, 2026).</li>
@@ -1390,13 +1391,13 @@ body{margin:0;background:#fff;color:#0E1116}
         <li><strong>A frame hung from the ceiling</strong> over an island table. The ceiling structure decides what it can carry, and it must clear lights, the hood and any fire protection.</li>
         </ul>
         <p>Water drips from hanging pots, so put the rail over a table or a drip tray, never over food (HSE, 2017; FDA, 2026). Hang the heaviest pans lowest.</p>
-        <p>A rack with hooks is not one of our catalogue items. We can fabricate stainless-steel items to your drawing: send a sketch with the length, the hook spacing and the wall or ceiling it hangs from through our <a href="/services/stainless-steel-fabrication/">stainless-steel fabrication</a> service, and we confirm what we can make in the quotation.</p>
+        <p>A fabricator can build a rack with hooks to your drawing. Give the fabricator a sketch with the length, the hook spacing and the wall or ceiling it hangs from.</p>
       </section>
 
       <section id="load" aria-labelledby="load-h">
         <h2 id="load-h">Load, wall and fixings</h2>
-        <p>A wall shelf hangs on whatever the wall can hold. Masonry, hollow block and a thin partition take fixings differently, and a full shelf is heavy. Ask whoever built or manages the wall, and add the wall type in a note on your request.</p>
-        <p>A shelf on posts rising from the table puts its weight on the table frame and the floor. A shelf on wall brackets puts it on the wall. If you want brackets, add that as a note and we will confirm it in the quotation. What a shelf can carry depends on the shelf, its fixings and the wall, so there is no single figure. Weigh your heaviest load and tell us.</p>
+        <p>A wall shelf hangs on whatever the wall can hold. Masonry, hollow block and a thin partition take fixings differently, and a full shelf is heavy. Ask whoever built or manages the wall, and tell the fabricator the wall type.</p>
+        <p>A shelf on posts rising from the table puts its weight on the table frame and the floor. A shelf on wall brackets puts it on the wall. If you want brackets, say so when you order. What a shelf can carry depends on the shelf, its fixings and the wall, so there is no single figure. Weigh your heaviest load and tell the fabricator.</p>
         <div class="pg-table-wrap">
         <table class="pg-table">
         <caption>What to keep above the table, and what to keep below</caption>
@@ -1419,14 +1420,8 @@ body{margin:0;background:#fff;color:#0E1116}
         <li>The length and depth you have, measured at more than one point, because walls are rarely square.</li>
         <li>What the wall is made of, and where windows, switches, pipes, lights, the hood and the gas line sit.</li>
         <li>Solid or slotted, and the number of tiers.</li>
-        <li>Anything the options do not cover, such as a rail or wall brackets, as a note on your request, with a photo of the wall.</li>
+        <li>Anything extra you want, such as a rail or wall brackets, with a photo of the wall.</li>
         </ul>
-      </section>
-
-      <section id="help" aria-labelledby="help-h">
-        <h2 id="help-h">How Barro Kitchens can help</h2>
-        <p>We design, fabricate, deliver and install stainless-steel tables, sinks and shelving, from a consultation and site visit to after-sales support. Everything is made to order in food-grade SS304 as standard or laboratory-grade SS316 on request, with seams welded and ground smooth.</p>
-        <p>The quickest way to start is the <a href="/sales/clientinformationrequest/">project brief</a>. Or configure shelving and tables in the <a href="/catalogue/">catalogue</a> and request a quote online: an estimated range appears, then our team sends the final quotation. We give a 12-month warranty on workmanship, and full-kitchen projects can add 12 months of preventive maintenance service (PMS) with KitchenShield™.</p>
       </section>
 
 <section id="faq" aria-labelledby="faq-h">
@@ -1438,22 +1433,25 @@ body{margin:0;background:#fff;color:#0E1116}
       </div>
       <div class="faq-item">
         <h3>How high should an overshelf be above the work table?</h3>
-        <p>High enough to clear the tallest item you use on the table, with room to lift it, and low enough for your shortest cook to reach the top shelf. Test it with a person at the table. We build to the heights you give us.</p>
+        <p>High enough to clear the tallest item you use on the table, with room to lift it, and low enough for your shortest cook to reach the top shelf. Test it with a person at the table. A fabricator can build to the height you give.</p>
       </div>
       <div class="faq-item">
         <h3>Can an overshelf be added to an existing table?</h3>
-        <p>Sometimes. It depends on the table, its frame and where it stands. Send photographs and measurements through a project brief and we tell you what is possible, then confirm it in the quotation.</p>
+        <p>Sometimes. It depends on the table, its frame and where it stands. Show the fabricator photographs and measurements, and ask what is possible.</p>
       </div>
       <div class="faq-item">
         <h3>Should a kitchen wall shelf be solid or slotted?</h3>
-        <p>Solid suits small items that could fall through. Slotted is open, so water drains through, which suits washed dishes and containers. Our wall shelving comes in one to three tiers, solid or slotted, to your length and depth.</p>
+        <p>Solid suits small items that could fall through. Slotted is open, so water drains through, which suits washed dishes and containers.</p>
       </div>
       <div class="faq-item">
-        <h3>Do you make stainless steel pot racks and overshelves in the Philippines?</h3>
-        <p>Our own team makes table upper shelves, sink upper shelves and wall shelving to order. A rack with hooks is not in our catalogue, but we can fabricate stainless-steel items to your drawing. Request a quote online or send a project brief.</p>
+        <h3>Who makes stainless steel pot racks and overshelves in the Philippines?</h3>
+        <p>A stainless-steel fabricator can make table upper shelves, sink upper shelves, wall shelving and a rack with hooks to order, to your drawing. Give the fabricator a sketch with the sizes.</p>
       </div>
     </div>
   </section>
+      <aside class="art-endnote" aria-label="About The Kitchen Guide">
+        <p>The Kitchen Guide is written by Barro Kitchens, a stainless-steel kitchen fabricator in Quezon City that makes <a href="/products/stainless-steel-work-tables/">work tables</a>, <a href="/products/stainless-steel-sinks/">sinks</a>, <a href="/products/stainless-steel-shelving/">shelving</a> and <a href="/services/stainless-steel-fabrication/">custom stainless work</a>. Planning a kitchen? <a href="/sales/clientinformationrequest/">Send us a brief</a>.</p>
+      </aside>
       <p class="art-copy">© 2026 Barro Industries OPC. All rights reserved. The text and designs on this page are our own work and may not be copied or reused without written permission. Photographs are credited where they appear.</p>
     </article>
   </div>
@@ -1503,21 +1501,6 @@ body{margin:0;background:#fff;color:#0E1116}
   </div>
 </section>
 
-<section class="pg-cta" id="get-a-quote" aria-labelledby="cta-h">
-  <div class="site-wrap pg-cta-in">
-    <div>
-      <p class="eyebrow">Get started</p>
-      <h2 id="cta-h">Tell us about your project</h2>
-      <p class="site-lead">Tell us what you need and we will come back with a quotation. No account needed.</p>
-    </div>
-    <div class="pg-cta-actions">
-      <a class="site-btn site-btn-primary" href="/sales/clientinformationrequest/">Send a project brief</a>
-      <a class="site-btn site-btn-outline" href="/catalogue/?quote=1">Get a quote</a>
-      <a class="site-btn site-btn-outline" href="https://m.me/barrokitchens" rel="noopener" target="_blank" data-brand><svg class="msg-ic" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>Message us</a>
-      <p class="pg-cta-or">Sales inquiries: <a href="tel:+639208018475">0920 801 8475</a><br>or call <a href="tel:+639276836300">0927 683 6300</a><br>or email <a href="mailto:hello@barroindustries.com">hello@barroindustries.com</a></p>
-    </div>
-  </div>
-</section>
 </main>
 
 <footer id="site-footer">

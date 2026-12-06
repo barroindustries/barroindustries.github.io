@@ -10,7 +10,7 @@
      from the JSON-LD data block below) and no style attribute. The scripts are the shared /js/site.js (phone menu) and /js/late-fonts.js. Not in the service
      worker's PRECACHE. Edit the text in the page, then keep the title, description, canonical, Open Graph, JSON-LD (the FAQ and the breadcrumb) and the visible
      text in step: tests/content-assets.test.mjs pins all of them. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com https://connect.facebook.net; style-src 'self' 'sha256-wr4//gmTYh2Xq32nyG30EUxCihpAEfGjaYMYaBClDr4=' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://www.google.com https://googleads.g.doubleclick.net https://www.googleadservices.com https://www.facebook.com; connect-src 'self' https://www.google.com https://googleads.g.doubleclick.net https://www.googleadservices.com https://*.google.com https://www.facebook.com https://connect.facebook.net; frame-src https://td.doubleclick.net https://www.googletagmanager.com; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com https://connect.facebook.net; style-src 'self' 'sha256-1UuzAD+DAYYJsgjZ9N6LTBkkjCLPvVuSpsx0/SUmKfY=' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://www.google.com https://googleads.g.doubleclick.net https://www.googleadservices.com https://www.facebook.com; connect-src 'self' https://www.google.com https://googleads.g.doubleclick.net https://www.googleadservices.com https://*.google.com https://www.facebook.com https://connect.facebook.net; frame-src https://td.doubleclick.net https://www.googletagmanager.com; object-src 'none'; base-uri 'self'; form-action 'self'">
 <title>Kitchen Equipment in Baguio and La Trinidad | Barro Kitchens</title>
 <meta name="description" content="Commercial kitchen equipment in Baguio and La Trinidad from Barro Kitchens (Barro Industries): stainless steel, ventilation and planning for damp, hilly sites.">
 <link rel="canonical" href="https://barroindustries.com/guides/kitchen-equipment-baguio-la-trinidad/">
@@ -196,10 +196,10 @@
       "mainEntity": [
         {
           "@type": "Question",
-          "name": "Can you deliver and install kitchen equipment in Baguio?",
+          "name": "Can kitchen equipment be delivered and installed in Baguio?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Yes. Baguio and La Trinidad are both on our areas we serve page, among the places where we have completed projects. Equipment is made to order by our own team, then delivered to your site and installed there. Tell us the narrowest door, stair or corner on the way in."
+            "text": "Equipment made to order elsewhere can be delivered to a site in Baguio or La Trinidad and installed there. Tell the fabricator the narrowest door, stair or corner on the way in."
           }
         },
         {
@@ -215,7 +215,7 @@
           "name": "Do I need SS316 in Baguio?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Not for the climate alone. Baguio is inland, so sea salt is not the concern it is on the coast. Food-grade SS304 is our standard for kitchens. Choose laboratory-grade SS316, available on request, for laboratories or where the steel meets brine or chlorine-based cleaners every day."
+            "text": "Not for the climate alone. Baguio is inland, so sea salt is not the concern it is on the coast. Food-grade SS304 suits kitchens. Choose laboratory-grade SS316 for laboratories or where the steel meets brine or chlorine-based cleaners every day."
           }
         },
         {
@@ -231,7 +231,7 @@
           "name": "How do I start a kitchen project in La Trinidad?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Send a project brief with photos of the room and the way in, a floor plan or sketch, and your menu. We then visit your site to take measurements and prepare drawings. For a few items, configure them in the catalogue and request a quote online."
+            "text": "Give the fabricator photos of the room and the way in, a floor plan or sketch, and your menu. The fabricator should then visit your site to take measurements and prepare drawings."
           }
         }
       ]
@@ -1053,7 +1053,7 @@ body{margin:0;background:#fff;color:#0E1116}
 #site .art p,#site .art li{color:var(--site-ink);font-size:1.0625rem;line-height:1.72}
 #site .art h2{margin-top:clamp(44px,5.4vw,64px);margin-bottom:0;font-size:clamp(1.75rem,1.5vw + 1.25rem,2.35rem);scroll-margin-top:calc(var(--site-head) + 12px)}
 #site .art h2+*{margin-top:16px}
-#site .art h3{margin-top:34px;margin-bottom:0;font-size:clamp(1.25rem,.6vw + 1.1rem,1.5rem);line-height:1.25}
+#site .art h3{margin-top:34px;margin-bottom:0;font-size:clamp(1.25rem,.6vw + 1.1rem,1.5rem);line-height:1.25}#site .art .pg-card h3{margin:0 0 8px}
 #site .art h3+*{margin-top:10px}
 #site .art a{color:var(--site-navy);text-decoration-color:var(--site-gold);text-underline-offset:3px}
 #site .art a:hover{text-decoration-thickness:2px}
@@ -1074,6 +1074,8 @@ body{margin:0;background:#fff;color:#0E1116}
 #site .art-keys li{font-size:1.0625rem}
 #site .art-note{padding:16px 20px;border-left:3px solid var(--site-gold);background:var(--site-paper);color:var(--site-muted)}
 #site .art-note p{color:var(--site-muted);font-size:1rem;line-height:1.65}
+/* the one quiet note about Barro Kitchens at the end of every guide (owner 2026-12-06: the guide informs; scripts/guide-endnote.js) */
+#site .art-endnote{margin-top:32px}#site .art-endnote p{margin:0;color:var(--site-muted);font-size:.875rem;line-height:1.6}#site .art-endnote a{color:inherit;text-decoration-color:var(--site-line-gold);text-underline-offset:2px}
 
 /* ── a table inside the article: the same stacked-card table as the service pages, set a little tighter ── */
 #site .art .pg-table-wrap{margin-top:22px}
@@ -1309,12 +1311,12 @@ body{margin:0;background:#fff;color:#0E1116}
   <div class="site-wrap pg-hero-in">
     <div class="pg-hero-copy">
       <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/guides/">The Kitchen Guide</a></li><li><span aria-current="page">Kitchen equipment in Baguio and La Trinidad</span></li></ol></nav>
-      <p class="eyebrow kg-kicker"><a href="/guides/#areas">Areas we serve</a></p>
+      <p class="eyebrow kg-kicker"><a href="/guides/#areas">Guides by area</a></p>
       <h1>Commercial Kitchen Equipment in Baguio and La Trinidad: Planning for Cool Air, Slopes and Busy Days</h1>
-      <p class="site-lead">The company began as a family business in Baguio City and La Union. This guide is for food-business owners in the Cordillera highlands, including La Trinidad, Benguet: how cool, damp air, hilly sites and busy days change the way you plan a kitchen.</p>
+      <p class="site-lead">This guide is for food-business owners in the Cordillera highlands, including La Trinidad, Benguet: how cool, damp air, hilly sites and busy days change the way you plan a kitchen.</p>
       <p class="art-meta"><span>By Barro Kitchens</span><span aria-hidden="true">·</span><time datetime="2026-11-19">November 2026</time><span aria-hidden="true">·</span><span>6 min read</span></p>
       <p class="art-meta-note"><a href="/guides/editorial-standards/">How we research and cite</a></p>
-      <p class="pg-hero-cta"><a class="site-btn site-btn-primary" href="/catalogue/?quote=1">Get a quote</a><a class="site-btn site-btn-outline" href="#sites">See how hilly sites are planned</a></p>
+      <p class="pg-hero-cta"><a class="site-btn site-btn-primary" href="#sites">See how hilly sites are planned</a></p>
     </div>
     <figure class="pg-hero-media">
       <img src="/site/img/guides/kitchen-equipment-baguio-la-trinidad.webp" srcset="/site/img/guides/kitchen-equipment-baguio-la-trinidad-thumb.webp 600w, /site/img/guides/kitchen-equipment-baguio-la-trinidad-1000.webp 1000w, /site/img/guides/kitchen-equipment-baguio-la-trinidad.webp 1600w" sizes="(min-width:900px) 520px, 70vw" width="1600" height="1067" alt="Colourful houses stacked up a green hillside in Baguio City, Philippines" fetchpriority="high" decoding="async">
@@ -1327,7 +1329,7 @@ body{margin:0;background:#fff;color:#0E1116}
   <div class="site-wrap art-wrap has-answer">
     <div class="art-answer">
       <p class="art-answer-title">Quick answer</p>
-      <p>A commercial kitchen in Baguio or La Trinidad has to cope with cool, damp air. Use stainless steel, because damp air is hard on painted and mild steel, and plan a hood, exhaust and fresh-air supply, because cool weather keeps doors shut. Barro Kitchens builds it with its own team, then delivers and installs it.</p>
+      <p>A commercial kitchen in Baguio or La Trinidad has to cope with cool, damp air. Use stainless steel, because damp air is hard on painted and mild steel, and plan a hood, exhaust and fresh-air supply, because cool weather keeps doors shut. Plan the delivery route up the hill too.</p>
     </div>
     <nav class="art-toc" aria-label="In this guide">
       <p class="art-toc-title">In this guide</p>
@@ -1337,8 +1339,7 @@ body{margin:0;background:#fff;color:#0E1116}
           <li><a href="#sites">Slopes, stairs and narrow access</a></li>
           <li><a href="#kitchens">Kitchens found in the highlands</a></li>
           <li><a href="#peaks">Planning for the busiest day</a></li>
-          <li><a href="#project">Planning from Quezon City</a></li>
-          <li><a href="#help">How Barro Kitchens can help</a></li>
+          <li><a href="#project">Planning from a distance</a></li>
           <li><a href="#faq">Questions and answers</a></li>
       </ol>
     </nav>
@@ -1348,7 +1349,7 @@ body{margin:0;background:#fff;color:#0E1116}
         <ul>
           <li>Damp air is hard on painted and mild steel. Stainless steel is the standard for kitchens, and steel that is wiped dry stays bright.</li>
           <li>Cool weather keeps doors shut, so plan a hood, an exhaust and a fresh-air supply to stop steam and smoke building up.</li>
-          <li>Measure the way in and the slope of the floor first. Equipment is made to order in Quezon City, then delivered and installed on your site.</li>
+          <li>Measure the way in and the slope of the floor first. Equipment made to order elsewhere is delivered and installed on your site.</li>
         </ul>
       </div>
 
@@ -1356,7 +1357,7 @@ body{margin:0;background:#fff;color:#0E1116}
       <section id="climate" aria-labelledby="climate-h">
         <h2 id="climate-h">Cool, damp air and stainless steel</h2>
         <p>The air in the Cordillera highlands is cool and often damp (Philippine Atmospheric, Geophysical and Astronomical Services Administration [PAGASA], n.d.), and steel that stays wet is steel that stains. Mild steel rusts unless it is painted or coated, and black-iron gas pipe rusts in humid kitchens unless it is protected with paint or a coating. Stainless steel is the usual choice for tables, sinks, shelving, cabinets and hoods. It resists rust because a thin film forms on the surface and repairs itself while the steel is clean and air reaches it (Baddoo, 2011).</p>
-        <p>Food-grade SS304 is our standard for kitchens. The highlands lie inland, so sea salt is not the worry it is on the coast (Australian Stainless Steel Development Association [ASSDA], 2018). Choose SS316, available on request, if the steel meets brine or chlorine-based cleaners every day (Baddoo, 2011): see <a href="/guides/ss304-vs-ss316-stainless-steel/">SS304 vs SS316</a>. Wipe damp steel dry, and clean brown tea staining early along the grain, as our <a href="/guides/how-to-clean-and-care-for-stainless-steel/">care guide</a> describes.</p>
+        <p>Food-grade SS304 suits kitchens. The highlands lie inland, so sea salt is not the worry it is on the coast (Australian Stainless Steel Development Association [ASSDA], 2018). Choose SS316 if the steel meets brine or chlorine-based cleaners every day (Baddoo, 2011): see <a href="/guides/ss304-vs-ss316-stainless-steel/">SS304 vs SS316</a>. Wipe damp steel dry, and clean brown tea staining early along the grain, as the <a href="/guides/how-to-clean-and-care-for-stainless-steel/">care guide</a> describes.</p>
       </section>
 
       <section id="closed" aria-labelledby="closed-h">
@@ -1372,7 +1373,7 @@ body{margin:0;background:#fff;color:#0E1116}
 
       <section id="sites" aria-labelledby="sites-h">
         <h2 id="sites-h">Slopes, stairs and narrow access</h2>
-        <p>Many highland buildings stand on slopes, with steep approaches, tight corners and stairs. Everything we make is made to order, built to your exact dimensions, so the size of each piece is settled on the drawing, before anything is cut. Measure these first:</p>
+        <p>Many highland buildings stand on slopes, with steep approaches, tight corners and stairs. Made-to-order equipment is built to your exact dimensions, so the size of each piece is settled on the drawing, before anything is cut. Measure these first:</p>
         <div class="pg-table-wrap">
         <table class="pg-table">
         <caption>What to measure on a hilly site</caption>
@@ -1398,7 +1399,7 @@ body{margin:0;background:#fff;color:#0E1116}
         <div class="art-pick">
         <div>
         <h3>Cafés and bakeries</h3>
-        <p>Compact stations: a work table, a sink and a <a href="/catalogue/#cat-cooking">Pugon pandesal oven</a> with one or two decks. See the <a href="/guides/commercial-bakery-equipment-guide/">bakery equipment guide</a> and the <a href="/guides/pandesal-oven-pugon-guide/">pandesal oven guide</a>.</p>
+        <p>Compact stations: a work table, a sink and a Pugon pandesal oven with one or two decks. See the <a href="/guides/commercial-bakery-equipment-guide/">bakery equipment guide</a> and the <a href="/guides/pandesal-oven-pugon-guide/">pandesal oven guide</a>.</p>
         </div>
         <div>
         <h3>Soup and noodle houses</h3>
@@ -1413,34 +1414,28 @@ body{margin:0;background:#fff;color:#0E1116}
 
       <section id="peaks" aria-labelledby="peaks-h">
         <h2 id="peaks-h">Planning for the busiest day</h2>
-        <p>The highlands fill up on long weekends, festival weeks and holidays, so size the kitchen for the peak day, not the quiet one. Write down, before you brief us:</p>
+        <p>The highlands fill up on long weekends, festival weeks and holidays, so size the kitchen for the peak day, not the quiet one. Write down, before you brief a supplier:</p>
         <ul class="art-check">
         <li>How many guests you serve in your busiest hour, and what they order.</li>
         <li>How many pots, trays and plates are in use at once, so the sinks and racks match.</li>
         <li>How much cold and dry storage a peak day needs.</li>
         <li>What may be added later, such as a second oven or sink, so the layout leaves room.</li>
         </ul>
-        <p>In a small room, move storage up the wall. <a href="/products/stainless-steel-shelving/">Wall shelving</a> with one to three tiers and <a href="/products/stainless-steel-racks/">racks</a> with three to six tiers, with or without wheels, keep the floor clear for people.</p>
+        <p>In a small room, move storage up the wall. Wall shelving and tiered racks, with or without wheels, keep the floor clear for people.</p>
       </section>
 
       <section id="project" aria-labelledby="project-h">
-        <h2 id="project-h">Planning from Quezon City</h2>
-        <p>Baguio and La Trinidad are both on our <a href="/areas-we-serve/">areas we serve</a> page, among the places where we have completed projects. Your equipment is made to order by our own team, then delivered to your site and installed there.</p>
-        <p>Start with photos of the room and the way in, a floor plan or sketch, and your menu: the <a href="/sales/clientinformationrequest/">project brief</a> has room for all of them. We visit your site to take measurements, prepare drawings and settle the size of every piece with you before it is made. For the steps in order, read the <a href="/guides/commercial-kitchen-design-and-build-process/">design and build guide</a>.</p>
-      </section>
-
-      <section id="help" aria-labelledby="help-h">
-        <h2 id="help-h">How Barro Kitchens can help</h2>
-        <p>We design, fabricate, deliver and install: <a href="/services/commercial-kitchen-fit-out/">commercial kitchen fit-outs</a>, <a href="/services/stainless-steel-fabrication/">stainless-steel fabrication</a>, <a href="/services/exhaust-and-fresh-air-systems/">exhaust and fresh-air systems</a> and the <a href="/services/lpg-gas-line-installation/">gas line</a>, planned together as one kitchen. For a few items, browse the <a href="/catalogue/">catalogue</a> and request a quote online. No account is needed.</p>
-        <p>Service and support continue after handover. We give a 12-month warranty on workmanship, and full-kitchen projects can add 12 months of preventive maintenance service (PMS) with KitchenShield™. See our <a href="/work/">completed projects</a>.</p>
+        <h2 id="project-h">Planning from a distance</h2>
+        <p>Equipment for a kitchen in Baguio or La Trinidad can be made to order elsewhere, then delivered to your site and installed there.</p>
+        <p>Start with photos of the room and the way in, a floor plan or sketch, and your menu. The fabricator should visit your site to take measurements, prepare drawings and settle the size of every piece with you before it is made. For the steps in order, read the <a href="/guides/commercial-kitchen-design-and-build-process/">design and build guide</a>.</p>
       </section>
 
 <section id="faq" aria-labelledby="faq-h">
     <h2 id="faq-h">Frequently asked questions</h2>
     <div class="faq-list">
       <div class="faq-item">
-        <h3>Can you deliver and install kitchen equipment in Baguio?</h3>
-        <p>Yes. Baguio and La Trinidad are both on our areas we serve page, among the places where we have completed projects. Equipment is made to order by our own team, then delivered to your site and installed there. Tell us the narrowest door, stair or corner on the way in.</p>
+        <h3>Can kitchen equipment be delivered and installed in Baguio?</h3>
+        <p>Equipment made to order elsewhere can be delivered to a site in Baguio or La Trinidad and installed there. Tell the fabricator the narrowest door, stair or corner on the way in.</p>
       </div>
       <div class="faq-item">
         <h3>Does stainless steel rust in damp mountain weather?</h3>
@@ -1448,7 +1443,7 @@ body{margin:0;background:#fff;color:#0E1116}
       </div>
       <div class="faq-item">
         <h3>Do I need SS316 in Baguio?</h3>
-        <p>Not for the climate alone. Baguio is inland, so sea salt is not the concern it is on the coast. Food-grade SS304 is our standard for kitchens. Choose laboratory-grade SS316, available on request, for laboratories or where the steel meets brine or chlorine-based cleaners every day.</p>
+        <p>Not for the climate alone. Baguio is inland, so sea salt is not the concern it is on the coast. Food-grade SS304 suits kitchens. Choose laboratory-grade SS316 for laboratories or where the steel meets brine or chlorine-based cleaners every day.</p>
       </div>
       <div class="faq-item">
         <h3>Does a closed kitchen in cold weather still need a hood and fresh air?</h3>
@@ -1456,10 +1451,13 @@ body{margin:0;background:#fff;color:#0E1116}
       </div>
       <div class="faq-item">
         <h3>How do I start a kitchen project in La Trinidad?</h3>
-        <p>Send a project brief with photos of the room and the way in, a floor plan or sketch, and your menu. We then visit your site to take measurements and prepare drawings. For a few items, configure them in the catalogue and request a quote online.</p>
+        <p>Give the fabricator photos of the room and the way in, a floor plan or sketch, and your menu. The fabricator should then visit your site to take measurements and prepare drawings.</p>
       </div>
     </div>
   </section>
+      <aside class="art-endnote" aria-label="About The Kitchen Guide">
+        <p>The Kitchen Guide is written by Barro Kitchens, a stainless-steel kitchen fabricator in Quezon City that makes <a href="/services/commercial-kitchen-fit-out/">complete kitchens</a>, <a href="/services/stainless-steel-fabrication/">custom stainless work</a>, <a href="/services/exhaust-and-fresh-air-systems/">exhaust systems</a> and <a href="/services/lpg-gas-line-installation/">LPG gas lines</a>. Planning a kitchen? <a href="/sales/clientinformationrequest/">Send us a brief</a>.</p>
+      </aside>
       <p class="art-copy">© 2026 Barro Industries OPC. All rights reserved. The text and designs on this page are our own work and may not be copied or reused without written permission. Photographs are credited where they appear.</p>
     </article>
   </div>
@@ -1510,25 +1508,10 @@ body{margin:0;background:#fff;color:#0E1116}
         </div>
       </article>
     </div>
-    <p class="kg-up"><a class="link-arrow" href="/guides/#areas">More in Areas we serve</a></p>
+    <p class="kg-up"><a class="link-arrow" href="/guides/#areas">More in Guides by area</a></p>
   </div>
 </section>
 
-<section class="pg-cta" id="get-a-quote" aria-labelledby="cta-h">
-  <div class="site-wrap pg-cta-in">
-    <div>
-      <p class="eyebrow">Get started</p>
-      <h2 id="cta-h">Tell us about your project</h2>
-      <p class="site-lead">Tell us what you need and we will come back with a quotation. No account needed.</p>
-    </div>
-    <div class="pg-cta-actions">
-      <a class="site-btn site-btn-primary" href="/sales/clientinformationrequest/">Send a project brief</a>
-      <a class="site-btn site-btn-outline" href="/catalogue/?quote=1">Get a quote</a>
-      <a class="site-btn site-btn-outline" href="https://m.me/barrokitchens" rel="noopener" target="_blank" data-brand><svg class="msg-ic" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>Message us</a>
-      <p class="pg-cta-or">Sales inquiries: <a href="tel:+639208018475">0920 801 8475</a><br>or call <a href="tel:+639276836300">0927 683 6300</a><br>or email <a href="mailto:hello@barroindustries.com">hello@barroindustries.com</a></p>
-    </div>
-  </div>
-</section>
 </main>
 
 <footer id="site-footer">

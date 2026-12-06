@@ -10,7 +10,7 @@
      from the JSON-LD data block below) and no style attribute. The scripts are the shared /js/site.js (phone menu) and /js/late-fonts.js. Not in the service
      worker's PRECACHE. Edit the text in the page, then keep the title, description, canonical, Open Graph, JSON-LD (the FAQ and the breadcrumb) and the visible
      text in step: tests/content-assets.test.mjs pins all of them. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com https://connect.facebook.net; style-src 'self' 'sha256-wr4//gmTYh2Xq32nyG30EUxCihpAEfGjaYMYaBClDr4=' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://www.google.com https://googleads.g.doubleclick.net https://www.googleadservices.com https://www.facebook.com; connect-src 'self' https://www.google.com https://googleads.g.doubleclick.net https://www.googleadservices.com https://*.google.com https://www.facebook.com https://connect.facebook.net; frame-src https://td.doubleclick.net https://www.googletagmanager.com; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com https://connect.facebook.net; style-src 'self' 'sha256-1UuzAD+DAYYJsgjZ9N6LTBkkjCLPvVuSpsx0/SUmKfY=' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://www.google.com https://googleads.g.doubleclick.net https://www.googleadservices.com https://www.facebook.com; connect-src 'self' https://www.google.com https://googleads.g.doubleclick.net https://www.googleadservices.com https://*.google.com https://www.facebook.com https://connect.facebook.net; frame-src https://td.doubleclick.net https://www.googletagmanager.com; object-src 'none'; base-uri 'self'; form-action 'self'">
 <title>How to Clean Stainless Steel Kitchen Equipment | Barro Kitchens</title>
 <meta name="description" content="How to clean stainless steel kitchen equipment and prevent rust: daily care, what to avoid, tea staining and SS304 vs SS316. By Barro Kitchens (Barro Industries).">
 <link rel="canonical" href="https://barroindustries.com/guides/how-to-clean-and-care-for-stainless-steel/">
@@ -214,7 +214,7 @@
           "name": "Why is my stainless steel rusting or getting brown stains?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Brown tea staining is common in humid and coastal kitchens and usually wipes off early with a non-abrasive cleaner, along the grain. Rust marks often come from salt, bleach, steel wool or ordinary steel left on wet stainless steel. Clean them early and keep the surface dry. If spots return, message us."
+            "text": "Brown tea staining is common in humid and coastal kitchens and usually wipes off early with a non-abrasive cleaner, along the grain. Rust marks often come from salt, bleach, steel wool or ordinary steel left on wet stainless steel. Clean them early and keep the surface dry. If spots return, ask the fabricator or supplier for advice."
           }
         },
         {
@@ -222,15 +222,15 @@
           "name": "Do I need SS316 near the sea?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Not always, but SS316 resists salt better than SS304 and is worth asking for in a kitchen close to the sea or one exposed to chemical cleaners. SS304 food grade is our standard, and SS316 is available on request. Either grade lasts longest when it is kept clean and dry."
+            "text": "Not always, but SS316 resists salt better than SS304 and is worth asking for in a kitchen close to the sea or one exposed to chemical cleaners. Either grade lasts longest when it is kept clean and dry."
           }
         },
         {
           "@type": "Question",
-          "name": "What warranty and maintenance do you give?",
+          "name": "What should I ask about after-sales cover and maintenance?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "We give a 12-month warranty on workmanship, and full-kitchen projects can add 12 months of preventive maintenance service (PMS) with KitchenShield™. Send a project brief or message us to find out what suits your kitchen."
+            "text": "Ask what after-sales cover and maintenance are included, for how long, and who carries out the work. Get the terms in writing before you order."
           }
         }
       ]
@@ -1052,7 +1052,7 @@ body{margin:0;background:#fff;color:#0E1116}
 #site .art p,#site .art li{color:var(--site-ink);font-size:1.0625rem;line-height:1.72}
 #site .art h2{margin-top:clamp(44px,5.4vw,64px);margin-bottom:0;font-size:clamp(1.75rem,1.5vw + 1.25rem,2.35rem);scroll-margin-top:calc(var(--site-head) + 12px)}
 #site .art h2+*{margin-top:16px}
-#site .art h3{margin-top:34px;margin-bottom:0;font-size:clamp(1.25rem,.6vw + 1.1rem,1.5rem);line-height:1.25}
+#site .art h3{margin-top:34px;margin-bottom:0;font-size:clamp(1.25rem,.6vw + 1.1rem,1.5rem);line-height:1.25}#site .art .pg-card h3{margin:0 0 8px}
 #site .art h3+*{margin-top:10px}
 #site .art a{color:var(--site-navy);text-decoration-color:var(--site-gold);text-underline-offset:3px}
 #site .art a:hover{text-decoration-thickness:2px}
@@ -1073,6 +1073,8 @@ body{margin:0;background:#fff;color:#0E1116}
 #site .art-keys li{font-size:1.0625rem}
 #site .art-note{padding:16px 20px;border-left:3px solid var(--site-gold);background:var(--site-paper);color:var(--site-muted)}
 #site .art-note p{color:var(--site-muted);font-size:1rem;line-height:1.65}
+/* the one quiet note about Barro Kitchens at the end of every guide (owner 2026-12-06: the guide informs; scripts/guide-endnote.js) */
+#site .art-endnote{margin-top:32px}#site .art-endnote p{margin:0;color:var(--site-muted);font-size:.875rem;line-height:1.6}#site .art-endnote a{color:inherit;text-decoration-color:var(--site-line-gold);text-underline-offset:2px}
 
 /* ── a table inside the article: the same stacked-card table as the service pages, set a little tighter ── */
 #site .art .pg-table-wrap{margin-top:22px}
@@ -1313,7 +1315,7 @@ body{margin:0;background:#fff;color:#0E1116}
       <p class="site-lead">Stainless steel resists rust but is not immune to it. This guide covers daily and weekly cleaning, what never to use, the grain, tea staining in humid and coastal kitchens, and when SS316 is worth asking for.</p>
       <p class="art-meta"><span>By Barro Kitchens</span><span aria-hidden="true">·</span><time datetime="2026-10-29">October 2026</time><span aria-hidden="true">·</span><span>6 min read</span></p>
       <p class="art-meta-note">Updated <time datetime="2026-11-23">November 2026</time><span aria-hidden="true">·</span><a href="/guides/editorial-standards/">How we research and cite</a></p>
-      <p class="pg-hero-cta"><a class="site-btn site-btn-primary" href="/catalogue/?quote=1">Get a quote</a><a class="site-btn site-btn-outline" href="#why">See how stainless steel stains</a></p>
+      <p class="pg-hero-cta"><a class="site-btn site-btn-primary" href="#why">See how stainless steel stains</a></p>
     </div>
     <figure class="pg-hero-media">
       <img src="/site/img/guides/how-to-clean-and-care-for-stainless-steel.webp" srcset="/site/img/guides/how-to-clean-and-care-for-stainless-steel-thumb.webp 600w, /site/img/guides/how-to-clean-and-care-for-stainless-steel-1000.webp 1000w, /site/img/guides/how-to-clean-and-care-for-stainless-steel.webp 1600w" sizes="(min-width:900px) 520px, 70vw" width="1600" height="1067" alt="Hands wiping a stainless steel refrigerator door with a cloth" fetchpriority="high" decoding="async">
@@ -1338,7 +1340,6 @@ body{margin:0;background:#fff;color:#0E1116}
           <li><a href="#humid-coastal">Rust prevention in humid and coastal kitchens</a></li>
           <li><a href="#grade">SS304 or SS316 near the sea</a></li>
           <li><a href="#passivation">Passivation basics</a></li>
-          <li><a href="#help">How we can help</a></li>
           <li><a href="#faq">Questions and answers</a></li>
       </ol>
     </nav>
@@ -1355,7 +1356,7 @@ body{margin:0;background:#fff;color:#0E1116}
       <section id="why" aria-labelledby="why-h">
         <h2 id="why-h">Why stainless steel stains</h2>
         <p>Stainless steel resists rust because it contains chromium, which forms a thin, invisible film on the surface. The film repairs itself as long as air reaches it and the surface is clean (Baddoo, 2011; Partington, 2006). Rust appears when the film is broken or buried: by scratches, by chlorides (salt, bleach and some sanitisers), by food left standing, or by particles of ordinary steel stuck to the surface (Baddoo, 2011).</p>
-        <p>So good care means keeping the steel clean, dry and unscratched. Our made-to-order equipment is food-grade SS304 as standard, with seams welded and ground smooth, which also makes it easier to wipe clean. Our standard finish is hairline, with brushed, mirror or satin on request.</p>
+        <p>So good care means keeping the steel clean, dry and unscratched. Seams welded and ground smooth also make steel easier to wipe clean.</p>
       </section>
 
       <section id="routine" aria-labelledby="routine-h">
@@ -1397,9 +1398,9 @@ body{margin:0;background:#fff;color:#0E1116}
         <ul>
         <li>Wipe a stain along the grain with a non-abrasive stainless-steel cleaner, or a paste of baking soda and water. Rinse and dry.</li>
         <li>Near the sea, rinse the steel with fresh water every week and dry it.</li>
-        <li>Keep air moving. A working hood and a fresh-air supply carry away damp and steam. See our <a href="/guides/commercial-kitchen-exhaust-hood-guide/">exhaust hood guide</a>.</li>
+        <li>Keep air moving. A working hood and a fresh-air supply carry away damp and steam. See the <a href="/guides/commercial-kitchen-exhaust-hood-guide/">exhaust hood guide</a>.</li>
         <li>Mop floor water away from the feet of tables, sinks and racks, so water does not pool at the seams.</li>
-        <li>If a rust spot will not wipe off, stop scrubbing and message us with a photo.</li>
+        <li>If a rust spot will not wipe off, stop scrubbing and ask the fabricator or supplier for advice, with a photo.</li>
         </ul>
         <figure class="art-fig">
         <img src="/site/img/projects/dmmmsu/04.webp" srcset="/site/img/projects/dmmmsu/04-thumb.webp 600w, /site/img/projects/dmmmsu/04.webp 1600w" sizes="(min-width:1024px) 704px, 100vw" width="1600" height="739" alt="DMMMSU — stainless-steel shelving and work tables after installation" loading="lazy" decoding="async">
@@ -1409,18 +1410,12 @@ body{margin:0;background:#fff;color:#0E1116}
 
       <section id="grade" aria-labelledby="grade-h">
         <h2 id="grade-h">SS304 or SS316 near the sea</h2>
-        <p>SS304 is the food-grade standard for kitchens, and with this routine it suits most sites. SS316 contains molybdenum, which resists chlorides better (Baddoo, 2011), so it is worth considering for a kitchen close to the sea (ASSDA, 2018), one often splashed with salt or chemical cleaners, or a laboratory. We make SS316 on request: say so when you message us or send a project brief. Our <a href="/guides/ss304-vs-ss316-stainless-steel/">SS304 vs SS316 guide</a> explains the difference. The care stays the same for both grades, and SS316 does not replace cleaning.</p>
+        <p>SS304 is the food-grade standard for kitchens, and with this routine it suits most sites. SS316 contains molybdenum, which resists chlorides better (Baddoo, 2011), so it is worth considering for a kitchen close to the sea (ASSDA, 2018), one often splashed with salt or chemical cleaners, or a laboratory. If you want SS316, say so when you ask for quotations. The <a href="/guides/ss304-vs-ss316-stainless-steel/">SS304 vs SS316 guide</a> explains the difference. The care stays the same for both grades, and SS316 does not replace cleaning.</p>
       </section>
 
       <section id="passivation" aria-labelledby="passivation-h">
         <h2 id="passivation-h">Passivation basics</h2>
-        <p>Passivation is a chemical treatment, usually a mild acid wash, that removes loose iron and other contamination from stainless steel so that the protective film forms evenly (ASSDA, n.d.-b; Baddoo, 2011). It is done in a workshop after fabrication or repair, not with everyday kitchen chemicals. In the kitchen, a clean, dry, unscratched surface rebuilds its own film from the air. If a surface has been scratched by ordinary steel, or has rust spots that will not clean off, do not experiment with strong acids. Message us and describe it.</p>
-      </section>
-
-      <section id="help" aria-labelledby="help-h">
-        <h2 id="help-h">How Barro Kitchens can help</h2>
-        <p>Care is easier when the steel is made well. We make <a href="/products/stainless-steel-sinks/">sinks</a>, <a href="/products/stainless-steel-work-tables/">work tables</a>, <a href="/products/stainless-steel-dish-tables/">dish tables</a>, <a href="/products/stainless-steel-shelving/">shelving</a> and <a href="/products/stainless-steel-racks/">racks</a> to your size in food-grade SS304 as standard, or laboratory-grade SS316 on request, and see our other <a href="/services/">services</a> for the rest of the kitchen.</p>
-        <p>We give a 12-month warranty on workmanship, and full-kitchen projects can add 12 months of preventive maintenance service (PMS) with KitchenShield™. To start a project, tell us what you need and we will come back with a quotation.</p>
+        <p>Passivation is a chemical treatment, usually a mild acid wash, that removes loose iron and other contamination from stainless steel so that the protective film forms evenly (ASSDA, n.d.-b; Baddoo, 2011). It is done in a workshop after fabrication or repair, not with everyday kitchen chemicals. In the kitchen, a clean, dry, unscratched surface rebuilds its own film from the air. If a surface has been scratched by ordinary steel, or has rust spots that will not clean off, do not experiment with strong acids. Ask the fabricator, describing what you see.</p>
       </section>
 
 <section id="faq" aria-labelledby="faq-h">
@@ -1436,18 +1431,21 @@ body{margin:0;background:#fff;color:#0E1116}
       </div>
       <div class="faq-item">
         <h3>Why is my stainless steel rusting or getting brown stains?</h3>
-        <p>Brown tea staining is common in humid and coastal kitchens and usually wipes off early with a non-abrasive cleaner, along the grain. Rust marks often come from salt, bleach, steel wool or ordinary steel left on wet stainless steel. Clean them early and keep the surface dry. If spots return, message us.</p>
+        <p>Brown tea staining is common in humid and coastal kitchens and usually wipes off early with a non-abrasive cleaner, along the grain. Rust marks often come from salt, bleach, steel wool or ordinary steel left on wet stainless steel. Clean them early and keep the surface dry. If spots return, ask the fabricator or supplier for advice.</p>
       </div>
       <div class="faq-item">
         <h3>Do I need SS316 near the sea?</h3>
-        <p>Not always, but SS316 resists salt better than SS304 and is worth asking for in a kitchen close to the sea or one exposed to chemical cleaners. SS304 food grade is our standard, and SS316 is available on request. Either grade lasts longest when it is kept clean and dry.</p>
+        <p>Not always, but SS316 resists salt better than SS304 and is worth asking for in a kitchen close to the sea or one exposed to chemical cleaners. Either grade lasts longest when it is kept clean and dry.</p>
       </div>
       <div class="faq-item">
-        <h3>What warranty and maintenance do you give?</h3>
-        <p>We give a 12-month warranty on workmanship, and full-kitchen projects can add 12 months of preventive maintenance service (PMS) with KitchenShield™. Send a project brief or message us to find out what suits your kitchen.</p>
+        <h3>What should I ask about after-sales cover and maintenance?</h3>
+        <p>Ask what after-sales cover and maintenance are included, for how long, and who carries out the work. Get the terms in writing before you order.</p>
       </div>
     </div>
   </section>
+      <aside class="art-endnote" aria-label="About The Kitchen Guide">
+        <p>The Kitchen Guide is written by Barro Kitchens, a stainless-steel kitchen fabricator in Quezon City that makes <a href="/products/stainless-steel-sinks/">sinks</a>, <a href="/products/stainless-steel-work-tables/">work tables</a>, <a href="/products/stainless-steel-dish-tables/">dish tables</a> and <a href="/products/stainless-steel-shelving/">shelving</a>. Planning a kitchen? <a href="/sales/clientinformationrequest/">Send us a brief</a>.</p>
+      </aside>
       <p class="art-copy">© 2026 Barro Industries OPC. All rights reserved. The text and designs on this page are our own work and may not be copied or reused without written permission. Photographs are credited where they appear.</p>
     </article>
   </div>
@@ -1499,21 +1497,6 @@ body{margin:0;background:#fff;color:#0E1116}
   </div>
 </section>
 
-<section class="pg-cta" id="get-a-quote" aria-labelledby="cta-h">
-  <div class="site-wrap pg-cta-in">
-    <div>
-      <p class="eyebrow">Get started</p>
-      <h2 id="cta-h">Tell us about your project</h2>
-      <p class="site-lead">Tell us what you need and we will come back with a quotation. No account needed.</p>
-    </div>
-    <div class="pg-cta-actions">
-      <a class="site-btn site-btn-primary" href="/catalogue/?quote=1">Get a quote</a>
-      
-      <a class="site-btn site-btn-outline" href="https://m.me/barrokitchens" rel="noopener" target="_blank" data-brand><svg class="msg-ic" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>Message us</a>
-      <p class="pg-cta-or">Sales inquiries: <a href="tel:+639208018475">0920 801 8475</a><br>or call <a href="tel:+639276836300">0927 683 6300</a><br>or email <a href="mailto:hello@barroindustries.com">hello@barroindustries.com</a><br>or send us a <a href="/sales/clientinformationrequest/">full project brief</a></p>
-    </div>
-  </div>
-</section>
 </main>
 
 <footer id="site-footer">

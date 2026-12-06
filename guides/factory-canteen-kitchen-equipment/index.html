@@ -10,7 +10,7 @@
      from the JSON-LD data block below) and no style attribute. The scripts are the shared /js/site.js (phone menu) and /js/late-fonts.js. Not in the service
      worker's PRECACHE. Edit the text in the page, then keep the title, description, canonical, Open Graph, JSON-LD (the FAQ and the breadcrumb) and the visible
      text in step: tests/content-assets.test.mjs pins all of them. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com https://connect.facebook.net; style-src 'self' 'sha256-wr4//gmTYh2Xq32nyG30EUxCihpAEfGjaYMYaBClDr4=' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://www.google.com https://googleads.g.doubleclick.net https://www.googleadservices.com https://www.facebook.com; connect-src 'self' https://www.google.com https://googleads.g.doubleclick.net https://www.googleadservices.com https://*.google.com https://www.facebook.com https://connect.facebook.net; frame-src https://td.doubleclick.net https://www.googletagmanager.com; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com https://connect.facebook.net; style-src 'self' 'sha256-1UuzAD+DAYYJsgjZ9N6LTBkkjCLPvVuSpsx0/SUmKfY=' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://www.google.com https://googleads.g.doubleclick.net https://www.googleadservices.com https://www.facebook.com; connect-src 'self' https://www.google.com https://googleads.g.doubleclick.net https://www.googleadservices.com https://*.google.com https://www.facebook.com https://connect.facebook.net; frame-src https://td.doubleclick.net https://www.googletagmanager.com; object-src 'none'; base-uri 'self'; form-action 'self'">
 <title>Factory Canteen Equipment for Shift Meals | Barro Kitchens</title>
 <meta name="description" content="Factory canteen equipment from Barro Kitchens (Barro Industries): plan batch cooking, a one-way serving line, dishwashing and ventilation for workers on shifts.">
 <link rel="canonical" href="https://barroindustries.com/guides/factory-canteen-kitchen-equipment/">
@@ -195,23 +195,23 @@
           "name": "How big should a canteen dishwashing area be?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Size it for the moment when every tray comes back, not for the daily average. Give it a large drop-off table, a pre-rinse sink, a dishwasher or a three-bowl sink and racks to drain, with dirty and clean sides kept apart. Send us the machine’s size and we will build the dish tables to suit."
+            "text": "Size it for the moment when every tray comes back, not for the daily average. Give it a large drop-off table, a pre-rinse sink, a dishwasher or a three-bowl sink and racks to drain, with dirty and clean sides kept apart. Give the fabricator the machine’s size, so the dish tables suit it."
           }
         },
         {
           "@type": "Question",
-          "name": "Can you build serving counters for a canteen?",
+          "name": "Can serving counters for a canteen be built to size?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Serving counters are not a listed product, but we can fabricate stainless-steel items to your drawing. Send the length of the wall, the pan sizes and where trays enter and leave, and we confirm what can be made in the quotation."
+            "text": "A stainless-steel fabricator can build a serving counter to your drawing. Give the fabricator the length of the wall, the pan sizes and where trays enter and leave."
           }
         },
         {
           "@type": "Question",
-          "name": "Do you design and install canteen kitchens?",
+          "name": "Who designs and installs a canteen kitchen?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Yes. Our product pages list canteens among the places our stainless-steel equipment is used, and we design, fabricate, deliver and install across Metro Manila and Luzon. We commission everything on site, including the hood, exhaust, fresh-air and gas systems."
+            "text": "A kitchen fabricator or contractor can design, build and install it. Ask who will commission the hood, exhaust, fresh-air and gas systems on site."
           }
         }
       ]
@@ -1033,7 +1033,7 @@ body{margin:0;background:#fff;color:#0E1116}
 #site .art p,#site .art li{color:var(--site-ink);font-size:1.0625rem;line-height:1.72}
 #site .art h2{margin-top:clamp(44px,5.4vw,64px);margin-bottom:0;font-size:clamp(1.75rem,1.5vw + 1.25rem,2.35rem);scroll-margin-top:calc(var(--site-head) + 12px)}
 #site .art h2+*{margin-top:16px}
-#site .art h3{margin-top:34px;margin-bottom:0;font-size:clamp(1.25rem,.6vw + 1.1rem,1.5rem);line-height:1.25}
+#site .art h3{margin-top:34px;margin-bottom:0;font-size:clamp(1.25rem,.6vw + 1.1rem,1.5rem);line-height:1.25}#site .art .pg-card h3{margin:0 0 8px}
 #site .art h3+*{margin-top:10px}
 #site .art a{color:var(--site-navy);text-decoration-color:var(--site-gold);text-underline-offset:3px}
 #site .art a:hover{text-decoration-thickness:2px}
@@ -1054,6 +1054,8 @@ body{margin:0;background:#fff;color:#0E1116}
 #site .art-keys li{font-size:1.0625rem}
 #site .art-note{padding:16px 20px;border-left:3px solid var(--site-gold);background:var(--site-paper);color:var(--site-muted)}
 #site .art-note p{color:var(--site-muted);font-size:1rem;line-height:1.65}
+/* the one quiet note about Barro Kitchens at the end of every guide (owner 2026-12-06: the guide informs; scripts/guide-endnote.js) */
+#site .art-endnote{margin-top:32px}#site .art-endnote p{margin:0;color:var(--site-muted);font-size:.875rem;line-height:1.6}#site .art-endnote a{color:inherit;text-decoration-color:var(--site-line-gold);text-underline-offset:2px}
 
 /* ── a table inside the article: the same stacked-card table as the service pages, set a little tighter ── */
 #site .art .pg-table-wrap{margin-top:22px}
@@ -1294,7 +1296,7 @@ body{margin:0;background:#fff;color:#0E1116}
       <p class="site-lead">A factory or industrial canteen feeds many workers in a short break. Speed and volume matter more than variety, so the cooking, the serving line, the washing and the heat all need planning together.</p>
       <p class="art-meta"><span>By Barro Kitchens</span><span aria-hidden="true">·</span><time datetime="2026-11-19">November 2026</time><span aria-hidden="true">·</span><span>6 min read</span></p>
       <p class="art-meta-note"><a href="/guides/editorial-standards/">How we research and cite</a></p>
-      <p class="pg-hero-cta"><a class="site-btn site-btn-primary" href="/catalogue/?quote=1">Get a quote</a><a class="site-btn site-btn-outline" href="#break">Start with the break</a></p>
+      <p class="pg-hero-cta"><a class="site-btn site-btn-primary" href="#break">Start with the break</a></p>
     </div>
     <figure class="pg-hero-media">
       <img src="/site/img/guides/factory-canteen-kitchen-equipment.webp" srcset="/site/img/guides/factory-canteen-kitchen-equipment-thumb.webp 600w, /site/img/guides/factory-canteen-kitchen-equipment-1000.webp 1000w, /site/img/guides/factory-canteen-kitchen-equipment.webp 1600w" sizes="(min-width:900px) 520px, 70vw" width="1600" height="1200" alt="A stainless-steel cafeteria serving counter with a glass sneeze guard, steel food pans, a tray rail and stacks of bowls" fetchpriority="high" decoding="async">
@@ -1318,7 +1320,6 @@ body{margin:0;background:#fff;color:#0E1116}
           <li><a href="#washing">Dishwashing when every tray comes back</a></li>
           <li><a href="#stores">Storage for bulk supplies</a></li>
           <li><a href="#heat">Heat, steam and fresh air</a></li>
-          <li><a href="#help">How Barro Kitchens can help</a></li>
           <li><a href="#faq">Questions and answers</a></li>
       </ol>
     </nav>
@@ -1341,8 +1342,8 @@ body{margin:0;background:#fff;color:#0E1116}
 
       <section id="cooking" aria-labelledby="cooking-h">
         <h2 id="cooking-h">Batch cooking</h2>
-        <p>Canteen cooking is batch cooking: a few dishes in large quantities, on a schedule. Start with rice, the largest volume on the plate and the one that must be ready at a single moment. The catalogue lists a six-tray gas rice steamer, 700 × 700 × 1200&nbsp;mm. Count the trays of rice you need at once, and plan the number of steamers from that count. See our <a href="/guides/commercial-rice-steamer-guide/">rice steamer guide</a>.</p>
-        <p>For the main dishes and soup, our <a href="/products/commercial-gas-stoves/">gas stoves</a> can mix high-pressure burners with a soup burner for stock pots, and a <a href="/products/commercial-wok-ranges/">wok range</a> has up to three wok holes. Add long <a href="/products/stainless-steel-work-tables/">prep tables</a>, made to your length, and <a href="/products/stainless-steel-sinks/">sink tables</a> with up to four sinks for washing vegetables and pots. Our <a href="/guides/stock-pot-burner-guide/">stock pot burner guide</a> covers big pots.</p>
+        <p>Canteen cooking is batch cooking: a few dishes in large quantities, on a schedule. Start with rice, the largest volume on the plate and the one that must be ready at a single moment. Count the trays of rice you need at once, and plan the number of steamers from that count. See the <a href="/guides/commercial-rice-steamer-guide/">rice steamer guide</a>.</p>
+        <p>For the main dishes and soup, a gas stove can mix high-pressure burners with a soup burner for stock pots, and a wok range handles stir-frying. Add long prep tables, made to your length, and sink tables for washing vegetables and pots. The <a href="/guides/stock-pot-burner-guide/">stock pot burner guide</a> covers big pots.</p>
       </section>
 
       <section id="line" aria-labelledby="line-h">
@@ -1360,34 +1361,28 @@ body{margin:0;background:#fff;color:#0E1116}
         </tbody>
         </table>
         </div>
-        <p>Hot wells, a bain marie and tray slides are bought-in equipment, so give us their sizes. Serving counters are not a listed product, but we can fabricate stainless-steel items to your drawing, to the length of your hall wall: see <a href="/services/stainless-steel-fabrication/">stainless-steel fabrication</a> and our <a href="/guides/bain-marie-guide/">bain marie guide</a>.</p>
+        <p>Hot wells, a bain marie and tray slides are bought-in equipment, so give the fabricator their sizes. A fabricator can build the serving counter around them, to the length of your hall wall. See the <a href="/guides/custom-stainless-steel-fabrication-guide/">custom stainless-steel fabrication guide</a> and the <a href="/guides/bain-marie-guide/">bain marie guide</a>.</p>
       </section>
 
       <section id="washing" aria-labelledby="washing-h">
         <h2 id="washing-h">Dishwashing when every tray comes back</h2>
         <p>Every tray and plate returns within the same few minutes, so the dishwashing area is the bottleneck of a canteen. Plan it as a line, dirty in at one end and clean out at the other: a large drop-off table where trays are stacked and scraped, a pre-rinse sink, the wash (a dishwasher or a three-bowl sink), then racks to drain and dry (Minnesota Department of Health, n.d.).</p>
-        <p>Our <a href="/products/stainless-steel-dish-tables/">dish tables</a> come as a soiled table, with an optional pre-rinse sink and spray faucet, or a clean table where washed items land, with the dishwasher on the left or the right. A table with a pre-rinse sink is at least 1200&nbsp;mm long. The dishwasher is not in our catalogue, so give us its size, and check that its rate keeps up with the line. See our <a href="/guides/pre-rinse-dishwashing-station/">dishwashing station guide</a>.</p>
+        <p>Dish tables come as a soiled table, with a pre-rinse sink and spray faucet if you want one, and a clean table where washed items land, with the dishwasher on the left or the right of them. As a planning figure, allow at least 1200&nbsp;mm of length for a table with a pre-rinse sink, then confirm the size with whoever builds it. A dishwasher is a separate machine: give the fabricator its size, and check that its rate keeps up with the line. See the <a href="/guides/pre-rinse-dishwashing-station/">dishwashing station guide</a>.</p>
       </section>
 
       <section id="stores" aria-labelledby="stores-h">
         <h2 id="stores-h">Storage for bulk supplies</h2>
-        <p>A canteen buys in volume: rice sacks, canned goods, oil and vegetables. Keep it all off the floor and close to receiving. Our <a href="/products/stainless-steel-racks/">racks</a> have three to six tiers, with or without wheels; <a href="/products/stainless-steel-shelving/">wall shelving</a> can be solid or slotted; and <a href="/products/stainless-steel-cabinets/">cabinets</a> keep utensils and supplies closed. Weigh your heaviest sack, keep it on a low tier and tell us the heaviest load when you request a quote. Keep chillers and freezers close to preparation. Our <a href="/guides/commercial-storage-rack-guide/">storage rack guide</a> covers the choices.</p>
+        <p>A canteen buys in volume: rice sacks, canned goods, oil and vegetables. Keep it all off the floor and close to receiving. Racks can be fixed or on wheels; wall shelving can be solid or slotted; and cabinets keep utensils and supplies closed. Weigh your heaviest sack, keep it on a low tier and tell the supplier the heaviest load. Keep chillers and freezers close to preparation. The <a href="/guides/commercial-storage-rack-guide/">storage rack guide</a> covers the choices.</p>
       </section>
 
       <section id="heat" aria-labelledby="heat-h">
         <h2 id="heat-h">Heat, steam and fresh air</h2>
-        <p>Cooking for a whole shift releases heat, steam and grease for long periods. Put all the heat under hoods, and plan the exhaust, the fresh-air supply, the gas line and the fire suppression together: see our <a href="/guides/commercial-kitchen-exhaust-hood-guide/">exhaust hood guide</a> and <a href="/guides/kitchen-fresh-air-system-guide/">fresh air system guide</a>. A hot, stuffy kitchen slows everyone down (Health and Safety Executive, 2017).</p>
+        <p>Cooking for a whole shift releases heat, steam and grease for long periods. Put all the heat under hoods, and plan the exhaust, the fresh-air supply, the gas line and the fire suppression together: see the <a href="/guides/commercial-kitchen-exhaust-hood-guide/">exhaust hood guide</a> and <a href="/guides/kitchen-fresh-air-system-guide/">fresh air system guide</a>. A hot, stuffy kitchen slows everyone down (Health and Safety Executive, 2017).</p>
         <figure class="art-fig">
         <img src="/site/img/projects/ispsc/01.webp" srcset="/site/img/projects/ispsc/01-thumb.webp 600w, /site/img/projects/ispsc/01.webp 1600w" sizes="(min-width:1024px) 704px, 100vw" width="1600" height="1200" alt="ISPSC 2026 — wide view of the cooking stations with range ovens, sinks and overhead hoods" loading="lazy" decoding="async">
         <figcaption>Overhead hoods above the cooking stations at ISPSC (March 2026).</figcaption>
         </figure>
         <p>In a factory building, ask where the exhaust discharges: away from windows and air intakes, including those of the production floor (Health and Safety Executive, 2017). Ask the Bureau of Fire Protection (BFP) and the city or municipal building office what applies to your building.</p>
-      </section>
-
-      <section id="help" aria-labelledby="help-h">
-        <h2 id="help-h">How Barro Kitchens can help</h2>
-        <p>We design, fabricate, deliver and install, and we have 23 years in business. Our product pages list canteens among the places our tables, sinks, dish tables, racks and cabinets are used, and each is built to your size. Our <a href="/services/commercial-kitchen-fit-out/">kitchen fit-outs</a> add the hood, fresh air, gas line and fire suppression, and we commission everything on site.</p>
-        <p>Start with the <a href="/sales/clientinformationrequest/">project brief</a>: add your meals per sitting, your menu and the floor plan. Or configure items in the <a href="/catalogue/">catalogue</a> and request a quote online. An estimated range appears as your list grows, then our team sends the final quotation. No account is needed. We give a 12-month warranty on workmanship, and full-kitchen projects can add 12 months of preventive maintenance service (PMS) with KitchenShield™.</p>
       </section>
 
 <section id="faq" aria-labelledby="faq-h">
@@ -1403,18 +1398,21 @@ body{margin:0;background:#fff;color:#0E1116}
       </div>
       <div class="faq-item">
         <h3>How big should a canteen dishwashing area be?</h3>
-        <p>Size it for the moment when every tray comes back, not for the daily average. Give it a large drop-off table, a pre-rinse sink, a dishwasher or a three-bowl sink and racks to drain, with dirty and clean sides kept apart. Send us the machine’s size and we will build the dish tables to suit.</p>
+        <p>Size it for the moment when every tray comes back, not for the daily average. Give it a large drop-off table, a pre-rinse sink, a dishwasher or a three-bowl sink and racks to drain, with dirty and clean sides kept apart. Give the fabricator the machine’s size, so the dish tables suit it.</p>
       </div>
       <div class="faq-item">
-        <h3>Can you build serving counters for a canteen?</h3>
-        <p>Serving counters are not a listed product, but we can fabricate stainless-steel items to your drawing. Send the length of the wall, the pan sizes and where trays enter and leave, and we confirm what can be made in the quotation.</p>
+        <h3>Can serving counters for a canteen be built to size?</h3>
+        <p>A stainless-steel fabricator can build a serving counter to your drawing. Give the fabricator the length of the wall, the pan sizes and where trays enter and leave.</p>
       </div>
       <div class="faq-item">
-        <h3>Do you design and install canteen kitchens?</h3>
-        <p>Yes. Our product pages list canteens among the places our stainless-steel equipment is used, and we design, fabricate, deliver and install across Metro Manila and Luzon. We commission everything on site, including the hood, exhaust, fresh-air and gas systems.</p>
+        <h3>Who designs and installs a canteen kitchen?</h3>
+        <p>A kitchen fabricator or contractor can design, build and install it. Ask who will commission the hood, exhaust, fresh-air and gas systems on site.</p>
       </div>
     </div>
   </section>
+      <aside class="art-endnote" aria-label="About The Kitchen Guide">
+        <p>The Kitchen Guide is written by Barro Kitchens, a stainless-steel kitchen fabricator in Quezon City that makes <a href="/services/commercial-kitchen-fit-out/">complete kitchens</a>, <a href="/products/commercial-gas-stoves/">gas stoves</a>, <a href="/products/commercial-wok-ranges/">wok ranges</a> and <a href="/products/stainless-steel-work-tables/">work tables</a>. Planning a kitchen? <a href="/sales/clientinformationrequest/">Send us a brief</a>.</p>
+      </aside>
       <p class="art-copy">© 2026 Barro Industries OPC. All rights reserved. The text and designs on this page are our own work and may not be copied or reused without written permission. Photographs are credited where they appear.</p>
     </article>
   </div>
@@ -1467,21 +1465,6 @@ body{margin:0;background:#fff;color:#0E1116}
   </div>
 </section>
 
-<section class="pg-cta" id="get-a-quote" aria-labelledby="cta-h">
-  <div class="site-wrap pg-cta-in">
-    <div>
-      <p class="eyebrow">Get started</p>
-      <h2 id="cta-h">Tell us about your project</h2>
-      <p class="site-lead">Tell us what you need and we will come back with a quotation. No account needed.</p>
-    </div>
-    <div class="pg-cta-actions">
-      <a class="site-btn site-btn-primary" href="/sales/clientinformationrequest/">Send a project brief</a>
-      <a class="site-btn site-btn-outline" href="/catalogue/?quote=1">Get a quote</a>
-      <a class="site-btn site-btn-outline" href="https://m.me/barrokitchens" rel="noopener" target="_blank" data-brand><svg class="msg-ic" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>Message us</a>
-      <p class="pg-cta-or">Sales inquiries: <a href="tel:+639208018475">0920 801 8475</a><br>or call <a href="tel:+639276836300">0927 683 6300</a><br>or email <a href="mailto:hello@barroindustries.com">hello@barroindustries.com</a></p>
-    </div>
-  </div>
-</section>
 </main>
 
 <footer id="site-footer">

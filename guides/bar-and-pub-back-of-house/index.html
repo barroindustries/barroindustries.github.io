@@ -10,7 +10,7 @@
      from the JSON-LD data block below) and no style attribute. The scripts are the shared /js/site.js (phone menu) and /js/late-fonts.js. Not in the service
      worker's PRECACHE. Edit the text in the page, then keep the title, description, canonical, Open Graph, JSON-LD (the FAQ and the breadcrumb) and the visible
      text in step: tests/content-assets.test.mjs pins all of them. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com https://connect.facebook.net; style-src 'self' 'sha256-wr4//gmTYh2Xq32nyG30EUxCihpAEfGjaYMYaBClDr4=' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://www.google.com https://googleads.g.doubleclick.net https://www.googleadservices.com https://www.facebook.com; connect-src 'self' https://www.google.com https://googleads.g.doubleclick.net https://www.googleadservices.com https://*.google.com https://www.facebook.com https://connect.facebook.net; frame-src https://td.doubleclick.net https://www.googletagmanager.com; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com https://connect.facebook.net; style-src 'self' 'sha256-1UuzAD+DAYYJsgjZ9N6LTBkkjCLPvVuSpsx0/SUmKfY=' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://www.google.com https://googleads.g.doubleclick.net https://www.googleadservices.com https://www.facebook.com; connect-src 'self' https://www.google.com https://googleads.g.doubleclick.net https://www.googleadservices.com https://*.google.com https://www.facebook.com https://connect.facebook.net; frame-src https://td.doubleclick.net https://www.googletagmanager.com; object-src 'none'; base-uri 'self'; form-action 'self'">
 <title>Bar Counter Fabrication and Pub Back of House | Barro Kitchens</title>
 <meta name="description" content="Bar counter fabrication and pub back of house: bar sinks, ice, glass racks, storage and the pulutan kitchen. A guide from Barro Kitchens (Barro Industries).">
 <link rel="canonical" href="https://barroindustries.com/guides/bar-and-pub-back-of-house/">
@@ -186,7 +186,7 @@
           "name": "Can a stainless steel bar counter be made to my design?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "We can fabricate stainless-steel items to your drawing. A bar counter is not one of our listed options, so send the drawing with the model and size of each chiller and sink, and the quotation will say what we can make."
+            "text": "Yes, a fabricator can make it to your drawing. Send the drawing with the model and size of each chiller and sink, and ask the quotation to say what will be made."
           }
         },
         {
@@ -194,7 +194,7 @@
           "name": "How should glasses be washed in a bar?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "With a glass-washing machine, bought separately, or a three-bowl sink for wash, rinse and sanitise, then drained on a rack. Keep a separate hand sink. Our dish tables sit beside a dishwasher."
+            "text": "With a glass-washing machine, bought separately, or a three-bowl sink for wash, rinse and sanitise, then drained on a rack. Keep a separate hand sink."
           }
         },
         {
@@ -207,10 +207,10 @@
         },
         {
           "@type": "Question",
-          "name": "Do you make bar sinks and pub kitchen equipment?",
+          "name": "What should I settle before ordering a bar sink and pub kitchen equipment?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "We make stainless-steel sink tables, work tables, shelving, racks, cabinets, gas fryers, griddles, grillers, wok ranges and hoods, to your size. A sink built into a bar counter is a drawing job: send it with a project brief."
+            "text": "Settle the model and size of each chiller, ice machine and glass washer, where water, drains and power come out, your pulutan menu and the cooking equipment it needs, and the width of the narrowest door. A sink built into a bar counter is a drawing job, so draw it and note it."
           }
         }
       ]
@@ -1032,7 +1032,7 @@ body{margin:0;background:#fff;color:#0E1116}
 #site .art p,#site .art li{color:var(--site-ink);font-size:1.0625rem;line-height:1.72}
 #site .art h2{margin-top:clamp(44px,5.4vw,64px);margin-bottom:0;font-size:clamp(1.75rem,1.5vw + 1.25rem,2.35rem);scroll-margin-top:calc(var(--site-head) + 12px)}
 #site .art h2+*{margin-top:16px}
-#site .art h3{margin-top:34px;margin-bottom:0;font-size:clamp(1.25rem,.6vw + 1.1rem,1.5rem);line-height:1.25}
+#site .art h3{margin-top:34px;margin-bottom:0;font-size:clamp(1.25rem,.6vw + 1.1rem,1.5rem);line-height:1.25}#site .art .pg-card h3{margin:0 0 8px}
 #site .art h3+*{margin-top:10px}
 #site .art a{color:var(--site-navy);text-decoration-color:var(--site-gold);text-underline-offset:3px}
 #site .art a:hover{text-decoration-thickness:2px}
@@ -1053,6 +1053,8 @@ body{margin:0;background:#fff;color:#0E1116}
 #site .art-keys li{font-size:1.0625rem}
 #site .art-note{padding:16px 20px;border-left:3px solid var(--site-gold);background:var(--site-paper);color:var(--site-muted)}
 #site .art-note p{color:var(--site-muted);font-size:1rem;line-height:1.65}
+/* the one quiet note about Barro Kitchens at the end of every guide (owner 2026-12-06: the guide informs; scripts/guide-endnote.js) */
+#site .art-endnote{margin-top:32px}#site .art-endnote p{margin:0;color:var(--site-muted);font-size:.875rem;line-height:1.6}#site .art-endnote a{color:inherit;text-decoration-color:var(--site-line-gold);text-underline-offset:2px}
 
 /* ── a table inside the article: the same stacked-card table as the service pages, set a little tighter ── */
 #site .art .pg-table-wrap{margin-top:22px}
@@ -1293,7 +1295,7 @@ body{margin:0;background:#fff;color:#0E1116}
       <p class="site-lead">A bar runs on speed, and stainless steel behind it keeps everything clean and close at hand. Here is how to plan the counter, sinks, glass washing, storage and pulutan kitchen.</p>
       <p class="art-meta"><span>By Barro Kitchens</span><span aria-hidden="true">·</span><time datetime="2026-11-19">November 2026</time><span aria-hidden="true">·</span><span>6 min read</span></p>
       <p class="art-meta-note"><a href="/guides/editorial-standards/">How we research and cite</a></p>
-      <p class="pg-hero-cta"><a class="site-btn site-btn-primary" href="/catalogue/?quote=1">Get a quote</a><a class="site-btn site-btn-outline" href="#behind-bar">Start behind the bar</a></p>
+      <p class="pg-hero-cta"><a class="site-btn site-btn-primary" href="#behind-bar">Start behind the bar</a></p>
     </div>
     <figure class="pg-hero-media">
       <img src="/site/img/guides/bar-and-pub-back-of-house.webp" srcset="/site/img/guides/bar-and-pub-back-of-house-thumb.webp 600w, /site/img/guides/bar-and-pub-back-of-house-1000.webp 1000w, /site/img/guides/bar-and-pub-back-of-house.webp 1600w" sizes="(min-width:900px) 520px, 70vw" width="1600" height="1200" alt="A bar counter with black stools in front of wooden shelves, hanging wine glasses and a small coffee machine" fetchpriority="high" decoding="async">
@@ -1317,7 +1319,7 @@ body{margin:0;background:#fff;color:#0E1116}
           <li><a href="#cold">Chillers, ice and drains</a></li>
           <li><a href="#pulutan">The pulutan kitchen</a></li>
           <li><a href="#storage">Storage for cases and kegs</a></li>
-          <li><a href="#help">How we can help</a></li>
+          <li><a href="#before-you-buy">Before you buy</a></li>
           <li><a href="#faq">Questions and answers</a></li>
       </ol>
     </nav>
@@ -1357,58 +1359,55 @@ body{margin:0;background:#fff;color:#0E1116}
         <li>Service access to chillers and pipes, through doors or lift-out panels.</li>
         <li>Where long runs join, and the narrowest door the counter must pass.</li>
         </ul>
-        <p>A stainless bar counter or back bar is not one of our listed options. We can fabricate stainless-steel items to your drawing: see our <a href="/services/stainless-steel-fabrication/">fabrication</a> service. Send the drawing, and the quotation will say what we can make. A timber, stone or tile front is usually made by your interior contractor, so give them the size of the stainless frame.</p>
-        <p>Ask any fabricator for the grade, the plate thickness and the finish in writing. Our made-to-order tables, sinks and stoves have a 1.5&nbsp;mm (16 gauge) top plate; bodies and shelving are 1.2&nbsp;mm. The grade is food-grade SS304 as standard, and the finish is hairline, with brushed, mirror or satin on request.</p>
+        <p>A stainless bar counter or back bar is made to your drawing, so give the fabricator the drawing and ask the quotation to say what will be made. A timber, stone or tile front is usually made by your interior contractor, so give them the size of the stainless frame.</p>
+        <p>Ask any fabricator for the grade, the plate thickness and the finish in writing.</p>
       </section>
 
       <section id="glass" aria-labelledby="glass-h">
         <h2 id="glass-h">Bar sinks and glass washing</h2>
-        <p>Give each sink one job: a stainless bar sink for tools and rinsing, a hand sink for hands only (see our <a href="/guides/hand-sink-guide-food-business/">hand sink guide</a>), and a wash line for glasses.</p>
+        <p>Give each sink one job: a stainless bar sink for tools and rinsing, a hand sink for hands only (see the <a href="/guides/hand-sink-guide-food-business/">hand sink guide</a>), and a wash line for glasses.</p>
         <ul>
-        <li><strong>Bar sink.</strong> Our <a href="/products/stainless-steel-sinks/">sink tables</a> come with one to four sinks, placed centre, left or right, and you choose an undershelf, an upper shelf and the faucet: a gooseneck or a pre-rinse spray. A sink set into the bar top is not a listed option, so draw it and add a note.</li>
-        <li><strong>Glass washer.</strong> A machine is a bought-in item. Our <a href="/products/stainless-steel-dish-tables/">dish tables</a> sit beside a dishwasher, on the left or the right, with a pre-rinse sink on the soiled side.</li>
+        <li><strong>Bar sink.</strong> Decide how many sinks you need and where they go, whether the sink has an undershelf or an upper shelf, and the faucet: a gooseneck or a pre-rinse spray. If the sink sits in the bar top, draw it and note it.</li>
+        <li><strong>Glass washer.</strong> A machine is a bought-in item. A dish table sits beside it, on the left or the right, with a pre-rinse sink on the soiled side.</li>
         <li><strong>Three bowls.</strong> Without a machine, a three-bowl sink gives wash, rinse and sanitise, as general good practice (Georgia Department of Agriculture, n.d.).</li>
         <li><strong>Drying.</strong> Drain glasses on a rack or drainboard. A slotted shelf is open, so water can drain through.</li>
         </ul>
-        <p>Settle the water supply, waste and floor drain with your plumber first, and see our <a href="/guides/commercial-kitchen-sink-guide/">sink guide</a>.</p>
+        <p>Settle the water supply, waste and floor drain with your plumber first, and see the <a href="/guides/commercial-kitchen-sink-guide/">sink guide</a>.</p>
       </section>
 
       <section id="cold" aria-labelledby="cold-h">
         <h2 id="cold-h">Chillers, ice and drains</h2>
-        <p>The <a href="/catalogue/#cat-refrigeration">catalogue</a> lists an underbar chiller, 1500 × 700 × 800&nbsp;mm, an undercounter chiller, an undercounter freezer and a single-door display chiller under Refrigeration. Draw each bay around the model: its door swing, the air space its maker asks for and a level floor.</p>
-        <p>Ice melts, so the bin or well needs a drain. An ice machine is a bought-in machine with its own water inlet and drain. Ask your plumber how each drain should end, since equipment drains often discharge over a floor drain rather than connect straight to the pipe. A sealed, non-slip floor that falls to a drain stops spills spreading: see our <a href="/guides/kitchen-flooring-and-drainage/">flooring and drainage guide</a>.</p>
+        <p>A bar uses underbar and undercounter chillers, an undercounter freezer and a single-door display chiller. Draw each bay around the model: its door swing, the air space its maker asks for and a level floor.</p>
+        <p>Ice melts, so the bin or well needs a drain. An ice machine is a bought-in machine with its own water inlet and drain. Ask your plumber how each drain should end, since equipment drains often discharge over a floor drain rather than connect straight to the pipe. A sealed, non-slip floor that falls to a drain stops spills spreading: see the <a href="/guides/kitchen-flooring-and-drainage/">flooring and drainage guide</a>.</p>
       </section>
 
       <section id="pulutan" aria-labelledby="pulutan-h">
         <h2 id="pulutan-h">The pulutan kitchen</h2>
-        <p>Most bars serve food, and a bar menu leans on a few fast methods: frying fries and wings, grilling skewers, griddling and stir-frying in a wok. Our <a href="/products/commercial-griddles-grillers-and-fryers/">griddles, grillers and fryers</a> come as a griddle, a lava-rock griller, a fryer, or a griller and griddle side by side, each on its own stand, and our <a href="/products/commercial-wok-ranges/">wok ranges</a> have one to three wok holes. Add a <a href="/products/stainless-steel-work-tables/">work table</a> for prep, and see our <a href="/guides/commercial-deep-fryer-guide/">deep fryer guide</a>.</p>
-        <p>Keep the kitchen compact, but not unventilated. Fryers, grills and woks give off heat, smoke and grease, and the smell reaches the bar if the hood is weak (Health and Safety Executive, 2017). Plan a <a href="/products/stainless-steel-range-hoods/">hood</a> with baffle filters, a fresh-air supply, an <a href="/services/lpg-gas-line-installation/">LPG gas line</a> and, over the oil, a wet chemical <a href="/services/kitchen-fire-suppression/">fire suppression</a> system (City of Lafayette, Indiana, n.d.). Ask the Bureau of Fire Protection (BFP) and the city or municipal building office what applies to your unit.</p>
+        <p>Most bars serve food, and a bar menu leans on a few fast methods: frying fries and wings, grilling skewers, griddling and stir-frying in a wok. Plan a station for each method on the menu: a griddle, a lava-rock griller, a fryer or a wok range with one to three holes. Add a work table for prep, and see the <a href="/guides/commercial-deep-fryer-guide/">deep fryer guide</a>.</p>
+        <p>Keep the kitchen compact, but not unventilated. Fryers, grills and woks give off heat, smoke and grease, and the smell reaches the bar if the hood is weak (Health and Safety Executive, 2017). Plan a hood with baffle filters, a fresh-air supply, an LPG gas line and, over the oil, a wet chemical fire suppression system (City of Lafayette, Indiana, n.d.). Ask the Bureau of Fire Protection (BFP) and the city or municipal building office what applies to your unit.</p>
       </section>
 
       <section id="storage" aria-labelledby="storage-h">
         <h2 id="storage-h">Storage for cases and kegs</h2>
         <ul>
-        <li><strong>Cases.</strong> Keep cases of drinks off the floor on <a href="/products/stainless-steel-racks/">racks</a> with three to six tiers, with or without wheels, and the heaviest on the lowest tier. Our racks page gives no load figure, so ask what each tier is built to carry.</li>
+        <li><strong>Cases.</strong> Keep cases of drinks off the floor on racks, with the heaviest on the lowest tier. Ask what each tier is built to carry.</li>
         <li><strong>Kegs.</strong> Kegs and beer coolers are bought-in items. Plan their floor space and a level route to them.</li>
-        <li><strong>Back bar.</strong> <a href="/products/stainless-steel-shelving/">Wall shelving</a> holds bottles and glasses in one to three tiers, solid or slotted.</li>
-        <li><strong>Supplies.</strong> A <a href="/products/stainless-steel-cabinets/">cabinet</a> keeps small supplies out of sight. For a lock, add a note to your request.</li>
+        <li><strong>Back bar.</strong> Wall shelving holds bottles and glasses in tiers, solid or slotted.</li>
+        <li><strong>Supplies.</strong> A cabinet keeps small supplies out of sight. Ask for a lock if you need one.</li>
         </ul>
         <figure class="art-fig">
         <img src="/site/img/projects/dmmmsu/05.webp" srcset="/site/img/projects/dmmmsu/05-thumb.webp 600w, /site/img/projects/dmmmsu/05.webp 1600w" sizes="(min-width:1024px) 704px, 100vw" width="1600" height="1200" alt="DMMMSU — installed stainless-steel tables and racks, wide view" loading="lazy" decoding="async">
         <figcaption>Installed stainless-steel tables and racks at DMMMSU.</figcaption>
         </figure>
       </section>
-
-      <section id="help" aria-labelledby="help-h">
-        <h2 id="help-h">How Barro Kitchens can help</h2>
-        <p>We design, fabricate, deliver and install across Metro Manila and Luzon, from Quezon City. Our sink tables, dish tables, work tables, shelving, racks, cabinets, fryers, griddles, grillers, wok ranges and hoods are built to order, to your exact dimensions. Before you send a brief, settle:</p>
+      <section id="before-you-buy" aria-labelledby="before-you-buy-h">
+        <h2 id="before-you-buy-h">What to settle before you buy</h2>
         <ul class="art-check">
         <li>A sketch of the bar, with the model and size of each chiller, ice machine and glass washer.</li>
         <li>Where water, drains and power come out.</li>
         <li>Your pulutan menu and the cooking equipment it needs.</li>
         <li>A photo of the room and the width of the narrowest door.</li>
         </ul>
-        <p>The quickest way to start is the <a href="/sales/clientinformationrequest/">project brief</a>. Or configure a sink or table in the <a href="/catalogue/">catalogue</a> and request a quote online: an estimated range appears, then our team sends the final quotation. We give a 12-month warranty on workmanship, and full-kitchen projects can add 12 months of preventive maintenance service (PMS) with KitchenShield™.</p>
       </section>
 
 <section id="faq" aria-labelledby="faq-h">
@@ -1420,22 +1419,25 @@ body{margin:0;background:#fff;color:#0E1116}
       </div>
       <div class="faq-item">
         <h3>Can a stainless steel bar counter be made to my design?</h3>
-        <p>We can fabricate stainless-steel items to your drawing. A bar counter is not one of our listed options, so send the drawing with the model and size of each chiller and sink, and the quotation will say what we can make.</p>
+        <p>Yes, a fabricator can make it to your drawing. Send the drawing with the model and size of each chiller and sink, and ask the quotation to say what will be made.</p>
       </div>
       <div class="faq-item">
         <h3>How should glasses be washed in a bar?</h3>
-        <p>With a glass-washing machine, bought separately, or a three-bowl sink for wash, rinse and sanitise, then drained on a rack. Keep a separate hand sink. Our dish tables sit beside a dishwasher.</p>
+        <p>With a glass-washing machine, bought separately, or a three-bowl sink for wash, rinse and sanitise, then drained on a rack. Keep a separate hand sink.</p>
       </div>
       <div class="faq-item">
         <h3>Does a pub kitchen need a hood?</h3>
         <p>A fryer, grill, griddle or wok gives off heat, smoke and grease, so it needs a hood with baffle filters and a fresh-air supply, and often fire suppression. Ask the Bureau of Fire Protection (BFP) and the city or municipal building office what applies to your unit.</p>
       </div>
       <div class="faq-item">
-        <h3>Do you make bar sinks and pub kitchen equipment?</h3>
-        <p>We make stainless-steel sink tables, work tables, shelving, racks, cabinets, gas fryers, griddles, grillers, wok ranges and hoods, to your size. A sink built into a bar counter is a drawing job: send it with a project brief.</p>
+        <h3>What should I settle before ordering a bar sink and pub kitchen equipment?</h3>
+        <p>Settle the model and size of each chiller, ice machine and glass washer, where water, drains and power come out, your pulutan menu and the cooking equipment it needs, and the width of the narrowest door. A sink built into a bar counter is a drawing job, so draw it and note it.</p>
       </div>
     </div>
   </section>
+      <aside class="art-endnote" aria-label="About The Kitchen Guide">
+        <p>The Kitchen Guide is written by Barro Kitchens, a stainless-steel kitchen fabricator in Quezon City that makes <a href="/services/stainless-steel-fabrication/">custom stainless work</a>, <a href="/products/stainless-steel-sinks/">sinks</a>, <a href="/products/stainless-steel-dish-tables/">dish tables</a> and <a href="/products/commercial-griddles-grillers-and-fryers/">griddles, grillers and fryers</a>. Planning a kitchen? <a href="/sales/clientinformationrequest/">Send us a brief</a>.</p>
+      </aside>
       <p class="art-copy">© 2026 Barro Industries OPC. All rights reserved. The text and designs on this page are our own work and may not be copied or reused without written permission. Photographs are credited where they appear.</p>
     </article>
   </div>
@@ -1485,21 +1487,6 @@ body{margin:0;background:#fff;color:#0E1116}
   </div>
 </section>
 
-<section class="pg-cta" id="get-a-quote" aria-labelledby="cta-h">
-  <div class="site-wrap pg-cta-in">
-    <div>
-      <p class="eyebrow">Get started</p>
-      <h2 id="cta-h">Tell us about your project</h2>
-      <p class="site-lead">Tell us what you need and we will come back with a quotation. No account needed.</p>
-    </div>
-    <div class="pg-cta-actions">
-      <a class="site-btn site-btn-primary" href="/sales/clientinformationrequest/">Send a project brief</a>
-      <a class="site-btn site-btn-outline" href="/catalogue/?quote=1">Get a quote</a>
-      <a class="site-btn site-btn-outline" href="https://m.me/barrokitchens" rel="noopener" target="_blank" data-brand><svg class="msg-ic" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>Message us</a>
-      <p class="pg-cta-or">Sales inquiries: <a href="tel:+639208018475">0920 801 8475</a><br>or call <a href="tel:+639276836300">0927 683 6300</a><br>or email <a href="mailto:hello@barroindustries.com">hello@barroindustries.com</a></p>
-    </div>
-  </div>
-</section>
 </main>
 
 <footer id="site-footer">

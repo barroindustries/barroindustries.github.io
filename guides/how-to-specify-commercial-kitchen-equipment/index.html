@@ -10,7 +10,7 @@
      from the JSON-LD data block below) and no style attribute. The scripts are the shared /js/site.js (phone menu) and /js/late-fonts.js. Not in the service
      worker's PRECACHE. Edit the text in the page, then keep the title, description, canonical, Open Graph, JSON-LD (the FAQ and the breadcrumb) and the visible
      text in step: tests/content-assets.test.mjs pins all of them. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com https://connect.facebook.net; style-src 'self' 'sha256-wr4//gmTYh2Xq32nyG30EUxCihpAEfGjaYMYaBClDr4=' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://www.google.com https://googleads.g.doubleclick.net https://www.googleadservices.com https://www.facebook.com; connect-src 'self' https://www.google.com https://googleads.g.doubleclick.net https://www.googleadservices.com https://*.google.com https://www.facebook.com https://connect.facebook.net; frame-src https://td.doubleclick.net https://www.googletagmanager.com; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com https://connect.facebook.net; style-src 'self' 'sha256-1UuzAD+DAYYJsgjZ9N6LTBkkjCLPvVuSpsx0/SUmKfY=' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://www.google.com https://googleads.g.doubleclick.net https://www.googleadservices.com https://www.facebook.com; connect-src 'self' https://www.google.com https://googleads.g.doubleclick.net https://www.googleadservices.com https://*.google.com https://www.facebook.com https://connect.facebook.net; frame-src https://td.doubleclick.net https://www.googletagmanager.com; object-src 'none'; base-uri 'self'; form-action 'self'">
 <title>How to Specify Commercial Kitchen Equipment | Barro Kitchens</title>
 <meta name="description" content="How to specify commercial kitchen equipment: steel grade, sizes, utilities, clearances and access figures. A checklist by Barro Kitchens (Barro Industries).">
 <link rel="canonical" href="https://barroindustries.com/guides/how-to-specify-commercial-kitchen-equipment/">
@@ -198,7 +198,7 @@
           "name": "Which steel grade should I specify for a kitchen?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Write the grade on the drawing. We build in food-grade SS304 as standard and laboratory-grade SS316 on request. The health rules describe how surfaces must behave and do not name a material."
+            "text": "Write the grade on the drawing. Food-grade SS304 suits most kitchens, and laboratory-grade SS316 suits laboratories. The health rules describe how surfaces must behave and do not name a material."
           }
         },
         {
@@ -206,7 +206,7 @@
           "name": "Is there a legal minimum aisle width or counter height in a Philippine kitchen?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "We found none in the building, fire or sanitation rules we read. The health rules ask only for enough floor space and unobstructed aisles. Figures you see for aisles and heights are industry guidance, so ask your offices what they expect."
+            "text": "None was found in the building, fire or sanitation rules that were read. The health rules ask only for enough floor space and unobstructed aisles. Figures you see for aisles and heights are industry guidance, so ask your offices what they expect."
           }
         },
         {
@@ -219,10 +219,10 @@
         },
         {
           "@type": "Question",
-          "name": "Can Barro Kitchens work from my drawings and equipment schedule?",
+          "name": "Can a fabricator work from my drawings and equipment schedule?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Yes. Send them with a project brief and we confirm what we can build and send a quotation. We build to the approved plans and coordinate with your architect or engineer."
+            "text": "Yes. Give the fabricator the drawings and the equipment schedule, then ask it to confirm what it can build and to send a quotation. It should build to the approved plans and coordinate with your architect or engineer."
           }
         }
       ]
@@ -1044,7 +1044,7 @@ body{margin:0;background:#fff;color:#0E1116}
 #site .art p,#site .art li{color:var(--site-ink);font-size:1.0625rem;line-height:1.72}
 #site .art h2{margin-top:clamp(44px,5.4vw,64px);margin-bottom:0;font-size:clamp(1.75rem,1.5vw + 1.25rem,2.35rem);scroll-margin-top:calc(var(--site-head) + 12px)}
 #site .art h2+*{margin-top:16px}
-#site .art h3{margin-top:34px;margin-bottom:0;font-size:clamp(1.25rem,.6vw + 1.1rem,1.5rem);line-height:1.25}
+#site .art h3{margin-top:34px;margin-bottom:0;font-size:clamp(1.25rem,.6vw + 1.1rem,1.5rem);line-height:1.25}#site .art .pg-card h3{margin:0 0 8px}
 #site .art h3+*{margin-top:10px}
 #site .art a{color:var(--site-navy);text-decoration-color:var(--site-gold);text-underline-offset:3px}
 #site .art a:hover{text-decoration-thickness:2px}
@@ -1065,6 +1065,8 @@ body{margin:0;background:#fff;color:#0E1116}
 #site .art-keys li{font-size:1.0625rem}
 #site .art-note{padding:16px 20px;border-left:3px solid var(--site-gold);background:var(--site-paper);color:var(--site-muted)}
 #site .art-note p{color:var(--site-muted);font-size:1rem;line-height:1.65}
+/* the one quiet note about Barro Kitchens at the end of every guide (owner 2026-12-06: the guide informs; scripts/guide-endnote.js) */
+#site .art-endnote{margin-top:32px}#site .art-endnote p{margin:0;color:var(--site-muted);font-size:.875rem;line-height:1.6}#site .art-endnote a{color:inherit;text-decoration-color:var(--site-line-gold);text-underline-offset:2px}
 
 /* ── a table inside the article: the same stacked-card table as the service pages, set a little tighter ── */
 #site .art .pg-table-wrap{margin-top:22px}
@@ -1305,7 +1307,7 @@ body{margin:0;background:#fff;color:#0E1116}
       <p class="site-lead">A good specification tells the fabricator, the engineers and the inspectors exactly what is being bought. This checklist covers what to put on the drawings, which figures come from Philippine rules, and where only industry guidance exists.</p>
       <p class="art-meta"><span>By Barro Kitchens</span><span aria-hidden="true">·</span><time datetime="2026-11-23">November 2026</time><span aria-hidden="true">·</span><span>6 min read</span></p>
       <p class="art-meta-note"><a href="/guides/editorial-standards/">How we research and cite</a></p>
-      <p class="pg-hero-cta"><a class="site-btn site-btn-primary" href="/catalogue/?quote=1">Get a quote</a><a class="site-btn site-btn-outline" href="#drawing">Start with the drawing</a></p>
+      <p class="pg-hero-cta"><a class="site-btn site-btn-primary" href="#drawing">Start with the drawing</a></p>
     </div>
     <figure class="pg-hero-media">
       <img src="/site/img/guides/how-to-specify-commercial-kitchen-equipment.webp" srcset="/site/img/guides/how-to-specify-commercial-kitchen-equipment-thumb.webp 600w, /site/img/guides/how-to-specify-commercial-kitchen-equipment-1000.webp 1000w, /site/img/guides/how-to-specify-commercial-kitchen-equipment.webp 1600w" sizes="(min-width:900px) 520px, 70vw" width="1600" height="1068" alt="A printed floor plan on a wooden desk with a tape measure and a pen beside it" fetchpriority="high" decoding="async">
@@ -1329,7 +1331,6 @@ body{margin:0;background:#fff;color:#0E1116}
           <li><a href="#clearances">Clearances and heights where the rules are silent</a></li>
           <li><a href="#access">Accessible counters and tables</a></li>
           <li><a href="#coordinate">Coordinate with engineers and offices</a></li>
-          <li><a href="#help">How Barro Kitchens can help</a></li>
           <li><a href="#faq">Questions and answers</a></li>
       </ol>
     </nav>
@@ -1338,7 +1339,7 @@ body{margin:0;background:#fff;color:#0E1116}
         <p class="art-keys-title">In plain words</p>
         <ul>
           <li>Put on every equipment line a tag, quantity, size and height, steel grade and thickness, finish, options and each utility connection.</li>
-          <li>The Philippine texts we read set no kitchen aisle width and no fixed work-surface height. Figures for those are industry guidance, labelled as such.</li>
+          <li>The Philippine texts that were read set no kitchen aisle width and no fixed work-surface height. Figures for those are industry guidance, labelled as such.</li>
           <li>Counters and dining tables have accessibility figures under BP 344, with a revision caveat. Confirm them with your offices.</li>
         </ul>
       </div>
@@ -1350,9 +1351,9 @@ body{margin:0;background:#fff;color:#0E1116}
 <p>Give each item its own line on the equipment schedule and its own tag on the drawing. Then list:</p>
         <ul class="art-check">
         <li><strong>Name, tag and quantity,</strong> matching the drawing.</li>
-        <li><strong>Length, depth and height in millimetres.</strong> Our dish tables, wok ranges, griddles, grillers and fryers use a standard 850&nbsp;mm. That is our own standard, not a code figure.</li>
-        <li><strong>Grade and thickness.</strong> Our made-to-order tables, sinks and stoves have a 1.5&nbsp;mm (16 gauge) top plate; bodies and shelving are 1.2&nbsp;mm.</li>
-        <li><strong>Finish.</strong> Hairline is our standard, with brushed, mirror or satin on request.</li>
+        <li><strong>Length, depth and height in millimetres.</strong> As a planning figure, allow about 850&nbsp;mm for the height of dish tables, wok ranges, griddles, grillers and fryers. That is a maker’s standard, not a code figure, so confirm it with whoever builds them.</li>
+        <li><strong>Grade and thickness.</strong> Give the thickness of the top plate separately from the body and shelving, in millimetres or gauge.</li>
+        <li><strong>Finish.</strong> Name it, such as hairline, brushed, mirror or satin.</li>
         <li><strong>Options,</strong> such as a backsplash (the raised edge against a wall), undershelf, upper shelf, doors and the number of sinks.</li>
         <li><strong>Connections:</strong> gas, water, drain, power and exhaust points.</li>
         </ul>
@@ -1360,7 +1361,7 @@ body{margin:0;background:#fff;color:#0E1116}
 
       <section id="material" aria-labelledby="material-h">
         <h2 id="material-h">Material and finish</h2>
-<p>The health rules say surfaces that touch food or drink must be impervious, corrosion-resistant, non-toxic, easily cleanable, durable and resistant to chipping (Department of Health, Environmental Health Service [DOH-EHS], 1995, §&nbsp;3(H)(1.3)). They name no material, so write the grade on the drawing rather than leave it to the supplier. We build in food-grade SS304 as standard and laboratory-grade SS316 on request, with seams welded and ground smooth. Our <a href="/guides/ss304-vs-ss316-stainless-steel/">SS304 and SS316 guide</a> and <a href="/guides/stainless-steel-finishes-guide/">finishes guide</a> help you choose.</p>
+<p>The health rules say surfaces that touch food or drink must be impervious, corrosion-resistant, non-toxic, easily cleanable, durable and resistant to chipping (Department of Health, Environmental Health Service [DOH-EHS], 1995, §&nbsp;3(H)(1.3)). They name no material, so write the grade on the drawing rather than leave it to the supplier. Food-grade SS304 suits most kitchens, and laboratory-grade SS316 suits laboratories. The <a href="/guides/ss304-vs-ss316-stainless-steel/">SS304 and SS316 guide</a> and <a href="/guides/stainless-steel-finishes-guide/">finishes guide</a> help you choose.</p>
         <figure class="art-fig">
         <img src="/site/img/projects/dmmmsu/04.webp" srcset="/site/img/projects/dmmmsu/04-thumb.webp 600w, /site/img/projects/dmmmsu/04.webp 1600w" sizes="(min-width:1024px) 704px, 100vw" width="1600" height="739" alt="DMMMSU — stainless-steel shelving and work tables after installation" loading="lazy" decoding="async">
         <figcaption>Stainless-steel shelving and work tables after installation at DMMMSU.</figcaption>
@@ -1375,11 +1376,11 @@ body{margin:0;background:#fff;color:#0E1116}
         <caption>A utilities schedule, and where a rule touches each line</caption>
         <thead><tr><th scope="col">Utility</th><th scope="col">List on the drawing</th><th scope="col">Where a rule applies</th></tr></thead>
         <tbody>
-        <tr><th scope="row">Gas</th><td data-label="List on the drawing">Fuel (LPG), connection size and height for each appliance, and the main shut-off.</td><td data-label="Where a rule applies">The Fire Code has its own LPG piping list: see our <a href="/guides/fire-code-kitchen-exhaust-and-suppression/">Fire Code article</a>.</td></tr>
+        <tr><th scope="row">Gas</th><td data-label="List on the drawing">Fuel (LPG), connection size and height for each appliance, and the main shut-off.</td><td data-label="Where a rule applies">The Fire Code has its own LPG piping list: see the <a href="/guides/fire-code-kitchen-exhaust-and-suppression/">Fire Code article</a>.</td></tr>
         <tr><th scope="row">Water</th><td data-label="List on the drawing">Hot and cold points at each sink and hand basin.</td><td data-label="Where a rule applies">Hot and cold running water wherever food is prepared and utensils are washed, and hand-basin water at no less than 37.8&nbsp;°C (DOH-EHS, 1995, §&nbsp;3(F)(1), §&nbsp;3(F)(3.2)).</td></tr>
-        <tr><th scope="row">Drains</th><td data-label="List on the drawing">Floor drains, floor sinks and the fixtures that drain to them.</td><td data-label="Where a rule applies">Floors that are water-flushed or receive waste water from equipment must be graded to a drain (DOH-EHS, 1995, §&nbsp;3(E)(1)). Grease trap and air-gap rules are in our <a href="/guides/sanitation-code-food-establishments/">Sanitation Code article</a>.</td></tr>
+        <tr><th scope="row">Drains</th><td data-label="List on the drawing">Floor drains, floor sinks and the fixtures that drain to them.</td><td data-label="Where a rule applies">Floors that are water-flushed or receive waste water from equipment must be graded to a drain (DOH-EHS, 1995, §&nbsp;3(E)(1)). Grease trap and air-gap rules are in the <a href="/guides/sanitation-code-food-establishments/">Sanitation Code article</a>.</td></tr>
         <tr><th scope="row">Power</th><td data-label="List on the drawing">Voltage, phase, load and socket height from each machine’s data sheet.</td><td data-label="Where a rule applies">Your electrical engineer sizes the supply.</td></tr>
-        <tr><th scope="row">Exhaust and fresh air</th><td data-label="List on the drawing">Hood length and depth, duct route and exit, blower and make-up (fresh) air.</td><td data-label="Where a rule applies">Hoods must keep grease off food and exhaust must not re-enter workplaces (DOH-EHS, 1995, §&nbsp;3(E)(5.4)). Hood fire suppression is in our Fire Code article.</td></tr>
+        <tr><th scope="row">Exhaust and fresh air</th><td data-label="List on the drawing">Hood length and depth, duct route and exit, blower and make-up (fresh) air.</td><td data-label="Where a rule applies">Hoods must keep grease off food and exhaust must not re-enter workplaces (DOH-EHS, 1995, §&nbsp;3(E)(5.4)). Hood fire suppression is in the Fire Code article.</td></tr>
         </tbody>
         </table>
         </div>
@@ -1387,12 +1388,12 @@ body{margin:0;background:#fff;color:#0E1116}
 
       <section id="clearances" aria-labelledby="clearances-h">
         <h2 id="clearances-h">Clearances and heights where the rules are silent</h2>
-<p>The Philippine texts we read give no width for kitchen aisles and no fixed height for work surfaces. The health rules ask only for enough floor space to work and clean, and unobstructed aisles (DOH-EHS, 1995, §&nbsp;3(E)(6)). As industry guidance, not law, the University of California, Office of the President, Environment, Health and Safety [UC EH&amp;S] (2012) gives these US planning figures:</p>
+<p>The Philippine texts that were read give no width for kitchen aisles and no fixed height for work surfaces. The health rules ask only for enough floor space to work and clean, and unobstructed aisles (DOH-EHS, 1995, §&nbsp;3(E)(6)). As industry guidance, not law, the University of California, Office of the President, Environment, Health and Safety [UC EH&amp;S] (2012) gives these US planning figures:</p>
         <ul>
         <li>a single aisle with limited equipment, 914&nbsp;mm (3.0 ft); a double aisle with limited equipment, 1372&nbsp;mm (4.5 ft); an aisle with major traffic, 6.0 ft (1829&nbsp;mm);</li>
         <li>adjustable work surfaces over a range of at least 28 to 44 in (about 711 to 1118&nbsp;mm) (UC EH&amp;S, 2012).</li>
         </ul>
-        <p>Millimetre figures are our conversions. We found no source for a fixed counter height, so we quote none: our <a href="/guides/how-to-plan-a-commercial-kitchen-layout/">layout guide</a> gives rules of thumb for aisles.</p>
+        <p>Millimetre figures are conversions. No source was found for a fixed counter height, so none is quoted: the <a href="/guides/how-to-plan-a-commercial-kitchen-layout/">layout guide</a> gives rules of thumb for aisles.</p>
       </section>
 
       <section id="access" aria-labelledby="access-h">
@@ -1404,22 +1405,16 @@ body{margin:0;background:#fff;color:#0E1116}
         <li>A clear route at least 900&nbsp;mm wide leads to those tables, and a circulation path 1500&nbsp;mm wide runs in front of stalls.</li>
         <li>A service counter has two levels: the lower 750&nbsp;mm high, the upper about 950 to 1100&nbsp;mm.</li>
         </ul>
-        <p>We could not confirm the number, date or effectivity of this 2024 revision: ask your Building Official whether it applies, especially to an existing building. These figures cover dining areas and counters; we found no rule for kitchen back-of-house, though the law lists workplaces.</p>
+        <p>The number, date and effectivity of this 2024 revision could not be confirmed: ask your Building Official whether it applies, especially to an existing building. These figures cover dining areas and counters; no rule was found for kitchen back-of-house, though the law lists workplaces.</p>
       </section>
 
       <section id="coordinate" aria-labelledby="coordinate-h">
         <h2 id="coordinate-h">Coordinate with engineers and offices</h2>
 <ul>
         <li>Send the same equipment schedule to your architect and your mechanical, plumbing and electrical engineers.</li>
-        <li>Hood and duct design sits with your mechanical engineer: see our <a href="/guides/national-building-code-commercial-kitchens/">Building Code article</a>.</li>
-        <li>Ask each office what it wants on the plans. The health office approves food-establishment plans before construction (DOH-EHS, 1995, §&nbsp;3(G)(1)); the BFP has its own certificate and inspection, covered in our Fire Code article.</li>
+        <li>Hood and duct design sits with your mechanical engineer: see the <a href="/guides/national-building-code-commercial-kitchens/">Building Code article</a>.</li>
+        <li>Ask each office what it wants on the plans. The health office approves food-establishment plans before construction (DOH-EHS, 1995, §&nbsp;3(G)(1)); the BFP has its own certificate and inspection, covered in the Fire Code article.</li>
         </ul>
-      </section>
-
-      <section id="help" aria-labelledby="help-h">
-        <h2 id="help-h">How Barro Kitchens can help</h2>
-<p>Send your equipment schedule and drawings with a <a href="/sales/clientinformationrequest/">project brief</a> and we confirm what we can build and reply with a quotation. We make tables, sinks, stoves, hoods, cabinets, shelves and racks to your dimensions, built by our own team in food-grade SS304 as standard, or laboratory-grade SS316 on request, from Quezon City across Luzon.</p>
-        <p>We do not issue approvals or confirm that a design meets a code: we build to the approved plans and coordinate with your architect or engineer. We give a 12-month warranty on workmanship, and full-kitchen projects can add 12 months of preventive maintenance service (PMS) with KitchenShield™.</p>
       </section>
 
 <section id="faq" aria-labelledby="faq-h">
@@ -1431,22 +1426,25 @@ body{margin:0;background:#fff;color:#0E1116}
       </div>
       <div class="faq-item">
         <h3>Which steel grade should I specify for a kitchen?</h3>
-        <p>Write the grade on the drawing. We build in food-grade SS304 as standard and laboratory-grade SS316 on request. The health rules describe how surfaces must behave and do not name a material.</p>
+        <p>Write the grade on the drawing. Food-grade SS304 suits most kitchens, and laboratory-grade SS316 suits laboratories. The health rules describe how surfaces must behave and do not name a material.</p>
       </div>
       <div class="faq-item">
         <h3>Is there a legal minimum aisle width or counter height in a Philippine kitchen?</h3>
-        <p>We found none in the building, fire or sanitation rules we read. The health rules ask only for enough floor space and unobstructed aisles. Figures you see for aisles and heights are industry guidance, so ask your offices what they expect.</p>
+        <p>None was found in the building, fire or sanitation rules that were read. The health rules ask only for enough floor space and unobstructed aisles. Figures you see for aisles and heights are industry guidance, so ask your offices what they expect.</p>
       </div>
       <div class="faq-item">
         <h3>How high should an accessible dining table or counter be?</h3>
         <p>The 2024 revised implementing rules of BP 344, as published by the NCDA, give 750&nbsp;mm for an accessible dining table, with knee space 700&nbsp;mm high and 480&nbsp;mm deep, and a two-level service counter with a lower level of 750&nbsp;mm. Confirm with your Building Official that they apply.</p>
       </div>
       <div class="faq-item">
-        <h3>Can Barro Kitchens work from my drawings and equipment schedule?</h3>
-        <p>Yes. Send them with a project brief and we confirm what we can build and send a quotation. We build to the approved plans and coordinate with your architect or engineer.</p>
+        <h3>Can a fabricator work from my drawings and equipment schedule?</h3>
+        <p>Yes. Give the fabricator the drawings and the equipment schedule, then ask it to confirm what it can build and to send a quotation. It should build to the approved plans and coordinate with your architect or engineer.</p>
       </div>
     </div>
   </section>
+      <aside class="art-endnote" aria-label="About The Kitchen Guide">
+        <p>The Kitchen Guide is written by Barro Kitchens, a stainless-steel kitchen fabricator in Quezon City. Planning a kitchen? <a href="/sales/clientinformationrequest/">Send us a brief</a>.</p>
+      </aside>
       <p class="art-copy">© 2026 Barro Industries OPC. All rights reserved. The text and designs on this page are our own work and may not be copied or reused without written permission. Photographs are credited where they appear.</p>
     </article>
   </div>
@@ -1500,21 +1498,6 @@ body{margin:0;background:#fff;color:#0E1116}
   </div>
 </section>
 
-<section class="pg-cta" id="get-a-quote" aria-labelledby="cta-h">
-  <div class="site-wrap pg-cta-in">
-    <div>
-      <p class="eyebrow">Get started</p>
-      <h2 id="cta-h">Tell us about your project</h2>
-      <p class="site-lead">Tell us what you need and we will come back with a quotation. No account needed.</p>
-    </div>
-    <div class="pg-cta-actions">
-      <a class="site-btn site-btn-primary" href="/sales/clientinformationrequest/">Send a project brief</a>
-      <a class="site-btn site-btn-outline" href="/catalogue/?quote=1">Get a quote</a>
-      <a class="site-btn site-btn-outline" href="https://m.me/barrokitchens" rel="noopener" target="_blank" data-brand><svg class="msg-ic" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>Message us</a>
-      <p class="pg-cta-or">Sales inquiries: <a href="tel:+639208018475">0920 801 8475</a><br>or call <a href="tel:+639276836300">0927 683 6300</a><br>or email <a href="mailto:hello@barroindustries.com">hello@barroindustries.com</a></p>
-    </div>
-  </div>
-</section>
 </main>
 
 <footer id="site-footer">

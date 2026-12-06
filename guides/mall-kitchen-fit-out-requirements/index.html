@@ -10,7 +10,7 @@
      from the JSON-LD data block below) and no style attribute. The scripts are the shared /js/site.js (phone menu) and /js/late-fonts.js. Not in the service
      worker's PRECACHE. Edit the text in the page, then keep the title, description, canonical, Open Graph, JSON-LD (the FAQ and the breadcrumb) and the visible
      text in step: tests/content-assets.test.mjs pins all of them. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com https://connect.facebook.net; style-src 'self' 'sha256-wr4//gmTYh2Xq32nyG30EUxCihpAEfGjaYMYaBClDr4=' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://www.google.com https://googleads.g.doubleclick.net https://www.googleadservices.com https://www.facebook.com; connect-src 'self' https://www.google.com https://googleads.g.doubleclick.net https://www.googleadservices.com https://*.google.com https://www.facebook.com https://connect.facebook.net; frame-src https://td.doubleclick.net https://www.googletagmanager.com; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com https://connect.facebook.net; style-src 'self' 'sha256-1UuzAD+DAYYJsgjZ9N6LTBkkjCLPvVuSpsx0/SUmKfY=' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://www.google.com https://googleads.g.doubleclick.net https://www.googleadservices.com https://www.facebook.com; connect-src 'self' https://www.google.com https://googleads.g.doubleclick.net https://www.googleadservices.com https://*.google.com https://www.facebook.com https://connect.facebook.net; frame-src https://td.doubleclick.net https://www.googletagmanager.com; object-src 'none'; base-uri 'self'; form-action 'self'">
 <title>The mall restaurant fit-out kitchen checklist | Barro Kitchens</title>
 <meta name="description" content="A mall restaurant fit-out puts extra demands on the kitchen: exhaust, fuel, fire suppression, drains and drawings. A guide from Barro Kitchens (Barro Industries).">
 <link rel="canonical" href="https://barroindustries.com/guides/mall-kitchen-fit-out-requirements/">
@@ -180,7 +180,7 @@
           "name": "What does a mall restaurant fit-out require?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "It differs from mall to mall, so we do not list requirements. Ask the mall for its tenant guidelines, and ask about the exhaust route, fuel, fire suppression, drains, work hours and contractors before you draw. Ask the Bureau of Fire Protection (BFP) and the city or municipal offices as well."
+            "text": "It differs from mall to mall, so no general list will do. Ask the mall for its tenant guidelines, and ask about the exhaust route, fuel, fire suppression, drains, work hours and contractors before you draw. Ask the Bureau of Fire Protection (BFP) and the city or municipal offices as well."
           }
         },
         {
@@ -188,15 +188,15 @@
           "name": "Can I use LPG in a mall restaurant?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Only if the mall allows it. Some allow cylinders in a unit, some only a central supply, and some electric cooking only, so ask first. Our gas-fired equipment and LPG gas line installation suit sites where LPG is allowed."
+            "text": "Only if the mall allows it. Some allow cylinders in a unit, some only a central supply, and some electric cooking only, so ask first. Where LPG is allowed, ask for a fully welded line from a secured cage outside."
           }
         },
         {
           "@type": "Question",
-          "name": "Can you prepare drawings for the mall’s approval?",
+          "name": "What drawings does a mall ask for?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "We prepare drawings for your kitchen layout and for the exhaust system. Every mall asks for something different, so send us its guidelines with your project brief, and we will say what we can prepare."
+            "text": "Ask the mall what it wants, because every mall asks for something different. A set usually shows the floor plan to scale, an equipment list with sizes and service points, the hood, the exhaust route and the fresh air, the fire suppression layout, and the floor, wall and ceiling finishes."
           }
         },
         {
@@ -209,10 +209,10 @@
         },
         {
           "@type": "Question",
-          "name": "Can you fit out a kitchen for a restaurant in a mall?",
+          "name": "Who builds the kitchen in a mall unit?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "We design, fabricate, deliver and install commercial kitchens for restaurant fit-outs in the Philippines, with exhaust, fresh-air, gas and fire suppression systems, across Metro Manila and Luzon. Send the mall’s guidelines with a project brief, and we will plan the kitchen around them."
+            "text": "Many malls hand over a bare unit with fixed connection points, and the tenant builds the rest. Ask for the split in writing, because it changes your equipment list and your drawings. If the mall names its own contractors for some works, ask what paperwork it wants from every contractor."
           }
         }
       ]
@@ -1034,7 +1034,7 @@ body{margin:0;background:#fff;color:#0E1116}
 #site .art p,#site .art li{color:var(--site-ink);font-size:1.0625rem;line-height:1.72}
 #site .art h2{margin-top:clamp(44px,5.4vw,64px);margin-bottom:0;font-size:clamp(1.75rem,1.5vw + 1.25rem,2.35rem);scroll-margin-top:calc(var(--site-head) + 12px)}
 #site .art h2+*{margin-top:16px}
-#site .art h3{margin-top:34px;margin-bottom:0;font-size:clamp(1.25rem,.6vw + 1.1rem,1.5rem);line-height:1.25}
+#site .art h3{margin-top:34px;margin-bottom:0;font-size:clamp(1.25rem,.6vw + 1.1rem,1.5rem);line-height:1.25}#site .art .pg-card h3{margin:0 0 8px}
 #site .art h3+*{margin-top:10px}
 #site .art a{color:var(--site-navy);text-decoration-color:var(--site-gold);text-underline-offset:3px}
 #site .art a:hover{text-decoration-thickness:2px}
@@ -1055,6 +1055,8 @@ body{margin:0;background:#fff;color:#0E1116}
 #site .art-keys li{font-size:1.0625rem}
 #site .art-note{padding:16px 20px;border-left:3px solid var(--site-gold);background:var(--site-paper);color:var(--site-muted)}
 #site .art-note p{color:var(--site-muted);font-size:1rem;line-height:1.65}
+/* the one quiet note about Barro Kitchens at the end of every guide (owner 2026-12-06: the guide informs; scripts/guide-endnote.js) */
+#site .art-endnote{margin-top:32px}#site .art-endnote p{margin:0;color:var(--site-muted);font-size:.875rem;line-height:1.6}#site .art-endnote a{color:inherit;text-decoration-color:var(--site-line-gold);text-underline-offset:2px}
 
 /* ── a table inside the article: the same stacked-card table as the service pages, set a little tighter ── */
 #site .art .pg-table-wrap{margin-top:22px}
@@ -1295,7 +1297,7 @@ body{margin:0;background:#fff;color:#0E1116}
       <p class="site-lead">A restaurant in a mall follows the mall’s tenant guidelines, and the kitchen is usually the hardest part. Here is what to ask before you draw, and what to put in the drawings.</p>
       <p class="art-meta"><span>By Barro Kitchens</span><span aria-hidden="true">·</span><time datetime="2026-11-19">November 2026</time><span aria-hidden="true">·</span><span>6 min read</span></p>
       <p class="art-meta-note"><a href="/guides/editorial-standards/">How we research and cite</a></p>
-      <p class="pg-hero-cta"><a class="site-btn site-btn-primary" href="/catalogue/?quote=1">Get a quote</a><a class="site-btn site-btn-outline" href="#guidelines">Start with the tenant guidelines</a></p>
+      <p class="pg-hero-cta"><a class="site-btn site-btn-primary" href="#guidelines">Start with the tenant guidelines</a></p>
     </div>
     <figure class="pg-hero-media">
       <img src="/site/img/guides/mall-kitchen-fit-out-requirements.webp" srcset="/site/img/guides/mall-kitchen-fit-out-requirements-thumb.webp 600w, /site/img/guides/mall-kitchen-fit-out-requirements-1000.webp 1000w, /site/img/guides/mall-kitchen-fit-out-requirements.webp 1600w" sizes="(min-width:900px) 520px, 70vw" width="1600" height="1200" alt="A large mall food court with diners at tables and a man and child walking through the hall" fetchpriority="high" decoding="async">
@@ -1319,7 +1321,7 @@ body{margin:0;background:#fff;color:#0E1116}
           <li><a href="#gas-fire">Gas, fire suppression and drains</a></li>
           <li><a href="#drawings">The drawings and approvals</a></li>
           <li><a href="#access">Work hours, access and compact equipment</a></li>
-          <li><a href="#help">How we can help</a></li>
+          <li><a href="#before-you-buy">Before you buy</a></li>
           <li><a href="#faq">Questions and answers</a></li>
       </ol>
     </nav>
@@ -1335,7 +1337,7 @@ body{margin:0;background:#fff;color:#0E1116}
 
       <section id="guidelines" aria-labelledby="guidelines-h">
         <h2 id="guidelines-h">Start with the tenant guidelines</h2>
-        <p>Every mall sets its own tenant guidelines, sometimes called a fit-out manual or design criteria, and a mall restaurant fit-out must follow them (RCBC Plaza, 2007). The kitchen is controlled most closely, because heat, grease, water and gas reach the building and your neighbours. We do not list mall tenant kitchen requirements, because they differ from mall to mall and change. Ask the mall’s leasing or building office for the current copy, and for the person who approves tenant drawings.</p>
+        <p>Every mall sets its own tenant guidelines, sometimes called a fit-out manual or design criteria, and a mall restaurant fit-out must follow them (RCBC Plaza, 2007). The kitchen is controlled most closely, because heat, grease, water and gas reach the building and your neighbours. These requirements differ from mall to mall and change, so no general list can replace the mall’s own copy. Ask the mall’s leasing or building office for the current copy, and for the person who approves tenant drawings.</p>
         <p>Ask the Bureau of Fire Protection (BFP) and the city or municipal building and health offices as well. Their answers come on top of the mall’s.</p>
       </section>
 
@@ -1363,18 +1365,18 @@ body{margin:0;background:#fff;color:#0E1116}
         <p>The duct has to reach the outside through a building you do not own, so the route decides where the hood and the cooking line can go. Get the mall’s exhaust details before you finalise the layout, including any limit on duct size and where the air may be discharged (RCBC Plaza, 2007).</p>
         <ul>
         <li><strong>Keep the run short.</strong> Every bend slows the air and gives grease another place to settle. A long run needs a blower sized for the whole route, so ask for it to be worked out, not guessed.</li>
-        <li><strong>Replace the air.</strong> As a rule of thumb, most of the air you extract should come from a dedicated supply, not from the dining area. See our <a href="/guides/kitchen-fresh-air-system-guide/">fresh air system guide</a>.</li>
-        <li><strong>Reach the duct.</strong> Our exhaust ducting is fully welded, with an access door so the inside can be inspected and cleaned.</li>
+        <li><strong>Replace the air.</strong> As a rule of thumb, most of the air you extract should come from a dedicated supply, not from the dining area. See the <a href="/guides/kitchen-fresh-air-system-guide/">fresh air system guide</a>.</li>
+        <li><strong>Reach the duct.</strong> Ask for a fully welded duct with an access door, so the inside can be inspected and cleaned.</li>
         <li><strong>Mind the neighbours.</strong> Discharge away from windows and intakes, and ask whether the mall limits blower noise (Health and Safety Executive, 2017).</li>
         </ul>
-        <p>Our <a href="/guides/commercial-kitchen-exhaust-hood-guide/">exhaust hood guide</a> covers the parts, and our <a href="/guides/kitchen-ventilation-requirements-philippines/">ventilation requirements guide</a> says who checks them.</p>
+        <p>The <a href="/guides/commercial-kitchen-exhaust-hood-guide/">exhaust hood guide</a> covers the parts, and the <a href="/guides/kitchen-ventilation-requirements-philippines/">ventilation requirements guide</a> says who checks them.</p>
       </section>
 
       <section id="gas-fire" aria-labelledby="gas-fire-h">
         <h2 id="gas-fire-h">Gas, fire suppression and drains</h2>
-        <p><strong>Fuel.</strong> Some malls allow LPG cylinders in a tenant unit, some only through a central supply, and some electric cooking only. Our stoves, griddles, grillers, fryers and Pugon pandesal oven are gas-fired, so settle the fuel before we draw. Where LPG is allowed, our <a href="/services/lpg-gas-line-installation/">LPG gas line installation</a> runs a fully welded line from a secured cage outside, with leak detection and an emergency auto-shutoff valve.</p>
-        <p><strong>Fire suppression.</strong> A wet chemical <a href="/services/kitchen-fire-suppression/">fire suppression system</a> integrated with the hood protects the cooking surface and the exhaust path (Kansas State Fire Marshal, 2025). Plan it with the hood, and ask what the mall expects over the cooking line.</p>
-        <p><strong>Drains and floor.</strong> If a grease interceptor must sit in your unit, plan its place early (RCBC Plaza, 2007): see our <a href="/guides/grease-trap-guide-restaurants/">grease trap guide</a>. Ask how the floor under your unit is waterproofed, because a leak reaches the unit below, and see our <a href="/guides/kitchen-flooring-and-drainage/">flooring and drainage guide</a>.</p>
+        <p><strong>Fuel.</strong> Some malls allow LPG cylinders in a tenant unit, some only through a central supply, and some electric cooking only. Stoves, griddles, grillers, fryers and some ovens run on gas, so settle the fuel before the layout is drawn. Where LPG is allowed, ask for a fully welded line from a secured cage outside, with leak detection and an emergency auto-shutoff valve.</p>
+        <p><strong>Fire suppression.</strong> A wet chemical fire suppression system integrated with the hood protects the cooking surface and the exhaust path (Kansas State Fire Marshal, 2025). Plan it with the hood, and ask what the mall expects over the cooking line.</p>
+        <p><strong>Drains and floor.</strong> If a grease interceptor must sit in your unit, plan its place early (RCBC Plaza, 2007): see the <a href="/guides/grease-trap-guide-restaurants/">grease trap guide</a>. Ask how the floor under your unit is waterproofed, because a leak reaches the unit below, and see the <a href="/guides/kitchen-flooring-and-drainage/">flooring and drainage guide</a>.</p>
       </section>
 
       <section id="drawings" aria-labelledby="drawings-h">
@@ -1387,29 +1389,26 @@ body{margin:0;background:#fff;color:#0E1116}
         <li>The fire suppression layout over the cooking line.</li>
         <li>The floor, wall and ceiling finishes.</li>
         </ul>
-        <p>Submit early, because comments come back and approvals take time (RCBC Plaza, 2007). Order made-to-size equipment only after the drawings are approved, since a change after fabrication is hard. We prepare drawings for your kitchen layout and for the exhaust system. Every mall asks for something different, so send us its guidelines with your project brief, and we will say what we can prepare.</p>
+        <p>Submit early, because comments come back and approvals take time (RCBC Plaza, 2007). Order made-to-size equipment only after the drawings are approved, since a change after fabrication is hard.</p>
       </section>
 
       <section id="access" aria-labelledby="access-h">
         <h2 id="access-h">Work hours, access and compact equipment</h2>
-        <p>Ask when work, deliveries and noisy or messy jobs may happen. Some malls allow them only after closing, and a delivery may need a booked lift and a protected route (RCBC Plaza, 2007). Measure that route, doors and lifts at the narrowest point, because made-to-size equipment is built to the dimensions you give. If the mall names its own contractors for some works, say so in your brief, and ask what paperwork it wants from every contractor, such as proof of insurance and site passes (RCBC Plaza, 2007). See also <a href="/guides/how-to-choose-commercial-kitchen-contractor/">how to choose a contractor</a>.</p>
-        <p>A unit is often small, so choose compact, freestanding equipment. Because our tables, sinks, stoves and cabinets are made to your exact dimensions, you can give a whole line the same depth and height so it sits flush. Wall shelving and wall-hung cabinets keep the floor clear. See our <a href="/guides/small-kitchen-design-tips/">small kitchen guide</a>, and our guide to <a href="/guides/commercial-kitchen-makati-bgc/">fit-outs in Metro Manila’s business districts</a>.</p>
+        <p>Ask when work, deliveries and noisy or messy jobs may happen. Some malls allow them only after closing, and a delivery may need a booked lift and a protected route (RCBC Plaza, 2007). Measure that route, doors and lifts at the narrowest point, because made-to-size equipment is built to the dimensions you give. If the mall names its own contractors for some works, note it in your plans, and ask what paperwork it wants from every contractor, such as proof of insurance and site passes (RCBC Plaza, 2007). See also <a href="/guides/how-to-choose-commercial-kitchen-contractor/">how to choose a contractor</a>.</p>
+        <p>A unit is often small, so choose compact, freestanding equipment. Ask for tables, sinks, stoves and cabinets made to your exact dimensions, with a whole line given the same depth and height so it sits flush. Wall shelving and wall-hung cabinets keep the floor clear. See the <a href="/guides/small-kitchen-design-tips/">small kitchen guide</a>, and the guide to <a href="/guides/commercial-kitchen-makati-bgc/">fit-outs in Metro Manila’s business districts</a>.</p>
         <figure class="art-fig">
         <img src="/site/img/projects/ispsc/05.webp" srcset="/site/img/projects/ispsc/05-thumb.webp 600w, /site/img/projects/ispsc/05.webp 1600w" sizes="(min-width:1024px) 704px, 100vw" width="1600" height="1200" alt="ISPSC 2026 — cooking station with range oven and sink" loading="lazy" decoding="async">
         <figcaption>A cooking station with a range oven and sink at ISPSC (March 2026).</figcaption>
         </figure>
       </section>
-
-      <section id="help" aria-labelledby="help-h">
-        <h2 id="help-h">How Barro Kitchens can help</h2>
-        <p>Our <a href="/services/commercial-kitchen-fit-out/">commercial kitchen fit-out</a> starts with a consultation and a site visit. We plan the layout and prepare drawings, then fabricate, deliver, install and commission the equipment, <a href="/services/exhaust-and-fresh-air-systems/">exhaust and fresh-air systems</a>, gas line and fire suppression, built to your exact dimensions. Before you send a brief, settle:</p>
+      <section id="before-you-buy" aria-labelledby="before-you-buy-h">
+        <h2 id="before-you-buy-h">What to settle before you buy</h2>
         <ul class="art-check">
         <li>The mall’s tenant guidelines, and who approves drawings.</li>
         <li>The unit’s floor plan, ceiling height and any shaft or riser.</li>
         <li>Which fuel is allowed, and the work hours and lift bookings.</li>
         <li>Your menu and the cooking equipment it needs.</li>
         </ul>
-        <p>The quickest way to start is the <a href="/sales/clientinformationrequest/">project brief</a>. Or configure equipment in the <a href="/catalogue/">catalogue</a> and request a quote online: an estimated range appears, then our team sends the final quotation. We give a 12-month warranty on workmanship, and full-kitchen projects can add 12 months of preventive maintenance service (PMS) with KitchenShield™.</p>
       </section>
 
 <section id="faq" aria-labelledby="faq-h">
@@ -1417,26 +1416,29 @@ body{margin:0;background:#fff;color:#0E1116}
     <div class="faq-list">
       <div class="faq-item">
         <h3>What does a mall restaurant fit-out require?</h3>
-        <p>It differs from mall to mall, so we do not list requirements. Ask the mall for its tenant guidelines, and ask about the exhaust route, fuel, fire suppression, drains, work hours and contractors before you draw. Ask the Bureau of Fire Protection (BFP) and the city or municipal offices as well.</p>
+        <p>It differs from mall to mall, so no general list will do. Ask the mall for its tenant guidelines, and ask about the exhaust route, fuel, fire suppression, drains, work hours and contractors before you draw. Ask the Bureau of Fire Protection (BFP) and the city or municipal offices as well.</p>
       </div>
       <div class="faq-item">
         <h3>Can I use LPG in a mall restaurant?</h3>
-        <p>Only if the mall allows it. Some allow cylinders in a unit, some only a central supply, and some electric cooking only, so ask first. Our gas-fired equipment and LPG gas line installation suit sites where LPG is allowed.</p>
+        <p>Only if the mall allows it. Some allow cylinders in a unit, some only a central supply, and some electric cooking only, so ask first. Where LPG is allowed, ask for a fully welded line from a secured cage outside.</p>
       </div>
       <div class="faq-item">
-        <h3>Can you prepare drawings for the mall’s approval?</h3>
-        <p>We prepare drawings for your kitchen layout and for the exhaust system. Every mall asks for something different, so send us its guidelines with your project brief, and we will say what we can prepare.</p>
+        <h3>What drawings does a mall ask for?</h3>
+        <p>Ask the mall what it wants, because every mall asks for something different. A set usually shows the floor plan to scale, an equipment list with sizes and service points, the hood, the exhaust route and the fresh air, the fire suppression layout, and the floor, wall and ceiling finishes.</p>
       </div>
       <div class="faq-item">
         <h3>Why plan the exhaust first in a mall kitchen?</h3>
         <p>The duct has to reach the outside through a building you do not own, and the mall decides where it may leave your unit. The hood and the layout follow the route, so get the exhaust details before you fix the layout.</p>
       </div>
       <div class="faq-item">
-        <h3>Can you fit out a kitchen for a restaurant in a mall?</h3>
-        <p>We design, fabricate, deliver and install commercial kitchens for restaurant fit-outs in the Philippines, with exhaust, fresh-air, gas and fire suppression systems, across Metro Manila and Luzon. Send the mall’s guidelines with a project brief, and we will plan the kitchen around them.</p>
+        <h3>Who builds the kitchen in a mall unit?</h3>
+        <p>Many malls hand over a bare unit with fixed connection points, and the tenant builds the rest. Ask for the split in writing, because it changes your equipment list and your drawings. If the mall names its own contractors for some works, ask what paperwork it wants from every contractor.</p>
       </div>
     </div>
   </section>
+      <aside class="art-endnote" aria-label="About The Kitchen Guide">
+        <p>The Kitchen Guide is written by Barro Kitchens, a stainless-steel kitchen fabricator in Quezon City that makes <a href="/services/commercial-kitchen-fit-out/">complete kitchens</a>, <a href="/services/exhaust-and-fresh-air-systems/">exhaust systems</a>, <a href="/services/lpg-gas-line-installation/">LPG gas lines</a> and <a href="/services/kitchen-fire-suppression/">fire suppression</a>. Planning a kitchen? <a href="/sales/clientinformationrequest/">Send us a brief</a>.</p>
+      </aside>
       <p class="art-copy">© 2026 Barro Industries OPC. All rights reserved. The text and designs on this page are our own work and may not be copied or reused without written permission. Photographs are credited where they appear.</p>
     </article>
   </div>
@@ -1486,21 +1488,6 @@ body{margin:0;background:#fff;color:#0E1116}
   </div>
 </section>
 
-<section class="pg-cta" id="get-a-quote" aria-labelledby="cta-h">
-  <div class="site-wrap pg-cta-in">
-    <div>
-      <p class="eyebrow">Get started</p>
-      <h2 id="cta-h">Tell us about your project</h2>
-      <p class="site-lead">Tell us what you need and we will come back with a quotation. No account needed.</p>
-    </div>
-    <div class="pg-cta-actions">
-      <a class="site-btn site-btn-primary" href="/sales/clientinformationrequest/">Send a project brief</a>
-      <a class="site-btn site-btn-outline" href="/catalogue/?quote=1">Get a quote</a>
-      <a class="site-btn site-btn-outline" href="https://m.me/barrokitchens" rel="noopener" target="_blank" data-brand><svg class="msg-ic" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>Message us</a>
-      <p class="pg-cta-or">Sales inquiries: <a href="tel:+639208018475">0920 801 8475</a><br>or call <a href="tel:+639276836300">0927 683 6300</a><br>or email <a href="mailto:hello@barroindustries.com">hello@barroindustries.com</a></p>
-    </div>
-  </div>
-</section>
 </main>
 
 <footer id="site-footer">

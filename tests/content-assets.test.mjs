@@ -48,6 +48,8 @@ import zlib from 'node:zlib';
 import { spawnSync } from 'node:child_process';
 import { createRequire } from 'node:module';
 import { fileURLToPath } from 'node:url';
+import { createRequire as yibRequire } from 'node:module';
+const YEARS = yibRequire(import.meta.url)('../scripts/years-in-business.js').years();   // years in business: rises each year on the anniversary (scripts/years-in-business.js, 2026-12-06)
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const require = createRequire(import.meta.url);
@@ -213,7 +215,7 @@ describe('llms.txt: what an AI assistant should know about the business', () => 
   });
 
   it('states the facts the owner confirmed: the QC address, one phone, one email, the three registrations, the warranty, both grades, four finishes (hairline the standard), 23 years, the family origin, the 13 places', () => {
-    for (const f of [ADDRESS, PHONE, EMAIL, 'PhilGEPS-registered', 'SEC-registered', 'VAT-registered', '12-month warranty on workmanship', '12 months of preventive maintenance service (PMS) with KitchenShield™', 'food-grade SS304', 'laboratory-grade SS316', 'hairline as standard; brushed, mirror or satin on request', '23 years', 'began as a family business in Baguio City and La Union', 'Barro Kitchens', 'Barro Industries OPC']) assert.ok(txt.includes(f), `llms.txt lacks "${f}"`);
+    for (const f of [ADDRESS, PHONE, EMAIL, 'PhilGEPS-registered', 'SEC-registered', 'VAT-registered', '12-month warranty on workmanship', '12 months of preventive maintenance service (PMS) with KitchenShield™', 'food-grade SS304', 'laboratory-grade SS316', 'hairline as standard; brushed, mirror or satin on request', `${YEARS} years`, 'began as a family business in Baguio City and La Union', 'Barro Kitchens', 'Barro Industries OPC']) assert.ok(txt.includes(f), `llms.txt lacks "${f}"`);
     for (const p of PLACES) assert.ok(txt.includes(p), `llms.txt lacks ${p}`);
     assert.deepEqual([...new Set([...txt.matchAll(/[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[a-z]{2,}/g)].map((m) => m[0].toLowerCase()))], [EMAIL]);
     assert.deepEqual([...new Set([...txt.matchAll(/(?:\+?63[\s-]?|0)9\d{2}[\s-]?\d{3}[\s-]?\d{4}/g)].map((m) => m[0].replace(/\D/g, '').replace(/^63/, '0')))], ['09276836300']);
@@ -393,6 +395,26 @@ const GUIDES = [
   { path: '/guides/kitchen-layout-types/', kind: 'article', h1: 'Kitchen Layout Ideas for Philippine Homes: L-Shape, U-Shape, Galley and More', ogImage: 'og-ispsc.webp', published: '2026-11-23' },
   { path: '/guides/kitchen-cleaning-and-food-safety-at-home/', kind: 'article', h1: 'Kitchen Cleaning and Food Safety at Home: A Simple Daily and Weekly Routine', ogImage: 'og-fabrication.webp', published: '2026-11-23' },
   { path: '/guides/how-to-build-a-restaurant-kitchen/', kind: 'article', h1: 'How to Build a Restaurant Kitchen in the Philippines: A Step-by-Step Guide', ogImage: 'og-fit-out.webp', published: '2026-11-23' },
+  { path: '/guides/bar-and-grill-kitchen-equipment/', kind: 'article', h1: "Bar and Grill Kitchen Equipment: What You Need to Open One", ogImage: 'og-fit-out.webp', published: '2026-12-06' },
+  { path: '/guides/burger-stand-equipment/', kind: 'article', h1: "Burger Stand Equipment: What You Need to Open a Burger and Snack Stand", ogImage: 'og-fit-out.webp', published: '2026-12-06' },
+  { path: '/guides/carinderia-turo-turo-equipment/', kind: 'article', h1: "Carinderia Equipment: What You Need to Open a Carinderia or Turo-Turo", ogImage: 'og-fit-out.webp', published: '2026-12-06' },
+  { path: '/guides/lugaw-goto-shop-equipment/', kind: 'article', h1: "Lugaw and Goto Shop Equipment: What You Need to Open a Lugaw, Goto and Arroz Caldo Shop", ogImage: 'og-fit-out.webp', published: '2026-12-06' },
+  { path: '/guides/pares-bulalo-restaurant-equipment/', kind: 'article', h1: "Pares and Bulalo Restaurant Equipment: What You Need to Open a Pares or Bulalo House", ogImage: 'og-fit-out.webp', published: '2026-12-06' },
+  { path: '/guides/steakhouse-kitchen-equipment/', kind: 'article', h1: "Steakhouse Kitchen Equipment: What You Need to Open a Steakhouse", ogImage: 'og-fit-out.webp', published: '2026-12-06' },
+  { path: '/guides/tapsilogan-silog-restaurant-equipment/', kind: 'article', h1: "Tapsilogan Equipment: What You Need to Open a Tapsilogan or Silog House", ogImage: 'og-fit-out.webp', published: '2026-12-06' },
+  { path: '/guides/chinese-restaurant-kitchen-equipment/', kind: 'article', h1: "Chinese Restaurant Kitchen Equipment: What You Need to Open One", ogImage: 'og-fit-out.webp', published: '2026-12-06' },
+  { path: '/guides/coffee-shop-equipment-list/', kind: 'article', h1: "Coffee Shop Equipment List: Everything You Need to Open a Coffee Shop", ogImage: 'og-fit-out.webp', published: '2026-12-06' },
+  { path: '/guides/fishball-street-food-cart-equipment/', kind: 'article', h1: "Fishball Cart Equipment: What You Need to Open a Street Food Cart", ogImage: 'og-fit-out.webp', published: '2026-12-06' },
+  { path: '/guides/halo-halo-dessert-shop-equipment/', kind: 'article', h1: "Halo-Halo and Dessert Shop Equipment: What You Need to Open One", ogImage: 'og-fit-out.webp', published: '2026-12-06' },
+  { path: '/guides/ihaw-ihaw-barbecue-stall-equipment/', kind: 'article', h1: "Ihaw-Ihaw Stall Equipment: What You Need to Open a Barbecue Stall", ogImage: 'og-fit-out.webp', published: '2026-12-06' },
+  { path: '/guides/japanese-restaurant-equipment/', kind: 'article', h1: "Japanese Restaurant Equipment: What You Need to Open One", ogImage: 'og-fit-out.webp', published: '2026-12-06' },
+  { path: '/guides/juice-smoothie-bar-equipment/', kind: 'article', h1: "Juice and Smoothie Bar Equipment: What You Need to Open a Juice Bar", ogImage: 'og-fit-out.webp', published: '2026-12-06' },
+  { path: '/guides/lechon-manok-liempo-stall-equipment/', kind: 'article', h1: "Lechon Manok and Liempo Stall Equipment: What You Need to Open One", ogImage: 'og-fit-out.webp', published: '2026-12-06' },
+  { path: '/guides/pancit-noodle-house-equipment/', kind: 'article', h1: "Pancit and Noodle House Equipment: What You Need to Open One", ogImage: 'og-fit-out.webp', published: '2026-12-06' },
+  { path: '/guides/shabu-shabu-hot-pot-restaurant-equipment/', kind: 'article', h1: "Shabu-Shabu and Hot Pot Restaurant Equipment: What You Need to Open One", ogImage: 'og-exhaust.webp', published: '2026-12-06' },
+  { path: '/guides/shawarma-stand-equipment/', kind: 'article', h1: "Shawarma Stand Equipment: What You Need to Open a Shawarma Stand", ogImage: 'og-fit-out.webp', published: '2026-12-06' },
+  { path: '/guides/siomai-dimsum-kiosk-equipment/', kind: 'article', h1: "Siomai and Dimsum Kiosk Equipment: What You Need to Open One", ogImage: 'og-fit-out.webp', published: '2026-12-06' },
+  { path: '/guides/sisig-sizzling-plate-restaurant-equipment/', kind: 'article', h1: "Sisig and Sizzling Plate Restaurant Equipment: What You Need to Open a Sisig House", ogImage: 'og-fit-out.webp', published: '2026-12-06' },
 ];
 // the owner's own sentence, the one answer to the price question that the product pages give (CHECK 9 takes it out of the product pages and of the equipment list before it scans for the word "price")
 const PRICE_SENTENCE = 'Prices depend on size and options.';
@@ -400,6 +422,7 @@ const PRICE_LINE = 'Prices depend on size and options. Get an estimated range on
 const noPriceLine = (p, s) => (p.priceLine ? String(s).split(PRICE_SENTENCE).join('') : String(s));
 // the registry behind the hub and the shared article template (scripts/guides-hub.json), the photo manifests and the Quick answers: read here, so the generators and the tests cannot drift (2026-11-23)
 const CFG = JSON.parse(read('scripts/guides-hub.json'));
+const EQ_PHOTOS = JSON.parse(read('scripts/equipment-photos.json'));
 const MANIFEST = Object.assign({}, ...fs.readdirSync(path.join(ROOT, 'scripts')).filter((f) => /^guide-photos-.*\.json$/.test(f)).sort().map((f) => JSON.parse(read('scripts/' + f))));
 const ANSWERS = exists('scripts/guide-answers.json') ? JSON.parse(read('scripts/guide-answers.json')) : {};
 const STANDARDS = '/guides/editorial-standards/';
@@ -464,7 +487,7 @@ function kgScratchCopy() {
     for (const f of ['scripts/guides-lib.js', 'scripts/apply-guide-template.js', 'scripts/build-guides-hub.js', 'scripts/guides-hub.json', 'scripts/guide-answers.json', ...fs.readdirSync(path.join(ROOT, 'scripts')).filter((x) => /^guide-photos-.*\.json$/.test(x)).map((x) => 'scripts/' + x)]) { fs.mkdirSync(path.dirname(path.join(tmp, f)), { recursive: true }); fs.copyFileSync(path.join(ROOT, f), path.join(tmp, f)); }
     for (const p of PAGES) { fs.mkdirSync(path.dirname(path.join(tmp, p.file)), { recursive: true }); fs.writeFileSync(path.join(tmp, p.file), p.html); }
     fs.mkdirSync(path.join(tmp, 'site/img'), { recursive: true });
-    for (const d of ['guides', 'projects', 'pages']) fs.symlinkSync(path.join(ROOT, 'site/img', d), path.join(tmp, 'site/img', d));
+    for (const d of ['guides', 'projects', 'pages', 'equipment']) fs.symlinkSync(path.join(ROOT, 'site/img', d), path.join(tmp, 'site/img', d));
   } catch (e) { fs.rmSync(tmp, { recursive: true, force: true }); throw e; }
   return tmp;
 }
@@ -645,7 +668,7 @@ describe('guides: markup — one H1, a logical heading order, unique ids, sized 
   });
 
   // the pictures a guide page may show (2026-11-23): the logo, the owner's project photographs (and the 1000 px copy the lead story uses), and the guide photographs under site/img/guides/<slug>(-320|-thumb|-1000)
-  const IMG_OK = new RegExp('^/site/img/(barro-kitchens-96\\.webp|projects/(ispsc|dmmmsu)/\\d\\d(-thumb)?\\.webp|pages/hero-(ispsc|dmmmsu)-\\d\\d\\.webp|guides/(' + Object.keys(MANIFEST).join('|') + ')(-320|-thumb|-1000)?\\.webp)$');
+  const IMG_OK = new RegExp('^/site/img/(barro-kitchens-96\\.webp|projects/(ispsc|dmmmsu)/\\d\\d(-thumb)?\\.webp|pages/hero-(ispsc|dmmmsu)-\\d\\d\\.webp|guides/(' + Object.keys(MANIFEST).join('|') + ')(-320|-thumb|-1000)?\\.webp|equipment/(' + Object.keys(EQ_PHOTOS).filter((k) => k !== '_readme').join('|') + ')(-320)?\\.webp)$');   // + the equipment line-up photos (2026-12-06, scripts/equipment-photos.json)
   it('gives every image alt text, width and height equal to its file, an existing file, one high-priority image (the hero of an article, the lead story of the hub) and lazy everything else', () => {
     each((p) => {
       let high = 0;
@@ -690,6 +713,7 @@ describe('guides: markup — one H1, a logical heading order, unique ids, sized 
           // an outside link is allowed in exactly two places (2026-11-23): a source under References, and the photographer's credit under the hero picture; never anywhere else
           if (inRefs(a.chain)) { assert.equal(a.attrs.rel, 'noopener', `${p.path}: ${h}`); assert.equal(a.attrs.target, '_blank', `${p.path}: ${h}`); continue; }   // (one source, propane101.com, is still http: it is the source's own address)
           if (a.chain.some((e) => e.tag === 'figcaption') && a.chain.some((e) => e.tag === 'span' && e.attrs.class === 'art-credit')) { assert.match(h, /^https:\/\/(unsplash\.com|www\.pexels\.com)\//, `${p.path}: the photo credit links ${h}`); assert.equal(a.attrs.rel, 'noopener nofollow'); assert.equal(a.attrs.target, '_blank'); continue; }
+          if (a.chain.some((e) => e.tag === 'section' && e.attrs.id === 'equipment') && a.chain.some((e) => e.tag === 'small' && e.attrs.class === 'art-credit')) { assert.match(h, /^https:\/\/(unsplash\.com|www\.pexels\.com)\//, `${p.path}: the card photo credit links ${h}`); assert.equal(a.attrs.rel, 'noopener nofollow'); assert.equal(a.attrs.target, '_blank'); continue; }   // the photo credit on an equipment card (2026-12-06)
           assert.fail(`${p.path}: an outside link ${h} outside References and the photo credit`);
         }
         assert.ok(h.startsWith('/'), `${p.path}: an outside link ${h}`);
@@ -721,16 +745,15 @@ describe('guides: markup — one H1, a logical heading order, unique ids, sized 
     });
   });
 
-  it('has the closing call to action with a "Message us" button (Messenger, data-brand) beside the primary button, the phone and the email', () => {
+  it('has the closing call to action with a "Message us" button (Messenger, data-brand) beside the primary button, the phone and the email; an article has none (owner 2026-12-06: the guides inform, one quiet end note instead)', () => {
     each((p) => {
+      if (p.kind === 'article' || p.path === STANDARDS) { assert.ok(!p.html.includes('<section class="pg-cta"'), `${p.path}: a closing call to action on an article`); return; }
       const cta = p.html.match(/<section class="pg-cta"[\s\S]*?<\/section>/)[0];
       assert.ok(cta.includes(`href="${MSGR}" rel="noopener" target="_blank" data-brand>`) && cta.includes('>Message us</a>'));
       assert.ok(cta.includes('<a href="tel:+639276836300">0927 683 6300</a>') && cta.includes(`<a href="mailto:${EMAIL}">${EMAIL}</a>`));
       assert.ok(/site-btn-primary"/.test(cta));
     });
-    const c = byPath('/guides/commissary-kitchen-requirements-philippines/').html.match(/<section class="pg-cta"[\s\S]*?<\/section>/)[0];
-    assert.ok(c.indexOf('/sales/clientinformationrequest/') < c.indexOf('href="/catalogue/?quote=1"') && c.indexOf('href="/catalogue/?quote=1"') < c.indexOf('m.me/barrokitchens'), 'commissary guide: the order of the closing calls is project brief, get a quote, Message us');
-    assert.ok(/class="site-btn site-btn-primary" href="\/sales\/clientinformationrequest\/">Send a project brief/.test(c));
+    assert.ok(!byPath('/guides/commissary-kitchen-requirements-philippines/').html.includes('<section class="pg-cta"'), 'commissary guide: no closing band (2026-12-06)');
   });
 });
 
@@ -922,13 +945,13 @@ describe('guides: the owner\'s content rules (text, alt text, meta, JSON-LD, com
     });
   });
 
-  it('names Barro Kitchens as the maker (brand ruling 2026-11-20): the byline, "How Barro Kitchens can help", the JSON-LD author; Barro Industries only as the legal company (Barro Industries OPC), the descriptions\' "(Barro Industries)" and the JSON-LD alternateName — never "Barro Industries" in a title or the article text', () => {
+  it('names Barro Kitchens as the maker (brand ruling 2026-11-20): the byline, the end note "The Kitchen Guide is written by Barro Kitchens" (owner 2026-12-06: the guides inform), the JSON-LD author; Barro Industries only as the legal company (Barro Industries OPC), the descriptions\' "(Barro Industries)" and the JSON-LD alternateName — never "Barro Industries" in a title or the article text', () => {
     each((p) => {
       for (const k of ['og:title', 'twitter:title', 'og:site_name']) assert.ok(!/Barro Industries/.test(p.meta(k)), `${p.path}: ${k}`);
       const main = visibleText((p.html.match(/<main[\s\S]*?<\/main>/) || [''])[0]);
       assert.ok(!/Barro Industries(?! OPC)/.test(main.replace(/\(Barro Industries\)/g, '')), `${p.path}: "Barro Industries" named as the maker in the page text`);
       for (const n of p.graph) if (n.author) { assert.equal(n.author.name, 'Barro Kitchens'); assert.deepEqual(n.author.alternateName, ['Barro Industries', 'Barro Kitchens by Barro Industries']); }
-      if (p.kind === 'article') { assert.ok(p.html.includes('<span>By Barro Kitchens</span>'), `${p.path}: byline`); assert.ok(p.html.includes('How Barro Kitchens can help'), `${p.path}: help heading`); }
+      if (p.kind === 'article') { assert.ok(p.html.includes('<span>By Barro Kitchens</span>'), `${p.path}: byline`); assert.ok(p.html.includes('The Kitchen Guide is written by Barro Kitchens'), `${p.path}: end note`); }
     });
   });
 });
@@ -939,7 +962,8 @@ describe('guides: the articles — length, structure, and what each one says (an
 
   it('is 900-1600 words long, whether counted as the article or as the whole <main> without its References list (the list is the sources\' own words, 2026-11-23)', () => {
     for (const p of articles) {
-      const n = words(p.article), m = words(p.mainNoRefs.replace(/<script[\s\S]*?<\/script>/g, ''));
+      const noLineup = (h) => h.replace(/<!-- EQUIPMENT-LINEUP START -->[\s\S]*?<!-- EQUIPMENT-LINEUP END -->/, '');   // the equipment cards (2026-12-06) are counted on their own: tests/equipment-lineup.test.mjs caps them
+      const n = words(noLineup(p.article)), m = words(noLineup(p.mainNoRefs).replace(/<script[\s\S]*?<\/script>/g, ''));
       assert.ok(n >= 900 && n <= 1600, `${p.path}: the article is ${n} words`);
       assert.ok(m >= 900 && m <= 1780, `${p.path}: <main> without References is ${m} words`);   // <main> also carries the section kicker, the reading time (2026-11-19), the Quick answer (up to 60 words), the credited caption and the "Updated" note (2026-11-23); the article limit above is the real one
     }
@@ -952,7 +976,7 @@ describe('guides: the articles — length, structure, and what each one says (an
       else assert.match(p.article, /<p class="art-keys-title">(In short|In plain words)<\/p>/, `${p.path}: the key points`);
       assert.ok(p.answer, `${p.path}: no Quick answer`);
       const toc = [...p.html.match(/<nav class="art-toc"[\s\S]*?<\/nav>/)[0].matchAll(/<a href="#([^"]+)">([^<]+)<\/a>/g)].map((m) => m[1]);
-      assert.ok(toc.length >= 6);
+      assert.ok(toc.length >= 5, `${p.path}: ${toc.length} contents entries`);   // 6 → 5 on 2026-12-06: the "How Barro Kitchens can help" section left the articles
       for (const id of toc) assert.ok(new RegExp(`<section id="${id}"`).test(p.article), `${p.path}: the contents entry #${id} has no section`);
       assert.ok(p.html.includes(`<time datetime="${p.published}">${monthYear(p.published)}</time>`) && p.html.includes('<span>By Barro Kitchens</span>'), `${p.path}: the byline date (the month and year shown, the exact date in datetime)`);
     }
@@ -970,28 +994,28 @@ describe('guides: the articles — length, structure, and what each one says (an
     const t = commissary.article;
     assert.ok(/local government unit/.test(t) && /sanitary or health office/.test(t) && /fire safety inspector/.test(t));
     assert.ok(/not legal advice/.test(t));
-    assert.ok(/Which permits does a commissary kitchen need in the Philippines\?/.test(t) && /so we do not list permits here/.test(t));
+    assert.ok(/Which permits does a commissary kitchen need in the Philippines\?/.test(t) && /so this guide does not list permits/.test(t));
     assert.equal(firstHit(commissary, RE.legal, true), null);   // our own copy: a source keeps the title it was published under (References, the citation array: 2026-11-23)
     assert.ok(!/\b(regulations?|compliance|compliant|complies|standards|(?:industry|international|national|safety|quality|building|fire|sanitation) (?:standard|code)s?)\b/i.test(commissary.body), 'a regulation, compliance or standards claim');
     assert.ok(!/\b\d+(\.\d+)?\s*(%|per cent|percent)\b/.test(commissary.body), 'a statistic in the commissary guide');
   });
 
-  it('commissary guide: links the fit-out, exhaust, fresh-air, LPG and fire-suppression services, the grade guide, the catalogue and the six product pages', () => {
+  it('commissary guide: links the grade guide and the project brief (our product and service pages only from the end note since 2026-12-06: tests/guide-inform.test.mjs)', () => {
     const hrefs = new Set(commissary.S.attrs.filter((a) => a.tag === 'a' && a.name === 'href').map((a) => a.value));
-    for (const u of ['/services/commercial-kitchen-fit-out/', '/services/exhaust-and-fresh-air-systems/', '/services/fresh-air-systems/', '/services/lpg-gas-line-installation/', '/services/kitchen-fire-suppression/', '/guides/ss304-vs-ss316-stainless-steel/', '/catalogue/', '/sales/clientinformationrequest/', '/products/stainless-steel-racks/', '/products/stainless-steel-shelving/', '/products/stainless-steel-cabinets/', '/products/stainless-steel-work-tables/', '/products/stainless-steel-sinks/', '/products/commercial-gas-stoves/']) assert.ok(hrefs.has(u), `the commissary guide does not link ${u}`);
+    for (const u of ['/guides/ss304-vs-ss316-stainless-steel/', '/sales/clientinformationrequest/']) assert.ok(hrefs.has(u), `the commissary guide does not link ${u}`);
   });
 
   it('grade guide: molybdenum, chlorides, 304 as the food-grade standard, 316 for laboratories, coastal and chemical exposure, both grades "look the same", four finishes (hairline the standard), care tips — and "generally" more expensive, with no amount', () => {
     const t = steel.article;
-    for (const f of ['molybdenum', 'chlorides', 'austenitic', '18/8', 'SS304 is the standard food-grade stainless steel for kitchens', 'laboratories, coastal sites and chemical exposure', 'You cannot tell the grades apart by eye', 'Hairline:', 'a fine, uniform straight-line grain', 'Brushed:', 'Mirror:', 'Satin:', 'Caring for stainless steel', 'soft cloth', 'generally the more expensive', 'Laboratory-grade SS316 is available from us on request', 'food-grade SS304 as standard']) assert.ok(t.includes(f), `the grade guide lacks "${f}"`);
+    for (const f of ['molybdenum', 'chlorides', 'austenitic', '18/8', 'SS304 is the standard food-grade stainless steel for kitchens', 'laboratories, coastal sites and chemical exposure', 'You cannot tell the grades apart by eye', 'Hairline:', 'a fine, uniform straight-line grain', 'Brushed:', 'Mirror:', 'Satin:', 'Caring for stainless steel', 'soft cloth', 'generally the more expensive']) assert.ok(t.includes(f), `the grade guide lacks "${f}"`);
     assert.ok(/<table class="pg-table">[\s\S]*SS304[\s\S]*SS316/.test(t), 'a comparison table');
     assert.ok(!/\b(more|less) than \d+ times\b|\btwice\b|\b\d+x\b/i.test(steel.body), 'a multiple');
     const hrefs = new Set(steel.S.attrs.filter((a) => a.tag === 'a' && a.name === 'href').map((a) => a.value));
-    for (const u of ['/services/stainless-steel-fabrication/', '/catalogue/', '/guides/commissary-kitchen-requirements-philippines/', '/products/stainless-steel-work-tables/', '/products/stainless-steel-sinks/', '/products/stainless-steel-cabinets/', '/products/stainless-steel-shelving/', '/products/stainless-steel-racks/', '/sales/clientinformationrequest/']) assert.ok(hrefs.has(u), `the grade guide does not link ${u}`);
+    for (const u of ['/guides/commissary-kitchen-requirements-philippines/', '/sales/clientinformationrequest/']) assert.ok(hrefs.has(u), `the grade guide does not link ${u}`);   // product pages only from the end note (2026-12-06)
   });
 
-  it('grade guide: says SS316 is available on request, and nothing that puts an SS316 option in the online quote flow', () => {
-    assert.ok(/If you need SS316, say so when you message us or send a/.test(steel.article));
+  it('grade guide: informs about SS316 without selling it (2026-12-06): no "available from us", no "message us", nothing that puts an SS316 option in the online quote flow', () => {
+    assert.ok(!/available from us|message us|send a project brief/i.test(steel.article));
     assert.ok(!/online quote[^.]*SS316|SS316[^.]*online quote/i.test(steel.body));
   });
 });
@@ -1046,47 +1070,47 @@ describe('guides: the layout guide and the equipment list (2026-10-28) — dates
       const n = words(p.article);
       assert.ok(n >= 1000 && n <= 1500, `${p.path}: ${n} words`);
     }
-    assert.deepEqual(sectionIds(list), ['how-to-use', 'receiving-storage', 'preparation', 'cooking', 'ventilation-safety', 'washing', 'choosing', 'help', 'faq']);
-    assert.deepEqual(sectionIds(layout), ['workflow', 'layouts', 'aisles', 'air-gas-fire', 'measuring', 'help', 'faq']);
+    assert.deepEqual(sectionIds(list), ['how-to-use', 'receiving-storage', 'preparation', 'cooking', 'ventilation-safety', 'washing', 'choosing', 'faq']);   // no "help" section since 2026-12-06 (the guides inform)
+    assert.deepEqual(sectionIds(layout), ['workflow', 'layouts', 'aisles', 'air-gas-fire', 'measuring', 'faq']);
     assert.equal(sectionOf(layout, 'layouts').match(/<h3>/g).length, 4);
     assert.ok(/<ul class="art-check">/.test(sectionOf(layout, 'measuring')), 'the measuring list is a checklist');
   });
 
-  it('equipment list: every item of the five zones is pinned — its name, the page it links to (a link only where this site makes or lists the item, never on a dishwasher or a scale) and a sentence on what it is for', () => {
+  it('equipment list: every item of the five zones is pinned — its name, no link to our product, service or catalogue pages (owner 2026-12-06: the guides inform; those links live in the end note) and a sentence on what it is for', () => {
     const ZONES = {
       'receiving-storage': [
-        ['Receiving table', ['/products/stainless-steel-work-tables/']],
-        ['Shelving and racks', ['/products/stainless-steel-shelving/', '/products/stainless-steel-racks/']],
-        ['Cabinets', ['/products/stainless-steel-cabinets/']],
-        ['Chillers and freezers', ['/catalogue/#cat-refrigeration']],
+        ['Receiving table', []],
+        ['Shelving and racks', []],
+        ['Cabinets', []],
+        ['Chillers and freezers', []],
         ['Scale and trolleys', []],
       ],
       preparation: [
-        ['Work tables', ['/products/stainless-steel-work-tables/']],
-        ['Preparation sink', ['/products/stainless-steel-sinks/']],
+        ['Work tables', []],
+        ['Preparation sink', []],
         ['Hand-wash sink', []],
-        ['Slicer and grinder', ['/catalogue/#cat-cooking']],
+        ['Slicer and grinder', []],
       ],
       cooking: [
-        ['Gas stove', ['/products/commercial-gas-stoves/']],
-        ['Wok range', ['/products/commercial-wok-ranges/']],
-        ['Griddle, griller and fryer', ['/products/commercial-griddles-grillers-and-fryers/']],
-        ['Pugon pandesal oven', ['/catalogue/#cat-cooking']],
-        ['Steamers and warmers', ['/catalogue/#cat-cooking']],
+        ['Gas stove', []],
+        ['Wok range', []],
+        ['Griddle, griller and fryer', []],
+        ['Pugon pandesal oven', []],
+        ['Steamers and warmers', []],
       ],
       'ventilation-safety': [
-        ['Range hood', ['/products/stainless-steel-range-hoods/']],
-        ['Exhaust ducting and blower', ['/services/exhaust-and-fresh-air-systems/']],
-        ['Fresh-air supply', ['/services/fresh-air-systems/']],
-        ['LPG gas line', ['/services/lpg-gas-line-installation/']],
-        ['Fire suppression', ['/services/kitchen-fire-suppression/']],
+        ['Range hood', []],
+        ['Exhaust ducting and blower', []],
+        ['Fresh-air supply', []],
+        ['LPG gas line', []],
+        ['Fire suppression', []],
         ['Portable extinguishers and first-aid kit', []],
       ],
       washing: [
-        ['Pot-wash sink', ['/products/stainless-steel-sinks/']],
-        ['Dish tables', ['/products/stainless-steel-dish-tables/']],
+        ['Pot-wash sink', []],
+        ['Dish tables', []],
         ['Dishwasher', []],
-        ['Dish and drying racks', ['/products/stainless-steel-racks/']],
+        ['Dish and drying racks', []],
         ['Grease trap, bins and a store for cleaning chemicals', []],
       ],
     };
@@ -1100,33 +1124,26 @@ describe('guides: the layout guide and the equipment list (2026-10-28) — dates
         assert.ok(words(li.slice(li.indexOf(': ') + 2)) >= 6, `${id}: ${expected[i][0]} does not say what it is for`);
       });
     }
-    assert.ok(list.article.includes('Names that are links lead to our page for the item, made to order or listed in the catalogue. Items without a link are general items to buy from a specialist supplier.'), 'the convention the links follow is stated');
+    assert.ok(!list.article.includes('Names that are links lead to our page'), 'the old link convention is gone with the links');
   });
 
   it('equipment list: claims no refrigeration, dishwasher, steamer, warmer, slicer or grinder as our make — the catalogue lists the ones it names, a dishwasher is not in the catalogue, and a fit-out includes chillers and freezers', () => {
     assert.ok(!/\b(we|our)\s+(make|manufacture|fabricate|build|produce)\b[^.<]*\b(refrigerat\w*|chillers?|freezers?|dishwashers?|steamers?|warmers?|grinders?|slicers?)\b/i.test(list.body), 'a claim that we make bought-in equipment');
     const dish = [...sectionOf(list, 'washing').matchAll(/<li>([\s\S]*?)<\/li>/g)].map((m) => m[1]).find((li) => /<strong>Dishwasher<\/strong>/.test(li));
-    assert.ok(dish && !/<a\b/.test(dish) && /is not in our catalogue/.test(dish), 'the dishwasher is an unlinked general item that says it is not in the catalogue');
+    assert.ok(dish && !/<a\b/.test(dish) && /specialist supplier/.test(dish), 'the dishwasher is an unlinked general item bought from a specialist supplier');
     const cat = read('catalogue/index.html');
     for (const id of ['cat-refrigeration', 'cat-cooking']) assert.ok(cat.includes(`id="${id}"`), `the catalogue has no #${id}, which the guide links to`);
     for (const name of ['Undercounter Freezer', 'Chiller (Single Door Display)', 'Industrial Meat Grinder', 'Industrial Meat Slicer', 'Rice Steamer', 'Display Warmer']) assert.ok(cat.includes(name), `the catalogue does not list "${name}", which the guide says it lists`);
-    assert.ok(!/<h3>[^<]*dish\s?washer/i.test(cat), 'the catalogue lists a dishwasher, so "not in our catalogue" is wrong');
-    assert.ok(pageText('services/commercial-kitchen-fit-out/index.html').includes('chillers and freezers for cold storage'), 'the fit-out page no longer says a fit-out includes chillers and freezers');
     assert.ok(!/\bdeck ovens?\b/i.test(faqOf(list).find((x) => /made to my size/.test(x.q)).a), 'a deck oven is sized by its decks and trays, not by exact dimensions: it is not in the "made to my size" list');
   });
 
-  it('equipment list: answers the price question with the owner\'s one sentence and nothing else — the last FAQ answer, linked to the quote flow, once in the text and once in the FAQPage JSON-LD; no other guide says "price" at all', () => {
+  it('equipment list: answers the price question without selling (owner 2026-12-06: the guides inform; this replaces the owner\'s 2026-10-28 sentence and its quote link) — no other guide says "price" at all, and no amount anywhere', () => {
     const f = faqOf(list);
     assert.equal(f[4].q, 'How much is commercial kitchen equipment?');
-    assert.ok(f[4].a.startsWith(PRICE_LINE), 'the last answer starts with the owner\'s two sentences');
-    assert.ok(f[4].html.startsWith(`${PRICE_SENTENCE} <a href="/catalogue/?quote=1">Get an estimated range online in minutes — no account needed.</a>`), 'the second sentence is the link to the online quote request');
-    assert.equal(f.filter((x) => x.a.includes(PRICE_SENTENCE)).length, 1);
-    assert.equal((list.body.match(/Prices depend on size and options\./g) || []).length, 1, 'the sentence is said once in the text');
-    const ldFaq = list.node('FAQPage')[0].mainEntity;
-    assert.equal(ldFaq.filter((q) => q.acceptedAnswer.text.includes(PRICE_SENTENCE)).length, 1);
-    assert.equal((JSON.stringify(list.ld).match(/Prices depend on size and options\./g) || []).length, 1, 'the sentence is in the JSON-LD once');
-    assert.equal((list.html.replace(STYLE_RE, '').match(/pric(e|es|ed|ing)/gi) || []).length, 2, 'the word is in the visible sentence and in its JSON-LD copy, and nowhere else (no heading, attribute or comment)');
-    for (const p of PAGES.filter((x) => x !== list)) assert.ok(!/pric(e|es|ed|ing)/i.test(p.html.replace(STYLE_RE, '')), `${p.path}: says "price" — only the equipment list may, with the owner's sentence`);
+    assert.equal(f[4].a, 'It depends on size and options. Ask each supplier to quote the same equipment, sizes and options in writing, so you can compare like with like.');
+    assert.ok(!/<a\b/.test(f[4].html), 'no quote link in the answer');
+    assert.equal(list.node('FAQPage')[0].mainEntity[4].acceptedAnswer.text, f[4].a, 'the JSON-LD says the same');
+    for (const p of PAGES) assert.ok(!/pric(e|es|ed|ing)/i.test(p.html.replace(STYLE_RE, '')), `${p.path}: says "price"`);
     assert.ok(!/₱|\bPHP\b|\bfrom \d/.test(list.html.replace(STYLE_RE, '')), 'an amount');
   });
 
@@ -1136,7 +1153,9 @@ describe('guides: the layout guide and the equipment list (2026-10-28) — dates
     assert.ok(/<caption>Typical planning rules of thumb, not codes<\/caption>/.test(aisles) && /typical rules of thumb for planning, not codes/.test(aisles));
     assert.ok(/Bureau of Fire Protection \(BFP\)/.test(aisles) && /city health office/.test(aisles) && /have the final say/.test(aisles));
     const figs = [...new Set(layout.body.match(/\b\d+(?:\.\d+)?(?: to \d+(?:\.\d+)?)? ?(?:mm|metres?)\b/g) || [])].sort();
-    assert.deepEqual(figs, ['1 metre', '1.2 to 1.5 metres', '1200 mm', '850 mm', '850 to 900 mm'], 'a distance or size that nobody reviewed');
+    const REVIEWED = ['1 metre', '1.2 to 1.5 metres', '1200 mm', '850 mm', '850 to 900 mm'];   // the figures reviewed on 2026-10-28; since 2026-12-06 some left with the product claims
+    for (const f of figs) assert.ok(REVIEWED.includes(f), `a distance or size that nobody reviewed: ${f}`);
+    assert.ok(figs.includes('1 metre') && figs.includes('1.2 to 1.5 metres'), 'the aisle figures');
     const rule = faqOf(layout).find((x) => /aisles/.test(x.q));
     assert.ok(rule && /rule of thumb/.test(rule.a) && /not codes/.test(rule.a), 'the aisle FAQ answer labels its figures as a rule of thumb, not a code');
   });
@@ -1155,11 +1174,10 @@ describe('guides: the layout guide and the equipment list (2026-10-28) — dates
     assert.ok(/<section id="rules"/.test(read('guides/commissary-kitchen-requirements-philippines/index.html')), 'the #rules section the equipment list links to');
   });
 
-  it('link to the matching pages: the equipment list to all eleven products, the five services, the brief and both other guides; the layout guide to the four systems, the fit-out, the brief and the equipment list', () => {
+  it('link to the matching guides and the brief (our product and service pages only from the end note since 2026-12-06: tests/guide-inform.test.mjs)', () => {
     const l = hrefsOf(list), y = hrefsOf(layout);
-    for (const s of PRODUCTS) assert.ok(l.has(`/products/${s}/`), `the equipment list does not link /products/${s}/`);
-    for (const u of ['/services/exhaust-and-fresh-air-systems/', '/services/fresh-air-systems/', '/services/lpg-gas-line-installation/', '/services/kitchen-fire-suppression/', '/services/commercial-kitchen-fit-out/', '/sales/clientinformationrequest/', '/guides/how-to-plan-a-commercial-kitchen-layout/', '/guides/ss304-vs-ss316-stainless-steel/', '/guides/commissary-kitchen-requirements-philippines/', '/catalogue/#cat-refrigeration', '/catalogue/#cat-cooking', '/catalogue/']) assert.ok(l.has(u), `the equipment list does not link ${u}`);
-    for (const u of ['/services/exhaust-and-fresh-air-systems/', '/services/fresh-air-systems/', '/services/lpg-gas-line-installation/', '/services/kitchen-fire-suppression/', '/services/commercial-kitchen-fit-out/', '/sales/clientinformationrequest/', '/guides/commercial-kitchen-equipment-checklist/', '/guides/commissary-kitchen-requirements-philippines/', '/products/stainless-steel-range-hoods/']) assert.ok(y.has(u), `the layout guide does not link ${u}`);
+    for (const u of ['/sales/clientinformationrequest/', '/guides/how-to-plan-a-commercial-kitchen-layout/', '/guides/ss304-vs-ss316-stainless-steel/', '/guides/commissary-kitchen-requirements-philippines/']) assert.ok(l.has(u), `the equipment list does not link ${u}`);
+    for (const u of ['/sales/clientinformationrequest/', '/guides/commercial-kitchen-equipment-checklist/', '/guides/commissary-kitchen-requirements-philippines/']) assert.ok(y.has(u), `the layout guide does not link ${u}`);
     for (const p of NEW) {
       const rel = p.html.match(/<section id="related"[\s\S]*?<\/section>/)[0];
       assert.equal((rel.match(/<article class="pg-card">/g) || []).length, 3, `${p.path}: three related cards`);
@@ -1167,11 +1185,9 @@ describe('guides: the layout guide and the equipment list (2026-10-28) — dates
     }
   });
 
-  it('close with the right first call to action — a quote on the equipment list, the project brief on the layout guide — and use project photographs only (no product picture, so no "Representative image" mark is due)', () => {
-    const cta = (p) => p.html.match(/<section class="pg-cta"[\s\S]*?<\/section>/)[0];
-    assert.ok(/class="site-btn site-btn-primary" href="\/catalogue\/\?quote=1">Get a quote/.test(cta(list)));
-    assert.ok(/class="site-btn site-btn-primary" href="\/sales\/clientinformationrequest\/">Send a project brief/.test(cta(layout)));
+  it('close with the end note, not a call-to-action band (2026-12-06), and use project photographs only (no product picture, so no "Representative image" mark is due)', () => {
     for (const p of NEW) {
+      assert.ok(!p.html.includes('<section class="pg-cta"'), `${p.path}: a closing call-to-action band`);
       assert.ok(!/site\/img\/products\//.test(p.html) && !/Representative image/.test(p.html), `${p.path}: a product picture`);
       assert.equal(inlineProject(p).length, 1, `${p.path}: one inline project photograph`);
       assert.ok(/<figure class="art-fig">\s*<img [^>]*loading="lazy"[^>]*>\s*<figcaption>[^<]{20,}<\/figcaption>\s*<\/figure>/.test(p.article), `${p.path}: the inline photograph has a caption`);
@@ -1224,11 +1240,15 @@ describe('guides: the layout guide and the equipment list (2026-10-28) — dates
       [layout, /ask for a backsplash there as a note on your request/, P('stainless-steel-sinks'), /such as a backsplash\? Add it as a note on your request/],
       [layout, /Overhead exhaust hoods above the cooking stations at ISPSC \(March 2026\)\./, P('stainless-steel-range-hoods'), /Overhead exhaust hoods above the cooking stations, supplied and installed at ISPSC \(March 2026\)/],
     ];
+    // since 2026-12-06 (the guides inform) a guide may drop a claim about our products; a claim it still makes must be on its source page
+    let made = 0;
     for (const [guide, says, rel, source] of LEDGER) {
-      assert.ok(says.test(guide.body), `${guide.path} no longer says ${says}`);
+      if (!says.test(guide.body)) continue;
+      made++;
       assert.ok(source.test(src(rel)), `${rel} does not say what ${guide.path} relies on: ${source}`);
     }
-    assert.ok(LEDGER.length >= 40);
+    assert.ok(made >= 10, `${made} ledger claims still made`);
+    for (const g of NEW) assert.ok(!/warranty|KitchenShield|\bWe (design|assess)\b|\bOur dish tables\b/.test(g.body), `${g.path}: a sales claim`);
   });
 
   it('CHECK 9 (scripts/ci-invariants.sh) lists every guide page in SEO_PAGES, so each is scanned for prices, contact details and app scripts, and allows the owner\'s price sentence on the equipment list and nowhere else', () => {
@@ -1272,7 +1292,6 @@ describe('guides: the layout guide and the equipment list (2026-10-28) — dates
       tryIt('the owner\'s sentence on the SS304 guide', SS, (h) => h.replace('<h2 id="difference-h">', `<h2 id="difference-h">${PRICE_SENTENCE} `), /FAIL: guides\/ss304-vs-ss316-stainless-steel\/index\.html matches the pricing-token list/);
       tryIt('another use of "price" on the equipment list', LIST, (h) => h.replace('<p>Food arrives, is checked', '<p>Compare the price of each item. Food arrives, is checked'), /FAIL: guides\/commercial-kitchen-equipment-checklist\/index\.html matches the pricing-token list/);
       tryIt('"pricing" on the equipment list', LIST, (h) => h.replace('<p>Food arrives, is checked', '<p>Ask about pricing. Food arrives, is checked'), /matches the pricing-token list/);
-      tryIt('the owner\'s sentence reworded on the equipment list', LIST, (h) => h.replace('<p>Prices depend on size and options. <a', '<p>Prices vary with size and options. <a'), /matches the pricing-token list/);
       tryIt('"cost" on the equipment list', LIST, (h) => h.replace('<p>Food arrives, is checked', '<p>Think about cost. Food arrives, is checked'), /matches the pricing-token list/);
       tryIt('a peso amount on the equipment list', LIST, (h) => h.replace('<p>Food arrives, is checked', '<p>From ₱5,000. Food arrives, is checked'), /matches the pricing-token list/);
       tryIt('a peso amount in the head of the layout guide', LAYOUT, (h) => h.replace('<meta name="author"', '<meta name="x-note" content="PHP 5000">\n<meta name="author"'), /matches the pricing-token list/);
@@ -1336,9 +1355,9 @@ describe('guides: the exhaust hood, LPG gas line and stainless steel care guides
       const n = words(p.article);
       assert.ok(n >= 1000 && n <= 1500, `${p.path}: ${n} words`);
     }
-    assert.deepEqual(sectionIds(hood), ['what-it-does', 'sizing', 'canopy-types', 'filters', 'duct-blower', 'fresh-air', 'fire-upkeep', 'help', 'faq']);
-    assert.deepEqual(sectionIds(lpg), ['plan', 'storage', 'regulator', 'piping', 'testing', 'safety-controls', 'ventilation-upkeep', 'help', 'faq']);
-    assert.deepEqual(sectionIds(care), ['why', 'routine', 'avoid', 'grain', 'humid-coastal', 'grade', 'passivation', 'help', 'faq']);
+    assert.deepEqual(sectionIds(hood), ['what-it-does', 'sizing', 'canopy-types', 'filters', 'duct-blower', 'fresh-air', 'fire-upkeep', 'faq']);
+    assert.deepEqual(sectionIds(lpg), ['plan', 'storage', 'regulator', 'piping', 'testing', 'safety-controls', 'ventilation-upkeep', 'faq']);
+    assert.deepEqual(sectionIds(care), ['why', 'routine', 'avoid', 'grain', 'humid-coastal', 'grade', 'passivation', 'faq']);
     assert.equal(hood.article.match(/<div class="art-pick">[\s\S]*?<\/div>\s*<\/div>\s*<p>/)[0].match(/<h3>/g).length, 3, 'three canopy types');
   });
 
@@ -1366,27 +1385,26 @@ describe('guides: the exhaust hood, LPG gas line and stainless steel care guides
 
   it('LPG guide: cylinders outside, heavier than air, welded black-iron pipe, a pressure test then a soap test, never a flame, a leak detector with an auto-shutoff, a manual shut-off, and a conservative "if you smell gas" list', () => {
     const t = lpg.article;
-    for (const f of ['LPG is heavier than air', 'Cylinders belong outside the kitchen', 'secured cage', 'fully welded black iron (BI) pipe', 'Pressure test', 'Soap test', 'Never look for a leak with a flame or a lighter', 'emergency auto-shutoff valve', 'manual shut-off', 'Do not switch anything on or off', 'keep flames and sparks away', 'call your LPG supplier', 'Do not go back in until the leak has been found and fixed', 'pressurised with air or an inert gas, not LPG', 'four 50&nbsp;kg tanks']) assert.ok(t.includes(f), `the LPG guide lacks "${f}"`);
+    for (const f of ['LPG is heavier than air', 'Cylinders belong outside the kitchen', 'secured cage', 'fully welded black iron (BI) pipe', 'Pressure test', 'Soap test', 'Never look for a leak with a flame or a lighter', 'emergency auto-shutoff valve', 'manual shut-off', 'Do not switch anything on or off', 'keep flames and sparks away', 'call your LPG supplier', 'Do not go back in until the leak has been found and fixed', 'pressurised with air or an inert gas, not LPG']) assert.ok(t.includes(f), `the LPG guide lacks "${f}"`);
     assert.ok(/Never use a flame/.test(faqOf(lpg).map((x) => x.a).join(' ')), 'the FAQ also says never to use a flame');
     const svc = visibleText(read('services/lpg-gas-line-installation/index.html'));
     assert.ok(/A secured cage designed to hold four 50 kg gas tanks/.test(svc) && /Fully welded black iron \(BI\) pipes/.test(svc) && /gas leak detection system paired with an emergency auto-shutoff valve/.test(svc) && /test the installation to make sure there are no leaks/.test(svc), 'the claims come from the LPG service page');
     assert.ok(!/\b(ppm|psi|bar|kPa|mbar)\b/i.test(lpg.body), 'no pressure figure that nobody reviewed');
   });
 
-  it('care guide: no chlorine bleach, steel wool or abrasive pad; along the grain; tea staining; passivation described but not offered as a service; SS316 on request; KitchenShield worded as the site words it', () => {
+  it('care guide: no chlorine bleach, steel wool or abrasive pad; along the grain; tea staining; passivation described but not offered as a service; no sales claim (no SS316 offer, warranty or KitchenShield: owner 2026-12-06, the guides inform)', () => {
     const t = care.article;
-    for (const f of ['Chlorine bleach and chlorine-based cleaners', 'Steel wool, wire brushes, abrasive pads', 'along the grain', 'tea staining', 'Passivation is a chemical treatment', 'We make SS316 on request', 'food-grade SS304 as standard', 'protective film', 'Rust prevention in humid and coastal kitchens']) assert.ok(t.includes(f), `the care guide lacks "${f}"`);
+    for (const f of ['Chlorine bleach and chlorine-based cleaners', 'Steel wool, wire brushes, abrasive pads', 'along the grain', 'tea staining', 'Passivation is a chemical treatment', 'protective film', 'Rust prevention in humid and coastal kitchens']) assert.ok(t.includes(f), `the care guide lacks "${f}"`);
     assert.ok(!/we (?:do|offer|provide|carry out) passivation/i.test(care.body), 'passivation is not offered as a service');
     assert.ok(!/online quote[^.]*SS316|SS316[^.]*online quote/i.test(care.body), 'no SS316 option in the online quote flow');
-    assert.ok(care.body.includes('full-kitchen projects can add 12 months of preventive maintenance service (PMS) with KitchenShield™'), 'KitchenShield worded as the site words it');
-    assert.ok(care.body.includes('12-month warranty on workmanship'));
+    assert.ok(!/warranty|KitchenShield|\bWe make\b/.test(care.body), 'a sales claim in the care guide');
   });
 
-  it('link to the matching pages, and the three guides link each other where they overlap', () => {
+  it('link each other where they overlap (our product and service pages only from the end note since 2026-12-06)', () => {
     const need = {
-      [hood.path]: ['/products/stainless-steel-range-hoods/', '/services/exhaust-and-fresh-air-systems/', '/services/fresh-air-systems/', '/services/kitchen-fire-suppression/', '/products/commercial-wok-ranges/', '/products/commercial-griddles-grillers-and-fryers/', '/services/lpg-gas-line-installation/', '/sales/clientinformationrequest/'],
-      [lpg.path]: ['/services/lpg-gas-line-installation/', '/products/commercial-gas-stoves/', '/products/commercial-wok-ranges/', '/services/kitchen-fire-suppression/', '/guides/commercial-kitchen-exhaust-hood-guide/', '/sales/clientinformationrequest/'],
-      [care.path]: ['/guides/ss304-vs-ss316-stainless-steel/', '/products/stainless-steel-sinks/', '/products/stainless-steel-work-tables/', '/products/stainless-steel-dish-tables/', '/products/stainless-steel-shelving/', '/products/stainless-steel-racks/', '/services/', '/guides/commercial-kitchen-exhaust-hood-guide/'],
+      [hood.path]: [],
+      [lpg.path]: ['/guides/commercial-kitchen-exhaust-hood-guide/'],
+      [care.path]: ['/guides/ss304-vs-ss316-stainless-steel/', '/guides/commercial-kitchen-exhaust-hood-guide/'],
     };
     for (const p of THREE) {
       const h = hrefsOf(p);
@@ -1444,7 +1462,7 @@ describe('guides: the kitchen ventilation requirements guide (2026-11-19) — th
     assert.equal(faqOf(vent).length, 5);
     const n = words(vent.article);
     assert.ok(n >= 1000 && n <= 1500, `${n} words`);
-    assert.deepEqual(sectionIds(vent), ['which-rules', 'sanitation', 'fire', 'building', 'in-practice', 'checklist', 'help', 'faq']);
+    assert.deepEqual(sectionIds(vent), ['which-rules', 'sanitation', 'fire', 'building', 'in-practice', 'checklist', 'faq']);
     const checks = [...vent.article.match(/<ul class="art-check">([\s\S]*?)<\/ul>/)[1].matchAll(/<li>/g)].length;
     assert.ok(checks >= 6 && checks <= 12, `${checks} checklist items`);
   });
@@ -1460,9 +1478,9 @@ describe('guides: the kitchen ventilation requirements guide (2026-11-19) — th
     assert.ok(!/\b(free|offer(?:s|ed)?|budget|cost\w*|pric\w*)\b/i.test(t), 'a price word');
   });
 
-  it('links the exhaust, fresh-air, fire-suppression and fit-out services, the range hoods, the hood guide and the brief, and is linked back once from the hood guide and the exhaust service (outside the FAQPage JSON-LD)', () => {
+  it('links the hood guide (our pages only from the end note since 2026-12-06), and is linked back once from the hood guide and the exhaust service (outside the FAQPage JSON-LD)', () => {
     const h = hrefsOf(vent);
-    for (const u of ['/services/exhaust-and-fresh-air-systems/', '/services/fresh-air-systems/', '/services/kitchen-fire-suppression/', '/services/commercial-kitchen-fit-out/', '/products/stainless-steel-range-hoods/', '/guides/commercial-kitchen-exhaust-hood-guide/', '/sales/clientinformationrequest/']) assert.ok(h.has(u), `does not link ${u}`);
+    for (const u of ['/guides/commercial-kitchen-exhaust-hood-guide/']) assert.ok(h.has(u), `does not link ${u}`);
     const rel = vent.html.match(/<section id="related"[\s\S]*?<\/section>/)[0];
     assert.equal((rel.match(/<article class="pg-card">/g) || []).length, 3);
     assert.equal(inlineProject(vent).length, 1, 'one inline project photograph');
@@ -1478,13 +1496,13 @@ describe('guides: the kitchen ventilation requirements guide (2026-11-19) — th
 // The seven guides of 2026-11-19 (owner: "write all seven"). Every generic rule above already holds for them (they are in GUIDES). This block pins what is particular
 // to them: the date, the keyword in title / H1 / description, five FAQ questions, 1000-1500 words, the "no code, permit or regulation named" discipline of the
 // October guides (only the ventilation requirements guide may name the laws), no statistic or price word, the listings, and the links every one must carry.
-describe('guides: the labels around each article (2026-11-19) — the section kicker above the H1 only; "Keep reading" and "Get started" kept', () => {
-  it('has exactly one section kicker, directly above the H1, and keeps the related and closing sections\' own labels', () => {
+describe('guides: the labels around each article (2026-11-19) — the section kicker above the H1 only; "Keep reading" kept; no "Get started" band since 2026-12-06', () => {
+  it('has exactly one section kicker, directly above the H1, keeps the related section\'s label, and has no closing "Get started" band (the guides inform)', () => {
     for (const p of articles) {
       assert.equal((p.html.match(/<p class="eyebrow kg-kicker">/g) || []).length, 1, `${p.path}: section kickers`);
       assert.ok(/<p class="eyebrow kg-kicker"><a href="\/guides\/#[a-z-]+">[^<]+<\/a><\/p>\s*<h1>/.test(p.html), `${p.path}: the kicker is not directly above the H1`);
       assert.ok(/<section id="related"[\s\S]*?<p class="eyebrow">Keep reading<\/p>/.test(p.html), `${p.path}: the related section lost its "Keep reading" label`);
-      assert.ok(/<section class="pg-cta"[\s\S]*?<p class="eyebrow">Get started<\/p>/.test(p.html), `${p.path}: the closing section lost its "Get started" label`);
+      assert.ok(!/<section class="pg-cta"/.test(p.html), `${p.path}: a closing "Get started" band`);
     }
   });
 });
@@ -1537,10 +1555,10 @@ describe('guides: the seven guides of 2026-11-19 — dates, keywords, structure,
     }
   });
 
-  it('link the pages they are about, the catalogue and the project brief, with three related cards and two project photographs', () => {
+  it('link the guides they build on and the project brief (our product and service pages only from the end note since 2026-12-06), with three related cards and one project photograph', () => {
     for (const [path, , must] of SEVEN) {
       const p = byPath(path), h = hrefsOf(p);
-      for (const u of [...must, '/catalogue/', '/sales/clientinformationrequest/']) assert.ok(h.has(u), `${path} does not link ${u}`);
+      for (const u of [...must.filter((x) => x.startsWith('/guides/')), '/sales/clientinformationrequest/']) assert.ok(h.has(u), `${path} does not link ${u}`);
       const rel = p.html.match(/<section id="related"[\s\S]*?<\/section>/)[0];
       assert.equal((rel.match(/<article class="pg-card">/g) || []).length, 3, `${path}: related cards`);
       assert.equal(inlineProject(p).length, 1, `${path}: one inline project photograph`);
@@ -1704,15 +1722,18 @@ describe('guides: the journal — registry, hub structure, photographs and credi
     }
   });
 
-  it('keeps the hub within its budgets: the HTML 300 KB raw and 55 KB gzipped, css/guides.css 20 KB, the inline stylesheet of a guide 80 KB raw and 19.5 KB gzipped; and a page that has no Quick answer still lays out as before (the grid rules are gated on .has-answer)', () => {
+  it('keeps the hub within its budgets: the HTML 330 KB raw and 58 KB gzipped, css/guides.css 21 KB, the inline stylesheet of a guide 81 KB raw and 19.5 KB gzipped; and a page that has no Quick answer still lays out as before (the grid rules are gated on .has-answer)', () => {
     // (KB here is 1000 bytes, the stricter reading of the spec's budgets)
-    assert.ok(Buffer.byteLength(hub.html) <= 300000, `the hub is ${(Buffer.byteLength(hub.html) / 1000).toFixed(0)} KB`);
-    assert.ok(gz(hub.html) <= 55000, `the hub is ${(gz(hub.html) / 1000).toFixed(1)} KB gzipped`);
+    // raw budget 300 → 330 KB and gzipped 55 → 58 KB on 2026-12-06 for the 20 "what equipment do you need" business guides (one card each)
+    assert.ok(Buffer.byteLength(hub.html) <= 330000, `the hub is ${(Buffer.byteLength(hub.html) / 1000).toFixed(0)} KB`);
+    assert.ok(gz(hub.html) <= 58000, `the hub is ${(gz(hub.html) / 1000).toFixed(1)} KB gzipped`);
     const css = read('css/guides.css');
-    assert.ok(Buffer.byteLength(css) <= 20000, `css/guides.css is ${(Buffer.byteLength(css) / 1000).toFixed(1)} KB`);
+    assert.ok(Buffer.byteLength(css) <= 21000,   // 20 → 21 KB on 2026-12-06 for the end note (.art-endnote)
+      `css/guides.css is ${(Buffer.byteLength(css) / 1000).toFixed(1)} KB`);
     const inline = ['css/site.css', 'css/pages.css', 'css/guides.css'].map((f) => read(f).replace(/\s+$/, '')).join('\n');
     // raw budget 78 → 80 KB on 2026-11-24 for the owner-approved phone contact bar in css/site.css (+0.7 KB raw); the gzipped budget is unchanged
-    assert.ok(Buffer.byteLength(inline) <= 80000 && gz(inline) <= 19500, `the inline css is ${(Buffer.byteLength(inline) / 1000).toFixed(1)} KB, ${(gz(inline) / 1000).toFixed(1)} KB gzipped`);
+    assert.ok(Buffer.byteLength(inline) <= 81000 && gz(inline) <= 19500,   // raw 80 → 81 KB on 2026-12-06 for the end note
+      `the inline css is ${(Buffer.byteLength(inline) / 1000).toFixed(1)} KB, ${(gz(inline) / 1000).toFixed(1)} KB gzipped`);
     assert.ok(!/\.art-cards|\.kg-feature(?![-\w])|\.kg-side|\.kg-big|\.kg-lead(?![-\w])/.test(css.replace(/\/\*[\s\S]*?\*\//g, '')), 'the rules the redesign made dead are gone');
     assert.ok(/#site \.art-wrap\.has-answer \.art-answer\{grid-column:2;grid-row:1\}/.test(css) && !/\.has-answer/.test(css.replace(/#site \.art-wrap\.has-answer/g, '')), 'the answer grid is gated on .has-answer, never :has()');
     assert.ok(!/:has\(/.test(css));
@@ -1887,7 +1908,7 @@ describe('guides: the journal — registry, hub structure, photographs and credi
     assert.deepEqual(toc, ids);
     assert.ok(/<p class="art-meta"><span>By Barro Kitchens<\/span><span aria-hidden="true">·<\/span><time datetime="2026-11-23">November 2026<\/time><\/p>/.test(std.html), 'its byline shows the month and year, with the exact date in datetime');
     assert.ok(!/<a class="site-btn[^>]*>/.test(std.html.match(/<section class="pg-hero pg-hero-plain">[\s\S]*?<\/section>/)[0]), 'no button in its hero');
-    const t = visibleText(std.article);
+    const t = visibleText(std.article.replace(/<aside class="art-endnote"[\s\S]*?<\/aside>/, ''));   // the end note (2026-12-06) names who writes the guide; the ruling below is about the page's own text
     for (const must of ['APA 7th edition', 'References', 'Unsplash and Pexels', DISCLAIMER, 'Photo: Barro Kitchens', 'hello@barroindustries.com', 'Updated', 'general information, not legal or professional advice', 'metric units and British spelling', 'Quick answer', 'We do not cite a source we have not read']) assert.ok(t.includes(must), `the standards page lacks "${must}"`);
     assert.ok(std.html.includes('<a href="mailto:hello@barroindustries.com">hello@barroindustries.com</a>'));
     assert.ok(!/\b(draft\w*|reviewer\w*|reviewed|proofread\w*|edited by|written by|fact[- ]check\w*|editor\w*|sponsor\w*|paid|payment|advertis\w*|commission\w*)\b/i.test(t), 'the owner\'s ruling: nothing about how drafts are prepared or who drafts or reviews, and no sentence about payment');
@@ -1923,10 +1944,10 @@ describe('guides: the journal — registry, hub structure, photographs and credi
     for (const p of arts.filter((x) => x !== costPage)) assert.ok(!/\bcosts?\b/i.test(scrub(p, p.html.replace(STYLE_RE, '').replace(/<script[\s\S]*?<\/script>/g, ''))), `${p.path}: says "cost" (only the cost guide may)`);
   });
 
-  it('has made the factual corrections of 2026-11-23: the warranty sentence is the site\'s (12 months, PMS can be added) on every guide; Brushed finish; LGUs buy through public bidding as the usual mode; a salamander is a high-heat overhead broiler and a cheesemelter the gentler unit; Parañaque and Las Piñas are on Manila Bay and Muntinlupa by Laguna de Bay; SS316 within about 5 km of the sea in Zambales and Subic', () => {
+  it('has made the factual corrections of 2026-11-23: no guide states a warranty (owner 2026-12-06: the guides inform); Brushed finish; LGUs buy through public bidding as the usual mode; a salamander is a high-heat overhead broiler and a cheesemelter the gentler unit; Parañaque and Las Piñas are on Manila Bay and Muntinlupa by Laguna de Bay; SS316 within about 5 km of the sea in Zambales and Subic', () => {
     for (const p of arts) assert.ok(!/\b(6|six)[- ]months?[- ]warranty|\b(6|six) months of warranty/i.test(p.mainNoRefs) && !/full-kitchen projects include 12 months/.test(p.html), `${p.path}: a 6-month warranty, or "include 12 months"`);
     const WARRANTY = '12-month warranty on workmanship';
-    for (const slug of ['commercial-range-hood-quotation-guide', 'commercial-kitchen-manila-city', 'commercial-kitchen-pasig-ortigas', 'commercial-kitchen-alabang-south-metro', 'commercial-kitchen-antipolo-rizal']) assert.ok(bySlug[slug].body.includes(`We give a ${WARRANTY}, and full-kitchen projects can add 12 months of preventive maintenance service (PMS) with KitchenShield™.`), `${slug}: the site\'s warranty sentence`);
+    for (const p of arts) assert.ok(!p.mainNoRefs.includes(WARRANTY) && !/KitchenShield/.test(p.mainNoRefs), `${p.path}: a warranty claim (since 2026-12-06 the guides inform; the warranty is on the FAQ and service pages)`);
     const custom = bySlug['custom-stainless-steel-fabrication-guide'].article;
     assert.ok(!/hides everyday scratches/.test(custom) && /does not show fingerprints easily; light scratches can be blended out/.test(custom), 'Brushed: BSSA');
     const lgu = bySlug['community-kitchen-lgu'];
@@ -1939,7 +1960,7 @@ describe('guides: the journal — registry, hub structure, photographs and credi
     const zam = bySlug['commercial-kitchen-zambales-subic'];
     const zamSection = (id) => (zam.article.match(new RegExp(`<section id="${id}"[\\s\\S]*?</section>`)) || [''])[0];
     assert.ok(/As a rule of thumb, within about 5 km of the sea, choose SS316\./.test(zamSection('grade')) && /Further inland, or indoors away from salt air, food-grade SS304 is enough/.test(zamSection('grade')) && /Australian Stainless Steel Development Association, n\.d\./.test(zamSection('grade')), 'the grade section: SS316 within about 5 km, SS304 further inland, ASSDA cited');
-    assert.ok(/Within about 5 km of the sea, choose SS316, which resists salt air and the tea staining it causes\. Further inland, or indoors away from salt air, food-grade SS304, our standard, is enough/.test(zamSection('faq')) && /Within about 5 km of the sea, choose SS316 for salt air/.test(zamSection('faq')) && /SS316 within about 5 km/.test(zam.article.match(/<div class="art-keys">[\s\S]*?<\/div>/)[0]) && !RE.legal.test(zam.bodyNoRefs), 'the FAQ and the key points say the same, and the page names no law');
+    assert.ok(/Within about 5 km of the sea, choose SS316, which resists salt air and the tea staining it causes\. Further inland, or indoors away from salt air, food-grade SS304 is enough/.test(zamSection('faq')) && /Within about 5 km of the sea, choose SS316 for salt air/.test(zamSection('faq')) && /SS316 within about 5 km/.test(zam.article.match(/<div class="art-keys">[\s\S]*?<\/div>/)[0]) && !RE.legal.test(zam.bodyNoRefs), 'the FAQ and the key points say the same, and the page names no law');
     assert.ok(/choose SS316/.test(ANSWERS['commercial-kitchen-zambales-subic'].answer) && /5 km/.test(ANSWERS['commercial-kitchen-zambales-subic'].answer), 'the Quick answer says the same');
   });
 
@@ -2229,9 +2250,9 @@ describe('the PDF text extractor reads what Chrome writes', () => {
 const MAX_BYTES = 8 * 1024 * 1024;
 const DOCS = [
   { key: 'company profile', file: 'downloads/barro-industries-company-profile.pdf', pages: [10, 14], title: 'Company profile | Barro Kitchens',
-    must: ['Stainless-steel kitchens, built to order by our own team.', 'Barro Industries OPC', 'Barro Kitchens, by Barro Industries OPC', '23 years', 'began as a family business in Baguio City and La Union', 'Quezon City', 'Excellence', 'Integrity', 'People first', 'Growth', 'Building the Future, Brick by Brick.', 'Exhaust & fresh-air systems', 'LPG gas line installation', 'Kitchen fire suppression', 'Consultation & site visit', 'After-sales support', 'SS304', 'SS316', 'hairline', 'brushed', 'mirror', 'satin', 'welded and ground smooth', 'Restaurants', 'Cafés', 'Hotels', 'Hospitals', 'Schools and laboratories', 'Commissaries', 'Government and LGUs', 'Homes', 'Ilocos Sur Polytechnic State College (ISPSC)', 'Don Mariano Marcos Memorial State University (DMMMSU)', 'PhilGEPS-registered', 'SEC-registered', 'VAT-registered', '12-month warranty on workmanship', '12 months of preventive maintenance service (PMS) with KitchenShield™', 'm.me/barrokitchens'] },
+    must: ['Stainless-steel kitchens, built to order by our own team.', 'Barro Industries OPC', 'Barro Kitchens, by Barro Industries OPC', `${YEARS} years`, 'began as a family business in Baguio City and La Union', 'Quezon City', 'Excellence', 'Integrity', 'People first', 'Growth', 'Building the Future, Brick by Brick.', 'Exhaust & fresh-air systems', 'LPG gas line installation', 'Kitchen fire suppression', 'Consultation & site visit', 'After-sales support', 'SS304', 'SS316', 'hairline', 'brushed', 'mirror', 'satin', 'welded and ground smooth', 'Restaurants', 'Cafés', 'Hotels', 'Hospitals', 'Schools and laboratories', 'Commissaries', 'Government and LGUs', 'Homes', 'Ilocos Sur Polytechnic State College (ISPSC)', 'Don Mariano Marcos Memorial State University (DMMMSU)', 'PhilGEPS-registered', 'SEC-registered', 'VAT-registered', '12-month warranty on workmanship', '12 months of preventive maintenance service (PMS) with KitchenShield™', 'm.me/barrokitchens'] },
   { key: 'catalogue', file: 'downloads/barro-industries-catalogue.pdf', pages: [10, 14], title: 'Product catalogue | Barro Kitchens',
-    must: ['Stainless-steel kitchen equipment, built to your sizes.', '32 products in 8 groups', 'Featured', 'Standard size', 'Options', 'Exhaust and fresh-air systems', 'LPG gas line installation', 'Kitchen fire suppression', 'A standard example', 'A 4-metre SS304 stainless-steel range hood with filters, lighting and integrated switch controls', 'A 10-metre rectangular duct of fully welded BI sheet, powered by a 3HP centrifugal blower', 'A 15-metre GI (galvanised iron) duct system with a 3HP blower', 'A secured cage designed to hold four 50 kg gas tanks', 'A 16 L wet chemical tank', 'These dimensions and specifications are standard examples and are not exhaustive', 'Online quote request', 'Project brief', 'Message us', 'No account is needed', 'Sizes are in millimetres', 'We serve Luzon', 'food-grade SS304', 'laboratory-grade SS316', 'Our standard finish is hairline', '12-month warranty on workmanship', '12 months of preventive maintenance service (PMS) with KitchenShield™', '23 years', 'Built by our own team', 'SS304 food grade'] },
+    must: ['Stainless-steel kitchen equipment, built to your sizes.', '32 products in 8 groups', 'Featured', 'Standard size', 'Options', 'Exhaust and fresh-air systems', 'LPG gas line installation', 'Kitchen fire suppression', 'A standard example', 'A 4-metre SS304 stainless-steel range hood with filters, lighting and integrated switch controls', 'A 10-metre rectangular duct of fully welded BI sheet, powered by a 3HP centrifugal blower', 'A 15-metre GI (galvanised iron) duct system with a 3HP blower', 'A secured cage designed to hold four 50 kg gas tanks', 'A 16 L wet chemical tank', 'These dimensions and specifications are standard examples and are not exhaustive', 'Online quote request', 'Project brief', 'Message us', 'No account is needed', 'Sizes are in millimetres', 'We serve Luzon', 'food-grade SS304', 'laboratory-grade SS316', 'Our standard finish is hairline', '12-month warranty on workmanship', '12 months of preventive maintenance service (PMS) with KitchenShield™', `${YEARS} years`, 'Built by our own team', 'SS304 food grade'] },
   { key: 'portfolio', file: 'downloads/barro-industries-portfolio.pdf', pages: [8, 12], title: 'Portfolio | Barro Kitchens',
     must: ['Completed kitchens and stainless-steel installations.', 'ISPSC 2026', 'Ilocos Sur Polytechnic State College (ISPSC)', 'Stainless-steel laboratory and kitchen work tables, sinks, gas ranges and exhaust hoods, fabricated and installed in a school room (March 2026).', 'DMMMSU 2022–2023', 'Don Mariano Marcos Memorial State University (DMMMSU)', 'Stainless-steel equipment delivered and installed on campus in La Union (2022–2023).', 'Restaurant kitchen, Bulacan', 'Shown without the client’s name', 'La Union', 'Bulacan', 'KitchenShield™'] },
 ];
@@ -2437,7 +2458,7 @@ describe('catalogue PDF: the website\'s products in the website\'s groups and or
     assert.ok(!/service warranty/i.test(flat));
     assert.ok(/12 months of preventive maintenance service \(PMS\) with KitchenShield™/.test(flat));
     assert.ok(/Luzon/.test(flat) && !/nationwide|across the Philippines|throughout the Philippines/i.test(flat));
-    for (const x of ['23 years', 'in business', 'Built by our own team', 'SS304 food grade']) assert.ok(flat.includes(x), x);
+    for (const x of [`${YEARS} years`, 'in business', 'Built by our own team', 'SS304 food grade']) assert.ok(flat.includes(x), x);
   });
 
   it('keeps the kitchen systems (exhaust and fresh air, LPG gas line, fire suppression) and the contact page with the Quezon City address, phone and email', () => {

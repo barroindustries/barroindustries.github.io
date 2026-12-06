@@ -10,7 +10,7 @@
      from the JSON-LD data block below) and no style attribute. The scripts are the shared /js/site.js (phone menu) and /js/late-fonts.js. Not in the service
      worker's PRECACHE. Edit the text in the page, then keep the title, description, canonical, Open Graph, JSON-LD (the FAQ and the breadcrumb) and the visible
      text in step: tests/content-assets.test.mjs pins all of them. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com https://connect.facebook.net; style-src 'self' 'sha256-wr4//gmTYh2Xq32nyG30EUxCihpAEfGjaYMYaBClDr4=' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://www.google.com https://googleads.g.doubleclick.net https://www.googleadservices.com https://www.facebook.com; connect-src 'self' https://www.google.com https://googleads.g.doubleclick.net https://www.googleadservices.com https://*.google.com https://www.facebook.com https://connect.facebook.net; frame-src https://td.doubleclick.net https://www.googletagmanager.com; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com https://connect.facebook.net; style-src 'self' 'sha256-1UuzAD+DAYYJsgjZ9N6LTBkkjCLPvVuSpsx0/SUmKfY=' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://www.google.com https://googleads.g.doubleclick.net https://www.googleadservices.com https://www.facebook.com; connect-src 'self' https://www.google.com https://googleads.g.doubleclick.net https://www.googleadservices.com https://*.google.com https://www.facebook.com https://connect.facebook.net; frame-src https://td.doubleclick.net https://www.googletagmanager.com; object-src 'none'; base-uri 'self'; form-action 'self'">
 <title>Pandesal Oven Guide: Choosing a Pugon | Barro Kitchens</title>
 <meta name="description" content="A pandesal oven guide for small Filipino bakeries: choosing and running a Pugon, trays and bakes, heat, hood and gas. By Barro Kitchens (Barro Industries).">
 <link rel="canonical" href="https://barroindustries.com/guides/pandesal-oven-pugon-guide/">
@@ -198,7 +198,7 @@
           "name": "What is a pugon?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "A pugon is the traditional Filipino bakery oven, classically a brick or clay chamber heated by wood and now often a steel box with a burner. Our steel Pugon has one deck of four trays or two decks of eight."
+            "text": "A pugon is the traditional Filipino bakery oven, classically a brick or clay chamber heated by wood and now often a steel box with a burner, built with one deck or two."
           }
         },
         {
@@ -214,15 +214,15 @@
           "name": "Does a gas oven for a bakery need a hood?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Yes. A gas oven gives off heat and combustion gases, so plan a hood, an exhaust and a fresh-air supply, and an LPG line sized for every gas appliance running at once. We plan them with the oven."
+            "text": "Yes. A gas oven gives off heat and combustion gases, so plan a hood, an exhaust and a fresh-air supply, and an LPG line sized for every gas appliance running at once. Plan them with the oven."
           }
         },
         {
           "@type": "Question",
-          "name": "Do you make a pandesal oven or a pugon?",
+          "name": "Can a pandesal oven or a pugon be made to order?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Yes. Our Pugon is a steel oven for pandesal and everyday bread, with an SS304 interior, an insulated body, an H-type burner and a counterweighted door, in one deck of four trays or two decks of eight."
+            "text": "A pandesal oven or pugon can be made to order: a steel oven with an insulated body, a burner and a counterweighted door, in one deck or two. Ask the fabricator how many trays each deck holds."
           }
         }
       ]
@@ -1044,7 +1044,7 @@ body{margin:0;background:#fff;color:#0E1116}
 #site .art p,#site .art li{color:var(--site-ink);font-size:1.0625rem;line-height:1.72}
 #site .art h2{margin-top:clamp(44px,5.4vw,64px);margin-bottom:0;font-size:clamp(1.75rem,1.5vw + 1.25rem,2.35rem);scroll-margin-top:calc(var(--site-head) + 12px)}
 #site .art h2+*{margin-top:16px}
-#site .art h3{margin-top:34px;margin-bottom:0;font-size:clamp(1.25rem,.6vw + 1.1rem,1.5rem);line-height:1.25}
+#site .art h3{margin-top:34px;margin-bottom:0;font-size:clamp(1.25rem,.6vw + 1.1rem,1.5rem);line-height:1.25}#site .art .pg-card h3{margin:0 0 8px}
 #site .art h3+*{margin-top:10px}
 #site .art a{color:var(--site-navy);text-decoration-color:var(--site-gold);text-underline-offset:3px}
 #site .art a:hover{text-decoration-thickness:2px}
@@ -1065,6 +1065,8 @@ body{margin:0;background:#fff;color:#0E1116}
 #site .art-keys li{font-size:1.0625rem}
 #site .art-note{padding:16px 20px;border-left:3px solid var(--site-gold);background:var(--site-paper);color:var(--site-muted)}
 #site .art-note p{color:var(--site-muted);font-size:1rem;line-height:1.65}
+/* the one quiet note about Barro Kitchens at the end of every guide (owner 2026-12-06: the guide informs; scripts/guide-endnote.js) */
+#site .art-endnote{margin-top:32px}#site .art-endnote p{margin:0;color:var(--site-muted);font-size:.875rem;line-height:1.6}#site .art-endnote a{color:inherit;text-decoration-color:var(--site-line-gold);text-underline-offset:2px}
 
 /* ── a table inside the article: the same stacked-card table as the service pages, set a little tighter ── */
 #site .art .pg-table-wrap{margin-top:22px}
@@ -1305,7 +1307,7 @@ body{margin:0;background:#fff;color:#0E1116}
       <p class="site-lead">A pandesal oven has to bake early and in batches, so it sets the pace of the morning. This guide shows how to choose a Pugon, size it by trays and plan the heat, hood and gas around it.</p>
       <p class="art-meta"><span>By Barro Kitchens</span><span aria-hidden="true">·</span><time datetime="2026-11-19">November 2026</time><span aria-hidden="true">·</span><span>6 min read</span></p>
       <p class="art-meta-note"><a href="/guides/editorial-standards/">How we research and cite</a></p>
-      <p class="pg-hero-cta"><a class="site-btn site-btn-primary" href="/catalogue/?quote=1">Get a quote</a><a class="site-btn site-btn-outline" href="#trays">Size your oven by trays</a></p>
+      <p class="pg-hero-cta"><a class="site-btn site-btn-primary" href="#trays">Size your oven by trays</a></p>
     </div>
     <figure class="pg-hero-media">
       <img src="/site/img/guides/pandesal-oven-pugon-guide.webp" srcset="/site/img/guides/pandesal-oven-pugon-guide-thumb.webp 600w, /site/img/guides/pandesal-oven-pugon-guide-1000.webp 1000w, /site/img/guides/pandesal-oven-pugon-guide.webp 1600w" sizes="(min-width:900px) 520px, 70vw" width="1600" height="1067" alt="Golden bread rolls on a steel tray being pulled from a bakery oven" fetchpriority="high" decoding="async">
@@ -1325,13 +1327,12 @@ body{margin:0;background:#fff;color:#0E1116}
       <ol>
           <li><a href="#job">What the oven has to do</a></li>
           <li><a href="#pugon">The pugon, old and new</a></li>
-          <li><a href="#choose">Choosing our Pugon</a></li>
+          <li><a href="#choose">Choosing a pugon</a></li>
           <li><a href="#trays">Sizing by trays and bakes</a></li>
           <li><a href="#bake-day">Running the morning bake</a></li>
           <li><a href="#heat">Heat, hood and gas</a></li>
           <li><a href="#care">Cleaning and care</a></li>
           <li><a href="#checklist">A checklist before you order</a></li>
-          <li><a href="#help">How Barro Kitchens can help</a></li>
           <li><a href="#faq">Questions and answers</a></li>
       </ol>
     </nav>
@@ -1339,7 +1340,7 @@ body{margin:0;background:#fff;color:#0E1116}
       <div class="art-keys">
         <p class="art-keys-title">In short</p>
         <ul>
-          <li>A pugon is the traditional wood-fired brick oven, now often a steel box. Our Pugon is a steel oven for pandesal and everyday bread, with one deck of four trays or two decks of eight.</li>
+          <li>A pugon is the traditional wood-fired brick oven, now often a steel box built for pandesal and everyday bread, with one deck or two.</li>
           <li>Size the oven backwards from the morning: pieces per tray, trays per bake and bakes before opening, with one tray size throughout.</li>
           <li>Plan the hood, fresh air, LPG line and door widths before you order, and keep the hot side of the oven away from the dough.</li>
         </ul>
@@ -1354,7 +1355,7 @@ body{margin:0;background:#fff;color:#0E1116}
         <li><strong>Steady recovery.</strong> The third bake should come out like the first, so the oven must hold its temperature while you unload and reload.</li>
         <li><strong>Easy loading.</strong> A baker moves full trays in and out all morning, so the door matters as much as the burner.</li>
         </ul>
-        <p>A pugon can do this. For the whole line around it, see our <a href="/guides/commercial-bakery-equipment-guide/">commercial bakery equipment guide</a>.</p>
+        <p>A pugon can do this. For the whole line around it, see the <a href="/guides/commercial-bakery-equipment-guide/">commercial bakery equipment guide</a>.</p>
       </section>
 
       <section id="pugon" aria-labelledby="pugon-h">
@@ -1376,15 +1377,15 @@ body{margin:0;background:#fff;color:#0E1116}
       </section>
 
       <section id="choose" aria-labelledby="choose-h">
-        <h2 id="choose-h">Choosing our Pugon</h2>
-        <p>The <a href="/catalogue/#cat-cooking">Pugon</a> is a steel oven built for pandesal and everyday bread. It is made to order, and these are its parts:</p>
+        <h2 id="choose-h">Choosing a pugon</h2>
+        <p>A steel pugon is built for pandesal and everyday bread. These are the parts to ask about:</p>
         <ul>
-        <li>An SS304 interior and an insulated body, so heat stays in the oven and the room stays more bearable.</li>
-        <li>An H-type burner.</li>
+        <li>A stainless-steel interior and an insulated body, so heat stays in the oven and the room stays more bearable.</li>
+        <li>A burner, with a control that sets the flame.</li>
         <li>A counterweighted door that stays where you put it, so a baker with a full tray does not have to hold it open.</li>
-        <li>One deck (four trays) or two decks (eight trays).</li>
+        <li>One deck or two. As a planning figure, allow four trays per deck, then confirm the tray count with whoever builds the oven.</li>
         </ul>
-        <p>The choice is the number of decks. One deck suits a small bakeshop that bakes in a few batches. Two decks hold eight trays at once, so the same morning needs fewer bakes. Add anything else you need as a note on your request. The photo at the top shows a gas range oven in a school kitchen, not the Pugon.</p>
+        <p>The main choice is the number of decks. One deck suits a small bakeshop that bakes in a few batches. Two decks hold twice as many trays at once, so the same morning needs fewer bakes. The photo at the top shows a gas range oven in a school kitchen, not a pugon.</p>
       </section>
 
       <section id="trays" aria-labelledby="trays-h">
@@ -1396,8 +1397,8 @@ body{margin:0;background:#fff;color:#0E1116}
         <li>Decide how many bakes the morning allows, leaving time to unload and reload.</li>
         <li>Divide the trays by the bakes. That is what the oven must hold at once.</li>
         </ul>
-        <p>For example, with made-up numbers: 24 trays in three bakes means 8 trays at once, which is one two-deck Pugon. The same 24 trays in a one-deck Pugon, which holds four, would take six bakes, so check that your morning has the time.</p>
-        <p>Tell us your tray size, and use that one size for the oven, proofing cabinet, <a href="/products/stainless-steel-racks/">racks</a> and <a href="/products/stainless-steel-work-tables/">work tables</a>, so every tray fits.</p>
+        <p>For example, with made-up numbers: 24 trays in three bakes means 8 trays at once, which is one two-deck pugon. The same 24 trays in a one-deck pugon, which holds four, would take six bakes, so check that your morning has the time.</p>
+        <p>Tell the fabricator your tray size, and use that one size for the oven, proofing cabinet, racks and work tables, so every tray fits.</p>
         <figure class="art-fig">
         <img src="/site/img/projects/ispsc/02.webp" srcset="/site/img/projects/ispsc/02-thumb.webp 600w, /site/img/projects/ispsc/02.webp 1600w" sizes="(min-width:1024px) 704px, 100vw" width="1600" height="1200" alt="ISPSC 2026 — rows of stainless-steel work tables in the school room" loading="lazy" decoding="async">
         <figcaption>Rows of stainless-steel work tables at ISPSC (March 2026).</figcaption>
@@ -1417,32 +1418,26 @@ body{margin:0;background:#fff;color:#0E1116}
 
       <section id="heat" aria-labelledby="heat-h">
         <h2 id="heat-h">Heat, hood and gas</h2>
-        <p>A gas oven for a bakery gives off heat and combustion gases, and the baker stands at its door in the early hours (Health and Safety Executive, 2017). Plan a hood and exhaust above the door and a fresh-air supply: our <a href="/guides/commercial-kitchen-exhaust-hood-guide/">exhaust hood guide</a> and <a href="/guides/kitchen-fresh-air-system-guide/">fresh-air guide</a> explain how. Keep the hot side away from the dough table and the dry store, and leave clear floor in front of the door.</p>
-        <p>A gas oven burns LPG, so list it with every other gas appliance and size the pipe for all of them running at once: see our <a href="/guides/lpg-gas-line-for-restaurants/">LPG guide</a>.</p>
+        <p>A gas oven for a bakery gives off heat and combustion gases, and the baker stands at its door in the early hours (Health and Safety Executive, 2017). Plan a hood and exhaust above the door and a fresh-air supply: the <a href="/guides/commercial-kitchen-exhaust-hood-guide/">exhaust hood guide</a> and <a href="/guides/kitchen-fresh-air-system-guide/">fresh-air guide</a> explain how. Keep the hot side away from the dough table and the dry store, and leave clear floor in front of the door.</p>
+        <p>A gas oven burns LPG, so list it with every other gas appliance and size the pipe for all of them running at once: see the <a href="/guides/lpg-gas-line-for-restaurants/">LPG guide</a>.</p>
         <div class="art-note"><p>Ask the BFP and the city or municipal health office what applies to your bakery before the drawings are fixed.</p></div>
       </section>
 
       <section id="care" aria-labelledby="care-h">
         <h2 id="care-h">Cleaning and care</h2>
-        <p>Wipe crumbs and flour from the interior once the oven has cooled, because baked-on crumbs smoke at the next heat-up. Wipe the outer body with a soft cloth and mild soap. Keep flour off the door hinge and counterweight so the door keeps moving smoothly. Our <a href="/guides/preventive-maintenance-commercial-kitchen/">preventive maintenance guide</a> lists what to check and how often.</p>
+        <p>Wipe crumbs and flour from the interior once the oven has cooled, because baked-on crumbs smoke at the next heat-up. Wipe the outer body with a soft cloth and mild soap. Keep flour off the door hinge and counterweight so the door keeps moving smoothly. The <a href="/guides/preventive-maintenance-commercial-kitchen/">preventive maintenance guide</a> lists what to check and how often.</p>
       </section>
 
       <section id="checklist" aria-labelledby="checklist-h">
         <h2 id="checklist-h">A checklist before you order</h2>
         <ul class="art-check">
         <li>Pieces per tray, trays per bake and bakes before opening.</li>
-        <li>Your tray size, written on your request.</li>
+        <li>Your tray size, written on the order.</li>
         <li>One deck or two.</li>
         <li>Door and corridor widths at the narrowest point.</li>
         <li>The hood route, the fresh-air supply and the LPG line.</li>
         <li>A thermometer you can read from the front.</li>
         </ul>
-      </section>
-
-      <section id="help" aria-labelledby="help-h">
-        <h2 id="help-h">How Barro Kitchens can help</h2>
-        <p>We design, fabricate, deliver and install stainless-steel kitchens, with 23 years in business. For a bakery we make the Pugon, work tables, racks and shelving to order, and plan the hood, exhaust and LPG line with them: see our <a href="/services/commercial-kitchen-fit-out/">commercial kitchen fit-outs</a>.</p>
-        <p>Start with the <a href="/sales/clientinformationrequest/">project brief</a>: your trays, menu and room measurements. For a Pugon, <a href="/catalogue/?quote=1">request a quote</a> and tell us the decks you want. An estimated range appears, then our team sends the final quotation. No account is needed. We give a 12-month warranty on workmanship, and full-kitchen projects can add 12 months of preventive maintenance service (PMS) with KitchenShield™.</p>
       </section>
 
 <section id="faq" aria-labelledby="faq-h">
@@ -1454,7 +1449,7 @@ body{margin:0;background:#fff;color:#0E1116}
       </div>
       <div class="faq-item">
         <h3>What is a pugon?</h3>
-        <p>A pugon is the traditional Filipino bakery oven, classically a brick or clay chamber heated by wood and now often a steel box with a burner. Our steel Pugon has one deck of four trays or two decks of eight.</p>
+        <p>A pugon is the traditional Filipino bakery oven, classically a brick or clay chamber heated by wood and now often a steel box with a burner, built with one deck or two.</p>
       </div>
       <div class="faq-item">
         <h3>How do I work out how many trays my bakery needs?</h3>
@@ -1462,14 +1457,17 @@ body{margin:0;background:#fff;color:#0E1116}
       </div>
       <div class="faq-item">
         <h3>Does a gas oven for a bakery need a hood?</h3>
-        <p>Yes. A gas oven gives off heat and combustion gases, so plan a hood, an exhaust and a fresh-air supply, and an LPG line sized for every gas appliance running at once. We plan them with the oven.</p>
+        <p>Yes. A gas oven gives off heat and combustion gases, so plan a hood, an exhaust and a fresh-air supply, and an LPG line sized for every gas appliance running at once. Plan them with the oven.</p>
       </div>
       <div class="faq-item">
-        <h3>Do you make a pandesal oven or a pugon?</h3>
-        <p>Yes. Our Pugon is a steel oven for pandesal and everyday bread, with an SS304 interior, an insulated body, an H-type burner and a counterweighted door, in one deck of four trays or two decks of eight.</p>
+        <h3>Can a pandesal oven or a pugon be made to order?</h3>
+        <p>A pandesal oven or pugon can be made to order: a steel oven with an insulated body, a burner and a counterweighted door, in one deck or two. Ask the fabricator how many trays each deck holds.</p>
       </div>
     </div>
   </section>
+      <aside class="art-endnote" aria-label="About The Kitchen Guide">
+        <p>The Kitchen Guide is written by Barro Kitchens, a stainless-steel kitchen fabricator in Quezon City that makes <a href="/services/commercial-kitchen-fit-out/">complete kitchens</a>, <a href="/products/stainless-steel-racks/">racks</a> and <a href="/products/stainless-steel-work-tables/">work tables</a>. Planning a kitchen? <a href="/sales/clientinformationrequest/">Send us a brief</a>.</p>
+      </aside>
       <p class="art-copy">© 2026 Barro Industries OPC. All rights reserved. The text and designs on this page are our own work and may not be copied or reused without written permission. Photographs are credited where they appear.</p>
     </article>
   </div>
@@ -1520,21 +1518,6 @@ body{margin:0;background:#fff;color:#0E1116}
   </div>
 </section>
 
-<section class="pg-cta" id="get-a-quote" aria-labelledby="cta-h">
-  <div class="site-wrap pg-cta-in">
-    <div>
-      <p class="eyebrow">Get started</p>
-      <h2 id="cta-h">Tell us about your project</h2>
-      <p class="site-lead">Tell us what you need and we will come back with a quotation. No account needed.</p>
-    </div>
-    <div class="pg-cta-actions">
-      <a class="site-btn site-btn-primary" href="/sales/clientinformationrequest/">Send a project brief</a>
-      <a class="site-btn site-btn-outline" href="/catalogue/?quote=1">Get a quote</a>
-      <a class="site-btn site-btn-outline" href="https://m.me/barrokitchens" rel="noopener" target="_blank" data-brand><svg class="msg-ic" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>Message us</a>
-      <p class="pg-cta-or">Sales inquiries: <a href="tel:+639208018475">0920 801 8475</a><br>or call <a href="tel:+639276836300">0927 683 6300</a><br>or email <a href="mailto:hello@barroindustries.com">hello@barroindustries.com</a></p>
-    </div>
-  </div>
-</section>
 </main>
 
 <footer id="site-footer">

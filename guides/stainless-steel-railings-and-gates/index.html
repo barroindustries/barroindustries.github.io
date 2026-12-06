@@ -10,7 +10,7 @@
      from the JSON-LD data block below) and no style attribute. The scripts are the shared /js/site.js (phone menu) and /js/late-fonts.js. Not in the service
      worker's PRECACHE. Edit the text in the page, then keep the title, description, canonical, Open Graph, JSON-LD (the FAQ and the breadcrumb) and the visible
      text in step: tests/content-assets.test.mjs pins all of them. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com https://connect.facebook.net; style-src 'self' 'sha256-wr4//gmTYh2Xq32nyG30EUxCihpAEfGjaYMYaBClDr4=' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://www.google.com https://googleads.g.doubleclick.net https://www.googleadservices.com https://www.facebook.com; connect-src 'self' https://www.google.com https://googleads.g.doubleclick.net https://www.googleadservices.com https://*.google.com https://www.facebook.com https://connect.facebook.net; frame-src https://td.doubleclick.net https://www.googletagmanager.com; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com https://connect.facebook.net; style-src 'self' 'sha256-1UuzAD+DAYYJsgjZ9N6LTBkkjCLPvVuSpsx0/SUmKfY=' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://www.google.com https://googleads.g.doubleclick.net https://www.googleadservices.com https://www.facebook.com; connect-src 'self' https://www.google.com https://googleads.g.doubleclick.net https://www.googleadservices.com https://*.google.com https://www.facebook.com https://connect.facebook.net; frame-src https://td.doubleclick.net https://www.googletagmanager.com; object-src 'none'; base-uri 'self'; form-action 'self'">
 <title>Stainless Steel Railings and Gates | Barro Kitchens</title>
 <meta name="description" content="Plan stainless steel railings and gates: handrail and infill options, swing or sliding gates, SS304 or SS316 and fixings. By Barro Kitchens (Barro Industries).">
 <link rel="canonical" href="https://barroindustries.com/guides/stainless-steel-railings-and-gates/">
@@ -207,7 +207,7 @@
           "name": "Which grade of stainless steel should I choose for outdoor railings?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "SS304 suits most outdoor sites. SS316 resists salt better because it contains molybdenum, so ask for it near the sea or where salt or chemicals reach the steel. It is available from us on request. The two grades look the same, so get the grade written on your quotation."
+            "text": "SS304 suits most outdoor sites. SS316 resists salt better because it contains molybdenum, so ask for it near the sea or where salt or chemicals reach the steel. The two grades look the same, so get the grade written on your quotation."
           }
         },
         {
@@ -215,15 +215,15 @@
           "name": "How high should a stainless steel railing be?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "The height depends on where the railing is and who uses it, so we give no figure here. Ask your architect, engineer or the city or municipal building office, and put the height on the drawing. We fabricate to your drawing."
+            "text": "The height depends on where the railing is and who uses it, so this guide gives no figure. Ask your architect, engineer or the city or municipal building office, and put the height on the drawing."
           }
         },
         {
           "@type": "Question",
-          "name": "Do you fabricate and install stainless steel railings and gates?",
+          "name": "Can stainless steel railings and gates be fabricated and installed?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Yes. We fabricate railings and gates to your drawing, in stainless or mild steel, for commercial and residential sites. We design, fabricate, deliver and install, from Quezon City across Metro Manila and Luzon. Send a project brief with a sketch and photos to start."
+            "text": "Railings and gates can be fabricated to your drawing, in stainless or mild steel, for commercial and residential sites. Ask the fabricator whether it also delivers and installs them, and give it a sketch and photos to start."
           }
         },
         {
@@ -231,7 +231,7 @@
           "name": "Should I choose stainless steel or mild steel for a gate?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Mild steel needs paint or a coating, and repainting over time, because it rusts when the coating is damaged. Stainless steel needs no paint but still needs cleaning. We fabricate gates in both, to your drawing."
+            "text": "Mild steel needs paint or a coating, and repainting over time, because it rusts when the coating is damaged. Stainless steel needs no paint but still needs cleaning."
           }
         }
       ]
@@ -1053,7 +1053,7 @@ body{margin:0;background:#fff;color:#0E1116}
 #site .art p,#site .art li{color:var(--site-ink);font-size:1.0625rem;line-height:1.72}
 #site .art h2{margin-top:clamp(44px,5.4vw,64px);margin-bottom:0;font-size:clamp(1.75rem,1.5vw + 1.25rem,2.35rem);scroll-margin-top:calc(var(--site-head) + 12px)}
 #site .art h2+*{margin-top:16px}
-#site .art h3{margin-top:34px;margin-bottom:0;font-size:clamp(1.25rem,.6vw + 1.1rem,1.5rem);line-height:1.25}
+#site .art h3{margin-top:34px;margin-bottom:0;font-size:clamp(1.25rem,.6vw + 1.1rem,1.5rem);line-height:1.25}#site .art .pg-card h3{margin:0 0 8px}
 #site .art h3+*{margin-top:10px}
 #site .art a{color:var(--site-navy);text-decoration-color:var(--site-gold);text-underline-offset:3px}
 #site .art a:hover{text-decoration-thickness:2px}
@@ -1074,6 +1074,8 @@ body{margin:0;background:#fff;color:#0E1116}
 #site .art-keys li{font-size:1.0625rem}
 #site .art-note{padding:16px 20px;border-left:3px solid var(--site-gold);background:var(--site-paper);color:var(--site-muted)}
 #site .art-note p{color:var(--site-muted);font-size:1rem;line-height:1.65}
+/* the one quiet note about Barro Kitchens at the end of every guide (owner 2026-12-06: the guide informs; scripts/guide-endnote.js) */
+#site .art-endnote{margin-top:32px}#site .art-endnote p{margin:0;color:var(--site-muted);font-size:.875rem;line-height:1.6}#site .art-endnote a{color:inherit;text-decoration-color:var(--site-line-gold);text-underline-offset:2px}
 
 /* ── a table inside the article: the same stacked-card table as the service pages, set a little tighter ── */
 #site .art .pg-table-wrap{margin-top:22px}
@@ -1314,7 +1316,7 @@ body{margin:0;background:#fff;color:#0E1116}
       <p class="site-lead">Stainless steel needs no paint and resists rust, so it is a common choice for stairs, balconies, ramps and gates. This guide covers the parts, the grade and finish, and the safety questions to settle before you order.</p>
       <p class="art-meta"><span>By Barro Kitchens</span><span aria-hidden="true">·</span><time datetime="2026-11-19">November 2026</time><span aria-hidden="true">·</span><span>6 min read</span></p>
       <p class="art-meta-note"><a href="/guides/editorial-standards/">How we research and cite</a></p>
-      <p class="pg-hero-cta"><a class="site-btn site-btn-primary" href="/catalogue/?quote=1">Get a quote</a><a class="site-btn site-btn-outline" href="#options">See the railing options</a></p>
+      <p class="pg-hero-cta"><a class="site-btn site-btn-primary" href="#options">See the railing options</a></p>
     </div>
     <figure class="pg-hero-media">
       <img src="/site/img/guides/stainless-steel-railings-and-gates.webp" srcset="/site/img/guides/stainless-steel-railings-and-gates-thumb.webp 600w, /site/img/guides/stainless-steel-railings-and-gates-1000.webp 1000w, /site/img/guides/stainless-steel-railings-and-gates.webp 1600w" sizes="(min-width:900px) 520px, 70vw" width="1600" height="1067" alt="Steel railing tubes crossing the frame against a bright blue sky" fetchpriority="high" decoding="async">
@@ -1338,7 +1340,6 @@ body{margin:0;background:#fff;color:#0E1116}
           <li><a href="#safety">Safety: height, gaps and fixings</a></li>
           <li><a href="#steel">Stainless or mild steel</a></li>
           <li><a href="#order">How to order</a></li>
-          <li><a href="#help">How we can help</a></li>
           <li><a href="#faq">Questions and answers</a></li>
       </ol>
     </nav>
@@ -1346,7 +1347,7 @@ body{margin:0;background:#fff;color:#0E1116}
       <div class="art-keys">
         <p class="art-keys-title">In short</p>
         <ul>
-          <li>We fabricate railings and gates to your drawing, in stainless or mild steel, for commercial and residential sites. We design, fabricate, deliver and install.</li>
+          <li>Railings and gates are made to your drawing, in stainless or mild steel, for commercial and residential sites. Ask who designs, makes, delivers and installs them.</li>
           <li>SS304 suits most indoor and outdoor sites, and SS316 is worth asking for near the sea. Hairline is a practical finish for rails that are handled daily.</li>
           <li>Height, the gaps in the infill and the fixings are safety matters. Do not guess: ask your architect, engineer or the city or municipal building office what applies.</li>
         </ul>
@@ -1367,7 +1368,7 @@ body{margin:0;background:#fff;color:#0E1116}
         </tbody>
         </table>
         </div>
-        <p>We fabricate railings and gates to your drawing, in stainless or mild steel, for commercial and residential sites. Handrail fabrication starts with a sketch that shows every size. Check that corners and edges are rounded, with no burrs where hands slide. See our <a href="/services/stainless-steel-fabrication/">metal fabrication</a>.</p>
+        <p>Railings and gates can be made to your drawing, in stainless or mild steel, for commercial and residential sites. Handrail fabrication starts with a sketch that shows every size. Check that corners and edges are rounded, with no burrs where hands slide.</p>
       </section>
 
       <section id="gates" aria-labelledby="gates-h">
@@ -1392,12 +1393,11 @@ body{margin:0;background:#fff;color:#0E1116}
       <section id="grade" aria-labelledby="grade-h">
         <h2 id="grade-h">Grade and finish</h2>
         <ul>
-        <li><strong>SS304</strong> suits most indoor and outdoor sites. Food-grade SS304 is our standard grade.</li>
-        <li><strong>SS316</strong> is worth asking for near the sea, or where salt or chemicals reach the steel, because its molybdenum resists chlorides better (Australian Stainless Steel Development Association, 2018; Euro Inox, 2006). It is available on request.</li>
-        <li><strong>Hairline</strong> is our standard finish, a fine, uniform straight-line grain that is practical for rails handled every day. Brushed, mirror and satin are on request. Mirror shows fingerprints and fine scratches (Specialty Steel Industry of North America, n.d.).</li>
+        <li><strong>SS304</strong> suits most indoor and outdoor sites.</li>
+        <li><strong>SS316</strong> is worth asking for near the sea, or where salt or chemicals reach the steel, because its molybdenum resists chlorides better (Australian Stainless Steel Development Association, 2018; Euro Inox, 2006).</li>
+        <li><strong>Hairline</strong> is a fine, uniform straight-line grain that is practical for rails handled every day. A mirror finish shows fingerprints and fine scratches (Specialty Steel Industry of North America, n.d.).</li>
         </ul>
-        <p>The two grades look the same, so ask for the grade on the quotation, and look at finish samples. Our <a href="/guides/ss304-vs-ss316-stainless-steel/">SS304 vs SS316 guide</a> explains the difference. Outdoors near the sea, rinse salt off with fresh water and dry the steel (Australian Stainless Steel Development Association, 2018; Euro Inox, 2011), as our <a href="/guides/how-to-clean-and-care-for-stainless-steel/">cleaning guide</a> explains.</p>
-        <p>The photograph shows finished stainless steel from one of our projects. The same build runs through every service: seams welded and ground smooth, and surfaces polished to a professional finish.</p>
+        <p>The two grades look the same, so ask for the grade on the quotation, and look at finish samples. The <a href="/guides/ss304-vs-ss316-stainless-steel/">SS304 vs SS316 guide</a> explains the difference. Outdoors near the sea, rinse salt off with fresh water and dry the steel (Australian Stainless Steel Development Association, 2018; Euro Inox, 2011), as the <a href="/guides/how-to-clean-and-care-for-stainless-steel/">cleaning guide</a> explains.</p>
         <figure class="art-fig">
         <img src="/site/img/projects/ispsc/01.webp" srcset="/site/img/projects/ispsc/01-thumb.webp 600w, /site/img/projects/ispsc/01.webp 1600w" sizes="(min-width:1024px) 704px, 100vw" width="1600" height="1200" alt="ISPSC 2026 — wide view of the cooking stations with range ovens, sinks and overhead hoods" loading="lazy" decoding="async">
         <figcaption>Overhead hoods above the cooking stations at ISPSC (March 2026).</figcaption>
@@ -1406,7 +1406,7 @@ body{margin:0;background:#fff;color:#0E1116}
 
       <section id="safety" aria-labelledby="safety-h">
         <h2 id="safety-h">Safety: height, gaps and fixings</h2>
-        <p>A railing is a safety device, and so is a gate. Its height, the gaps in the infill and the way it is fixed all matter, especially in schools and public buildings. Do not guess these figures. Ask your architect or engineer, or the city or municipal building office, what applies to your site, and put the answers on the drawing. We fabricate to your drawing.</p>
+        <p>A railing is a safety device, and so is a gate. Its height, the gaps in the infill and the way it is fixed all matter, especially in schools and public buildings. Do not guess these figures. Ask your architect or engineer, or the city or municipal building office, what applies to your site, and put the answers on the drawing.</p>
         <ul class="art-check">
         <li>The height of the handrail, and of any lower rail.</li>
         <li>The largest gap the infill may leave.</li>
@@ -1418,7 +1418,7 @@ body{margin:0;background:#fff;color:#0E1116}
 
       <section id="steel" aria-labelledby="steel-h">
         <h2 id="steel-h">Stainless or mild steel</h2>
-        <p>We fabricate railings and gates in either. Mild steel rusts unless it is painted or coated, and the paint needs renewing over time. Stainless steel needs no paint, but it still needs cleaning, especially outdoors (Euro Inox, 2007; Specialty Steel Industry of North America, n.d.).</p>
+        <p>Railings and gates can be made in either. Mild steel rusts unless it is painted or coated, and the paint needs renewing over time. Stainless steel needs no paint, but it still needs cleaning, especially outdoors (Euro Inox, 2007; Specialty Steel Industry of North America, n.d.).</p>
         <div class="pg-table-wrap">
         <table class="pg-table">
         <caption>Stainless steel and mild steel compared</caption>
@@ -1442,13 +1442,7 @@ body{margin:0;background:#fff;color:#0E1116}
         <li>The quantity, and the narrowest route for delivery.</li>
         <li>The height and gap values from your designer or the building office.</li>
         </ul>
-        <p>If you are unsure of a size, we can take the measurement at a site visit. See how to measure in our <a href="/guides/custom-stainless-steel-fabrication-guide/">custom fabrication guide</a>.</p>
-      </section>
-
-      <section id="help" aria-labelledby="help-h">
-        <h2 id="help-h">How Barro Kitchens can help</h2>
-        <p>We fabricate railings and gates to your drawing, in stainless or mild steel, for commercial and residential sites. Our process runs from consultation and site visit, through design and layout, fabrication and delivery, to installation, commissioning and after-sales support. We work from Quezon City, across Metro Manila and Luzon. Schools and agencies can see our <a href="/services/institutional-and-government-supply/">institutional and government supply</a>.</p>
-        <p>The quickest way to start is the <a href="/sales/clientinformationrequest/">project brief</a>. You can also describe what you need in a quote request in the <a href="/catalogue/">catalogue</a>. Our team then sends the quotation. We give a 12-month warranty on workmanship, and full-kitchen projects can add 12 months of preventive maintenance service (PMS) with KitchenShield™.</p>
+        <p>If you are unsure of a size, ask for the measurement to be taken at a site visit. See how to measure in the <a href="/guides/custom-stainless-steel-fabrication-guide/">custom fabrication guide</a>.</p>
       </section>
 
 <section id="faq" aria-labelledby="faq-h">
@@ -1460,22 +1454,25 @@ body{margin:0;background:#fff;color:#0E1116}
       </div>
       <div class="faq-item">
         <h3>Which grade of stainless steel should I choose for outdoor railings?</h3>
-        <p>SS304 suits most outdoor sites. SS316 resists salt better because it contains molybdenum, so ask for it near the sea or where salt or chemicals reach the steel. It is available from us on request. The two grades look the same, so get the grade written on your quotation.</p>
+        <p>SS304 suits most outdoor sites. SS316 resists salt better because it contains molybdenum, so ask for it near the sea or where salt or chemicals reach the steel. The two grades look the same, so get the grade written on your quotation.</p>
       </div>
       <div class="faq-item">
         <h3>How high should a stainless steel railing be?</h3>
-        <p>The height depends on where the railing is and who uses it, so we give no figure here. Ask your architect, engineer or the city or municipal building office, and put the height on the drawing. We fabricate to your drawing.</p>
+        <p>The height depends on where the railing is and who uses it, so this guide gives no figure. Ask your architect, engineer or the city or municipal building office, and put the height on the drawing.</p>
       </div>
       <div class="faq-item">
-        <h3>Do you fabricate and install stainless steel railings and gates?</h3>
-        <p>Yes. We fabricate railings and gates to your drawing, in stainless or mild steel, for commercial and residential sites. We design, fabricate, deliver and install, from Quezon City across Metro Manila and Luzon. Send a project brief with a sketch and photos to start.</p>
+        <h3>Can stainless steel railings and gates be fabricated and installed?</h3>
+        <p>Railings and gates can be fabricated to your drawing, in stainless or mild steel, for commercial and residential sites. Ask the fabricator whether it also delivers and installs them, and give it a sketch and photos to start.</p>
       </div>
       <div class="faq-item">
         <h3>Should I choose stainless steel or mild steel for a gate?</h3>
-        <p>Mild steel needs paint or a coating, and repainting over time, because it rusts when the coating is damaged. Stainless steel needs no paint but still needs cleaning. We fabricate gates in both, to your drawing.</p>
+        <p>Mild steel needs paint or a coating, and repainting over time, because it rusts when the coating is damaged. Stainless steel needs no paint but still needs cleaning.</p>
       </div>
     </div>
   </section>
+      <aside class="art-endnote" aria-label="About The Kitchen Guide">
+        <p>The Kitchen Guide is written by Barro Kitchens, a stainless-steel kitchen fabricator in Quezon City that makes <a href="/services/institutional-and-government-supply/">school and government kitchens</a> and <a href="/services/stainless-steel-fabrication/">custom stainless work</a>. Planning a kitchen? <a href="/sales/clientinformationrequest/">Send us a brief</a>.</p>
+      </aside>
       <p class="art-copy">© 2026 Barro Industries OPC. All rights reserved. The text and designs on this page are our own work and may not be copied or reused without written permission. Photographs are credited where they appear.</p>
     </article>
   </div>
@@ -1527,21 +1524,6 @@ body{margin:0;background:#fff;color:#0E1116}
   </div>
 </section>
 
-<section class="pg-cta" id="get-a-quote" aria-labelledby="cta-h">
-  <div class="site-wrap pg-cta-in">
-    <div>
-      <p class="eyebrow">Get started</p>
-      <h2 id="cta-h">Tell us about your project</h2>
-      <p class="site-lead">Tell us what you need and we will come back with a quotation. No account needed.</p>
-    </div>
-    <div class="pg-cta-actions">
-      <a class="site-btn site-btn-primary" href="/sales/clientinformationrequest/">Send a project brief</a>
-      <a class="site-btn site-btn-outline" href="/catalogue/?quote=1">Get a quote</a>
-      <a class="site-btn site-btn-outline" href="https://m.me/barrokitchens" rel="noopener" target="_blank" data-brand><svg class="msg-ic" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>Message us</a>
-      <p class="pg-cta-or">Sales inquiries: <a href="tel:+639208018475">0920 801 8475</a><br>or call <a href="tel:+639276836300">0927 683 6300</a><br>or email <a href="mailto:hello@barroindustries.com">hello@barroindustries.com</a></p>
-    </div>
-  </div>
-</section>
 </main>
 
 <footer id="site-footer">

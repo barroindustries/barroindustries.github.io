@@ -10,7 +10,7 @@
      from the JSON-LD data block below) and no style attribute. The scripts are the shared /js/site.js (phone menu) and /js/late-fonts.js. Not in the service
      worker's PRECACHE. Edit the text in the page, then keep the title, description, canonical, Open Graph, JSON-LD (the FAQ and the breadcrumb) and the visible
      text in step: tests/content-assets.test.mjs pins all of them. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com https://connect.facebook.net; style-src 'self' 'sha256-wr4//gmTYh2Xq32nyG30EUxCihpAEfGjaYMYaBClDr4=' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://www.google.com https://googleads.g.doubleclick.net https://www.googleadservices.com https://www.facebook.com; connect-src 'self' https://www.google.com https://googleads.g.doubleclick.net https://www.googleadservices.com https://*.google.com https://www.facebook.com https://connect.facebook.net; frame-src https://td.doubleclick.net https://www.googletagmanager.com; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com https://connect.facebook.net; style-src 'self' 'sha256-1UuzAD+DAYYJsgjZ9N6LTBkkjCLPvVuSpsx0/SUmKfY=' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://www.google.com https://googleads.g.doubleclick.net https://www.googleadservices.com https://www.facebook.com; connect-src 'self' https://www.google.com https://googleads.g.doubleclick.net https://www.googleadservices.com https://*.google.com https://www.facebook.com https://connect.facebook.net; frame-src https://td.doubleclick.net https://www.googletagmanager.com; object-src 'none'; base-uri 'self'; form-action 'self'">
 <title>Chicken Inasal Grill Guide: What to Look For | Barro Kitchens</title>
 <meta name="description" content="How to choose an inasal grill for a restaurant: grill bars, charcoal bin, size, airflow, smoke and cleaning. A guide from Barro Kitchens (Barro Industries).">
 <link rel="canonical" href="https://barroindustries.com/guides/chicken-inasal-grill-guide/">
@@ -186,7 +186,7 @@
           "name": "How long should a charcoal grill be for an inasal restaurant?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "It depends on how many pieces you grill in your busiest hour. As rules of thumb, not codes, about 900 mm suits a small stall, about 1200 mm a typical inasal restaurant and 1500 mm and more a busy branch. Our grill comes in 900, 1200 and 1500 mm lengths. Measure your door and the space beside the grill first."
+            "text": "It depends on how many pieces you grill in your busiest hour. As rules of thumb, not codes, about 900 mm suits a small stall, about 1200 mm a typical inasal restaurant and 1500 mm and more a busy branch. Measure your door and the space beside the grill first."
           }
         },
         {
@@ -202,15 +202,15 @@
           "name": "Can I use gas instead of charcoal for chicken inasal?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Yes. A gas burner gives a steadier flame and easier control, but the flavour differs from charcoal. Our catalogue lists a gas lava-rock griller with one, two or three burners."
+            "text": "Yes. A gas burner gives a steadier flame and easier control, but the flavour differs from charcoal. A gas lava-rock griller is one option."
           }
         },
         {
           "@type": "Question",
-          "name": "Do you make charcoal grills for inasal?",
+          "name": "Can a charcoal grill for inasal be made to order?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Yes. We make an inasal grill, built for chicken inasal, with 5/16 inch stainless grill bars and a pull-out charcoal bin, in 900, 1200 and 1500 mm lengths, as part of our grilling line with the lava-rock griller. Request a quote and tell us the length you need. We also design, fabricate, deliver and install the hood and exhaust over the line."
+            "text": "An inasal charcoal grill can be made to order, with stainless grill bars and a pull-out charcoal bin, to the length you need. Ask the fabricator whether it can also supply the hood and exhaust over the line."
           }
         }
       ]
@@ -1032,7 +1032,7 @@ body{margin:0;background:#fff;color:#0E1116}
 #site .art p,#site .art li{color:var(--site-ink);font-size:1.0625rem;line-height:1.72}
 #site .art h2{margin-top:clamp(44px,5.4vw,64px);margin-bottom:0;font-size:clamp(1.75rem,1.5vw + 1.25rem,2.35rem);scroll-margin-top:calc(var(--site-head) + 12px)}
 #site .art h2+*{margin-top:16px}
-#site .art h3{margin-top:34px;margin-bottom:0;font-size:clamp(1.25rem,.6vw + 1.1rem,1.5rem);line-height:1.25}
+#site .art h3{margin-top:34px;margin-bottom:0;font-size:clamp(1.25rem,.6vw + 1.1rem,1.5rem);line-height:1.25}#site .art .pg-card h3{margin:0 0 8px}
 #site .art h3+*{margin-top:10px}
 #site .art a{color:var(--site-navy);text-decoration-color:var(--site-gold);text-underline-offset:3px}
 #site .art a:hover{text-decoration-thickness:2px}
@@ -1053,6 +1053,8 @@ body{margin:0;background:#fff;color:#0E1116}
 #site .art-keys li{font-size:1.0625rem}
 #site .art-note{padding:16px 20px;border-left:3px solid var(--site-gold);background:var(--site-paper);color:var(--site-muted)}
 #site .art-note p{color:var(--site-muted);font-size:1rem;line-height:1.65}
+/* the one quiet note about Barro Kitchens at the end of every guide (owner 2026-12-06: the guide informs; scripts/guide-endnote.js) */
+#site .art-endnote{margin-top:32px}#site .art-endnote p{margin:0;color:var(--site-muted);font-size:.875rem;line-height:1.6}#site .art-endnote a{color:inherit;text-decoration-color:var(--site-line-gold);text-underline-offset:2px}
 
 /* ── a table inside the article: the same stacked-card table as the service pages, set a little tighter ── */
 #site .art .pg-table-wrap{margin-top:22px}
@@ -1293,7 +1295,7 @@ body{margin:0;background:#fff;color:#0E1116}
       <p class="site-lead">Chicken inasal, pork barbecue, liempo and isaw all depend on a good charcoal grill. Here is what to check in the bars, the charcoal bin, the size, the airflow and the smoke.</p>
       <p class="art-meta"><span>By Barro Kitchens</span><span aria-hidden="true">·</span><time datetime="2026-11-19">November 2026</time><span aria-hidden="true">·</span><span>6 min read</span></p>
       <p class="art-meta-note"><a href="/guides/editorial-standards/">How we research and cite</a></p>
-      <p class="pg-hero-cta"><a class="site-btn site-btn-primary" href="/catalogue/?quote=1">Get a quote</a><a class="site-btn site-btn-outline" href="#bars">Start with the grill bars</a></p>
+      <p class="pg-hero-cta"><a class="site-btn site-btn-primary" href="#bars">Start with the grill bars</a></p>
     </div>
     <figure class="pg-hero-media">
       <img src="/site/img/guides/chicken-inasal-grill-guide.webp" srcset="/site/img/guides/chicken-inasal-grill-guide-thumb.webp 600w, /site/img/guides/chicken-inasal-grill-guide-1000.webp 1000w, /site/img/guides/chicken-inasal-grill-guide.webp 1600w" sizes="(min-width:900px) 520px, 70vw" width="1600" height="1200" alt="Marinated skewers of barbecue cooking over glowing charcoal on a grill, with smoke rising" fetchpriority="high" decoding="async">
@@ -1318,7 +1320,7 @@ body{margin:0;background:#fff;color:#0E1116}
           <li><a href="#smoke">Smoke, hood and placement</a></li>
           <li><a href="#fuel">Charcoal, lava rock or gas</a></li>
           <li><a href="#cleaning">Cleaning and daily care</a></li>
-          <li><a href="#help">How we can help</a></li>
+          <li><a href="#before-you-buy">Before you buy</a></li>
           <li><a href="#faq">Questions and answers</a></li>
       </ol>
     </nav>
@@ -1342,7 +1344,7 @@ body{margin:0;background:#fff;color:#0E1116}
         <h2 id="bars-h">Grill bars and the grate</h2>
         <p>Stainless-steel bars are strong, easy to clean and resist rust. Check four points:</p>
         <ul>
-        <li><strong>Thickness.</strong> Thin bars sag under a full load of chicken. Ask for the bar size in writing. Our grill uses 5/16&nbsp;inch stainless grill bars.</li>
+        <li><strong>Thickness.</strong> Thin bars sag under a full load of chicken. Ask for the bar size in writing.</li>
         <li><strong>Spacing.</strong> Close enough to carry skewers and small pieces, open enough for heat and smoke to pass and a brush to get between.</li>
         <li><strong>Height above the coals.</strong> A grate that sits higher or lower lets you manage flare-ups from basting oil and fat.</li>
         <li><strong>Welds.</strong> Bars should be welded firmly, with smooth joins that do not trap food.</li>
@@ -1351,7 +1353,7 @@ body{margin:0;background:#fff;color:#0E1116}
 
       <section id="bin" aria-labelledby="bin-h">
         <h2 id="bin-h">Charcoal bin, airflow and ash</h2>
-        <p>A pull-out charcoal bin lets your cooks add charcoal and remove ash without lifting the grate or the food, and our grill has one. Choose thick steel, because thin sheet warps under repeated heat.</p>
+        <p>A pull-out charcoal bin lets your cooks add charcoal and remove ash without lifting the grate or the food. Choose thick steel, because thin sheet warps under repeated heat.</p>
         <p>Charcoal needs air to burn evenly. Look for vents or adjustable openings under the coals: open them to raise the heat and close them to calm it. Keep them clear of ash, and look for an ash tray so nobody reaches into a hot bin.</p>
       </section>
 
@@ -1369,12 +1371,12 @@ body{margin:0;background:#fff;color:#0E1116}
         </tbody>
         </table>
         </div>
-        <p>Our inasal grill is made in 900, 1200 and 1500&nbsp;mm lengths. Measure the narrowest door or gate the grill must pass, and leave clear room for the cook beside it. The hood must reach past the whole length.</p>
+        <p>Measure the narrowest door or gate the grill must pass, and leave clear room for the cook beside it. The hood must reach past the whole length.</p>
       </section>
 
       <section id="smoke" aria-labelledby="smoke-h">
         <h2 id="smoke-h">Smoke, hood and where the grill stands</h2>
-        <p>Charcoal makes heavy smoke and throws sparks. Indoors, a grill should stand under a hood with an exhaust duct and a fresh-air supply planned for that smoke (Health and Safety Executive, 2017). Our <a href="/guides/commercial-kitchen-exhaust-hood-guide/">exhaust hood guide</a> explains the parts, and <a href="/guides/kitchen-exhaust-problems/">kitchen exhaust problems</a> shows what goes wrong when one is missing. Our <a href="/products/stainless-steel-range-hoods/">rear-pitch range hood</a> pulls smoke and grease to the back, away from the cook, with baffle filters, a lamp and an oil cup, in sizes from 1.2&nbsp;m to 3.0&nbsp;m. We also make wall, island and slim canopies.</p>
+        <p>Charcoal makes heavy smoke and throws sparks. Indoors, a grill should stand under a hood with an exhaust duct and a fresh-air supply planned for that smoke (Health and Safety Executive, 2017). The <a href="/guides/commercial-kitchen-exhaust-hood-guide/">exhaust hood guide</a> explains the parts, and <a href="/guides/kitchen-exhaust-problems/">kitchen exhaust problems</a> shows what goes wrong when one is missing. A rear-pitch range hood pulls smoke and grease to the back, away from the cook, with baffle filters and an oil cup.</p>
         <p>Outdoors or semi-outdoors, think about wind direction, your neighbours and your customers’ seats. Smoke that drifts into a dining area or a neighbour’s window causes complaints. Keep paper, plastic, cloth and cooking oil away from the grill.</p>
         <div class="art-note"><p>Ask the Bureau of Fire Protection (BFP) and the city or municipal building office what applies to charcoal cooking at your site before the drawings are fixed.</p></div>
         <figure class="art-fig">
@@ -1392,14 +1394,14 @@ body{margin:0;background:#fff;color:#0E1116}
         </div>
         <div>
         <h3>Lava rock on gas</h3>
-        <p>Gas burners heat the rock, so it starts quickly and the heat is set with a knob. Our catalogue lists a gas lava-rock griller with V-type grill plates over lava rock and one, two or three burners.</p>
+        <p>Gas burners heat the rock, so it starts quickly and the heat is set with a knob.</p>
         </div>
         <div>
         <h3>Plain gas burners</h3>
         <p>A consistent flame, with a different flavour from charcoal.</p>
         </div>
         </div>
-        <p>If your site cannot take heavy smoke, a gas griller may be the practical choice. Our <a href="/guides/lava-rock-vs-charcoal-grill/">lava rock vs charcoal guide</a> compares them in detail.</p>
+        <p>If your site cannot take heavy smoke, a gas griller may be the practical choice. The <a href="/guides/lava-rock-vs-charcoal-grill/">lava rock vs charcoal guide</a> compares them in detail.</p>
       </section>
 
       <section id="cleaning" aria-labelledby="cleaning-h">
@@ -1407,22 +1409,18 @@ body{margin:0;background:#fff;color:#0E1116}
         <ul class="art-check">
         <li>Brush the bars while they are still warm.</li>
         <li>Let the ash cool, then empty it every day into a metal container, never a bin or bag (Crystal Lakes Fire Protection District, n.d.).</li>
-        <li>Wash the body with mild detergent, rinse and dry it (Australian Stainless Steel Development Association, n.d.). Our <a href="/guides/how-to-clean-and-care-for-stainless-steel/">cleaning guide</a> covers stainless steel.</li>
+        <li>Wash the body with mild detergent, rinse and dry it (Australian Stainless Steel Development Association, n.d.). The <a href="/guides/how-to-clean-and-care-for-stainless-steel/">cleaning guide</a> covers stainless steel.</li>
         <li>Check the grate and the bin for warping and loose welds.</li>
         </ul>
       </section>
-
-      <section id="help" aria-labelledby="help-h">
-        <h2 id="help-h">How Barro Kitchens can help</h2>
-        <p>We are based in Quezon City and work across Metro Manila and Luzon. We make an inasal grill, built for chicken inasal, with 5/16&nbsp;inch stainless grill bars and a pull-out charcoal bin, in 900, 1200 and 1500&nbsp;mm lengths. It is part of our grilling line with the <a href="/products/commercial-griddles-grillers-and-fryers/">lava-rock griller</a>, and our cooking and grilling modules share the same depth and height, so they line up into one clean cooking line. <a href="/catalogue/?quote=1">Request a quote</a> and tell us the length you need. For a feature not listed here, send a drawing: see <a href="/services/stainless-steel-fabrication/">stainless-steel fabrication</a> and our <a href="/guides/custom-stainless-steel-fabrication-guide/">guide to ordering work to your drawing</a>.</p>
-        <p>We also design, fabricate, deliver and install the hood, ducting and fresh-air supply over a cooking line: see <a href="/services/exhaust-and-fresh-air-systems/">exhaust and fresh-air systems</a>. Before you send a brief, settle:</p>
+      <section id="before-you-buy" aria-labelledby="before-you-buy-h">
+        <h2 id="before-you-buy-h">What to settle before you buy</h2>
         <ul class="art-check">
         <li>How many pieces you grill in your busiest hour.</li>
         <li>Charcoal or gas, and indoors or outdoors.</li>
         <li>A drawing with the length, bar spacing, bin and vents.</li>
         <li>The hood and duct route, the wind and your neighbours.</li>
         </ul>
-        <p>The quickest way to start is the <a href="/sales/clientinformationrequest/">project brief</a>. Or configure a lava-rock griller in the <a href="/catalogue/?configure=cooking_line#cat-cooking">catalogue</a> and request a quote online: an estimated range appears, then our team sends the final quotation. We give a 12-month warranty on workmanship, and full-kitchen projects can add 12 months of preventive maintenance service (PMS) with KitchenShield™.</p>
       </section>
 
 <section id="faq" aria-labelledby="faq-h">
@@ -1434,7 +1432,7 @@ body{margin:0;background:#fff;color:#0E1116}
       </div>
       <div class="faq-item">
         <h3>How long should a charcoal grill be for an inasal restaurant?</h3>
-        <p>It depends on how many pieces you grill in your busiest hour. As rules of thumb, not codes, about 900 mm suits a small stall, about 1200 mm a typical inasal restaurant and 1500 mm and more a busy branch. Our grill comes in 900, 1200 and 1500 mm lengths. Measure your door and the space beside the grill first.</p>
+        <p>It depends on how many pieces you grill in your busiest hour. As rules of thumb, not codes, about 900 mm suits a small stall, about 1200 mm a typical inasal restaurant and 1500 mm and more a busy branch. Measure your door and the space beside the grill first.</p>
       </div>
       <div class="faq-item">
         <h3>Does a charcoal grill need a hood and exhaust?</h3>
@@ -1442,14 +1440,17 @@ body{margin:0;background:#fff;color:#0E1116}
       </div>
       <div class="faq-item">
         <h3>Can I use gas instead of charcoal for chicken inasal?</h3>
-        <p>Yes. A gas burner gives a steadier flame and easier control, but the flavour differs from charcoal. Our catalogue lists a gas lava-rock griller with one, two or three burners.</p>
+        <p>Yes. A gas burner gives a steadier flame and easier control, but the flavour differs from charcoal. A gas lava-rock griller is one option.</p>
       </div>
       <div class="faq-item">
-        <h3>Do you make charcoal grills for inasal?</h3>
-        <p>Yes. We make an inasal grill, built for chicken inasal, with 5/16 inch stainless grill bars and a pull-out charcoal bin, in 900, 1200 and 1500 mm lengths, as part of our grilling line with the lava-rock griller. Request a quote and tell us the length you need. We also design, fabricate, deliver and install the hood and exhaust over the line.</p>
+        <h3>Can a charcoal grill for inasal be made to order?</h3>
+        <p>An inasal charcoal grill can be made to order, with stainless grill bars and a pull-out charcoal bin, to the length you need. Ask the fabricator whether it can also supply the hood and exhaust over the line.</p>
       </div>
     </div>
   </section>
+      <aside class="art-endnote" aria-label="About The Kitchen Guide">
+        <p>The Kitchen Guide is written by Barro Kitchens, a stainless-steel kitchen fabricator in Quezon City that makes <a href="/products/commercial-griddles-grillers-and-fryers/">griddles, grillers and fryers</a>, <a href="/services/stainless-steel-fabrication/">custom stainless work</a>, <a href="/services/exhaust-and-fresh-air-systems/">exhaust systems</a> and <a href="/products/stainless-steel-range-hoods/">range hoods</a>. Planning a kitchen? <a href="/sales/clientinformationrequest/">Send us a brief</a>.</p>
+      </aside>
       <p class="art-copy">© 2026 Barro Industries OPC. All rights reserved. The text and designs on this page are our own work and may not be copied or reused without written permission. Photographs are credited where they appear.</p>
     </article>
   </div>
@@ -1499,21 +1500,6 @@ body{margin:0;background:#fff;color:#0E1116}
   </div>
 </section>
 
-<section class="pg-cta" id="get-a-quote" aria-labelledby="cta-h">
-  <div class="site-wrap pg-cta-in">
-    <div>
-      <p class="eyebrow">Get started</p>
-      <h2 id="cta-h">Tell us about your project</h2>
-      <p class="site-lead">Tell us what you need and we will come back with a quotation. No account needed.</p>
-    </div>
-    <div class="pg-cta-actions">
-      <a class="site-btn site-btn-primary" href="/sales/clientinformationrequest/">Send a project brief</a>
-      <a class="site-btn site-btn-outline" href="/catalogue/?quote=1">Get a quote</a>
-      <a class="site-btn site-btn-outline" href="https://m.me/barrokitchens" rel="noopener" target="_blank" data-brand><svg class="msg-ic" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>Message us</a>
-      <p class="pg-cta-or">Sales inquiries: <a href="tel:+639208018475">0920 801 8475</a><br>or call <a href="tel:+639276836300">0927 683 6300</a><br>or email <a href="mailto:hello@barroindustries.com">hello@barroindustries.com</a></p>
-    </div>
-  </div>
-</section>
 </main>
 
 <footer id="site-footer">

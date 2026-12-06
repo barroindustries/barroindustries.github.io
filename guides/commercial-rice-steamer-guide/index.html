@@ -10,7 +10,7 @@
      from the JSON-LD data block below) and no style attribute. The scripts are the shared /js/site.js (phone menu) and /js/late-fonts.js. Not in the service
      worker's PRECACHE. Edit the text in the page, then keep the title, description, canonical, Open Graph, JSON-LD (the FAQ and the breadcrumb) and the visible
      text in step: tests/content-assets.test.mjs pins all of them. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com https://connect.facebook.net; style-src 'self' 'sha256-wr4//gmTYh2Xq32nyG30EUxCihpAEfGjaYMYaBClDr4=' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://www.google.com https://googleads.g.doubleclick.net https://www.googleadservices.com https://www.facebook.com; connect-src 'self' https://www.google.com https://googleads.g.doubleclick.net https://www.googleadservices.com https://*.google.com https://www.facebook.com https://connect.facebook.net; frame-src https://td.doubleclick.net https://www.googletagmanager.com; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com https://connect.facebook.net; style-src 'self' 'sha256-1UuzAD+DAYYJsgjZ9N6LTBkkjCLPvVuSpsx0/SUmKfY=' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://www.google.com https://googleads.g.doubleclick.net https://www.googleadservices.com https://www.facebook.com; connect-src 'self' https://www.google.com https://googleads.g.doubleclick.net https://www.googleadservices.com https://*.google.com https://www.facebook.com https://connect.facebook.net; frame-src https://td.doubleclick.net https://www.googletagmanager.com; object-src 'none'; base-uri 'self'; form-action 'self'">
 <title>Commercial Rice Steamer Guide for Canteens | Barro Kitchens</title>
 <meta name="description" content="Commercial rice steamer guide: how a gas steamer cabinet works, sizing by trays, steamer or rice cookers, and upkeep. From Barro Kitchens (Barro Industries).">
 <link rel="canonical" href="https://barroindustries.com/guides/commercial-rice-steamer-guide/">
@@ -186,7 +186,7 @@
           "name": "How many trays does a rice steamer need?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Work from your busiest meal: the servings you need at once, the rice in a serving, and how much rice one tray holds. Divide, then check how many batches you can run before service. Our catalogue lists a six-tray gas model, and a larger count is a question for your project brief."
+            "text": "Work from your busiest meal: the servings you need at once, the rice in a serving, and how much rice one tray holds. Divide, then check how many batches you can run before service. As a planning figure, a gas cabinet can have six trays, and a larger count is a question for the maker."
           }
         },
         {
@@ -207,10 +207,10 @@
         },
         {
           "@type": "Question",
-          "name": "Do you supply a commercial rice steamer?",
+          "name": "What should I plan around a rice steamer?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Our catalogue lists a six-tray gas steamer under Cooking, and you can add it to a quote request online. For another tray count, or for the steamer as part of a full kitchen, send a project brief. We design, fabricate, deliver and install the kitchen around it."
+            "text": "Plan the gas, a water supply and drain, and a place for the steam to go. Check the width, depth and height against your room, your hood and your narrowest door."
           }
         }
       ]
@@ -1032,7 +1032,7 @@ body{margin:0;background:#fff;color:#0E1116}
 #site .art p,#site .art li{color:var(--site-ink);font-size:1.0625rem;line-height:1.72}
 #site .art h2{margin-top:clamp(44px,5.4vw,64px);margin-bottom:0;font-size:clamp(1.75rem,1.5vw + 1.25rem,2.35rem);scroll-margin-top:calc(var(--site-head) + 12px)}
 #site .art h2+*{margin-top:16px}
-#site .art h3{margin-top:34px;margin-bottom:0;font-size:clamp(1.25rem,.6vw + 1.1rem,1.5rem);line-height:1.25}
+#site .art h3{margin-top:34px;margin-bottom:0;font-size:clamp(1.25rem,.6vw + 1.1rem,1.5rem);line-height:1.25}#site .art .pg-card h3{margin:0 0 8px}
 #site .art h3+*{margin-top:10px}
 #site .art a{color:var(--site-navy);text-decoration-color:var(--site-gold);text-underline-offset:3px}
 #site .art a:hover{text-decoration-thickness:2px}
@@ -1053,6 +1053,8 @@ body{margin:0;background:#fff;color:#0E1116}
 #site .art-keys li{font-size:1.0625rem}
 #site .art-note{padding:16px 20px;border-left:3px solid var(--site-gold);background:var(--site-paper);color:var(--site-muted)}
 #site .art-note p{color:var(--site-muted);font-size:1rem;line-height:1.65}
+/* the one quiet note about Barro Kitchens at the end of every guide (owner 2026-12-06: the guide informs; scripts/guide-endnote.js) */
+#site .art-endnote{margin-top:32px}#site .art-endnote p{margin:0;color:var(--site-muted);font-size:.875rem;line-height:1.6}#site .art-endnote a{color:inherit;text-decoration-color:var(--site-line-gold);text-underline-offset:2px}
 
 /* ── a table inside the article: the same stacked-card table as the service pages, set a little tighter ── */
 #site .art .pg-table-wrap{margin-top:22px}
@@ -1293,7 +1295,7 @@ body{margin:0;background:#fff;color:#0E1116}
       <p class="site-lead">Rice is on almost every Filipino plate. Here is how a gas steamer cabinet cooks it in volume, how to size one by trays, and how to plan the gas, the water and the steam.</p>
       <p class="art-meta"><span>By Barro Kitchens</span><span aria-hidden="true">·</span><time datetime="2026-11-19">November 2026</time><span aria-hidden="true">·</span><span>6 min read</span></p>
       <p class="art-meta-note"><a href="/guides/editorial-standards/">How we research and cite</a></p>
-      <p class="pg-hero-cta"><a class="site-btn site-btn-primary" href="/catalogue/?quote=1">Get a quote</a><a class="site-btn site-btn-outline" href="#sizing">See how to size by trays</a></p>
+      <p class="pg-hero-cta"><a class="site-btn site-btn-primary" href="#sizing">See how to size by trays</a></p>
     </div>
     <figure class="pg-hero-media">
       <img src="/site/img/guides/commercial-rice-steamer-guide.webp" srcset="/site/img/guides/commercial-rice-steamer-guide-thumb.webp 600w, /site/img/guides/commercial-rice-steamer-guide-1000.webp 1000w, /site/img/guides/commercial-rice-steamer-guide.webp 1600w" sizes="(min-width:900px) 520px, 70vw" width="1600" height="1200" alt="Steamed white rice heaped in a stainless-steel bowl on a wooden table" fetchpriority="high" decoding="async">
@@ -1317,7 +1319,6 @@ body{margin:0;background:#fff;color:#0E1116}
           <li><a href="#ask">What to ask any maker</a></li>
           <li><a href="#space">Planning the space</a></li>
           <li><a href="#care">Care and safety</a></li>
-          <li><a href="#help">How Barro Kitchens can help</a></li>
           <li><a href="#faq">Questions and answers</a></li>
       </ol>
     </nav>
@@ -1335,7 +1336,7 @@ body{margin:0;background:#fff;color:#0E1116}
         <h2 id="how-h">How it works</h2>
         <p>Rice is on almost every Filipino plate, and a canteen, a hotel or a busy restaurant needs a lot of it at set times. A rice steamer is a cabinet built for that job.</p>
         <p>A gas burner heats water in a boiler at the bottom of the cabinet. Steam rises into the cabinet and cooks the rice in stacked trays, so every tray cooks in the same way. You load washed rice and water into the trays as the maker advises, close the door and let the steam do the work.</p>
-        <p>The same cabinet steams puto, siopao, dimsum, fish and vegetables. See our <a href="/guides/dimsum-steamer-guide/">dimsum steamer guide</a>.</p>
+        <p>The same cabinet steams puto, siopao, dimsum, fish and vegetables. See the <a href="/guides/dimsum-steamer-guide/">dimsum steamer guide</a>.</p>
       </section>
 
       <section id="versus" aria-labelledby="versus-h">
@@ -1356,7 +1357,7 @@ body{margin:0;background:#fff;color:#0E1116}
 
       <section id="sizing" aria-labelledby="sizing-h">
         <h2 id="sizing-h">Sizing by trays</h2>
-        <p>Steamers are described by the number of trays. Our catalogue lists a gas model with six trays, at 700&nbsp;×&nbsp;700&nbsp;×&nbsp;1200&nbsp;mm. Larger cabinets exist, so size by your peak and not by habit:</p>
+        <p>Steamers are described by the number of trays. As a planning figure, a six-tray gas cabinet can measure about 700&nbsp;×&nbsp;700&nbsp;×&nbsp;1200&nbsp;mm. Larger cabinets exist, so size by your peak and not by habit:</p>
         <ul>
         <li><strong>Servings.</strong> How many must be ready at the start of your busiest meal?</li>
         <li><strong>Rice per serving,</strong> as your kitchen portions it.</li>
@@ -1381,11 +1382,11 @@ body{margin:0;background:#fff;color:#0E1116}
       <section id="space" aria-labelledby="space-h">
         <h2 id="space-h">Planning the space</h2>
         <ul>
-        <li><strong>Gas.</strong> A connection on your LPG line, with its own shut-off valve at the steamer. See our <a href="/guides/lpg-gas-line-for-restaurants/">LPG gas line guide</a>.</li>
+        <li><strong>Gas.</strong> A connection on your LPG line, with its own shut-off valve at the steamer. See the <a href="/guides/lpg-gas-line-for-restaurants/">LPG gas line guide</a>.</li>
         <li><strong>Water and drain.</strong> A clean water point to fill the boiler, and a floor drain or a safe way to empty it.</li>
-        <li><strong>Steam and heat.</strong> Opening the door releases a burst of steam. Put the cabinet under or beside the hood, so that steam and heat leave through the exhaust and not into the room (Frontier Energy, Inc., 2019). See our <a href="/guides/commercial-kitchen-exhaust-hood-guide/">exhaust hood guide</a>.</li>
+        <li><strong>Steam and heat.</strong> Opening the door releases a burst of steam. Put the cabinet under or beside the hood, so that steam and heat leave through the exhaust and not into the room (Frontier Energy, Inc., 2019). See the <a href="/guides/commercial-kitchen-exhaust-hood-guide/">exhaust hood guide</a>.</li>
         <li><strong>Floor and door.</strong> Check the width, depth and height against your room, your hood and your narrowest door.</li>
-        <li><strong>A stainless table</strong> beside it for hot trays, and racks for the empties. See our <a href="/products/stainless-steel-work-tables/">work tables</a> and <a href="/products/stainless-steel-racks/">racks</a>.</li>
+        <li><strong>A stainless table</strong> beside it for hot trays, and racks for the empties.</li>
         </ul>
         <figure class="art-fig">
         <img src="/site/img/projects/dmmmsu/01.webp" srcset="/site/img/projects/dmmmsu/01-thumb.webp 600w, /site/img/projects/dmmmsu/01.webp 1600w" sizes="(min-width:1024px) 704px, 100vw" width="1600" height="1200" alt="DMMMSU — finished commercial kitchen with range, hood and work tables" loading="lazy" decoding="async">
@@ -1408,14 +1409,7 @@ body{margin:0;background:#fff;color:#0E1116}
         </tbody>
         </table>
         </div>
-        <p>Open the door slowly and stand to one side, because the steam burns. Use dry gloves, keep the floor dry, and let the cabinet cool before you wash it. For a regular routine, see our <a href="/guides/preventive-maintenance-commercial-kitchen/">preventive maintenance guide</a>.</p>
-      </section>
-
-      <section id="help" aria-labelledby="help-h">
-        <h2 id="help-h">How Barro Kitchens can help</h2>
-        <p>Our <a href="/catalogue/#cat-cooking">catalogue</a> lists the SS Commercial Gas Rice Steamer (6-Tray) under Cooking, with the note "Gas type, 6-tray capacity". Add it to a quote request online, and our team reviews your request and sends the final quotation. For a larger cabinet, or for the steamer as part of a whole kitchen, send a project brief.</p>
-        <p>We design, fabricate, deliver and install the kitchen around it, with the hood, the gas line and the fire suppression, as part of a <a href="/services/commercial-kitchen-fit-out/">kitchen fit-out</a>. Our tables, sinks, racks and cabinets are made to order and built to your exact dimensions, in food-grade SS304 stainless steel as standard.</p>
-        <p>The quickest way to start is the <a href="/sales/clientinformationrequest/">project brief</a>. Give your peak servings, the rice you cook per serving, your fuel and the room measurements. We give a 12-month warranty on workmanship, and full-kitchen projects can add 12 months of preventive maintenance service (PMS) with KitchenShield™.</p>
+        <p>Open the door slowly and stand to one side, because the steam burns. Use dry gloves, keep the floor dry, and let the cabinet cool before you wash it. For a regular routine, see the <a href="/guides/preventive-maintenance-commercial-kitchen/">preventive maintenance guide</a>.</p>
       </section>
 
 <section id="faq" aria-labelledby="faq-h">
@@ -1427,7 +1421,7 @@ body{margin:0;background:#fff;color:#0E1116}
       </div>
       <div class="faq-item">
         <h3>How many trays does a rice steamer need?</h3>
-        <p>Work from your busiest meal: the servings you need at once, the rice in a serving, and how much rice one tray holds. Divide, then check how many batches you can run before service. Our catalogue lists a six-tray gas model, and a larger count is a question for your project brief.</p>
+        <p>Work from your busiest meal: the servings you need at once, the rice in a serving, and how much rice one tray holds. Divide, then check how many batches you can run before service. As a planning figure, a gas cabinet can have six trays, and a larger count is a question for the maker.</p>
       </div>
       <div class="faq-item">
         <h3>Is a steamer or a commercial rice cooker right for my kitchen?</h3>
@@ -1438,11 +1432,14 @@ body{margin:0;background:#fff;color:#0E1116}
         <p>Yes. Anything that steams on trays can go in: siopao, puto, dimsum, fish and vegetables. Use separate trays for strong-smelling food, and wash the trays between uses.</p>
       </div>
       <div class="faq-item">
-        <h3>Do you supply a commercial rice steamer?</h3>
-        <p>Our catalogue lists a six-tray gas steamer under Cooking, and you can add it to a quote request online. For another tray count, or for the steamer as part of a full kitchen, send a project brief. We design, fabricate, deliver and install the kitchen around it.</p>
+        <h3>What should I plan around a rice steamer?</h3>
+        <p>Plan the gas, a water supply and drain, and a place for the steam to go. Check the width, depth and height against your room, your hood and your narrowest door.</p>
       </div>
     </div>
   </section>
+      <aside class="art-endnote" aria-label="About The Kitchen Guide">
+        <p>The Kitchen Guide is written by Barro Kitchens, a stainless-steel kitchen fabricator in Quezon City that makes <a href="/services/commercial-kitchen-fit-out/">complete kitchens</a>, <a href="/products/stainless-steel-work-tables/">work tables</a> and <a href="/products/stainless-steel-racks/">racks</a>. Planning a kitchen? <a href="/sales/clientinformationrequest/">Send us a brief</a>.</p>
+      </aside>
       <p class="art-copy">© 2026 Barro Industries OPC. All rights reserved. The text and designs on this page are our own work and may not be copied or reused without written permission. Photographs are credited where they appear.</p>
     </article>
   </div>
@@ -1495,21 +1492,6 @@ body{margin:0;background:#fff;color:#0E1116}
   </div>
 </section>
 
-<section class="pg-cta" id="get-a-quote" aria-labelledby="cta-h">
-  <div class="site-wrap pg-cta-in">
-    <div>
-      <p class="eyebrow">Get started</p>
-      <h2 id="cta-h">Tell us about your project</h2>
-      <p class="site-lead">Tell us what you need and we will come back with a quotation. No account needed.</p>
-    </div>
-    <div class="pg-cta-actions">
-      <a class="site-btn site-btn-primary" href="/sales/clientinformationrequest/">Send a project brief</a>
-      <a class="site-btn site-btn-outline" href="/catalogue/?quote=1">Get a quote</a>
-      <a class="site-btn site-btn-outline" href="https://m.me/barrokitchens" rel="noopener" target="_blank" data-brand><svg class="msg-ic" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>Message us</a>
-      <p class="pg-cta-or">Sales inquiries: <a href="tel:+639208018475">0920 801 8475</a><br>or call <a href="tel:+639276836300">0927 683 6300</a><br>or email <a href="mailto:hello@barroindustries.com">hello@barroindustries.com</a></p>
-    </div>
-  </div>
-</section>
 </main>
 
 <footer id="site-footer">

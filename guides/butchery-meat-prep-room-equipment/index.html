@@ -10,7 +10,7 @@
      from the JSON-LD data block below) and no style attribute. The scripts are the shared /js/site.js (phone menu) and /js/late-fonts.js. Not in the service
      worker's PRECACHE. Edit the text in the page, then keep the title, description, canonical, Open Graph, JSON-LD (the FAQ and the breadcrumb) and the visible
      text in step: tests/content-assets.test.mjs pins all of them. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com https://connect.facebook.net; style-src 'self' 'sha256-wr4//gmTYh2Xq32nyG30EUxCihpAEfGjaYMYaBClDr4=' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://www.google.com https://googleads.g.doubleclick.net https://www.googleadservices.com https://www.facebook.com; connect-src 'self' https://www.google.com https://googleads.g.doubleclick.net https://www.googleadservices.com https://*.google.com https://www.facebook.com https://connect.facebook.net; frame-src https://td.doubleclick.net https://www.googletagmanager.com; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com https://connect.facebook.net; style-src 'self' 'sha256-1UuzAD+DAYYJsgjZ9N6LTBkkjCLPvVuSpsx0/SUmKfY=' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://www.google.com https://googleads.g.doubleclick.net https://www.googleadservices.com https://www.facebook.com; connect-src 'self' https://www.google.com https://googleads.g.doubleclick.net https://www.googleadservices.com https://*.google.com https://www.facebook.com https://connect.facebook.net; frame-src https://td.doubleclick.net https://www.googletagmanager.com; object-src 'none'; base-uri 'self'; form-action 'self'">
 <title>Meat Prep Room Equipment: A Butchery Guide | Barro Kitchens</title>
 <meta name="description" content="Meat prep room equipment for a butchery, meat shop or restaurant: stainless tables, sinks, racks and layout. A guide from Barro Kitchens (Barro Industries).">
 <link rel="canonical" href="https://barroindustries.com/guides/butchery-meat-prep-room-equipment/">
@@ -200,10 +200,10 @@
         },
         {
           "@type": "Question",
-          "name": "Can your tables hold heavy carcasses?",
+          "name": "Can a stainless-steel table hold heavy carcasses?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Our made-to-order tables have a 1.5 mm (16 gauge) top plate on square-tube posts. Put the heaviest load in your brief, and ask for the top and frame to be written on the quotation before you order."
+            "text": "It depends on the top and the frame. Name the heaviest load to the maker, and ask for the top and frame to be written on the quotation before you order."
           }
         },
         {
@@ -216,10 +216,10 @@
         },
         {
           "@type": "Question",
-          "name": "Do you make stainless-steel tables and sinks for meat shops?",
+          "name": "What should a meat shop ask for in stainless-steel tables and sinks?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Yes. We design, fabricate, deliver and install work tables, sinks, racks, trolleys and shelving made to your exact dimensions, in food-grade SS304 as standard. Our washing line also includes hand sinks, mop sinks and grease traps, sized for your workflow and plumbing. Hooks and rails are not catalogue items, but we can fabricate stainless-steel items to your drawing."
+            "text": "A meat shop typically needs work tables, sinks, racks, trolleys and shelving made to the room’s dimensions, in food-grade SS304. A washing area adds hand sinks, mop sinks and a grease trap, sized for the workflow and plumbing. Hooks and rails can be fabricated in stainless steel to a drawing."
           }
         }
       ]
@@ -1041,7 +1041,7 @@ body{margin:0;background:#fff;color:#0E1116}
 #site .art p,#site .art li{color:var(--site-ink);font-size:1.0625rem;line-height:1.72}
 #site .art h2{margin-top:clamp(44px,5.4vw,64px);margin-bottom:0;font-size:clamp(1.75rem,1.5vw + 1.25rem,2.35rem);scroll-margin-top:calc(var(--site-head) + 12px)}
 #site .art h2+*{margin-top:16px}
-#site .art h3{margin-top:34px;margin-bottom:0;font-size:clamp(1.25rem,.6vw + 1.1rem,1.5rem);line-height:1.25}
+#site .art h3{margin-top:34px;margin-bottom:0;font-size:clamp(1.25rem,.6vw + 1.1rem,1.5rem);line-height:1.25}#site .art .pg-card h3{margin:0 0 8px}
 #site .art h3+*{margin-top:10px}
 #site .art a{color:var(--site-navy);text-decoration-color:var(--site-gold);text-underline-offset:3px}
 #site .art a:hover{text-decoration-thickness:2px}
@@ -1062,6 +1062,8 @@ body{margin:0;background:#fff;color:#0E1116}
 #site .art-keys li{font-size:1.0625rem}
 #site .art-note{padding:16px 20px;border-left:3px solid var(--site-gold);background:var(--site-paper);color:var(--site-muted)}
 #site .art-note p{color:var(--site-muted);font-size:1rem;line-height:1.65}
+/* the one quiet note about Barro Kitchens at the end of every guide (owner 2026-12-06: the guide informs; scripts/guide-endnote.js) */
+#site .art-endnote{margin-top:32px}#site .art-endnote p{margin:0;color:var(--site-muted);font-size:.875rem;line-height:1.6}#site .art-endnote a{color:inherit;text-decoration-color:var(--site-line-gold);text-underline-offset:2px}
 
 /* ── a table inside the article: the same stacked-card table as the service pages, set a little tighter ── */
 #site .art .pg-table-wrap{margin-top:22px}
@@ -1302,7 +1304,7 @@ body{margin:0;background:#fff;color:#0E1116}
       <p class="site-lead">Meat prep needs strong, easy-to-clean surfaces and a layout that keeps raw meat away from everything else. Here is the meat prep room equipment to plan, for a butchery, a meat shop or a restaurant.</p>
       <p class="art-meta"><span>By Barro Kitchens</span><span aria-hidden="true">·</span><time datetime="2026-11-19">November 2026</time><span aria-hidden="true">·</span><span>6 min read</span></p>
       <p class="art-meta-note"><a href="/guides/editorial-standards/">How we research and cite</a></p>
-      <p class="pg-hero-cta"><a class="site-btn site-btn-primary" href="/catalogue/?quote=1">Get a quote</a><a class="site-btn site-btn-outline" href="#tables">Start with the tables</a></p>
+      <p class="pg-hero-cta"><a class="site-btn site-btn-primary" href="#tables">Start with the tables</a></p>
     </div>
     <figure class="pg-hero-media">
       <img src="/site/img/guides/butchery-meat-prep-room-equipment.webp" srcset="/site/img/guides/butchery-meat-prep-room-equipment-thumb.webp 600w, /site/img/guides/butchery-meat-prep-room-equipment-1000.webp 1000w, /site/img/guides/butchery-meat-prep-room-equipment.webp 1600w" sizes="(min-width:900px) 520px, 70vw" width="1600" height="1200" alt="Large cuts of raw meat resting on a wooden butcher's block" fetchpriority="high" decoding="async">
@@ -1325,7 +1327,7 @@ body{margin:0;background:#fff;color:#0E1116}
           <li><a href="#washing">Sinks, hand washing and drains</a></li>
           <li><a href="#hanging">Hooks, racks and cold storage</a></li>
           <li><a href="#clean">Keeping it cold and clean</a></li>
-          <li><a href="#help">How Barro Kitchens can help</a></li>
+          <li><a href="#before-you-buy">Before you buy</a></li>
           <li><a href="#faq">Questions and answers</a></li>
       </ol>
     </nav>
@@ -1348,17 +1350,17 @@ body{margin:0;background:#fff;color:#0E1116}
         <li><strong>Portion and pack.</strong> A second table for weighing, marinating and packing, apart from the cutting.</li>
         <li><strong>Wash.</strong> Sinks for meat and tools, apart from the vegetable and cooked-food sinks.</li>
         </ul>
-        <p>Keep meat prep apart from vegetable prep and cooked food, with colour-coded boards and knives (U.S. Food and Drug Administration, 2024). Put a hand-wash sink at the entrance, because everyone passes it first. Mark where knives are washed, where bins stand and where the trolley parks, because those are the places raw and clean meet. See <a href="/guides/raw-and-cooked-food-separation/">separating raw and cooked food</a> and our <a href="/guides/how-to-plan-a-commercial-kitchen-layout/">layout guide</a>. If you also make cured or marinated products, see <a href="/guides/food-processing-stainless-equipment/">food processing equipment</a>.</p>
+        <p>Keep meat prep apart from vegetable prep and cooked food, with colour-coded boards and knives (U.S. Food and Drug Administration, 2024). Put a hand-wash sink at the entrance, because everyone passes it first. Mark where knives are washed, where bins stand and where the trolley parks, because those are the places raw and clean meet. See <a href="/guides/raw-and-cooked-food-separation/">separating raw and cooked food</a> and the <a href="/guides/how-to-plan-a-commercial-kitchen-layout/">layout guide</a>. If you also make cured or marinated products, see <a href="/guides/food-processing-stainless-equipment/">food processing equipment</a>.</p>
       </section>
 
       <section id="tables" aria-labelledby="tables-h">
         <h2 id="tables-h">Tables for cutting and portioning</h2>
-        <p>A meat prep table, or butcher table, takes weight, knocks and wet. Our made-to-order <a href="/products/stainless-steel-work-tables/">work tables</a> have a 1.5&nbsp;mm (16 gauge) top plate, 1.2&nbsp;mm undershelves and square-tube posts on adjustable bullet feet, with seams welded and ground smooth. Think about five things:</p>
+        <p>A meat prep table, or butcher table, takes weight, knocks and wet. Think about five things:</p>
         <ul>
         <li><strong>Cut on a board.</strong> Knives scratch steel, and scratches are harder to clean. Keep boards on the table and wash them apart.</li>
         <li><strong>Size.</strong> Length for the whole job, depth for your largest tray or board. Rules of thumb, not codes: a height of about 850 to 900&nbsp;mm, adjusted for the people who cut.</li>
-        <li><strong>The edge.</strong> A raised, or marine, edge keeps blood and wash water on the table. It is not a listed option: add it as a note on your request and we will confirm it in the quotation.</li>
-        <li><strong>The load.</strong> Put the heaviest load in your brief, whether a carcass or a machine, and ask for the top and frame to be written on the quotation. The catalogue lists an industrial meat grinder and an industrial meat slicer, so give us the size and weight of any machine that will stand on a table.</li>
+        <li><strong>The edge.</strong> A raised, or marine, edge keeps blood and wash water on the table. It may not be a standard option, so ask for it by name and have it confirmed on the quotation.</li>
+        <li><strong>The load.</strong> Name the heaviest load, whether a carcass or a machine, and ask for the top and frame to be written on the quotation. Give the maker the size and weight of any machine that will stand on a table, such as a meat grinder or slicer.</li>
         <li><strong>Underneath.</strong> One layer leaves room for a bin or a trolley. Two add an undershelf for trays.</li>
         </ul>
       </section>
@@ -1369,27 +1371,27 @@ body{margin:0;background:#fff;color:#0E1116}
         <div class="art-pick">
         <div>
         <h3>Hand-wash basin</h3>
-        <p>Hands only, at the entrance. We make hand sinks as part of our washing line, sized for your workflow and plumbing: see our <a href="/guides/hand-sink-guide-food-business/">hand sink guide</a>.</p>
+        <p>Hands only, at the entrance: see the <a href="/guides/hand-sink-guide-food-business/">hand sink guide</a>.</p>
         </div>
         <div>
         <h3>Meat and tool sink</h3>
-        <p>Two or three bowls: wash, rinse and, as general good practice, sanitise (Georgia Department of Agriculture, n.d.). Our <a href="/products/stainless-steel-sinks/">sink tables</a> have one to four, with a gooseneck or pre-rinse spray faucet.</p>
+        <p>Two or three bowls: wash, rinse and, as general good practice, sanitise (Georgia Department of Agriculture, n.d.).</p>
         </div>
         <div>
         <h3>Floor and drain</h3>
         <p>Slope the floor to a drain with a cover that lifts out for cleaning. Adjustable feet help a table sit level on a sloped floor.</p>
         </div>
         </div>
-        <p>Fat and scraps block drains, so strain them out, and ask your plumber and the city or municipal building office about a grease trap. We make grease traps and mop sinks too, sized for your workflow and plumbing. See our <a href="/guides/grease-trap-guide-restaurants/">grease trap guide</a> and <a href="/guides/commercial-kitchen-sink-guide/">sink guide</a>.</p>
+        <p>Fat and scraps block drains, so strain them out, and ask your plumber and the city or municipal building office about a grease trap. See the <a href="/guides/grease-trap-guide-restaurants/">grease trap guide</a> and <a href="/guides/commercial-kitchen-sink-guide/">sink guide</a>.</p>
       </section>
 
       <section id="hanging" aria-labelledby="hanging-h">
         <h2 id="hanging-h">Hooks, racks and cold storage</h2>
         <ul>
-        <li><strong>Hooks and rails.</strong> Hooks and rails for hanging carcasses are not catalogue items, but we can fabricate stainless-steel items to your drawing. A rail carries real weight, so ask an engineer or the city or municipal building office what it must carry and how it is fixed.</li>
-        <li><strong>Racks.</strong> A slotted shelf is open, so water can drain through. Our <a href="/products/stainless-steel-shelving/">wall shelving</a> is solid or slotted, and our <a href="/products/stainless-steel-racks/">racks</a> have three to six tiers, with or without wheels. Keep raw meat on the lowest shelf, so nothing drips onto other food.</li>
-        <li><strong>Trolleys.</strong> A trolley moves meat between the chiller and the cutting table. We make <a href="/guides/kitchen-trolley-guide/">trolleys</a> in SS304 to your kitchen’s sizes, and the <a href="/catalogue/#cat-storage">catalogue</a> lists Trolleys.</li>
-        <li><strong>Chillers and freezers.</strong> The catalogue lists them under <a href="/catalogue/#cat-refrigeration">Refrigeration</a>. A chilled room, with the room itself cooled, is a job for a refrigeration specialist: settle its size first, then give us the measurements.</li>
+        <li><strong>Hooks and rails.</strong> Hooks and rails for hanging carcasses can be fabricated in stainless steel to a drawing. A rail carries real weight, so ask an engineer or the city or municipal building office what it must carry and how it is fixed.</li>
+        <li><strong>Racks.</strong> A slotted shelf is open, so water can drain through. Wall shelving can be solid or slotted, and racks can have wheels. Keep raw meat on the lowest shelf, so nothing drips onto other food.</li>
+        <li><strong>Trolleys.</strong> A trolley moves meat between the chiller and the cutting table: see the <a href="/guides/kitchen-trolley-guide/">trolley guide</a>.</li>
+        <li><strong>Chillers and freezers.</strong> A chilled room, with the room itself cooled, is a job for a refrigeration specialist: settle its size first, then give the fabricator the measurements.</li>
         </ul>
         <figure class="art-fig">
         <img src="/site/img/projects/dmmmsu/05.webp" srcset="/site/img/projects/dmmmsu/05-thumb.webp 600w, /site/img/projects/dmmmsu/05.webp 1600w" sizes="(min-width:1024px) 704px, 100vw" width="1600" height="1200" alt="DMMMSU — installed stainless-steel tables and racks, wide view" loading="lazy" decoding="async">
@@ -1406,19 +1408,16 @@ body{margin:0;background:#fff;color:#0E1116}
         <li>Avoid chlorine bleach and steel wool. If your sanitiser contains chlorine, follow its label, rinse thoroughly and dry the steel straight away (Australian Stainless Steel Development Association [ASSDA], n.d.-b).</li>
         <li>Mop toward the drain, and keep the drain clear.</li>
         </ul>
-        <p>Food-grade SS304 is our standard. If you brine or cure meat daily, or work near the sea, ask about SS316 (ASSDA, n.d.-a): see our <a href="/guides/ss304-vs-ss316-stainless-steel/">SS304 vs SS316 guide</a> and <a href="/guides/how-to-clean-and-care-for-stainless-steel/">cleaning guide</a>.</p>
+        <p>Food-grade SS304 suits most kitchens. If you brine or cure meat daily, or work near the sea, ask about SS316 (ASSDA, n.d.-a): see the <a href="/guides/ss304-vs-ss316-stainless-steel/">SS304 vs SS316 guide</a> and <a href="/guides/how-to-clean-and-care-for-stainless-steel/">cleaning guide</a>.</p>
       </section>
-
-      <section id="help" aria-labelledby="help-h">
-        <h2 id="help-h">How Barro Kitchens can help</h2>
-        <p>We design, fabricate, deliver and install, from Quezon City across Metro Manila and Luzon. Tables, sinks, racks, trolleys, shelving and cabinets are made to order, built to your exact dimensions, in food-grade SS304 as standard. Our washing line adds hand sinks, mop sinks and grease traps, sized for your workflow and plumbing. See our <a href="/services/commercial-kitchen-fit-out/">kitchen fit-outs</a> and <a href="/services/stainless-steel-fabrication/">stainless-steel fabrication</a>. Before you send a brief, settle:</p>
+      <section id="before-you-buy" aria-labelledby="before-you-buy-h">
+        <h2 id="before-you-buy-h">What to settle before you buy</h2>
         <ul class="art-check">
         <li>What you cut, and how much each day.</li>
         <li>The sizes of boards, trays and machines.</li>
         <li>How many tables, and which sides touch a wall.</li>
         <li>The sinks, the drain and water points, and the door width.</li>
         </ul>
-        <p>The quickest way to start is the <a href="/sales/clientinformationrequest/">project brief</a>. Or configure a table or sink in the <a href="/catalogue/">catalogue</a> and request a quote online: an estimated range appears, then our team sends the final quotation. We give a 12-month warranty on workmanship, and full-kitchen projects can add 12 months of preventive maintenance service (PMS) with KitchenShield™.</p>
       </section>
 
 <section id="faq" aria-labelledby="faq-h">
@@ -1433,19 +1432,22 @@ body{margin:0;background:#fff;color:#0E1116}
         <p>It is better not to. Knives scratch the steel, and scratches are harder to clean. Cut on a board, and wash boards and knives apart from those used for cooked food.</p>
       </div>
       <div class="faq-item">
-        <h3>Can your tables hold heavy carcasses?</h3>
-        <p>Our made-to-order tables have a 1.5 mm (16 gauge) top plate on square-tube posts. Put the heaviest load in your brief, and ask for the top and frame to be written on the quotation before you order.</p>
+        <h3>Can a stainless-steel table hold heavy carcasses?</h3>
+        <p>It depends on the top and the frame. Name the heaviest load to the maker, and ask for the top and frame to be written on the quotation before you order.</p>
       </div>
       <div class="faq-item">
         <h3>How often should a meat prep room be cleaned?</h3>
         <p>After every session. Scrape off scraps, then wash, rinse, sanitise and dry the tables, boards and sinks, and rinse blood and brine off the steel at once. Avoid chlorine bleach and steel wool.</p>
       </div>
       <div class="faq-item">
-        <h3>Do you make stainless-steel tables and sinks for meat shops?</h3>
-        <p>Yes. We design, fabricate, deliver and install work tables, sinks, racks, trolleys and shelving made to your exact dimensions, in food-grade SS304 as standard. Our washing line also includes hand sinks, mop sinks and grease traps, sized for your workflow and plumbing. Hooks and rails are not catalogue items, but we can fabricate stainless-steel items to your drawing.</p>
+        <h3>What should a meat shop ask for in stainless-steel tables and sinks?</h3>
+        <p>A meat shop typically needs work tables, sinks, racks, trolleys and shelving made to the room’s dimensions, in food-grade SS304. A washing area adds hand sinks, mop sinks and a grease trap, sized for the workflow and plumbing. Hooks and rails can be fabricated in stainless steel to a drawing.</p>
       </div>
     </div>
   </section>
+      <aside class="art-endnote" aria-label="About The Kitchen Guide">
+        <p>The Kitchen Guide is written by Barro Kitchens, a stainless-steel kitchen fabricator in Quezon City that makes <a href="/services/commercial-kitchen-fit-out/">complete kitchens</a>, <a href="/services/stainless-steel-fabrication/">custom stainless work</a>, <a href="/products/stainless-steel-work-tables/">work tables</a> and <a href="/products/stainless-steel-sinks/">sinks</a>. Planning a kitchen? <a href="/sales/clientinformationrequest/">Send us a brief</a>.</p>
+      </aside>
       <p class="art-copy">© 2026 Barro Industries OPC. All rights reserved. The text and designs on this page are our own work and may not be copied or reused without written permission. Photographs are credited where they appear.</p>
     </article>
   </div>
@@ -1499,21 +1501,6 @@ body{margin:0;background:#fff;color:#0E1116}
   </div>
 </section>
 
-<section class="pg-cta" id="get-a-quote" aria-labelledby="cta-h">
-  <div class="site-wrap pg-cta-in">
-    <div>
-      <p class="eyebrow">Get started</p>
-      <h2 id="cta-h">Tell us about your project</h2>
-      <p class="site-lead">Tell us what you need and we will come back with a quotation. No account needed.</p>
-    </div>
-    <div class="pg-cta-actions">
-      <a class="site-btn site-btn-primary" href="/sales/clientinformationrequest/">Send a project brief</a>
-      <a class="site-btn site-btn-outline" href="/catalogue/?quote=1">Get a quote</a>
-      <a class="site-btn site-btn-outline" href="https://m.me/barrokitchens" rel="noopener" target="_blank" data-brand><svg class="msg-ic" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>Message us</a>
-      <p class="pg-cta-or">Sales inquiries: <a href="tel:+639208018475">0920 801 8475</a><br>or call <a href="tel:+639276836300">0927 683 6300</a><br>or email <a href="mailto:hello@barroindustries.com">hello@barroindustries.com</a></p>
-    </div>
-  </div>
-</section>
 </main>
 
 <footer id="site-footer">

@@ -1,0 +1,2311 @@
+{
+  "_readme": "The 'equipment at a glance' photo cards in a business-type guide (owner request 2026-12-06: per food business, what equipment to consider, with a photo of each and suggestions). scripts/build-equipment-lineups.js writes each guide's section between the EQUIPMENT-LINEUP markers and its contents entry. photo: 'eq:<key>' = scripts/equipment-photos.json, 'guide:<slug>' = that guide's own headline photo (scripts/guide-photos-*.json). tag: 'make' = a line Barro Kitchens makes, 'catalogue' = listed in our catalogue, 'around' = we build the counter or stand around it, 'supplier' = bought from an equipment supplier. Never claim we make something that is not in /products/ or the catalogue.",
+  "guides": {
+    "chicken-inasal-restaurant-setup": {
+      "before": "marinade",
+      "toc": "Equipment at a glance",
+      "title": "The equipment, at a glance",
+      "intro": "Here is what an inasal kitchen usually needs, in the order a chicken travels. Each card says what the item does, what to look for, and whether it is usually made to order or bought ready-made.",
+      "items": [
+        {
+          "photo": "guide:chicken-inasal-grill-guide",
+          "tag": "make",
+          "name": "Charcoal inasal grill",
+          "what": "A long charcoal bed under stainless grill bars, where the chicken is grilled and basted to order.",
+          "look": "Grill bars thick enough not to warp, an ash tray that slides out, and a length that fits the chicken you sell in your busiest hour.",
+          "link": {
+            "href": "/products/inasal-charcoal-grill/",
+            "text": "Our inasal grill"
+          }
+        },
+        {
+          "photo": "guide:stainless-steel-work-table-guide",
+          "tag": "make",
+          "name": "Prep tables",
+          "what": "Where chicken is cut, skewered and put into the marinade tubs.",
+          "look": "SS304 tops, an undershelf for the tubs, and a separate table for raw chicken so it never meets cooked food.",
+          "link": {
+            "href": "/guides/stainless-steel-work-table-guide/",
+            "text": "Work table guide"
+          }
+        },
+        {
+          "photo": "eq:commercial-freezer",
+          "tag": "supplier",
+          "name": "Freezer and chiller",
+          "what": "Holds the frozen chicken stock and the marinated chicken until it goes on the grill.",
+          "look": "Room for a full day of marinated chicken on top of your frozen stock. Place it near prep and away from the heat of the grill."
+        },
+        {
+          "photo": "guide:commercial-rice-steamer-guide",
+          "tag": "catalogue",
+          "name": "Gas rice steamer",
+          "what": "Cooks rice by the tray, so unli-rice never runs out at the peak.",
+          "look": "Size it by the cups of rice you serve in your busiest hour, and keep a covered container at the counter to hold it hot.",
+          "link": {
+            "href": "/guides/commercial-rice-steamer-guide/",
+            "text": "Rice steamer guide"
+          }
+        },
+        {
+          "photo": "guide:stock-pot-burner-guide",
+          "tag": "make",
+          "name": "Burner for soup and sides",
+          "what": "A gas burner for the sabaw, the sauces and the chicken oil.",
+          "look": "A low, sturdy stock pot burner keeps a big pot steady and easy to stir.",
+          "link": {
+            "href": "/guides/stock-pot-burner-guide/",
+            "text": "Stock pot burner guide"
+          }
+        },
+        {
+          "photo": "eq:cleaver-chopping",
+          "tag": "supplier",
+          "name": "Chopping block and cleaver",
+          "what": "Grilled chicken is chopped to order before it is plated.",
+          "look": "A thick block on a sturdy stainless stand, beside the pass, with a hand sink within reach."
+        },
+        {
+          "photo": "guide:commercial-kitchen-exhaust-hood-guide",
+          "tag": "make",
+          "name": "Hood, duct and blower",
+          "what": "Takes the charcoal smoke, heat and sparks out of the kitchen.",
+          "look": "A hood that overhangs the grill on every open side, grease filters, a blower sized to the hood, and fresh air coming back in.",
+          "link": {
+            "href": "/guides/commercial-kitchen-exhaust-hood-guide/",
+            "text": "Exhaust hood guide"
+          }
+        },
+        {
+          "photo": "guide:commercial-kitchen-sink-guide",
+          "tag": "make",
+          "name": "Wash sinks and a hand sink",
+          "what": "Sinks for the tubs, trays and dishes, and one sink used only for washing hands.",
+          "look": "Two or three wash compartments with a drainboard for the dirty and the clean side, and a hand sink at prep.",
+          "link": {
+            "href": "/guides/commercial-kitchen-sink-guide/",
+            "text": "Kitchen sink guide"
+          }
+        },
+        {
+          "photo": "guide:commercial-storage-rack-guide",
+          "tag": "make",
+          "name": "Storage racks",
+          "what": "Keep rice sacks, oil, charcoal and containers off the floor.",
+          "look": "Shelves that let air through, the lowest one high enough to clean under, and charcoal kept apart from food stock.",
+          "link": {
+            "href": "/guides/commercial-storage-rack-guide/",
+            "text": "Storage rack guide"
+          }
+        }
+      ]
+    },
+    "cafe-back-of-house-equipment": {
+      "before": "bar",
+      "toc": "Equipment at a glance",
+      "title": "The equipment, at a glance",
+      "intro": "Here is what a coffee shop bar usually needs. Most of the machines come from a coffee equipment supplier; the counter, sinks and shelving they sit on are usually made to order by a stainless fabricator. Choose the machines first, then build the counter around them.",
+      "items": [
+        {
+          "photo": "eq:espresso-machine",
+          "tag": "supplier",
+          "name": "Espresso machine",
+          "what": "Pulls the espresso shots and steams the milk. It is the centre of the bar.",
+          "look": "Enough group heads for your busiest hour, the power and water line it needs, a water filter, and a local technician who can service it."
+        },
+        {
+          "photo": "eq:coffee-grinder",
+          "tag": "supplier",
+          "name": "Espresso grinder",
+          "what": "Grinds the beans fresh for each shot.",
+          "look": "One grinder for each coffee you serve, such as the house blend and a decaf, placed right beside the machine."
+        },
+        {
+          "photo": "eq:espresso-tamper",
+          "tag": "supplier",
+          "name": "Tamper, knock box and scale",
+          "what": "Small tools for weighing and packing the coffee and emptying the used grounds.",
+          "look": "A knock box set into a cut-out in the counter saves space and keeps the grounds off the floor. Ask for the cut-out when the counter is made."
+        },
+        {
+          "photo": "eq:milk-pitcher",
+          "tag": "supplier",
+          "name": "Milk pitchers",
+          "what": "Stainless jugs for steaming and pouring milk.",
+          "look": "Two or three sizes, and a rinser or bar sink right beside the steam wand."
+        },
+        {
+          "photo": "eq:commercial-blender",
+          "tag": "supplier",
+          "name": "Blenders",
+          "what": "For frappés, smoothies and shakes.",
+          "look": "Commercial blenders, with sound covers if the bar faces your customers, and their own counter space and sockets."
+        },
+        {
+          "photo": "eq:ice-machine",
+          "tag": "supplier",
+          "name": "Ice machine and ice bin",
+          "what": "Iced drinks need a steady supply of clean ice all day.",
+          "look": "A daily ice output that covers your iced drinks, a floor drain beside the machine, and an insulated ice bin at the bar."
+        },
+        {
+          "photo": "eq:drinks-chiller",
+          "tag": "supplier",
+          "name": "Chiller",
+          "what": "Keeps milk, syrups, cakes and bottled drinks cold.",
+          "look": "An under-counter chiller below the espresso station saves steps. Leave space for air around the compressor."
+        },
+        {
+          "photo": "eq:pastry-display",
+          "tag": "supplier",
+          "name": "Pastry display",
+          "what": "A chilled or room-temperature case for cakes and pastries at the counter.",
+          "look": "Plan its width into the counter from the start, with a power point behind it."
+        },
+        {
+          "photo": "eq:coffee-bar-counter",
+          "tag": "make",
+          "name": "The bar counter",
+          "what": "The working counter that holds everything above.",
+          "look": "Built to your machines' sizes, with the cut-outs, cable holes and sink in the right places before fabrication starts.",
+          "link": {
+            "href": "#bar",
+            "text": "Planning the counter"
+          }
+        },
+        {
+          "photo": "guide:commercial-kitchen-sink-guide",
+          "tag": "make",
+          "name": "Bar sink and hand sink",
+          "what": "A small sink for rinsing pitchers and tools, and a separate sink only for hands.",
+          "look": "Keep both within a step of the espresso machine, with a wash sink further back for the dishes.",
+          "link": {
+            "href": "#sinks",
+            "text": "About the sinks"
+          }
+        },
+        {
+          "photo": "guide:commercial-storage-rack-guide",
+          "tag": "make",
+          "name": "Shelving and storage",
+          "what": "Holds beans, cups, lids, syrups and paper stock.",
+          "look": "Shelves sized to your cup and lid boxes, and dry stock kept away from the ice machine and the sinks.",
+          "link": {
+            "href": "/guides/commercial-storage-rack-guide/",
+            "text": "Storage rack guide"
+          }
+        }
+      ]
+    },
+    "bar-and-grill-kitchen-equipment": {
+      "before": "fry-line",
+      "toc": "Equipment at a glance",
+      "title": "The equipment, at a glance",
+      "intro": "Here is what a bar and grill kitchen usually needs. Each card says what the item does, what to look for, and whether it is usually made to order or bought ready-made.",
+      "items": [
+        {
+          "photo": "guide:commercial-deep-fryer-guide",
+          "tag": "make",
+          "name": "Fryers",
+          "what": "Tanks of hot oil with baskets for fries, wings and pulutan.",
+          "look": "Plan two, one for potatoes and one for meat and fish, and a place to filter oil.",
+          "link": {
+            "href": "/products/commercial-griddles-grillers-and-fryers/",
+            "text": "Griddles, grillers and fryers"
+          }
+        },
+        {
+          "photo": "guide:lava-rock-vs-charcoal-grill",
+          "tag": "make",
+          "name": "Lava-rock griller",
+          "what": "A gas grill with heated rocks for burgers, ribs and pork belly.",
+          "look": "Choose one to three burners to match the orders in a rush.",
+          "link": {
+            "href": "/guides/lava-rock-vs-charcoal-grill/",
+            "text": "Lava rock versus charcoal"
+          }
+        },
+        {
+          "photo": "guide:griddle-vs-teppanyaki-grill",
+          "tag": "make",
+          "name": "Griddle",
+          "what": "A flat gas plate for burgers, onions and sandwiches.",
+          "look": "Add it beside the grill if your menu has burgers or breakfast items.",
+          "link": {
+            "href": "/guides/griddle-vs-teppanyaki-grill/",
+            "text": "Griddle versus teppanyaki"
+          }
+        },
+        {
+          "photo": "guide:commercial-gas-stove-guide",
+          "tag": "make",
+          "name": "Gas stove",
+          "what": "Burners for sauces, pasta, soups and heating sizzling plates.",
+          "look": "Choose each burner by use, and add an oven if you bake.",
+          "link": {
+            "href": "/products/commercial-gas-stoves/",
+            "text": "Commercial gas stoves"
+          }
+        },
+        {
+          "photo": "guide:skewer-grill-barbecue-isaw",
+          "tag": "supplier",
+          "name": "Sizzling plates",
+          "what": "Heavy plates heated on a burner so food arrives sizzling.",
+          "look": "Buy holders and plates together, and train the servers to carry them safely."
+        },
+        {
+          "photo": "eq:commercial-freezer",
+          "tag": "catalogue",
+          "name": "Chillers and freezers",
+          "what": "Cold storage for meat, seafood, vegetables, sauces and frozen items.",
+          "look": "Add a small chiller at the grill and one at the pass.",
+          "link": {
+            "href": "/catalogue/#cat-refrigeration",
+            "text": "Chillers and freezers"
+          }
+        },
+        {
+          "photo": "guide:stainless-steel-work-table-guide",
+          "tag": "make",
+          "name": "Prep tables",
+          "what": "Stainless tables for cutting, seasoning and plating.",
+          "look": "Use one table for raw meat only, and leave an undershelf for trays.",
+          "link": {
+            "href": "/products/stainless-steel-work-tables/",
+            "text": "Stainless steel work tables"
+          }
+        },
+        {
+          "photo": "guide:hot-holding-cabinet-guide",
+          "tag": "catalogue",
+          "name": "Display warmer",
+          "what": "A heated cabinet that holds cooked food before service.",
+          "look": "Use it for fries, wings and sides during the rush. Three shelves suit most counters.",
+          "link": {
+            "href": "/guides/hot-holding-cabinet-guide/",
+            "text": "Hot holding cabinet guide"
+          }
+        },
+        {
+          "photo": "guide:commercial-kitchen-exhaust-hood-guide",
+          "tag": "make",
+          "name": "Range hood",
+          "what": "A stainless canopy that draws smoke, steam and grease away from the line.",
+          "look": "Make it cover fryers, grill and range, and plan the duct and fresh air together.",
+          "link": {
+            "href": "/products/stainless-steel-range-hoods/",
+            "text": "Stainless steel range hoods"
+          }
+        },
+        {
+          "photo": "guide:pre-rinse-dishwashing-station",
+          "tag": "make",
+          "name": "Sinks and dish tables",
+          "what": "Sinks and tables for washing plates, pans and fryer baskets.",
+          "look": "Plan a busy dish area close to the pass, with a drainboard on each side.",
+          "link": {
+            "href": "/products/stainless-steel-sinks/",
+            "text": "Stainless steel sinks"
+          }
+        }
+      ]
+    },
+    "burger-stand-equipment": {
+      "before": "cooking",
+      "toc": "Equipment at a glance",
+      "title": "The equipment, at a glance",
+      "intro": "Here is what a burger stand usually needs. Each card says what the item does, what to look for, and whether it is usually made to order or bought ready-made.",
+      "items": [
+        {
+          "photo": "guide:griddle-vs-teppanyaki-grill",
+          "tag": "make",
+          "name": "Gas griddle",
+          "what": "A flat hot plate for patties, onions and eggs.",
+          "look": "Pick the length from the patties you cook at the peak, and the number of burners to match.",
+          "link": {
+            "href": "/products/commercial-griddles-grillers-and-fryers/",
+            "text": "Griddles, grillers and fryers"
+          }
+        },
+        {
+          "photo": "guide:commercial-deep-fryer-guide",
+          "tag": "make",
+          "name": "Fryer",
+          "what": "A tank of hot oil for fries, nuggets and snacks.",
+          "look": "One tank to start. Add a second when the snack menu grows.",
+          "link": {
+            "href": "/guides/commercial-deep-fryer-guide/",
+            "text": "Deep fryer guide"
+          }
+        },
+        {
+          "photo": "guide:hot-holding-cabinet-guide",
+          "tag": "catalogue",
+          "name": "Holding warmer",
+          "what": "Keeps cooked patties and snacks hot until they are served.",
+          "look": "Keep it small. Food that waits too long loses its quality.",
+          "link": {
+            "href": "/guides/hot-holding-cabinet-guide/",
+            "text": "Hot holding guide"
+          }
+        },
+        {
+          "photo": "eq:drinks-chiller",
+          "tag": "catalogue",
+          "name": "Undercounter chiller",
+          "what": "Cold storage for toppings, cheese and sauces within arm's reach.",
+          "look": "Check it holds 40°F (4°C) or colder with a thermometer.",
+          "link": {
+            "href": "/catalogue/#cat-refrigeration",
+            "text": "Chillers and freezers"
+          }
+        },
+        {
+          "photo": "eq:commercial-freezer",
+          "tag": "catalogue",
+          "name": "Freezer",
+          "what": "Stores frozen patties, fries and buns.",
+          "look": "Size it for a few days of stock, and keep it at 0°F (-18°C).",
+          "link": {
+            "href": "/catalogue/#cat-refrigeration",
+            "text": "Chillers and freezers"
+          }
+        },
+        {
+          "photo": "guide:stainless-steel-work-table-guide",
+          "tag": "make",
+          "name": "Work counter",
+          "what": "The stainless table where burgers are built and wrapped.",
+          "look": "Add an undershelf and an overshelf for pans and wrappers.",
+          "link": {
+            "href": "/products/stainless-steel-work-tables/",
+            "text": "Work tables"
+          }
+        },
+        {
+          "photo": "guide:commercial-kitchen-sink-guide",
+          "tag": "make",
+          "name": "Hand sink",
+          "what": "A small sink only for washing hands.",
+          "look": "Put it where the crew pass before they touch food.",
+          "link": {
+            "href": "/guides/hand-sink-guide-food-business/",
+            "text": "Hand sink guide"
+          }
+        },
+        {
+          "photo": "guide:central-kitchen-for-restaurant-chains",
+          "tag": "make",
+          "name": "Range hood",
+          "what": "Pulls smoke, grease and heat away from the griddle and fryer.",
+          "look": "Ask the landlord and the BFP what they require before you order.",
+          "link": {
+            "href": "/products/stainless-steel-range-hoods/",
+            "text": "Range hoods"
+          }
+        }
+      ]
+    },
+    "carinderia-turo-turo-equipment": {
+      "before": "cooking",
+      "toc": "Equipment at a glance",
+      "title": "The equipment, at a glance",
+      "intro": "Here is what a carinderia usually needs. Each card says what the item does, what to look for, and whether it is usually made to order or bought ready-made.",
+      "items": [
+        {
+          "photo": "guide:commercial-gas-stove-guide",
+          "tag": "make",
+          "name": "Gas stove with large burners",
+          "what": "The main cooking line for big pots.",
+          "look": "Choose burners for your largest pot and a heavy frame. Burners are chosen one by one.",
+          "link": {
+            "href": "/products/commercial-gas-stoves/",
+            "text": "Commercial gas stoves"
+          }
+        },
+        {
+          "photo": "guide:stock-pot-burner-guide",
+          "tag": "make",
+          "name": "Soup burner",
+          "what": "A burner for a stock pot that simmers for hours.",
+          "look": "Match it to your tallest pot, so the flame stays under the base.",
+          "link": {
+            "href": "/guides/stock-pot-burner-guide/",
+            "text": "Stock pot burner guide"
+          }
+        },
+        {
+          "photo": "guide:commercial-rice-steamer-guide",
+          "tag": "catalogue",
+          "name": "Gas rice steamer",
+          "what": "Cooks and holds a lot of rice at once.",
+          "look": "Count the kilos you serve before the lunch rush and choose the tray count to match.",
+          "link": {
+            "href": "/guides/commercial-rice-steamer-guide/",
+            "text": "Rice steamer guide"
+          }
+        },
+        {
+          "photo": "guide:hot-holding-cabinet-guide",
+          "tag": "catalogue",
+          "name": "Hot display warmer",
+          "what": "Keeps cooked dishes hot while customers choose.",
+          "look": "Check that your pots or trays fit the shelves, and that the glass or cover can be wiped easily.",
+          "link": {
+            "href": "/guides/hot-holding-cabinet-guide/",
+            "text": "Hot holding guide"
+          }
+        },
+        {
+          "photo": "guide:stainless-steel-work-table-guide",
+          "tag": "make",
+          "name": "Stainless work table",
+          "what": "A clean surface for cutting and portioning.",
+          "look": "Ask for an undershelf to hold bowls and trays, and a height that suits your cooks.",
+          "link": {
+            "href": "/products/stainless-steel-work-tables/",
+            "text": "Stainless work tables"
+          }
+        },
+        {
+          "photo": "guide:commercial-kitchen-sink-guide",
+          "tag": "make",
+          "name": "Sink with drainboards",
+          "what": "For washing pots, trays and vegetables.",
+          "look": "Size the bowl for your biggest pot, and keep clean and dirty sides apart.",
+          "link": {
+            "href": "/products/stainless-steel-sinks/",
+            "text": "Stainless sinks"
+          }
+        },
+        {
+          "photo": "eq:commercial-freezer",
+          "tag": "catalogue",
+          "name": "Chiller or freezer",
+          "what": "Holds raw meat and fish before cooking.",
+          "look": "Size it to one delivery and keep it away from the stove heat.",
+          "link": {
+            "href": "/catalogue/#cat-refrigeration",
+            "text": "Chillers and freezers"
+          }
+        },
+        {
+          "photo": "guide:commercial-kitchen-exhaust-hood-guide",
+          "tag": "make",
+          "name": "Range hood with fresh air",
+          "what": "Removes steam and heat above the stove.",
+          "look": "Make it the full length of the cooking line, and plan where fresh air enters.",
+          "link": {
+            "href": "/products/stainless-steel-range-hoods/",
+            "text": "Stainless range hoods"
+          }
+        },
+        {
+          "photo": "guide:commercial-storage-rack-guide",
+          "tag": "make",
+          "name": "Racks and shelving",
+          "what": "Keeps pots, trays and dry goods off the floor.",
+          "look": "Choose open shelves that are easy to wipe and strong enough for heavy pots.",
+          "link": {
+            "href": "/products/stainless-steel-racks/",
+            "text": "Stainless racks"
+          }
+        }
+      ]
+    },
+    "lugaw-goto-shop-equipment": {
+      "before": "simmer",
+      "toc": "Equipment at a glance",
+      "title": "The equipment, at a glance",
+      "intro": "Here is what a lugaw shop usually needs. Each card says what the item does, what to look for, and whether it is usually made to order or bought ready-made.",
+      "items": [
+        {
+          "photo": "guide:stock-pot-burner-guide",
+          "tag": "make",
+          "name": "Soup burner",
+          "what": "A burner for tall stock pots that simmer for hours.",
+          "look": "Match it to your biggest pot, and ask for a steady low flame as well as a high one.",
+          "link": {
+            "href": "/products/commercial-gas-stoves/",
+            "text": "Commercial gas stoves"
+          }
+        },
+        {
+          "photo": "guide:commercial-gas-stove-guide",
+          "tag": "make",
+          "name": "Gas stove, burner by burner",
+          "what": "The cooking line for pots and pans.",
+          "look": "Put the soup burners together, and keep a normal burner for toppings.",
+          "link": {
+            "href": "/guides/commercial-gas-stove-guide/",
+            "text": "Commercial gas stove guide"
+          }
+        },
+        {
+          "photo": "guide:stock-pot-burner-guide",
+          "tag": "supplier",
+          "name": "Large lidded pots",
+          "what": "Hold the lugaw and goto while they simmer.",
+          "look": "Choose a thick base so the rice does not scorch, and a tight lid."
+        },
+        {
+          "photo": "guide:bain-marie-guide",
+          "tag": "catalogue",
+          "name": "Hot display warmer",
+          "what": "Keeps toppings and small pots hot.",
+          "look": "Check the shelf height for your pots, and that it wipes clean.",
+          "link": {
+            "href": "/guides/hot-holding-cabinet-guide/",
+            "text": "Hot holding guide"
+          }
+        },
+        {
+          "photo": "guide:commercial-deep-fryer-guide",
+          "tag": "make",
+          "name": "Small fryer",
+          "what": "Fries tokwa, garlic and chicharon.",
+          "look": "One small tank is enough, and a basket stops oil splashing.",
+          "link": {
+            "href": "/products/commercial-griddles-grillers-and-fryers/",
+            "text": "Griddles, grillers and fryers"
+          }
+        },
+        {
+          "photo": "guide:stainless-steel-work-table-guide",
+          "tag": "make",
+          "name": "Topping table",
+          "what": "Keeps all the toppings within reach.",
+          "look": "Choose an overshelf for small containers and a height that suits the cook.",
+          "link": {
+            "href": "/products/stainless-steel-work-tables/",
+            "text": "Stainless work tables"
+          }
+        },
+        {
+          "photo": "eq:commercial-freezer",
+          "tag": "catalogue",
+          "name": "Chiller or freezer",
+          "what": "Stores raw chicken, tripe, beef and eggs.",
+          "look": "Keep raw and cooked food on different shelves.",
+          "link": {
+            "href": "/catalogue/#cat-refrigeration",
+            "text": "Chillers and freezers"
+          }
+        },
+        {
+          "photo": "guide:cloud-kitchen-setup-philippines",
+          "tag": "around",
+          "name": "Takeaway packing table",
+          "what": "A clean table to fill and seal takeaway cups.",
+          "look": "Keep it apart from the dish area, with shelving above for cups and lids.",
+          "link": {
+            "href": "/products/stainless-steel-shelving/",
+            "text": "Stainless shelving"
+          }
+        },
+        {
+          "photo": "guide:commercial-kitchen-exhaust-hood-guide",
+          "tag": "make",
+          "name": "Range hood with fresh air",
+          "what": "Removes steam and heat above the pots.",
+          "look": "Cover the whole pot line, not just one burner.",
+          "link": {
+            "href": "/products/stainless-steel-range-hoods/",
+            "text": "Stainless range hoods"
+          }
+        }
+      ]
+    },
+    "pares-bulalo-restaurant-equipment": {
+      "before": "simmer",
+      "toc": "Equipment at a glance",
+      "title": "The equipment, at a glance",
+      "intro": "Here is what a pares and bulalo house usually needs. Each card says what the item does, what to look for, and whether it is usually made to order or bought ready-made.",
+      "items": [
+        {
+          "photo": "guide:stock-pot-burner-guide",
+          "tag": "make",
+          "name": "Soup burner",
+          "what": "A burner for tall pots that simmer for hours.",
+          "look": "Match it to the biggest pot and ask for a steady low flame.",
+          "link": {
+            "href": "/products/commercial-gas-stoves/",
+            "text": "Commercial gas stoves"
+          }
+        },
+        {
+          "photo": "guide:commercial-gas-stove-guide",
+          "tag": "make",
+          "name": "Multi-burner gas stove",
+          "what": "Lets several pots run at once.",
+          "look": "Count your pots and add one burner for the wok or a pan.",
+          "link": {
+            "href": "/guides/commercial-gas-stove-guide/",
+            "text": "Commercial gas stove guide"
+          }
+        },
+        {
+          "photo": "guide:stock-pot-burner-guide",
+          "tag": "supplier",
+          "name": "Large lidded pots",
+          "what": "Hold the beef and bone broth.",
+          "look": "Choose a thick base, a tight lid and handles that are safe to lift when the pot is full."
+        },
+        {
+          "photo": "eq:commercial-freezer",
+          "tag": "catalogue",
+          "name": "Chiller and freezer",
+          "what": "Stores raw beef, bones and marrow.",
+          "look": "Size it for a delivery and keep raw beef on the lowest shelf.",
+          "link": {
+            "href": "/catalogue/#cat-refrigeration",
+            "text": "Chillers and freezers"
+          }
+        },
+        {
+          "photo": "eq:cleaver-chopping",
+          "tag": "around",
+          "name": "Heavy prep table",
+          "what": "A strong surface for cutting beef and bones.",
+          "look": "Ask for a thick top and a sturdy frame, since bone work shakes a table.",
+          "link": {
+            "href": "/products/stainless-steel-work-tables/",
+            "text": "Stainless work tables"
+          }
+        },
+        {
+          "photo": "guide:commercial-wok-stove-guide",
+          "tag": "make",
+          "name": "Wok range",
+          "what": "Fries garlic rice to order.",
+          "look": "A strong flame and a water faucet beside the wok keep the line quick.",
+          "link": {
+            "href": "/products/commercial-wok-ranges/",
+            "text": "Commercial wok ranges"
+          }
+        },
+        {
+          "photo": "guide:commercial-rice-steamer-guide",
+          "tag": "catalogue",
+          "name": "Gas rice steamer",
+          "what": "Cooks plain rice in volume for frying.",
+          "look": "Choose the trays you need for the lunch rush.",
+          "link": {
+            "href": "/guides/commercial-rice-steamer-guide/",
+            "text": "Rice steamer guide"
+          }
+        },
+        {
+          "photo": "guide:bain-marie-guide",
+          "tag": "catalogue",
+          "name": "Hot holding warmer",
+          "what": "Keeps stew and soup hot at the pass.",
+          "look": "Check that your serving pots fit, and that it is easy to wipe down.",
+          "link": {
+            "href": "/guides/hot-holding-cabinet-guide/",
+            "text": "Hot holding guide"
+          }
+        },
+        {
+          "photo": "guide:commercial-kitchen-exhaust-hood-guide",
+          "tag": "make",
+          "name": "Range hood with fresh air",
+          "what": "Removes steam, heat and fat above the pots.",
+          "look": "Cover the full length of the pot line.",
+          "link": {
+            "href": "/products/stainless-steel-range-hoods/",
+            "text": "Stainless range hoods"
+          }
+        },
+        {
+          "photo": "guide:commercial-kitchen-sink-guide",
+          "tag": "make",
+          "name": "Large sink with drainboards",
+          "what": "Washes pots, bones and plates.",
+          "look": "Size the bowl for your biggest pot and plan a grease trap.",
+          "link": {
+            "href": "/products/stainless-steel-sinks/",
+            "text": "Stainless sinks"
+          }
+        }
+      ]
+    },
+    "steakhouse-kitchen-equipment": {
+      "before": "grill",
+      "toc": "Equipment at a glance",
+      "title": "The equipment, at a glance",
+      "intro": "Here is what a steakhouse kitchen usually needs. Each card says what the item does, what to look for, and whether it is usually made to order or bought ready-made.",
+      "items": [
+        {
+          "photo": "guide:lava-rock-vs-charcoal-grill",
+          "tag": "make",
+          "name": "Lava-rock griller",
+          "what": "A gas grill with heated rocks under bars that sear steaks evenly.",
+          "look": "Choose one to three burners to match the steaks you cook at once.",
+          "link": {
+            "href": "/products/commercial-griddles-grillers-and-fryers/",
+            "text": "Griddles, grillers and fryers"
+          }
+        },
+        {
+          "photo": "guide:griddle-vs-teppanyaki-grill",
+          "tag": "make",
+          "name": "Griddle or flat top",
+          "what": "A flat gas plate for searing, eggs, onions and sides.",
+          "look": "Add it beside the grill if you cook breakfast items.",
+          "link": {
+            "href": "/guides/griddle-vs-teppanyaki-grill/",
+            "text": "Griddle versus teppanyaki"
+          }
+        },
+        {
+          "photo": "guide:salamander-broiler-guide",
+          "tag": "supplier",
+          "name": "Salamander",
+          "what": "An overhead broiler that finishes steaks and keeps plates hot.",
+          "look": "Mount it near the pass, at a height cooks can reach safely.",
+          "link": {
+            "href": "/guides/salamander-broiler-guide/",
+            "text": "Salamander broiler guide"
+          }
+        },
+        {
+          "photo": "guide:commercial-gas-stove-guide",
+          "tag": "make",
+          "name": "Gas stove",
+          "what": "Burners for sauces, stocks, vegetables and pan sides.",
+          "look": "Build it burner by burner and add an oven or fryer if you need one.",
+          "link": {
+            "href": "/products/commercial-gas-stoves/",
+            "text": "Commercial gas stoves"
+          }
+        },
+        {
+          "photo": "guide:commercial-deep-fryer-guide",
+          "tag": "make",
+          "name": "Fryer",
+          "what": "A tank of hot oil with baskets for fries and onion rings.",
+          "look": "One or two baskets cover most steakhouses. Keep it away from the grill.",
+          "link": {
+            "href": "/guides/commercial-deep-fryer-guide/",
+            "text": "Deep fryer guide"
+          }
+        },
+        {
+          "photo": "eq:commercial-freezer",
+          "tag": "catalogue",
+          "name": "Chillers and freezers",
+          "what": "Cold storage for steaks, sides, sauces and frozen items.",
+          "look": "Size the chiller for your daily stock and leave room to rotate trays.",
+          "link": {
+            "href": "/catalogue/#cat-refrigeration",
+            "text": "Chillers and freezers"
+          }
+        },
+        {
+          "photo": "guide:stainless-steel-work-table-guide",
+          "tag": "make",
+          "name": "Prep tables",
+          "what": "Stainless tables for seasoning, trimming and portioning meat.",
+          "look": "Keep one table for raw meat only, with an undershelf for trays.",
+          "link": {
+            "href": "/products/stainless-steel-work-tables/",
+            "text": "Stainless steel work tables"
+          }
+        },
+        {
+          "photo": "guide:hot-holding-cabinet-guide",
+          "tag": "catalogue",
+          "name": "Display warmer",
+          "what": "A heated cabinet that holds cooked items before service.",
+          "look": "Use it for sides and sauces, not for steaks that must be served right away.",
+          "link": {
+            "href": "/guides/hot-holding-cabinet-guide/",
+            "text": "Hot holding cabinet guide"
+          }
+        },
+        {
+          "photo": "guide:commercial-kitchen-exhaust-hood-guide",
+          "tag": "make",
+          "name": "Range hood",
+          "what": "A stainless canopy that draws smoke, heat and grease from the line.",
+          "look": "Make it longer than the grill and plan the duct and fresh air together.",
+          "link": {
+            "href": "/products/stainless-steel-range-hoods/",
+            "text": "Stainless steel range hoods"
+          }
+        },
+        {
+          "photo": "guide:kitchen-counter-height-and-dimensions",
+          "tag": "around",
+          "name": "Pass counter",
+          "what": "The counter where finished plates wait for the server.",
+          "look": "Plan a pass with heat lamps above and shelves for plates below.",
+          "link": {
+            "href": "/services/stainless-steel-fabrication/",
+            "text": "Stainless steel fabrication"
+          }
+        }
+      ]
+    },
+    "tapsilogan-silog-restaurant-equipment": {
+      "before": "cooking",
+      "toc": "Equipment at a glance",
+      "title": "The equipment, at a glance",
+      "intro": "Here is what a silog house usually needs. Each card says what the item does, what to look for, and whether it is usually made to order or bought ready-made.",
+      "items": [
+        {
+          "photo": "guide:griddle-vs-teppanyaki-grill",
+          "tag": "make",
+          "name": "Gas griddle",
+          "what": "A flat hot surface for tapa, tocino and eggs.",
+          "look": "Size the length for your busiest hour and leave a cooler corner for eggs.",
+          "link": {
+            "href": "/products/commercial-griddles-grillers-and-fryers/",
+            "text": "Griddles, grillers and fryers"
+          }
+        },
+        {
+          "photo": "guide:commercial-deep-fryer-guide",
+          "tag": "make",
+          "name": "Gas fryer",
+          "what": "Fries longganisa, hotdogs and sides.",
+          "look": "Choose the number of baskets for your peak, and keep it away from the sink.",
+          "link": {
+            "href": "/guides/commercial-deep-fryer-guide/",
+            "text": "Deep fryer guide"
+          }
+        },
+        {
+          "photo": "guide:commercial-wok-stove-guide",
+          "tag": "make",
+          "name": "Wok range",
+          "what": "A strong burner for garlic fried rice.",
+          "look": "One or two wok holes is usually enough, and a water faucet beside it helps.",
+          "link": {
+            "href": "/products/commercial-wok-ranges/",
+            "text": "Commercial wok ranges"
+          }
+        },
+        {
+          "photo": "guide:commercial-rice-steamer-guide",
+          "tag": "catalogue",
+          "name": "Gas rice steamer",
+          "what": "Cooks plain rice in volume.",
+          "look": "Count the plates in your busiest hour and choose the tray count to match.",
+          "link": {
+            "href": "/guides/commercial-rice-steamer-guide/",
+            "text": "Rice steamer guide"
+          }
+        },
+        {
+          "photo": "guide:raw-and-cooked-food-separation",
+          "tag": "make",
+          "name": "Prep tables",
+          "what": "A place to slice and portion the meat.",
+          "look": "Keep one table for raw meat and one for plating, with an undershelf for tubs.",
+          "link": {
+            "href": "/products/stainless-steel-work-tables/",
+            "text": "Stainless work tables"
+          }
+        },
+        {
+          "photo": "eq:commercial-freezer",
+          "tag": "catalogue",
+          "name": "Chiller and freezer",
+          "what": "Stores raw meat and cured meat.",
+          "look": "Choose enough space for a few days of cured meat, with gaskets that seal well.",
+          "link": {
+            "href": "/catalogue/#cat-refrigeration",
+            "text": "Chillers and freezers"
+          }
+        },
+        {
+          "photo": "eq:drinks-chiller",
+          "tag": "supplier",
+          "name": "Drinks chiller",
+          "what": "Holds bottled drinks and juices.",
+          "look": "A glass door lets customers see what you have, but needs a spot away from the stove."
+        },
+        {
+          "photo": "guide:commercial-kitchen-exhaust-hood-guide",
+          "tag": "make",
+          "name": "Range hood with fresh air",
+          "what": "Removes smoke, fat and heat from the line.",
+          "look": "Cover the griddle and fryer, and ask how the filters come out for cleaning.",
+          "link": {
+            "href": "/products/stainless-steel-range-hoods/",
+            "text": "Stainless range hoods"
+          }
+        },
+        {
+          "photo": "guide:pre-rinse-dishwashing-station",
+          "tag": "make",
+          "name": "Triple sink and dish table",
+          "what": "Washes and stacks plates all day.",
+          "look": "Put the dirty side next to the door where plates come back.",
+          "link": {
+            "href": "/products/stainless-steel-dish-tables/",
+            "text": "Stainless dish tables"
+          }
+        }
+      ]
+    },
+    "chinese-restaurant-kitchen-equipment": {
+      "before": "wok-line",
+      "toc": "Equipment at a glance",
+      "title": "The equipment, at a glance",
+      "intro": "Here is what a Chinese restaurant kitchen usually needs. Each card says what the item does, what to look for, and whether it is usually made to order or bought ready-made.",
+      "items": [
+        {
+          "photo": "guide:commercial-wok-stove-guide",
+          "tag": "make",
+          "name": "Wok range",
+          "what": "A gas range with strong burners in recessed rings for stir-frying.",
+          "look": "Choose one to three wok holes for your busiest hour, and add a rear stock burner if you can.",
+          "link": {
+            "href": "/products/commercial-wok-ranges/",
+            "text": "Commercial wok ranges"
+          }
+        },
+        {
+          "photo": "guide:stock-pot-burner-guide",
+          "tag": "make",
+          "name": "Stock pot burner",
+          "what": "A low, wide burner that holds a large pot of soup or stock steady.",
+          "look": "Set it on the wok line so one cook can reach both.",
+          "link": {
+            "href": "/guides/stock-pot-burner-guide/",
+            "text": "Stock pot burner guide"
+          }
+        },
+        {
+          "photo": "guide:dimsum-steamer-guide",
+          "tag": "supplier",
+          "name": "Dim sum steamers",
+          "what": "Stacked baskets that steam dumplings and buns over boiling water.",
+          "look": "Count how many baskets you need ready at once, then add a spare stack.",
+          "link": {
+            "href": "/guides/dimsum-steamer-guide/",
+            "text": "Dim sum steamer guide"
+          }
+        },
+        {
+          "photo": "guide:commercial-rice-steamer-guide",
+          "tag": "catalogue",
+          "name": "Gas rice steamer",
+          "what": "A cabinet with trays that cooks large amounts of rice at once.",
+          "look": "Work out portions of rice per hour at the peak, then choose the number of trays.",
+          "link": {
+            "href": "/guides/commercial-rice-steamer-guide/",
+            "text": "Rice steamer guide"
+          }
+        },
+        {
+          "photo": "guide:noodle-boiler-guide",
+          "tag": "supplier",
+          "name": "Noodle boiler",
+          "what": "A deep tank of boiling water with baskets for noodles.",
+          "look": "Pick the number of baskets from your noodle dishes in the busiest hour.",
+          "link": {
+            "href": "/guides/noodle-boiler-guide/",
+            "text": "Noodle boiler guide"
+          }
+        },
+        {
+          "photo": "eq:roast-duck-oven",
+          "tag": "supplier",
+          "name": "Roasting oven",
+          "what": "An oven with hooks or racks for roast duck, pork and chicken.",
+          "look": "Ask the supplier about space, ventilation and gas supply before you commit. Many new owners buy roast meat in first."
+        },
+        {
+          "photo": "eq:cleaver-chopping",
+          "tag": "supplier",
+          "name": "Chopping block and cleaver",
+          "what": "A solid block and a heavy knife for chopping roast meat to portions.",
+          "look": "Set it beside a stainless table for plating, away from raw meat."
+        },
+        {
+          "photo": "guide:stainless-steel-work-table-guide",
+          "tag": "make",
+          "name": "Prep tables",
+          "what": "Stainless tables where raw ingredients are cut and sorted.",
+          "look": "Add an undershelf and an overshelf to keep tools and pans close.",
+          "link": {
+            "href": "/products/stainless-steel-work-tables/",
+            "text": "Stainless steel work tables"
+          }
+        },
+        {
+          "photo": "eq:commercial-freezer",
+          "tag": "catalogue",
+          "name": "Chillers and freezers",
+          "what": "Cold storage for meat, seafood, vegetables and frozen stock.",
+          "look": "Leave room for shallow trays so cooked rice and meat cool quickly.",
+          "link": {
+            "href": "/catalogue/#cat-refrigeration",
+            "text": "Chillers and freezers"
+          }
+        },
+        {
+          "photo": "guide:commercial-kitchen-exhaust-hood-guide",
+          "tag": "make",
+          "name": "Range hood",
+          "what": "A stainless canopy that draws heat, steam and grease away from the wok line.",
+          "look": "Make it wider than the range and plan the duct and fresh-air supply at the same time.",
+          "link": {
+            "href": "/products/stainless-steel-range-hoods/",
+            "text": "Stainless steel range hoods"
+          }
+        }
+      ]
+    },
+    "coffee-shop-equipment-list": {
+      "before": "drinks",
+      "toc": "Equipment at a glance",
+      "title": "The equipment, at a glance",
+      "intro": "Here is what a coffee shop usually needs. Each card says what the item does, what to look for, and whether it is usually made to order or bought ready-made.",
+      "items": [
+        {
+          "photo": "eq:espresso-machine",
+          "tag": "supplier",
+          "name": "Espresso machine",
+          "what": "Pulls the shots and steams the milk. It is the centre of the bar.",
+          "look": "Count group heads for your busiest hour, and ask about its power, water filter and local service."
+        },
+        {
+          "photo": "eq:coffee-grinder",
+          "tag": "supplier",
+          "name": "Coffee grinders",
+          "what": "Grind the beans fresh for each shot.",
+          "look": "One grinder for each coffee you serve, placed beside the machine."
+        },
+        {
+          "photo": "eq:espresso-tamper",
+          "tag": "supplier",
+          "name": "Tamper, knock box and scale",
+          "what": "Small tools to weigh, pack and empty the coffee.",
+          "look": "A knock box set into a cut-out in the counter saves space. Ask for the cut-out when the counter is made."
+        },
+        {
+          "photo": "eq:batch-coffee-brewer",
+          "tag": "supplier",
+          "name": "Batch brewer",
+          "what": "Brews a pot of filter coffee without a barista.",
+          "look": "Choose the pot size from your morning rush."
+        },
+        {
+          "photo": "eq:milk-pitcher",
+          "tag": "supplier",
+          "name": "Milk pitchers",
+          "what": "Stainless jugs for steaming and pouring milk.",
+          "look": "Two or three sizes, and a place to rinse them between drinks."
+        },
+        {
+          "photo": "eq:commercial-blender",
+          "tag": "supplier",
+          "name": "Blender",
+          "what": "Blends iced coffee, frappés and smoothies.",
+          "look": "Pick a jar that rinses fast, and keep it near the bar sink."
+        },
+        {
+          "photo": "eq:ice-machine",
+          "tag": "supplier",
+          "name": "Ice machine",
+          "what": "Makes the ice for iced drinks.",
+          "look": "Compare its daily output with your iced drink sales, and plan to clean it often."
+        },
+        {
+          "photo": "eq:drinks-chiller",
+          "tag": "catalogue",
+          "name": "Drinks chiller",
+          "what": "A glass-door chiller for bottled drinks and cold milk.",
+          "look": "Keep the door seals clean and check the temperature with a thermometer.",
+          "link": {
+            "href": "/catalogue/#cat-refrigeration",
+            "text": "Chillers and freezers"
+          }
+        },
+        {
+          "photo": "eq:pastry-display",
+          "tag": "supplier",
+          "name": "Pastry display",
+          "what": "A glass counter that shows cakes and pastries.",
+          "look": "Pick a chilled one for cream cakes, or a plain one for dry bakes."
+        },
+        {
+          "photo": "eq:coffee-bar-counter",
+          "tag": "make",
+          "name": "Bar counter and sinks",
+          "what": "The stainless counter, sinks and shelves around the machines.",
+          "look": "Fix the size of every machine first, then have the steel built around it.",
+          "link": {
+            "href": "/guides/cafe-back-of-house-equipment/",
+            "text": "Coffee shop back of house"
+          }
+        }
+      ]
+    },
+    "fishball-street-food-cart-equipment": {
+      "before": "fryer",
+      "toc": "Equipment at a glance",
+      "title": "The equipment, at a glance",
+      "intro": "Here is what a fishball cart usually needs. Each card says what the item does, what to look for, and whether it is usually made to order or bought ready-made.",
+      "items": [
+        {
+          "photo": "guide:commercial-deep-fryer-guide",
+          "tag": "make",
+          "name": "Gas fryer",
+          "what": "A small tank of hot oil that fries fishballs, kikiam and kwek-kwek in baskets.",
+          "look": "Size it for two or three baskets, with a stable stand that fits the cart.",
+          "link": {
+            "href": "/products/commercial-griddles-grillers-and-fryers/",
+            "text": "Griddles, grillers and fryers"
+          }
+        },
+        {
+          "photo": "guide:lpg-regulator-high-vs-low-pressure",
+          "tag": "supplier",
+          "name": "LPG cylinder and regulator",
+          "what": "The fuel supply that feeds the fryer and burner.",
+          "look": "Ask the gas supplier for a regulator and hose that match your burner, and replace a worn hose at once.",
+          "link": {
+            "href": "/guides/lpg-regulator-high-vs-low-pressure/",
+            "text": "Regulator guide"
+          }
+        },
+        {
+          "photo": "guide:stainless-steel-work-table-guide",
+          "tag": "make",
+          "name": "Stainless counter",
+          "what": "The wipe-clean surface the cart is built on.",
+          "look": "A top with an undershelf, a lip at the edge and a splash guard behind the fryer.",
+          "link": {
+            "href": "/products/stainless-steel-work-tables/",
+            "text": "Work tables"
+          }
+        },
+        {
+          "photo": "eq:wire-draining-rack",
+          "tag": "supplier",
+          "name": "Draining rack and tray",
+          "what": "A wire rack over a tray where fried food rests and drips.",
+          "look": "Make it wide enough for two batches, so the oil does not soak the paper."
+        },
+        {
+          "photo": "eq:wire-skimmer",
+          "tag": "supplier",
+          "name": "Skimmers and tongs",
+          "what": "Long-handled tools that lift food and clear loose batter.",
+          "look": "Long handles keep your hands away from the oil. Buy two sets, one for raw and one for cooked."
+        },
+        {
+          "photo": "guide:bain-marie-guide",
+          "tag": "supplier",
+          "name": "Sauce pots and warmer",
+          "what": "Covered pots that hold the sweet, spicy and vinegar sauces.",
+          "look": "One ladle for each sauce, and a lid that closes. A warmer helps the hot sauces stay hot.",
+          "link": {
+            "href": "/guides/bain-marie-guide/",
+            "text": "Bain-marie guide"
+          }
+        },
+        {
+          "photo": "eq:commercial-freezer",
+          "tag": "catalogue",
+          "name": "Cooler or chest freezer",
+          "what": "Keeps the raw fishballs, kikiam and eggs cold until frying.",
+          "look": "Choose the size from a day of stock. See chillers and freezers in the catalogue.",
+          "link": {
+            "href": "/catalogue/#cat-refrigeration",
+            "text": "Chillers and freezers"
+          }
+        },
+        {
+          "photo": "eq:cart-fire-extinguisher",
+          "tag": "supplier",
+          "name": "Fire extinguisher",
+          "what": "Puts out a small cooking oil fire.",
+          "look": "Pick one labelled for cooking oil, mount it where you can reach it, and learn how to use it."
+        },
+        {
+          "photo": "guide:hand-sink-guide-food-business",
+          "tag": "supplier",
+          "name": "Hand-washing container",
+          "what": "Clean water with a tap, soap and paper towels.",
+          "look": "Keep it apart from the food and refill it every day.",
+          "link": {
+            "href": "/guides/hand-sink-guide-food-business/",
+            "text": "Hand sink guide"
+          }
+        }
+      ]
+    },
+    "halo-halo-dessert-shop-equipment": {
+      "before": "ice",
+      "toc": "Equipment at a glance",
+      "title": "The equipment, at a glance",
+      "intro": "Here is what a halo-halo and dessert shop usually needs. Each card says what the item does, what to look for, and whether it is usually made to order or bought ready-made.",
+      "items": [
+        {
+          "photo": "eq:ice-shaver",
+          "tag": "supplier",
+          "name": "Ice shaver",
+          "what": "Shaves ice into fine flakes for halo-halo.",
+          "look": "Ask how much it shaves per minute, whether it takes blocks or cubes, and how the blade is cleaned."
+        },
+        {
+          "photo": "eq:ice-machine",
+          "tag": "supplier",
+          "name": "Ice machine",
+          "what": "Makes ice cubes or blocks to feed the shaver.",
+          "look": "Compare its daily output with the bowls you expect on a busy day, and clean it often."
+        },
+        {
+          "photo": "eq:commercial-freezer",
+          "tag": "catalogue",
+          "name": "Freezer",
+          "what": "Stores ice cream tubs and frozen fruit at 0°F (-18°C).",
+          "look": "Choose one you can reach into easily when the tubs are low.",
+          "link": {
+            "href": "/catalogue/#cat-refrigeration",
+            "text": "Chillers and freezers"
+          }
+        },
+        {
+          "photo": "eq:drinks-chiller",
+          "tag": "catalogue",
+          "name": "Chiller",
+          "what": "Keeps milk, leche flan and cooked toppings cold.",
+          "look": "Check with a thermometer that it holds 40°F (4°C) or colder.",
+          "link": {
+            "href": "/catalogue/#cat-refrigeration",
+            "text": "Chillers and freezers"
+          }
+        },
+        {
+          "photo": "eq:pastry-display",
+          "tag": "supplier",
+          "name": "Display freezer or chiller",
+          "what": "A glass case that shows ice cream flavours or cakes.",
+          "look": "Pick one that keeps its temperature when the lid or door opens often."
+        },
+        {
+          "photo": "guide:stock-pot-burner-guide",
+          "tag": "make",
+          "name": "Stove with pot burner",
+          "what": "Cooks sweet beans, sago and bananas in large pots.",
+          "look": "Choose the burners for the pots you use, one burner at a time.",
+          "link": {
+            "href": "/guides/stock-pot-burner-guide/",
+            "text": "Stock pot burner guide"
+          }
+        },
+        {
+          "photo": "guide:stainless-steel-work-table-guide",
+          "tag": "make",
+          "name": "Work counter",
+          "what": "The stainless table where toppings are sliced and bowls are built.",
+          "look": "Add an undershelf, and keep the topping pans within one step.",
+          "link": {
+            "href": "/products/stainless-steel-work-tables/",
+            "text": "Work tables"
+          }
+        },
+        {
+          "photo": "guide:commercial-kitchen-sink-guide",
+          "tag": "make",
+          "name": "Wash sink and hand sink",
+          "what": "One sink for pots and bowls, one for hands only.",
+          "look": "A deep wash sink for large pots, and a hand sink beside the counter.",
+          "link": {
+            "href": "/guides/commercial-kitchen-sink-guide/",
+            "text": "Sink guide"
+          }
+        },
+        {
+          "photo": "eq:commercial-blender",
+          "tag": "supplier",
+          "name": "Blender",
+          "what": "Blends fruit shakes and ice-based drinks.",
+          "look": "A jar that rinses fast, kept near the sink."
+        },
+        {
+          "photo": "guide:commercial-storage-rack-guide",
+          "tag": "make",
+          "name": "Shelves and racks",
+          "what": "Hold glasses, bowls and dry goods off the floor.",
+          "look": "Make them the right depth for your bowl size.",
+          "link": {
+            "href": "/products/stainless-steel-racks/",
+            "text": "Racks"
+          }
+        }
+      ]
+    },
+    "ihaw-ihaw-barbecue-stall-equipment": {
+      "before": "grill",
+      "toc": "Equipment at a glance",
+      "title": "The equipment, at a glance",
+      "intro": "Here is what an ihaw-ihaw stall usually needs. Each card says what the item does, what to look for, and whether it is usually made to order or bought ready-made.",
+      "items": [
+        {
+          "photo": "guide:lava-rock-vs-charcoal-grill",
+          "tag": "make",
+          "name": "Charcoal grill",
+          "what": "A bed of charcoal under strong stainless bars, where skewers and liempo are grilled.",
+          "look": "Bars that do not bend, a pull-out charcoal bin and a length that suits your busiest hour.",
+          "link": {
+            "href": "/products/inasal-charcoal-grill/",
+            "text": "Inasal charcoal grill"
+          }
+        },
+        {
+          "photo": "guide:commercial-kitchen-exhaust-hood-guide",
+          "tag": "make",
+          "name": "Range hood and duct",
+          "what": "A stainless canopy over the grill that pulls smoke into a duct and out of the building.",
+          "look": "A canopy wider than the grill and a duct route that avoids neighbours.",
+          "link": {
+            "href": "/products/stainless-steel-range-hoods/",
+            "text": "Range hoods"
+          }
+        },
+        {
+          "photo": "guide:stainless-steel-work-table-guide",
+          "tag": "make",
+          "name": "Prep and skewering table",
+          "what": "A stainless table for cutting, marinating and threading skewers.",
+          "look": "A smooth top, an undershelf for tubs and a length that fits two people.",
+          "link": {
+            "href": "/products/stainless-steel-work-tables/",
+            "text": "Work tables"
+          }
+        },
+        {
+          "photo": "guide:hand-sink-guide-food-business",
+          "tag": "make",
+          "name": "Hand-wash sink",
+          "what": "A small sink used only for washing hands.",
+          "look": "Place it beside the raw meat table, with soap and paper towels in reach.",
+          "link": {
+            "href": "/guides/hand-sink-guide-food-business/",
+            "text": "Hand sink guide"
+          }
+        },
+        {
+          "photo": "guide:commercial-kitchen-sink-guide",
+          "tag": "make",
+          "name": "Triple sink",
+          "what": "Three bowls for washing, rinsing and sanitising trays and tongs.",
+          "look": "Drainboards on both sides, and a drain that suits your floor.",
+          "link": {
+            "href": "/products/stainless-steel-sinks/",
+            "text": "Stainless sinks"
+          }
+        },
+        {
+          "photo": "eq:commercial-freezer",
+          "tag": "catalogue",
+          "name": "Chiller or chest freezer",
+          "what": "Cold storage for raw meat, isaw and marinade.",
+          "look": "Count your daily kilos first, then ask for a size that holds a day and a half.",
+          "link": {
+            "href": "/catalogue/#cat-refrigeration",
+            "text": "Chillers and freezers"
+          }
+        },
+        {
+          "photo": "guide:hot-holding-cabinet-guide",
+          "tag": "catalogue",
+          "name": "Display warmer",
+          "what": "A heated cabinet that keeps grilled skewers hot for a short wait.",
+          "look": "Hold only what you will sell soon. Do not use it to rescue cold food."
+        },
+        {
+          "photo": "guide:commercial-rice-steamer-guide",
+          "tag": "catalogue",
+          "name": "Gas rice steamer",
+          "what": "A steamer that cooks rice for plate orders.",
+          "look": "Size it by rice portions at the peak, and keep it away from the charcoal.",
+          "link": {
+            "href": "/guides/commercial-rice-steamer-guide/",
+            "text": "Rice steamer guide"
+          }
+        },
+        {
+          "photo": "eq:probe-thermometer",
+          "tag": "supplier",
+          "name": "Probe thermometer",
+          "what": "A small digital probe that shows the inside temperature of the meat.",
+          "look": "Clean it between raw and cooked checks, and test it in ice water now and then."
+        },
+        {
+          "photo": "eq:charcoal-chimney",
+          "tag": "supplier",
+          "name": "Charcoal chimney starter",
+          "what": "A metal chimney that lights charcoal evenly before it goes in the grill.",
+          "look": "Choose a size that matches the bin, and store dry charcoal off the floor."
+        }
+      ]
+    },
+    "japanese-restaurant-equipment": {
+      "before": "rice-sushi",
+      "toc": "Equipment at a glance",
+      "title": "The equipment, at a glance",
+      "intro": "Here is what a Japanese restaurant kitchen usually needs. Each card says what the item does, what to look for, and whether it is usually made to order or bought ready-made.",
+      "items": [
+        {
+          "photo": "eq:commercial-rice-cooker",
+          "tag": "supplier",
+          "name": "Rice cookers",
+          "what": "Electric or gas cookers that make rice in large batches.",
+          "look": "Match the number of cookers to your busiest hour, so rice is never the wait."
+        },
+        {
+          "photo": "eq:sushi-rice-tub",
+          "tag": "supplier",
+          "name": "Sushi rice tub",
+          "what": "A wide, shallow tub where hot rice is seasoned and cooled.",
+          "look": "Choose a size that spreads the rice thin, so it cools within the time you set."
+        },
+        {
+          "photo": "eq:sushi-display-case",
+          "tag": "supplier",
+          "name": "Sushi display case",
+          "what": "A chilled glass case that shows sushi and sashimi to guests.",
+          "look": "Ask about the temperature it holds, and how you will clean it."
+        },
+        {
+          "photo": "guide:stainless-steel-work-table-guide",
+          "tag": "make",
+          "name": "Prep tables",
+          "what": "Stainless tables for cutting fish, vegetables and rolling sushi.",
+          "look": "Give raw fish its own table, and add an undershelf for boards and tubs.",
+          "link": {
+            "href": "/products/stainless-steel-work-tables/",
+            "text": "Stainless steel work tables"
+          }
+        },
+        {
+          "photo": "eq:commercial-freezer",
+          "tag": "catalogue",
+          "name": "Chillers and freezers",
+          "what": "Cold storage for fish, vegetables, sauces and frozen items.",
+          "look": "Check that the freezer holds the low temperature your fish supplier needs.",
+          "link": {
+            "href": "/catalogue/#cat-refrigeration",
+            "text": "Chillers and freezers"
+          }
+        },
+        {
+          "photo": "guide:commercial-deep-fryer-guide",
+          "tag": "make",
+          "name": "Fryer",
+          "what": "A tank of hot oil with baskets for tempura, katsu and karaage.",
+          "look": "Choose one, two or three baskets for the dishes fried at once.",
+          "link": {
+            "href": "/products/commercial-griddles-grillers-and-fryers/",
+            "text": "Griddles, grillers and fryers"
+          }
+        },
+        {
+          "photo": "guide:griddle-vs-teppanyaki-grill",
+          "tag": "make",
+          "name": "Teppanyaki grill",
+          "what": "A thick flat plate with even heat for cooking at the counter.",
+          "look": "Pick the width to fit your counter. The plate has a grease trough and a drawer.",
+          "link": {
+            "href": "/products/teppanyaki-grill/",
+            "text": "Teppanyaki grill"
+          }
+        },
+        {
+          "photo": "guide:commercial-gas-stove-guide",
+          "tag": "make",
+          "name": "Gas stove",
+          "what": "Burners for simmering, boiling and soup, built burner by burner.",
+          "look": "Add a soup burner for stock and miso. Choose the burners your dishes use.",
+          "link": {
+            "href": "/products/commercial-gas-stoves/",
+            "text": "Commercial gas stoves"
+          }
+        },
+        {
+          "photo": "guide:commercial-kitchen-exhaust-hood-guide",
+          "tag": "make",
+          "name": "Range hood",
+          "what": "A stainless canopy that removes heat, steam and oil from the hot line.",
+          "look": "Plan the hood with the fryer and the teppanyaki grill, not after them.",
+          "link": {
+            "href": "/products/stainless-steel-range-hoods/",
+            "text": "Stainless steel range hoods"
+          }
+        },
+        {
+          "photo": "eq:sushi-knives",
+          "tag": "supplier",
+          "name": "Sushi knives",
+          "what": "Long, sharp knives for slicing fish and rolls cleanly.",
+          "look": "Buy a few good ones and keep them separate from the general kitchen knives."
+        }
+      ]
+    },
+    "juice-smoothie-bar-equipment": {
+      "before": "prep",
+      "toc": "Equipment at a glance",
+      "title": "The equipment, at a glance",
+      "intro": "Here is what a juice and smoothie bar usually needs. Each card says what the item does, what to look for, and whether it is usually made to order or bought ready-made.",
+      "items": [
+        {
+          "photo": "eq:commercial-blender",
+          "tag": "supplier",
+          "name": "Commercial blenders",
+          "what": "Blend fruit, ice and milk into smoothies.",
+          "look": "Plan one for every two people at the bar, with a spare jar so one can be washed."
+        },
+        {
+          "photo": "eq:citrus-juicer",
+          "tag": "supplier",
+          "name": "Juicer",
+          "what": "Presses citrus and other fruit for fresh juice.",
+          "look": "Check how easily it comes apart and how quickly it can be washed."
+        },
+        {
+          "photo": "eq:ice-machine",
+          "tag": "supplier",
+          "name": "Ice machine",
+          "what": "Makes ice for nearly every drink.",
+          "look": "Compare its daily output with your drink sales, and clean it on a schedule."
+        },
+        {
+          "photo": "eq:drinks-chiller",
+          "tag": "catalogue",
+          "name": "Chiller",
+          "what": "Keeps whole and cut fruit, milk and yoghurt cold.",
+          "look": "Check with a thermometer that it holds 40°F (4°C) or colder.",
+          "link": {
+            "href": "/catalogue/#cat-refrigeration",
+            "text": "Chillers and freezers"
+          }
+        },
+        {
+          "photo": "eq:commercial-freezer",
+          "tag": "catalogue",
+          "name": "Freezer",
+          "what": "Stores frozen fruit for fast smoothies.",
+          "look": "Choose the size from the frozen fruit you use in a week.",
+          "link": {
+            "href": "/catalogue/#cat-refrigeration",
+            "text": "Chillers and freezers"
+          }
+        },
+        {
+          "photo": "guide:stainless-steel-work-table-guide",
+          "tag": "make",
+          "name": "Prep table",
+          "what": "The stainless table where fruit is cut and portioned.",
+          "look": "Add an undershelf for boards and bowls.",
+          "link": {
+            "href": "/products/stainless-steel-work-tables/",
+            "text": "Work tables"
+          }
+        },
+        {
+          "photo": "guide:commercial-kitchen-sink-guide",
+          "tag": "make",
+          "name": "Prep sink and hand sink",
+          "what": "One sink for washing fruit and one for hands only.",
+          "look": "Keep them apart, and never wash fruit in the hand sink.",
+          "link": {
+            "href": "/guides/commercial-kitchen-sink-guide/",
+            "text": "Sink guide"
+          }
+        },
+        {
+          "photo": "guide:commercial-kitchen-sink-guide",
+          "tag": "make",
+          "name": "Bar sink",
+          "what": "A small sink for rinsing blender jars between drinks.",
+          "look": "Put it within one step of the blenders, with a strainer for pulp.",
+          "link": {
+            "href": "/products/stainless-steel-sinks/",
+            "text": "Stainless steel sinks"
+          }
+        },
+        {
+          "photo": "eq:cup-sealer",
+          "tag": "supplier",
+          "name": "Cup sealer",
+          "what": "Seals the cup for takeaway drinks.",
+          "look": "Only needed for takeaway sales. Check cup size and power."
+        },
+        {
+          "photo": "guide:commercial-storage-rack-guide",
+          "tag": "make",
+          "name": "Shelves and racks",
+          "what": "Hold cups, lids, straws and dry stock off the floor.",
+          "look": "Keep cups covered and shelves wide enough for boxes.",
+          "link": {
+            "href": "/products/stainless-steel-shelving/",
+            "text": "Shelving"
+          }
+        }
+      ]
+    },
+    "lechon-manok-liempo-stall-equipment": {
+      "before": "roasting",
+      "toc": "Equipment at a glance",
+      "title": "The equipment, at a glance",
+      "intro": "Here is what a lechon manok and liempo stall usually needs. Each card says what the item does, what to look for, and whether it is usually made to order or bought ready-made.",
+      "items": [
+        {
+          "photo": "guide:chicken-lechon-roaster-guide",
+          "tag": "supplier",
+          "name": "Rotisserie roaster",
+          "what": "A multi-tier roaster that turns whole chickens over a gas flame until they brown.",
+          "look": "Ask for capacity in whole birds, how it is lit, and the clearance it needs from walls.",
+          "link": {
+            "href": "/guides/chicken-lechon-roaster-guide/",
+            "text": "Chicken lechon roaster guide"
+          }
+        },
+        {
+          "photo": "guide:lava-rock-vs-charcoal-grill",
+          "tag": "make",
+          "name": "Griller for liempo",
+          "what": "A lava-rock or charcoal griller that cooks liempo slices or slabs.",
+          "look": "Choose a length for your peak, and plan a hood above it.",
+          "link": {
+            "href": "/products/commercial-griddles-grillers-and-fryers/",
+            "text": "Griddles, grillers and fryers"
+          }
+        },
+        {
+          "photo": "guide:commercial-gas-stove-guide",
+          "tag": "make",
+          "name": "Gas stove",
+          "what": "A burner-by-burner stove for sauce pots, gravy and side dishes.",
+          "look": "Pick burners for the pots you really use, including a soup burner for sauces.",
+          "link": {
+            "href": "/products/commercial-gas-stoves/",
+            "text": "Commercial gas stoves"
+          }
+        },
+        {
+          "photo": "eq:cleaver-chopping",
+          "tag": "around",
+          "name": "Chopping table",
+          "what": "A stainless table where roasted birds and liempo are rested and chopped.",
+          "look": "A thick, smooth top, an undershelf and room for two people to work.",
+          "link": {
+            "href": "/products/stainless-steel-work-tables/",
+            "text": "Work tables"
+          }
+        },
+        {
+          "photo": "eq:commercial-freezer",
+          "tag": "catalogue",
+          "name": "Chiller or freezer",
+          "what": "Cold storage for raw chicken, liempo and marinade tubs.",
+          "look": "Size it from a day's kilos, with some spare room.",
+          "link": {
+            "href": "/catalogue/#cat-refrigeration",
+            "text": "Chillers and freezers"
+          }
+        },
+        {
+          "photo": "guide:hot-holding-cabinet-guide",
+          "tag": "catalogue",
+          "name": "Display warmer",
+          "what": "A heated cabinet that keeps cooked chicken and liempo hot for sale.",
+          "look": "Hold only what you will sell soon, and check it with a thermometer.",
+          "link": {
+            "href": "/guides/hot-holding-cabinet-guide/",
+            "text": "Hot holding cabinet guide"
+          }
+        },
+        {
+          "photo": "guide:commercial-kitchen-exhaust-hood-guide",
+          "tag": "make",
+          "name": "Range hood and duct",
+          "what": "A stainless canopy that removes heat and grease from the roaster and griller.",
+          "look": "A canopy that covers every heat source, and a duct route you agree early.",
+          "link": {
+            "href": "/products/stainless-steel-range-hoods/",
+            "text": "Range hoods"
+          }
+        },
+        {
+          "photo": "guide:commercial-kitchen-sink-guide",
+          "tag": "make",
+          "name": "Triple sink",
+          "what": "Three bowls for washing, rinsing and sanitising trays and boards.",
+          "look": "Drainboards on both sides and a drain that suits your floor.",
+          "link": {
+            "href": "/products/stainless-steel-sinks/",
+            "text": "Stainless sinks"
+          }
+        },
+        {
+          "photo": "eq:sauce-pot-ladle",
+          "tag": "around",
+          "name": "Sauce station",
+          "what": "A small stainless table with lidded pots of liver sauce, gravy and vinegar.",
+          "look": "Keep pots covered, and keep a spare in the chiller."
+        },
+        {
+          "photo": "eq:probe-thermometer",
+          "tag": "supplier",
+          "name": "Probe thermometer",
+          "what": "A digital probe that reads the inside temperature of the meat.",
+          "look": "Clean it between raw and cooked checks, and test it in ice water."
+        }
+      ]
+    },
+    "pancit-noodle-house-equipment": {
+      "before": "wok",
+      "toc": "Equipment at a glance",
+      "title": "The equipment, at a glance",
+      "intro": "Here is what a pancit and noodle house usually needs. Each card says what the item does, what to look for, and whether it is usually made to order or bought ready-made.",
+      "items": [
+        {
+          "photo": "guide:commercial-wok-stove-guide",
+          "tag": "make",
+          "name": "Wok range",
+          "what": "A gas range with high-pressure burners in recessed wok rings, built to your size.",
+          "look": "Choose the number of wok holes for your peak, and add a rear stock burner if you want broth on the same line.",
+          "link": {
+            "href": "/products/commercial-wok-ranges/",
+            "text": "Wok ranges"
+          }
+        },
+        {
+          "photo": "guide:noodle-boiler-guide",
+          "tag": "supplier",
+          "name": "Noodle boiler",
+          "what": "A water tank with baskets that cooks noodles in seconds and drains them fast.",
+          "look": "Match the number of baskets to portions per hour, and check the drain.",
+          "link": {
+            "href": "/guides/noodle-boiler-guide/",
+            "text": "Noodle boiler guide"
+          }
+        },
+        {
+          "photo": "guide:stock-pot-burner-guide",
+          "tag": "make",
+          "name": "Stock pot burner",
+          "what": "A low, wide burner that holds a big pot of broth at a steady heat.",
+          "look": "Pick the burner size for your biggest pot, and keep it where you can reach it safely.",
+          "link": {
+            "href": "/guides/stock-pot-burner-guide/",
+            "text": "Stock pot burner guide"
+          }
+        },
+        {
+          "photo": "guide:stainless-steel-work-table-guide",
+          "tag": "make",
+          "name": "Prep table",
+          "what": "A stainless table for cutting and portioning ingredients before service.",
+          "look": "A smooth top, an undershelf and an overshelf for trays.",
+          "link": {
+            "href": "/products/stainless-steel-work-tables/",
+            "text": "Work tables"
+          }
+        },
+        {
+          "photo": "eq:commercial-freezer",
+          "tag": "catalogue",
+          "name": "Chiller or freezer",
+          "what": "Cold storage for raw meat, seafood, eggs and cut vegetables.",
+          "look": "Size it from your daily stock, and keep raw and ready food apart.",
+          "link": {
+            "href": "/catalogue/#cat-refrigeration",
+            "text": "Chillers and freezers"
+          }
+        },
+        {
+          "photo": "guide:commercial-kitchen-exhaust-hood-guide",
+          "tag": "make",
+          "name": "Range hood and duct",
+          "what": "A stainless canopy that takes heat, steam and grease out of the room.",
+          "look": "Cover every burner, and settle the duct route and fresh air early.",
+          "link": {
+            "href": "/products/stainless-steel-range-hoods/",
+            "text": "Range hoods"
+          }
+        },
+        {
+          "photo": "guide:commercial-storage-rack-guide",
+          "tag": "make",
+          "name": "Racks and shelving",
+          "what": "Stainless racks and shelves for noodles, sauces and clean bowls.",
+          "look": "Keep everything off the floor, with room to clean beneath.",
+          "link": {
+            "href": "/products/stainless-steel-racks/",
+            "text": "Stainless racks"
+          }
+        },
+        {
+          "photo": "guide:commercial-kitchen-sink-guide",
+          "tag": "make",
+          "name": "Triple sink",
+          "what": "Three bowls for washing, rinsing and sanitising bowls, baskets and pans.",
+          "look": "Add drainboards, and a hand-wash sink in the cooking area.",
+          "link": {
+            "href": "/products/stainless-steel-sinks/",
+            "text": "Stainless sinks"
+          }
+        },
+        {
+          "photo": "guide:bain-marie-guide",
+          "tag": "around",
+          "name": "Pass warmer",
+          "what": "A warm shelf or bain-marie for plates, toppings and broth between orders.",
+          "look": "Hold only a short time, and keep a thermometer beside it.",
+          "link": {
+            "href": "/guides/bain-marie-guide/",
+            "text": "Bain-marie guide"
+          }
+        },
+        {
+          "photo": "eq:wok-spatula-ladle",
+          "tag": "supplier",
+          "name": "Wok tools and baskets",
+          "what": "Spatulas, ladles, strainers and noodle baskets for the cooks.",
+          "look": "Buy two sets, so one is always clean and ready."
+        }
+      ]
+    },
+    "shabu-shabu-hot-pot-restaurant-equipment": {
+      "before": "table-burners",
+      "toc": "Equipment at a glance",
+      "title": "The equipment, at a glance",
+      "intro": "Here is what a shabu-shabu or hot pot restaurant usually needs. Each card says what the item does, what to look for, and whether it is usually made to order or bought ready-made.",
+      "items": [
+        {
+          "photo": "eq:tabletop-gas-burner",
+          "tag": "supplier",
+          "name": "Gas table burner",
+          "what": "A burner set into or on the table that heats the guest's pot.",
+          "look": "Ask how it is supplied with gas and what safety cut-off it has. Plan the gas line with it."
+        },
+        {
+          "photo": "eq:induction-cooktop",
+          "tag": "supplier",
+          "name": "Induction cooktop",
+          "what": "A flat plate that heats the pot with no flame.",
+          "look": "Check the power each one draws and whether your supply can run all the tables at once."
+        },
+        {
+          "photo": "eq:hot-pot-divided-pot",
+          "tag": "supplier",
+          "name": "Hot pot pots",
+          "what": "Pots, often divided, that hold the broth at the table.",
+          "look": "Match the pot to the burner type. Induction needs pots made for it."
+        },
+        {
+          "photo": "guide:stock-pot-burner-guide",
+          "tag": "make",
+          "name": "Broth station burner",
+          "what": "A low, wide burner that holds a large stock pot for broth.",
+          "look": "Choose the size from the volume of broth you serve in a busy hour.",
+          "link": {
+            "href": "/guides/stock-pot-burner-guide/",
+            "text": "Stock pot burner guide"
+          }
+        },
+        {
+          "photo": "eq:meat-slicer",
+          "tag": "supplier",
+          "name": "Meat slicer",
+          "what": "A machine that cuts meat into thin, even slices.",
+          "look": "Pick one with guards you can remove for cleaning, and set it on a steady table."
+        },
+        {
+          "photo": "guide:stainless-steel-work-table-guide",
+          "tag": "make",
+          "name": "Prep tables",
+          "what": "Stainless tables for slicing, trimming and arranging trays.",
+          "look": "Use separate tables for raw meat and vegetables, with an undershelf for trays.",
+          "link": {
+            "href": "/products/stainless-steel-work-tables/",
+            "text": "Stainless steel work tables"
+          }
+        },
+        {
+          "photo": "eq:commercial-freezer",
+          "tag": "catalogue",
+          "name": "Chillers and freezers",
+          "what": "Cold storage for sliced meat, seafood, vegetables and frozen items.",
+          "look": "Buy shelf space for flat trays, not just litres. Check how fast the doors recover.",
+          "link": {
+            "href": "/catalogue/#cat-refrigeration",
+            "text": "Chillers and freezers"
+          }
+        },
+        {
+          "photo": "guide:korean-bbq-samgyupsal-restaurant-equipment",
+          "tag": "supplier",
+          "name": "Table extraction",
+          "what": "A duct or hood close to the table that draws steam and smoke up and away.",
+          "look": "Plan it with the table layout and the ceiling duct. Ask your ventilation designer first.",
+          "link": {
+            "href": "/guides/korean-bbq-samgyupsal-restaurant-equipment/",
+            "text": "Korean BBQ equipment guide"
+          }
+        },
+        {
+          "photo": "guide:commercial-kitchen-exhaust-hood-guide",
+          "tag": "make",
+          "name": "Kitchen range hood",
+          "what": "A stainless canopy over the broth station and cooking equipment.",
+          "look": "Size it to the broth burners and rice cookers, and plan the duct early.",
+          "link": {
+            "href": "/products/stainless-steel-range-hoods/",
+            "text": "Stainless steel range hoods"
+          }
+        },
+        {
+          "photo": "guide:commercial-kitchen-sink-guide",
+          "tag": "make",
+          "name": "Sinks and dish tables",
+          "what": "Sinks and tables where pots, plates and utensils are washed.",
+          "look": "Plan a busy dish area, with a drainboard on each side of the sink.",
+          "link": {
+            "href": "/products/stainless-steel-sinks/",
+            "text": "Stainless steel sinks"
+          }
+        }
+      ]
+    },
+    "shawarma-stand-equipment": {
+      "before": "broiler",
+      "toc": "Equipment at a glance",
+      "title": "The equipment, at a glance",
+      "intro": "Here is what a shawarma stand usually needs. Each card says what the item does, what to look for, and whether it is usually made to order or bought ready-made.",
+      "items": [
+        {
+          "photo": "eq:shawarma-broiler",
+          "tag": "supplier",
+          "name": "Vertical broiler",
+          "what": "A gas broiler with burners facing a stacked cone of meat that turns on a spit.",
+          "look": "Ask for burners, gas type, spit size and clearances, and plan a hood above it."
+        },
+        {
+          "photo": "guide:griddle-vs-teppanyaki-grill",
+          "tag": "make",
+          "name": "Wrap griddle",
+          "what": "A flat griddle that warms and presses wraps in seconds.",
+          "look": "Choose a length for your peak, and sit it beside the wrap counter.",
+          "link": {
+            "href": "/products/commercial-griddles-grillers-and-fryers/",
+            "text": "Griddles, grillers and fryers"
+          }
+        },
+        {
+          "photo": "guide:stainless-steel-work-table-guide",
+          "tag": "make",
+          "name": "Prep counter",
+          "what": "A stainless table where meat is prepared and wraps are rolled.",
+          "look": "A smooth top, an undershelf and an overshelf for trays.",
+          "link": {
+            "href": "/products/stainless-steel-work-tables/",
+            "text": "Work tables"
+          }
+        },
+        {
+          "photo": "eq:commercial-freezer",
+          "tag": "catalogue",
+          "name": "Chiller",
+          "what": "Cold storage for raw meat, cut vegetables, sauces and bread.",
+          "look": "Size it by kilos, and keep raw meat on the lowest shelf.",
+          "link": {
+            "href": "/catalogue/#cat-refrigeration",
+            "text": "Chillers and freezers"
+          }
+        },
+        {
+          "photo": "guide:hot-holding-cabinet-guide",
+          "tag": "catalogue",
+          "name": "Display warmer",
+          "what": "A heated cabinet for wraps and sliced meat that will sell soon.",
+          "look": "Hold only a short time, and check it with a thermometer.",
+          "link": {
+            "href": "/guides/hot-holding-cabinet-guide/",
+            "text": "Hot holding cabinet guide"
+          }
+        },
+        {
+          "photo": "guide:commercial-kitchen-exhaust-hood-guide",
+          "tag": "make",
+          "name": "Range hood and duct",
+          "what": "A stainless canopy that removes heat and grease from the broiler and griddle.",
+          "look": "Cover every heat source, and agree the duct route early.",
+          "link": {
+            "href": "/products/stainless-steel-range-hoods/",
+            "text": "Range hoods"
+          }
+        },
+        {
+          "photo": "guide:hand-sink-guide-food-business",
+          "tag": "make",
+          "name": "Hand-wash sink",
+          "what": "A small sink used only for washing hands.",
+          "look": "Place it beside the raw prep table, with soap and towels in reach.",
+          "link": {
+            "href": "/guides/hand-sink-guide-food-business/",
+            "text": "Hand sink guide"
+          }
+        },
+        {
+          "photo": "guide:commercial-kitchen-sink-guide",
+          "tag": "make",
+          "name": "Triple sink",
+          "what": "Three bowls for washing, rinsing and sanitising knives, trays and tubs.",
+          "look": "Drainboards on both sides and a drain that suits your floor.",
+          "link": {
+            "href": "/products/stainless-steel-sinks/",
+            "text": "Stainless sinks"
+          }
+        },
+        {
+          "photo": "eq:shawarma-knife",
+          "tag": "supplier",
+          "name": "Slicing knife",
+          "what": "A long, sharp knife or electric slicer that shaves the cooked layer.",
+          "look": "Keep one for service, clean it often and store it safely."
+        },
+        {
+          "photo": "eq:sauce-squeeze-bottles",
+          "tag": "supplier",
+          "name": "Sauce bottles and tubs",
+          "what": "Covered bottles and lidded tubs for garlic and other sauces.",
+          "look": "Label them with the date, and replace the stock often."
+        }
+      ]
+    },
+    "siomai-dimsum-kiosk-equipment": {
+      "before": "steam",
+      "toc": "Equipment at a glance",
+      "title": "The equipment, at a glance",
+      "intro": "Here is what a siomai and dimsum kiosk usually needs. Each card says what the item does, what to look for, and whether it is usually made to order or bought ready-made.",
+      "items": [
+        {
+          "photo": "guide:dimsum-steamer-guide",
+          "tag": "supplier",
+          "name": "Dimsum steamer",
+          "what": "Bamboo baskets or a steamer cabinet that cook dumplings in moist heat.",
+          "look": "Size it in baskets or trays per batch, and check the water refill and drain.",
+          "link": {
+            "href": "/guides/dimsum-steamer-guide/",
+            "text": "Dimsum steamer guide"
+          }
+        },
+        {
+          "photo": "eq:commercial-freezer",
+          "tag": "catalogue",
+          "name": "Small chiller or freezer",
+          "what": "Cold storage for frozen or chilled dumplings, buns and sauces.",
+          "look": "Check the width against the kiosk, and ask how it is ventilated.",
+          "link": {
+            "href": "/catalogue/#cat-refrigeration",
+            "text": "Chillers and freezers"
+          }
+        },
+        {
+          "photo": "guide:hot-holding-cabinet-guide",
+          "tag": "catalogue",
+          "name": "Display warmer",
+          "what": "A heated cabinet that holds a few portions of cooked siomai.",
+          "look": "Hold only what you will sell soon, and keep a thermometer inside.",
+          "link": {
+            "href": "/guides/hot-holding-cabinet-guide/",
+            "text": "Hot holding cabinet guide"
+          }
+        },
+        {
+          "photo": "guide:stainless-steel-work-table-guide",
+          "tag": "make",
+          "name": "Kiosk counter",
+          "what": "A stainless counter for steaming, serving and cash, built to your kiosk size.",
+          "look": "A smooth top, an undershelf and a height that suits the person standing there.",
+          "link": {
+            "href": "/products/stainless-steel-work-tables/",
+            "text": "Work tables"
+          }
+        },
+        {
+          "photo": "guide:stainless-steel-cabinet-guide",
+          "tag": "make",
+          "name": "Storage cabinet",
+          "what": "A closed stainless cabinet for cups, boxes, napkins and sauce stock.",
+          "look": "Doors that close well and a size that fits under the counter.",
+          "link": {
+            "href": "/products/stainless-steel-cabinets/",
+            "text": "Stainless cabinets"
+          }
+        },
+        {
+          "photo": "guide:hand-sink-guide-food-business",
+          "tag": "make",
+          "name": "Hand-wash sink",
+          "what": "A small sink used only for washing hands.",
+          "look": "Ask the mall if a drain and water point are allowed at the kiosk.",
+          "link": {
+            "href": "/guides/hand-sink-guide-food-business/",
+            "text": "Hand sink guide"
+          }
+        },
+        {
+          "photo": "guide:commercial-rice-steamer-guide",
+          "tag": "catalogue",
+          "name": "Gas rice steamer",
+          "what": "A gas steamer that cooks rice, useful if you sell rice meals with siomai.",
+          "look": "Only if gas is allowed in the mall. Size it by rice portions.",
+          "link": {
+            "href": "/guides/commercial-rice-steamer-guide/",
+            "text": "Rice steamer guide"
+          }
+        },
+        {
+          "photo": "guide:food-court-stall-equipment",
+          "tag": "around",
+          "name": "Small stall layout",
+          "what": "A compact plan that fits cold storage, steaming and serving in a few square metres.",
+          "look": "Draw it to scale, and agree it with the mall before you build.",
+          "link": {
+            "href": "/guides/food-court-stall-equipment/",
+            "text": "Food court stall equipment"
+          }
+        },
+        {
+          "photo": "eq:probe-thermometer",
+          "tag": "supplier",
+          "name": "Probe thermometer",
+          "what": "A digital probe that checks the inside of a dumpling.",
+          "look": "Clean it between checks and test it in ice water."
+        },
+        {
+          "photo": "eq:sauce-condiment-tray",
+          "tag": "supplier",
+          "name": "Sauce and packaging set",
+          "what": "Covered sauce jars, spoons, cups and boxes for take-away orders.",
+          "look": "Buy a few spares, so washing never stops sales."
+        }
+      ]
+    },
+    "sisig-sizzling-plate-restaurant-equipment": {
+      "before": "cooking",
+      "toc": "Equipment at a glance",
+      "title": "The equipment, at a glance",
+      "intro": "Here is what a sisig house usually needs. Each card says what the item does, what to look for, and whether it is usually made to order or bought ready-made.",
+      "items": [
+        {
+          "photo": "guide:stock-pot-burner-guide",
+          "tag": "make",
+          "name": "Soup burner",
+          "what": "Boils pork in a tall pot for hours.",
+          "look": "Match the burner to your biggest pot, with a steady low flame.",
+          "link": {
+            "href": "/products/commercial-gas-stoves/",
+            "text": "Commercial gas stoves"
+          }
+        },
+        {
+          "photo": "guide:lava-rock-vs-charcoal-grill",
+          "tag": "make",
+          "name": "Lava-rock griller",
+          "what": "Chars the boiled pork before chopping.",
+          "look": "Choose the length for your busiest evening, and plan the hood over it.",
+          "link": {
+            "href": "/products/commercial-griddles-grillers-and-fryers/",
+            "text": "Griddles, grillers and fryers"
+          }
+        },
+        {
+          "photo": "guide:skewer-grill-barbecue-isaw",
+          "tag": "around",
+          "name": "Charcoal grill option",
+          "what": "Gives smoke and char for inihaw and pulutan.",
+          "look": "Charcoal needs strong smoke extraction, so ask the BFP what they expect.",
+          "link": {
+            "href": "/guides/lava-rock-vs-charcoal-grill/",
+            "text": "Lava-rock versus charcoal"
+          }
+        },
+        {
+          "photo": "eq:cleaver-chopping",
+          "tag": "make",
+          "name": "Heavy chopping table",
+          "what": "A steady surface for chopping pork.",
+          "look": "Ask for a thick top and a sturdy frame, and keep raw and cooked boards apart.",
+          "link": {
+            "href": "/products/stainless-steel-work-tables/",
+            "text": "Stainless work tables"
+          }
+        },
+        {
+          "photo": "guide:griddle-vs-teppanyaki-grill",
+          "tag": "make",
+          "name": "Griddle for plate heating",
+          "what": "Heats many sizzling plates at once.",
+          "look": "Leave room for spare plates, and keep the route to the pass short.",
+          "link": {
+            "href": "/guides/griddle-vs-teppanyaki-grill/",
+            "text": "Griddle and teppanyaki guide"
+          }
+        },
+        {
+          "photo": "eq:sizzling-plate",
+          "tag": "supplier",
+          "name": "Sizzling plates and trivets",
+          "what": "The hot plates the dish is served on.",
+          "look": "Buy enough for the peak plus spares, and a wooden or metal base for each."
+        },
+        {
+          "photo": "guide:commercial-deep-fryer-guide",
+          "tag": "make",
+          "name": "Gas fryer",
+          "what": "Fries crispy pata, tokwa and chicharon.",
+          "look": "Choose baskets for your peak and keep it away from the plate heater.",
+          "link": {
+            "href": "/products/commercial-griddles-grillers-and-fryers/",
+            "text": "Griddles, grillers and fryers"
+          }
+        },
+        {
+          "photo": "eq:commercial-freezer",
+          "tag": "catalogue",
+          "name": "Chiller and freezer",
+          "what": "Stores raw pork, offal and fish.",
+          "look": "Keep raw pork on the lowest shelf, away from cooked food.",
+          "link": {
+            "href": "/catalogue/#cat-refrigeration",
+            "text": "Chillers and freezers"
+          }
+        },
+        {
+          "photo": "eq:drinks-chiller",
+          "tag": "supplier",
+          "name": "Drinks chiller",
+          "what": "Holds beer and soft drinks for the evening crowd.",
+          "look": "A glass door suits a bar, but needs a spot away from the grill heat."
+        },
+        {
+          "photo": "guide:commercial-kitchen-exhaust-hood-guide",
+          "tag": "make",
+          "name": "Range hood with fresh air",
+          "what": "Removes smoke, fat and heat from the line.",
+          "look": "Cover the grill, fryer and plate heater under one canopy.",
+          "link": {
+            "href": "/products/rear-pitch-range-hood/",
+            "text": "Rear-pitch range hood"
+          }
+        }
+      ]
+    }
+  }
+}

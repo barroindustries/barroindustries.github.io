@@ -10,7 +10,7 @@
      from the JSON-LD data block below) and no style attribute. The scripts are the shared /js/site.js (phone menu) and /js/late-fonts.js. Not in the service
      worker's PRECACHE. Edit the text in the page, then keep the title, description, canonical, Open Graph, JSON-LD (the FAQ and the breadcrumb) and the visible
      text in step: tests/content-assets.test.mjs pins all of them. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com https://connect.facebook.net; style-src 'self' 'sha256-wr4//gmTYh2Xq32nyG30EUxCihpAEfGjaYMYaBClDr4=' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://www.google.com https://googleads.g.doubleclick.net https://www.googleadservices.com https://www.facebook.com; connect-src 'self' https://www.google.com https://googleads.g.doubleclick.net https://www.googleadservices.com https://*.google.com https://www.facebook.com https://connect.facebook.net; frame-src https://td.doubleclick.net https://www.googletagmanager.com; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com https://connect.facebook.net; style-src 'self' 'sha256-1UuzAD+DAYYJsgjZ9N6LTBkkjCLPvVuSpsx0/SUmKfY=' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://www.google.com https://googleads.g.doubleclick.net https://www.googleadservices.com https://www.facebook.com; connect-src 'self' https://www.google.com https://googleads.g.doubleclick.net https://www.googleadservices.com https://*.google.com https://www.facebook.com https://connect.facebook.net; frame-src https://td.doubleclick.net https://www.googletagmanager.com; object-src 'none'; base-uri 'self'; form-action 'self'">
 <title>Cafe Kitchen Design: Layout and Dimensions | Barro Kitchens</title>
 <meta name="description" content="Cafe kitchen design from Barro Kitchens (Barro Industries): coffee bar and back-of-house layout, typical dimensions, and water, drain, power and gas needs.">
 <link rel="canonical" href="https://barroindustries.com/guides/cafe-kitchen-layout/">
@@ -190,7 +190,7 @@
           "name": "How do I design a cafe kitchen?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Split the cafe into a front bar and a small back area. Place the machines first, then draw the counter, sinks and shelves around them. Check the walkways on a plan drawn to scale. Send us your menu and room photos and we will plan it with you."
+            "text": "Split the cafe into a front bar and a small back area. Place the machines first, then draw the counter, sinks and shelves around them. Check the walkways on a plan drawn to scale. Give the designer your menu and room photos, so the plan fits your cafe."
           }
         },
         {
@@ -219,10 +219,10 @@
         },
         {
           "@type": "Question",
-          "name": "Can you make the bar counter, sinks and shelves to size?",
+          "name": "Can the bar counter, sinks and shelves be made to size?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Yes. Everything we make is built to order, to your exact dimensions. A counter with cut-outs, or a shape our options do not cover, is fabricated to your drawing. We confirm what we can build in the quotation."
+            "text": "Yes, a bar counter, sinks and shelves can be built to order, to your exact dimensions. A counter with cut-outs, or a shape outside a standard range, is fabricated to your drawing. Ask the fabricator to confirm what it can build in the quotation."
           }
         }
       ]
@@ -1044,7 +1044,7 @@ body{margin:0;background:#fff;color:#0E1116}
 #site .art p,#site .art li{color:var(--site-ink);font-size:1.0625rem;line-height:1.72}
 #site .art h2{margin-top:clamp(44px,5.4vw,64px);margin-bottom:0;font-size:clamp(1.75rem,1.5vw + 1.25rem,2.35rem);scroll-margin-top:calc(var(--site-head) + 12px)}
 #site .art h2+*{margin-top:16px}
-#site .art h3{margin-top:34px;margin-bottom:0;font-size:clamp(1.25rem,.6vw + 1.1rem,1.5rem);line-height:1.25}
+#site .art h3{margin-top:34px;margin-bottom:0;font-size:clamp(1.25rem,.6vw + 1.1rem,1.5rem);line-height:1.25}#site .art .pg-card h3{margin:0 0 8px}
 #site .art h3+*{margin-top:10px}
 #site .art a{color:var(--site-navy);text-decoration-color:var(--site-gold);text-underline-offset:3px}
 #site .art a:hover{text-decoration-thickness:2px}
@@ -1065,6 +1065,8 @@ body{margin:0;background:#fff;color:#0E1116}
 #site .art-keys li{font-size:1.0625rem}
 #site .art-note{padding:16px 20px;border-left:3px solid var(--site-gold);background:var(--site-paper);color:var(--site-muted)}
 #site .art-note p{color:var(--site-muted);font-size:1rem;line-height:1.65}
+/* the one quiet note about Barro Kitchens at the end of every guide (owner 2026-12-06: the guide informs; scripts/guide-endnote.js) */
+#site .art-endnote{margin-top:32px}#site .art-endnote p{margin:0;color:var(--site-muted);font-size:.875rem;line-height:1.6}#site .art-endnote a{color:inherit;text-decoration-color:var(--site-line-gold);text-underline-offset:2px}
 
 /* ── a table inside the article: the same stacked-card table as the service pages, set a little tighter ── */
 #site .art .pg-table-wrap{margin-top:22px}
@@ -1305,7 +1307,7 @@ body{margin:0;background:#fff;color:#0E1116}
       <p class="site-lead">A cafe works when the bar, the wash-up area and the stock are only a few steps apart. This guide covers cafe kitchen design: the layout, typical sizes, and the space, water, drain, power and gas a coffee shop kitchen needs.</p>
       <p class="art-meta"><span>By Barro Kitchens</span><span aria-hidden="true">·</span><time datetime="2026-11-23">November 2026</time><span aria-hidden="true">·</span><span>6 min read</span></p>
       <p class="art-meta-note"><a href="/guides/editorial-standards/">How we research and cite</a></p>
-      <p class="pg-hero-cta"><a class="site-btn site-btn-primary" href="/catalogue/?quote=1">Get a quote</a><a class="site-btn site-btn-outline" href="#split">Start with the layout</a></p>
+      <p class="pg-hero-cta"><a class="site-btn site-btn-primary" href="#split">Start with the layout</a></p>
     </div>
     <figure class="pg-hero-media">
       <img src="/site/img/guides/cafe-kitchen-layout.webp" srcset="/site/img/guides/cafe-kitchen-layout-thumb.webp 600w, /site/img/guides/cafe-kitchen-layout-1000.webp 1000w, /site/img/guides/cafe-kitchen-layout.webp 1600w" sizes="(min-width:900px) 520px, 70vw" width="1600" height="1200" alt="A compact cafe kitchen corner with a copper pendant lamp, a black extractor hood over a blue two-burner range, a stainless sink with a dish rack and stacked glasses" fetchpriority="high" decoding="async">
@@ -1329,7 +1331,6 @@ body{margin:0;background:#fff;color:#0E1116}
           <li><a href="#utilities">Space and utility requirements</a></li>
           <li><a href="#prep-wash">Prep, wash-up and storage</a></li>
           <li><a href="#cooking">If you cook: hood, air and gas</a></li>
-          <li><a href="#help">How Barro Kitchens can help</a></li>
           <li><a href="#faq">Questions and answers</a></li>
       </ol>
     </nav>
@@ -1347,7 +1348,7 @@ body{margin:0;background:#fff;color:#0E1116}
       <section id="split" aria-labelledby="split-h">
         <h2 id="split-h">Front bar and back area</h2>
         <p>Customers see the bar. Behind it are the wash-up area, the stock and, if the menu needs one, a small kitchen. This back area is often called the back of house. Plan it so a barista can make a drink, rinse a pitcher and reach the milk within a few steps. Plan it too so deliveries reach the store without crossing the customer area.</p>
-        <p>For what goes in each zone, see our <a href="/guides/cafe-back-of-house-equipment/">coffee shop back-of-house guide</a>. This guide is about how the zones fit together.</p>
+        <p>For what goes in each zone, see the <a href="/guides/cafe-back-of-house-equipment/">coffee shop back-of-house guide</a>. This guide is about how the zones fit together.</p>
       </section>
 
       <section id="layouts" aria-labelledby="layouts-h">
@@ -1403,7 +1404,7 @@ body{margin:0;background:#fff;color:#0E1116}
         <tr><th scope="row">Water</th><td data-label="Plan for">Cold water for the espresso machine, ice machine, sinks and any dishwasher, plus hot water for washing. Ask each maker what water it needs.</td></tr>
         <tr><th scope="row">Drain</th><td data-label="Plan for">A drain for the sinks and any dishwasher, and a floor drain where the floor gets wet. Used coffee grounds go in the knock box (the bin for used grounds), not down the drain.</td></tr>
         <tr><th scope="row">Power</th><td data-label="Plan for">A list of each machine’s power use for your electrician. Put sockets above counter height. Electrical Safety First (2026) advises keeping outlets at least 30 cm from water or heat where possible. Keep cables off the floor (HSE, 2017a).</td></tr>
-        <tr><th scope="row">Gas</th><td data-label="Plan for">Only if you cook. LPG (the gas in cylinders) stands outside, with a welded pipe to each appliance: see our <a href="/guides/lpg-gas-line-for-restaurants/">LPG gas line guide</a>.</td></tr>
+        <tr><th scope="row">Gas</th><td data-label="Plan for">Only if you cook. LPG (the gas in cylinders) stands outside, with a welded pipe to each appliance: see the <a href="/guides/lpg-gas-line-for-restaurants/">LPG gas line guide</a>.</td></tr>
         <tr><th scope="row">Air</th><td data-label="Plan for">Machines, ovens and sunlight add heat. Plan air-conditioning with the layout.</td></tr>
         </tbody>
         </table>
@@ -1412,8 +1413,8 @@ body{margin:0;background:#fff;color:#0E1116}
 
       <section id="prep-wash" aria-labelledby="prep-wash-h">
         <h2 id="prep-wash-h">Prep, wash-up and storage</h2>
-        <p>Put the prep table on the bar side that serves food. Put the wash-up at the end of the run, out of the customers’ sight. Keep a hand sink within reach of the bar, and give each sink one job, as in our <a href="/guides/commercial-kitchen-sink-guide/">kitchen sink guide</a>. Keep stock off the floor on shelves or racks, with a cabinet for small supplies.</p>
-        <p>Our <a href="/products/stainless-steel-sinks/">sink tables</a> have one to four sinks, with a gooseneck (tall, curved) or pre-rinse spray faucet (a spray hose for rinsing dishes). Our <a href="/products/stainless-steel-work-tables/">work tables</a>, <a href="/products/stainless-steel-cabinets/">cabinets</a>, <a href="/products/stainless-steel-shelving/">shelving</a> and <a href="/products/stainless-steel-racks/">racks</a> are made to your size. A sink built into the bar counter is not one of our listed options. Draw it, add a note, and we confirm it in the quotation.</p>
+        <p>Put the prep table on the bar side that serves food. Put the wash-up at the end of the run, out of the customers’ sight. Keep a hand sink within reach of the bar, and give each sink one job, as in the <a href="/guides/commercial-kitchen-sink-guide/">kitchen sink guide</a>. Keep stock off the floor on shelves or racks, with a cabinet for small supplies.</p>
+        <p>A sink can have a gooseneck (tall, curved) or pre-rinse spray faucet (a spray hose for rinsing dishes). Work tables, cabinets, shelving and racks can be made to your size. A sink built into the bar counter is custom work: draw it, add a note, and ask the fabricator to confirm it in the quotation.</p>
         <figure class="art-fig">
         <img src="/site/img/projects/ispsc/04.webp" srcset="/site/img/projects/ispsc/04-thumb.webp 600w, /site/img/projects/ispsc/04.webp 1600w" sizes="(min-width:1024px) 704px, 100vw" width="1600" height="1200" alt="ISPSC 2026 — stainless-steel work tables with the protective film still on" loading="lazy" decoding="async">
         <figcaption>Stainless-steel work tables at ISPSC (March 2026), with the protective film still on.</figcaption>
@@ -1423,13 +1424,7 @@ body{margin:0;background:#fff;color:#0E1116}
       <section id="cooking" aria-labelledby="cooking-h">
         <h2 id="cooking-h">If you cook: hood, air and gas</h2>
         <p>A cafe that only makes drinks and reheats food may not need a hood. Ask your city or municipal building office. If you grill, fry or cook on gas, plan a hood over the line.</p>
-        <p>The UK’s Health and Safety Executive (HSE, 2017b) says the air that replaces what the hood removes should come fresh from outside. It should not come from dirty areas such as waste storage. It adds that freestanding fans are not normally an effective way to provide it. See our <a href="/guides/commercial-kitchen-exhaust-hood-guide/">exhaust hood guide</a> and <a href="/guides/kitchen-fresh-air-system-guide/">fresh air guide</a>, and ask the Bureau of Fire Protection (BFP) what applies.</p>
-      </section>
-
-      <section id="help" aria-labelledby="help-h">
-        <h2 id="help-h">How Barro Kitchens can help</h2>
-        <p>We design, fabricate, deliver and install. We have 23 years in business, from Quezon City across Metro Manila and Luzon. For a cafe we make stainless-steel tables, sinks, cabinets, shelving and racks to your exact dimensions, built by our own team: see our <a href="/services/stainless-steel-fabrication/">stainless-steel fabrication</a>.</p>
-        <p>Start with the <a href="/sales/clientinformationrequest/">project brief</a>, or configure an item in the <a href="/catalogue/">catalogue</a> and <a href="/catalogue/?quote=1">request a quote online</a>. We give a 12-month warranty on workmanship, and full-kitchen projects can add 12 months of preventive maintenance service (PMS) with KitchenShield™.</p>
+        <p>The UK’s Health and Safety Executive (HSE, 2017b) says the air that replaces what the hood removes should come fresh from outside. It should not come from dirty areas such as waste storage. It adds that freestanding fans are not normally an effective way to provide it. See the <a href="/guides/commercial-kitchen-exhaust-hood-guide/">exhaust hood guide</a> and <a href="/guides/kitchen-fresh-air-system-guide/">fresh air guide</a>, and ask the Bureau of Fire Protection (BFP) what applies.</p>
       </section>
 
 <section id="faq" aria-labelledby="faq-h">
@@ -1437,7 +1432,7 @@ body{margin:0;background:#fff;color:#0E1116}
     <div class="faq-list">
       <div class="faq-item">
         <h3>How do I design a cafe kitchen?</h3>
-        <p>Split the cafe into a front bar and a small back area. Place the machines first, then draw the counter, sinks and shelves around them. Check the walkways on a plan drawn to scale. Send us your menu and room photos and we will plan it with you.</p>
+        <p>Split the cafe into a front bar and a small back area. Place the machines first, then draw the counter, sinks and shelves around them. Check the walkways on a plan drawn to scale. Give the designer your menu and room photos, so the plan fits your cafe.</p>
       </div>
       <div class="faq-item">
         <h3>What are typical cafe kitchen dimensions?</h3>
@@ -1452,11 +1447,14 @@ body{margin:0;background:#fff;color:#0E1116}
         <p>A straight bar along one wall or a kiosk counter, with the sink at one end and a chiller under the bar. Keep everything within one turn of the barista, and draw it to scale before you order.</p>
       </div>
       <div class="faq-item">
-        <h3>Can you make the bar counter, sinks and shelves to size?</h3>
-        <p>Yes. Everything we make is built to order, to your exact dimensions. A counter with cut-outs, or a shape our options do not cover, is fabricated to your drawing. We confirm what we can build in the quotation.</p>
+        <h3>Can the bar counter, sinks and shelves be made to size?</h3>
+        <p>Yes, a bar counter, sinks and shelves can be built to order, to your exact dimensions. A counter with cut-outs, or a shape outside a standard range, is fabricated to your drawing. Ask the fabricator to confirm what it can build in the quotation.</p>
       </div>
     </div>
   </section>
+      <aside class="art-endnote" aria-label="About The Kitchen Guide">
+        <p>The Kitchen Guide is written by Barro Kitchens, a stainless-steel kitchen fabricator in Quezon City that makes <a href="/services/stainless-steel-fabrication/">custom stainless work</a>, <a href="/products/stainless-steel-sinks/">sinks</a>, <a href="/products/stainless-steel-work-tables/">work tables</a> and <a href="/products/stainless-steel-cabinets/">cabinets</a>. Planning a kitchen? <a href="/sales/clientinformationrequest/">Send us a brief</a>.</p>
+      </aside>
       <p class="art-copy">© 2026 Barro Industries OPC. All rights reserved. The text and designs on this page are our own work and may not be copied or reused without written permission. Photographs are credited where they appear.</p>
     </article>
   </div>
@@ -1510,21 +1508,6 @@ body{margin:0;background:#fff;color:#0E1116}
   </div>
 </section>
 
-<section class="pg-cta" id="get-a-quote" aria-labelledby="cta-h">
-  <div class="site-wrap pg-cta-in">
-    <div>
-      <p class="eyebrow">Get started</p>
-      <h2 id="cta-h">Tell us about your project</h2>
-      <p class="site-lead">Tell us what you need and we will come back with a quotation. No account needed.</p>
-    </div>
-    <div class="pg-cta-actions">
-      <a class="site-btn site-btn-primary" href="/sales/clientinformationrequest/">Send a project brief</a>
-      <a class="site-btn site-btn-outline" href="/catalogue/?quote=1">Get a quote</a>
-      <a class="site-btn site-btn-outline" href="https://m.me/barrokitchens" rel="noopener" target="_blank" data-brand><svg class="msg-ic" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>Message us</a>
-      <p class="pg-cta-or">Sales inquiries: <a href="tel:+639208018475">0920 801 8475</a><br>or call <a href="tel:+639276836300">0927 683 6300</a><br>or email <a href="mailto:hello@barroindustries.com">hello@barroindustries.com</a></p>
-    </div>
-  </div>
-</section>
 </main>
 
 <footer id="site-footer">

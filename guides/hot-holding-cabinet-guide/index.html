@@ -10,7 +10,7 @@
      from the JSON-LD data block below) and no style attribute. The scripts are the shared /js/site.js (phone menu) and /js/late-fonts.js. Not in the service
      worker's PRECACHE. Edit the text in the page, then keep the title, description, canonical, Open Graph, JSON-LD (the FAQ and the breadcrumb) and the visible
      text in step: tests/content-assets.test.mjs pins all of them. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com https://connect.facebook.net; style-src 'self' 'sha256-wr4//gmTYh2Xq32nyG30EUxCihpAEfGjaYMYaBClDr4=' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://www.google.com https://googleads.g.doubleclick.net https://www.googleadservices.com https://www.facebook.com; connect-src 'self' https://www.google.com https://googleads.g.doubleclick.net https://www.googleadservices.com https://*.google.com https://www.facebook.com https://connect.facebook.net; frame-src https://td.doubleclick.net https://www.googletagmanager.com; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com https://connect.facebook.net; style-src 'self' 'sha256-1UuzAD+DAYYJsgjZ9N6LTBkkjCLPvVuSpsx0/SUmKfY=' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://www.google.com https://googleads.g.doubleclick.net https://www.googleadservices.com https://www.facebook.com; connect-src 'self' https://www.google.com https://googleads.g.doubleclick.net https://www.googleadservices.com https://*.google.com https://www.facebook.com https://connect.facebook.net; frame-src https://td.doubleclick.net https://www.googletagmanager.com; object-src 'none'; base-uri 'self'; form-action 'self'">
 <title>Hot Holding Cabinet Guide: Sizing and Use | Barro Kitchens</title>
 <meta name="description" content="Hot holding cabinet guide for banquets, wards and delivery kitchens: sizing by trays, dry heat or humidity, and daily use. From Barro Kitchens (Barro Industries).">
 <link rel="canonical" href="https://barroindustries.com/guides/hot-holding-cabinet-guide/">
@@ -209,10 +209,10 @@
         },
         {
           "@type": "Question",
-          "name": "Do you make hot holding cabinets?",
+          "name": "Can a hot holding cabinet be made to order?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "The cabinet is not in our catalogue, but for any item that is not listed you can ask for a quotation built to your specifications, and we can fabricate stainless-steel items to your drawing. Send a project brief with the trays you hold and your room measurements."
+            "text": "A hot holding cabinet can be bought as a finished unit or fabricated in stainless steel to your drawing. Give the supplier the trays you hold and your room measurements."
           }
         }
       ]
@@ -1034,7 +1034,7 @@ body{margin:0;background:#fff;color:#0E1116}
 #site .art p,#site .art li{color:var(--site-ink);font-size:1.0625rem;line-height:1.72}
 #site .art h2{margin-top:clamp(44px,5.4vw,64px);margin-bottom:0;font-size:clamp(1.75rem,1.5vw + 1.25rem,2.35rem);scroll-margin-top:calc(var(--site-head) + 12px)}
 #site .art h2+*{margin-top:16px}
-#site .art h3{margin-top:34px;margin-bottom:0;font-size:clamp(1.25rem,.6vw + 1.1rem,1.5rem);line-height:1.25}
+#site .art h3{margin-top:34px;margin-bottom:0;font-size:clamp(1.25rem,.6vw + 1.1rem,1.5rem);line-height:1.25}#site .art .pg-card h3{margin:0 0 8px}
 #site .art h3+*{margin-top:10px}
 #site .art a{color:var(--site-navy);text-decoration-color:var(--site-gold);text-underline-offset:3px}
 #site .art a:hover{text-decoration-thickness:2px}
@@ -1055,6 +1055,8 @@ body{margin:0;background:#fff;color:#0E1116}
 #site .art-keys li{font-size:1.0625rem}
 #site .art-note{padding:16px 20px;border-left:3px solid var(--site-gold);background:var(--site-paper);color:var(--site-muted)}
 #site .art-note p{color:var(--site-muted);font-size:1rem;line-height:1.65}
+/* the one quiet note about Barro Kitchens at the end of every guide (owner 2026-12-06: the guide informs; scripts/guide-endnote.js) */
+#site .art-endnote{margin-top:32px}#site .art-endnote p{margin:0;color:var(--site-muted);font-size:.875rem;line-height:1.6}#site .art-endnote a{color:inherit;text-decoration-color:var(--site-line-gold);text-underline-offset:2px}
 
 /* ── a table inside the article: the same stacked-card table as the service pages, set a little tighter ── */
 #site .art .pg-table-wrap{margin-top:22px}
@@ -1295,7 +1297,7 @@ body{margin:0;background:#fff;color:#0E1116}
       <p class="site-lead">Food cooked ahead has to stay hot without drying out. Here is where a cabinet helps, how to size it by trays, and how to use it well.</p>
       <p class="art-meta"><span>By Barro Kitchens</span><span aria-hidden="true">·</span><time datetime="2026-11-19">November 2026</time><span aria-hidden="true">·</span><span>5 min read</span></p>
       <p class="art-meta-note"><a href="/guides/editorial-standards/">How we research and cite</a></p>
-      <p class="pg-hero-cta"><a class="site-btn site-btn-primary" href="/catalogue/?quote=1">Get a quote</a><a class="site-btn site-btn-outline" href="#sizing">See how to size one</a></p>
+      <p class="pg-hero-cta"><a class="site-btn site-btn-primary" href="#sizing">See how to size one</a></p>
     </div>
     <figure class="pg-hero-media">
       <img src="/site/img/guides/hot-holding-cabinet-guide.webp" srcset="/site/img/guides/hot-holding-cabinet-guide-thumb.webp 600w, /site/img/guides/hot-holding-cabinet-guide-1000.webp 1000w, /site/img/guides/hot-holding-cabinet-guide.webp 1600w" sizes="(min-width:900px) 520px, 70vw" width="1600" height="1067" alt="A row of stainless steel chafing dishes with raised lids, each holding a hot cooked dish on a buffet counter" fetchpriority="high" decoding="async">
@@ -1319,7 +1321,6 @@ body{margin:0;background:#fff;color:#0E1116}
           <li><a href="#humidity">Dry heat or humidity</a></li>
           <li><a href="#features">Features to check</a></li>
           <li><a href="#use">Using it well</a></li>
-          <li><a href="#help">How Barro Kitchens can help</a></li>
           <li><a href="#faq">Questions and answers</a></li>
       </ol>
     </nav>
@@ -1337,10 +1338,10 @@ body{margin:0;background:#fff;color:#0E1116}
         <h2 id="where-h">Where it helps</h2>
         <p>When food is cooked before it is served, it must stay hot without drying out (U.S. Department of Agriculture, Food Safety and Inspection Service [FSIS], 2023; U.S. Food and Drug Administration [FDA], 2023). A hot holding cabinet, sometimes sold as a food warmer cabinet, is an insulated cabinet with a heater and a thermostat, for trays, plated food and packed orders. It sits behind the line, not on the serving line.</p>
         <ul>
-        <li><strong>Banquets and events:</strong> cook ahead, hold, and send out many plates together. See our <a href="/guides/catering-business-equipment/">catering equipment guide</a>.</li>
-        <li><strong>Wards:</strong> a hospital kitchen holds patient trays until the ward trolley is ready. See our <a href="/guides/hospital-kitchen-equipment-planning/">hospital kitchen planning guide</a>.</li>
-        <li><strong>Delivery and cloud kitchens:</strong> hold packed orders while riders arrive (FSIS, 2025). See our <a href="/guides/cloud-kitchen-setup-philippines/">cloud kitchen guide</a>.</li>
-        <li><strong>Hotels:</strong> breakfast and room service. See our <a href="/guides/hotel-kitchen-equipment-checklist/">hotel kitchen checklist</a>.</li>
+        <li><strong>Banquets and events:</strong> cook ahead, hold, and send out many plates together. See the <a href="/guides/catering-business-equipment/">catering equipment guide</a>.</li>
+        <li><strong>Wards:</strong> a hospital kitchen holds patient trays until the ward trolley is ready. See the <a href="/guides/hospital-kitchen-equipment-planning/">hospital kitchen planning guide</a>.</li>
+        <li><strong>Delivery and cloud kitchens:</strong> hold packed orders while riders arrive (FSIS, 2025). See the <a href="/guides/cloud-kitchen-setup-philippines/">cloud kitchen guide</a>.</li>
+        <li><strong>Hotels:</strong> breakfast and room service. See the <a href="/guides/hotel-kitchen-equipment-checklist/">hotel kitchen checklist</a>.</li>
         </ul>
       </section>
 
@@ -1352,7 +1353,7 @@ body{margin:0;background:#fff;color:#0E1116}
         <thead><tr><th scope="col">Equipment</th><th scope="col">Where it sits</th><th scope="col">Suits</th><th scope="col">Watch for</th></tr></thead>
         <tbody>
         <tr><th scope="row">Holding cabinet</th><td data-label="Where it sits">Behind the line, closed.</td><td data-label="Suits">Trays, plated food, packed orders and refills.</td><td data-label="Watch for">Preheat it, and do not overpack it.</td></tr>
-        <tr><th scope="row">Bain marie</th><td data-label="Where it sits">On the serving line, in open pans.</td><td data-label="Suits">Dishes served by the spoon.</td><td data-label="Watch for">Wet or dry heat. See our <a href="/guides/bain-marie-guide/">bain marie guide</a>.</td></tr>
+        <tr><th scope="row">Bain marie</th><td data-label="Where it sits">On the serving line, in open pans.</td><td data-label="Suits">Dishes served by the spoon.</td><td data-label="Watch for">Wet or dry heat. See the <a href="/guides/bain-marie-guide/">bain marie guide</a>.</td></tr>
         <tr><th scope="row">Display warmer</th><td data-label="Where it sits">On the counter, in view.</td><td data-label="Suits">Food shown to customers.</td><td data-label="Watch for">Food in view dries out sooner.</td></tr>
         </tbody>
         </table>
@@ -1417,13 +1418,6 @@ body{margin:0;background:#fff;color:#0E1116}
         </ul>
       </section>
 
-      <section id="help" aria-labelledby="help-h">
-        <h2 id="help-h">How Barro Kitchens can help</h2>
-        <p>The cabinet itself is not in our <a href="/catalogue/">catalogue</a>. The nearest listed item is the SS display warmer (3 shelves), described as a 3-shelf display warmer with an optional horizontal layout, for food held on shelves in view. For anything not listed, the catalogue says: tell us what you need and we will come back with a quotation for equipment built to your specifications.</p>
-        <p>We can fabricate stainless-steel items to your drawing. See our <a href="/services/stainless-steel-fabrication/">stainless steel fabrication</a> service. We also design, fabricate, deliver and install the <a href="/products/stainless-steel-work-tables/">work tables</a> and <a href="/products/stainless-steel-racks/">racks</a> around a holding area, made to order and built to your exact dimensions, in food-grade SS304 stainless steel as standard.</p>
-        <p>The quickest way to start is the <a href="/sales/clientinformationrequest/">project brief</a>. Add the trays or pans you hold at your peak, and the room measurements. We give a 12-month warranty on workmanship, and full-kitchen projects can add 12 months of preventive maintenance service (PMS) with KitchenShield™.</p>
-      </section>
-
 <section id="faq" aria-labelledby="faq-h">
     <h2 id="faq-h">Frequently asked questions</h2>
     <div class="faq-list">
@@ -1444,11 +1438,14 @@ body{margin:0;background:#fff;color:#0E1116}
         <p>Humidity depends on the food. Dry heat suits fried and crisp food, and added humidity suits rice, vegetables and sauced dishes that dry out. If you hold both, use two cabinets, or one with a humidity control you can switch off.</p>
       </div>
       <div class="faq-item">
-        <h3>Do you make hot holding cabinets?</h3>
-        <p>The cabinet is not in our catalogue, but for any item that is not listed you can ask for a quotation built to your specifications, and we can fabricate stainless-steel items to your drawing. Send a project brief with the trays you hold and your room measurements.</p>
+        <h3>Can a hot holding cabinet be made to order?</h3>
+        <p>A hot holding cabinet can be bought as a finished unit or fabricated in stainless steel to your drawing. Give the supplier the trays you hold and your room measurements.</p>
       </div>
     </div>
   </section>
+      <aside class="art-endnote" aria-label="About The Kitchen Guide">
+        <p>The Kitchen Guide is written by Barro Kitchens, a stainless-steel kitchen fabricator in Quezon City that makes <a href="/services/stainless-steel-fabrication/">custom stainless work</a>, <a href="/products/stainless-steel-work-tables/">work tables</a> and <a href="/products/stainless-steel-racks/">racks</a>. Planning a kitchen? <a href="/sales/clientinformationrequest/">Send us a brief</a>.</p>
+      </aside>
       <p class="art-copy">© 2026 Barro Industries OPC. All rights reserved. The text and designs on this page are our own work and may not be copied or reused without written permission. Photographs are credited where they appear.</p>
     </article>
   </div>
@@ -1501,21 +1498,6 @@ body{margin:0;background:#fff;color:#0E1116}
   </div>
 </section>
 
-<section class="pg-cta" id="get-a-quote" aria-labelledby="cta-h">
-  <div class="site-wrap pg-cta-in">
-    <div>
-      <p class="eyebrow">Get started</p>
-      <h2 id="cta-h">Tell us about your project</h2>
-      <p class="site-lead">Tell us what you need and we will come back with a quotation. No account needed.</p>
-    </div>
-    <div class="pg-cta-actions">
-      <a class="site-btn site-btn-primary" href="/sales/clientinformationrequest/">Send a project brief</a>
-      <a class="site-btn site-btn-outline" href="/catalogue/?quote=1">Get a quote</a>
-      <a class="site-btn site-btn-outline" href="https://m.me/barrokitchens" rel="noopener" target="_blank" data-brand><svg class="msg-ic" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>Message us</a>
-      <p class="pg-cta-or">Sales inquiries: <a href="tel:+639208018475">0920 801 8475</a><br>or call <a href="tel:+639276836300">0927 683 6300</a><br>or email <a href="mailto:hello@barroindustries.com">hello@barroindustries.com</a></p>
-    </div>
-  </div>
-</section>
 </main>
 
 <footer id="site-footer">

@@ -10,7 +10,7 @@
      from the JSON-LD data block below) and no style attribute. The scripts are the shared /js/site.js (phone menu) and /js/late-fonts.js. Not in the service
      worker's PRECACHE. Edit the text in the page, then keep the title, description, canonical, Open Graph, JSON-LD (the FAQ and the breadcrumb) and the visible
      text in step: tests/content-assets.test.mjs pins all of them. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com https://connect.facebook.net; style-src 'self' 'sha256-wr4//gmTYh2Xq32nyG30EUxCihpAEfGjaYMYaBClDr4=' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://www.google.com https://googleads.g.doubleclick.net https://www.googleadservices.com https://www.facebook.com; connect-src 'self' https://www.google.com https://googleads.g.doubleclick.net https://www.googleadservices.com https://*.google.com https://www.facebook.com https://connect.facebook.net; frame-src https://td.doubleclick.net https://www.googletagmanager.com; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com https://connect.facebook.net; style-src 'self' 'sha256-1UuzAD+DAYYJsgjZ9N6LTBkkjCLPvVuSpsx0/SUmKfY=' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://www.google.com https://googleads.g.doubleclick.net https://www.googleadservices.com https://www.facebook.com; connect-src 'self' https://www.google.com https://googleads.g.doubleclick.net https://www.googleadservices.com https://*.google.com https://www.facebook.com https://connect.facebook.net; frame-src https://td.doubleclick.net https://www.googletagmanager.com; object-src 'none'; base-uri 'self'; form-action 'self'">
 <title>Kitchen Equipment Warranty and After-Sales | Barro Kitchens</title>
 <meta name="description" content="Kitchen equipment warranty and after-sales service explained by Barro Kitchens (Barro Industries): what a warranty covers, what it leaves out and how to claim.">
 <link rel="canonical" href="https://barroindustries.com/guides/kitchen-equipment-warranty-after-sales/">
@@ -196,18 +196,18 @@
       "mainEntity": [
         {
           "@type": "Question",
-          "name": "What does a kitchen equipment warranty usually cover?",
+          "name": "What do kitchen equipment warranties usually cover?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Usually faults in fabrication and welding, and parts that fail under normal use within the period. It usually leaves out misuse and accidents, wear parts such as castors and gaskets, damage from improper cleaning, and problems that start in your gas, water or power supply. Read the wording of your own warranty."
+            "text": "Usually faults in fabrication and welding, and parts that fail under normal use within the period. It usually leaves out misuse and accidents, wear parts such as castors and gaskets, damage from improper cleaning, and problems that start in your gas, water or power supply. Read the written terms you are given."
           }
         },
         {
           "@type": "Question",
-          "name": "What warranty do you give on kitchen equipment?",
+          "name": "What should I ask a supplier before I sign?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "We give a 12-month warranty on workmanship. Full-kitchen projects can also add 12 months of preventive maintenance service (PMS) with KitchenShield™. Ask us what each covers for your order before you sign."
+            "text": "Ask what is covered, for how long and from which date, and whether the cover includes the equipment, the installation work or both. Ask who handles claims on bought-in machines, how to report a problem and who answers, and whether visits outside Metro Manila are included. Ask for the answers in writing."
           }
         },
         {
@@ -215,23 +215,23 @@
           "name": "What is after-sales service for kitchen equipment?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "It is the support you get once the equipment is installed: a way to report problems, warranty repairs and preventive maintenance. Ask who answers, how a problem is reported and whether service visits reach your site. With us, service and support continue after handover."
+            "text": "It is the support you get once the equipment is installed: a way to report problems, repairs for faults the supplier covers and preventive maintenance. Ask who answers, how a problem is reported and whether service visits reach your site."
           }
         },
         {
           "@type": "Question",
-          "name": "What should I keep for a warranty claim?",
+          "name": "What should I keep for a claim?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Keep the quotation, the drawings, the delivery receipt, the warranty wording and dated photos taken at handover. Add a short log of cleaning, maintenance and any problems. When you report a fault, send the date, a description and photos."
+            "text": "Keep the quotation, the drawings, the delivery receipt, the supplier’s written terms and dated photos taken at handover. Add a short log of cleaning, maintenance and any problems. When you report a fault, send the date, a description and photos."
           }
         },
         {
           "@type": "Question",
-          "name": "Can I continue maintenance after the warranty ends?",
+          "name": "Can I continue maintenance after the cover ends?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Ask your supplier what happens when the warranty ends, because arrangements differ. With us, service and support continue after handover, so send a project brief or message us to ask what suits your kitchen."
+            "text": "Ask your supplier what happens when the cover ends, because arrangements differ. Ask whether planned maintenance and repair visits can continue, who does them and how to reach them."
           }
         }
       ]
@@ -1053,7 +1053,7 @@ body{margin:0;background:#fff;color:#0E1116}
 #site .art p,#site .art li{color:var(--site-ink);font-size:1.0625rem;line-height:1.72}
 #site .art h2{margin-top:clamp(44px,5.4vw,64px);margin-bottom:0;font-size:clamp(1.75rem,1.5vw + 1.25rem,2.35rem);scroll-margin-top:calc(var(--site-head) + 12px)}
 #site .art h2+*{margin-top:16px}
-#site .art h3{margin-top:34px;margin-bottom:0;font-size:clamp(1.25rem,.6vw + 1.1rem,1.5rem);line-height:1.25}
+#site .art h3{margin-top:34px;margin-bottom:0;font-size:clamp(1.25rem,.6vw + 1.1rem,1.5rem);line-height:1.25}#site .art .pg-card h3{margin:0 0 8px}
 #site .art h3+*{margin-top:10px}
 #site .art a{color:var(--site-navy);text-decoration-color:var(--site-gold);text-underline-offset:3px}
 #site .art a:hover{text-decoration-thickness:2px}
@@ -1074,6 +1074,8 @@ body{margin:0;background:#fff;color:#0E1116}
 #site .art-keys li{font-size:1.0625rem}
 #site .art-note{padding:16px 20px;border-left:3px solid var(--site-gold);background:var(--site-paper);color:var(--site-muted)}
 #site .art-note p{color:var(--site-muted);font-size:1rem;line-height:1.65}
+/* the one quiet note about Barro Kitchens at the end of every guide (owner 2026-12-06: the guide informs; scripts/guide-endnote.js) */
+#site .art-endnote{margin-top:32px}#site .art-endnote p{margin:0;color:var(--site-muted);font-size:.875rem;line-height:1.6}#site .art-endnote a{color:inherit;text-decoration-color:var(--site-line-gold);text-underline-offset:2px}
 
 /* ── a table inside the article: the same stacked-card table as the service pages, set a little tighter ── */
 #site .art .pg-table-wrap{margin-top:22px}
@@ -1311,10 +1313,10 @@ body{margin:0;background:#fff;color:#0E1116}
       <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/guides/">The Kitchen Guide</a></li><li><span aria-current="page">Kitchen equipment warranty</span></li></ol></nav>
       <p class="eyebrow kg-kicker"><a href="/guides/#care">Care and maintenance</a></p>
       <h1>Kitchen Equipment Warranty and After-Sales Service: What to Expect and What to Ask</h1>
-      <p class="site-lead">A warranty protects you if something is wrong with the equipment or the work. This guide explains what a kitchen equipment warranty usually covers, what it leaves out, and what good after-sales service looks like.</p>
+      <p class="site-lead">Warranties protect you if something is wrong with the equipment or the work. This guide explains what kitchen equipment warranties usually cover, what they leave out, and what good after-sales service looks like.</p>
       <p class="art-meta"><span>By Barro Kitchens</span><span aria-hidden="true">·</span><time datetime="2026-11-19">November 2026</time><span aria-hidden="true">·</span><span>6 min read</span></p>
       <p class="art-meta-note"><a href="/guides/editorial-standards/">How we research and cite</a></p>
-      <p class="pg-hero-cta"><a class="site-btn site-btn-primary" href="/catalogue/?quote=1">Get a quote</a><a class="site-btn site-btn-outline" href="#covers">What a warranty covers</a></p>
+      <p class="pg-hero-cta"><a class="site-btn site-btn-primary" href="#covers">What a warranty covers</a></p>
     </div>
     <figure class="pg-hero-media">
       <img src="/site/img/guides/kitchen-equipment-warranty-after-sales.webp" srcset="/site/img/guides/kitchen-equipment-warranty-after-sales-thumb.webp 600w, /site/img/guides/kitchen-equipment-warranty-after-sales-1000.webp 1000w, /site/img/guides/kitchen-equipment-warranty-after-sales.webp 1600w" sizes="(min-width:900px) 520px, 70vw" width="1600" height="1067" alt="Open-ended spanners arranged in a ring on a dark surface" fetchpriority="high" decoding="async">
@@ -1332,13 +1334,12 @@ body{margin:0;background:#fff;color:#0E1116}
     <nav class="art-toc" aria-label="In this guide">
       <p class="art-toc-title">In this guide</p>
       <ol>
-          <li><a href="#covers">What a warranty covers</a></li>
-          <li><a href="#three">Warranty, maintenance and repair</a></li>
+          <li><a href="#covers">What warranties cover</a></li>
+          <li><a href="#three">Warranties, maintenance and repair</a></li>
           <li><a href="#ask">Questions to ask before you sign</a></li>
           <li><a href="#handover">At handover: check and record</a></li>
           <li><a href="#problem">Reporting a problem</a></li>
           <li><a href="#care">Looking after the equipment</a></li>
-          <li><a href="#help">How Barro Kitchens can help</a></li>
           <li><a href="#faq">Questions and answers</a></li>
       </ol>
     </nav>
@@ -1346,38 +1347,38 @@ body{margin:0;background:#fff;color:#0E1116}
       <div class="art-keys">
         <p class="art-keys-title">In short</p>
         <ul>
-          <li>A warranty covers faults in the equipment and the work for a stated period. It usually leaves out misuse, normal wear, improper cleaning and problems from your own gas, water or power supply.</li>
-          <li>Warranty, preventive maintenance and repair are different services. Ask what each covers, who answers and how to report a problem.</li>
+          <li>Warranties cover faults in the equipment and the work for a stated period. They usually leave out misuse, normal wear, improper cleaning and problems from your own gas, water or power supply.</li>
+          <li>Warranties, preventive maintenance and repair are different services. Ask what each covers, who answers and how to report a problem.</li>
           <li>Keep the quotation, drawings, delivery receipt and handover photos, and clean the steel as advised, so a claim is easier to settle.</li>
         </ul>
       </div>
 
 
       <section id="covers" aria-labelledby="covers-h">
-        <h2 id="covers-h">What a warranty covers, and what it leaves out</h2>
-        <p>A warranty is a supplier’s written promise to put right faults in its equipment and work for a stated period (Federal Trade Commission, 2018). Read the wording before you sign, because it sets what is covered. The table shows common wording in general, not the terms of any one supplier (Federal Trade Commission, 2018).</p>
+        <h2 id="covers-h">What warranties cover, and what they leave out</h2>
+        <p>Warranties are written promises from a supplier to put right faults in its equipment and work for a stated period (Federal Trade Commission, 2018). Read the wording before you sign, because it sets what is covered. The table shows common wording in general, not the terms of any one supplier (Federal Trade Commission, 2018).</p>
         <div class="pg-table-wrap">
         <table class="pg-table">
-        <caption>Typical warranty wording in general, not the terms of any one supplier</caption>
+        <caption>Typical wording in general, not the terms of any one supplier</caption>
         <thead><tr><th scope="col">Part</th><th scope="col">Usually covered</th><th scope="col">Usually not covered</th></tr></thead>
         <tbody>
         <tr><th scope="row">Welds and seams</th><td data-label="Usually covered">A seam or joint that fails in normal use.</td><td data-label="Usually not covered">Dents, cuts and scratches from knocks, accidents or tools.</td></tr>
         <tr><th scope="row">Doors, hinges and wheels</th><td data-label="Usually covered">A part that fails in normal use.</td><td data-label="Usually not covered">Wear parts such as castors and gaskets after normal wear.</td></tr>
         <tr><th scope="row">The steel surface</th><td data-label="Usually covered">A defect from how the piece was made.</td><td data-label="Usually not covered">Marks from steel wool, chlorine bleach or harsh cleaners (Australian Stainless Steel Development Association [ASSDA], n.d.; Baddoo, 2011).</td></tr>
         <tr><th scope="row">Gas, water and power</th><td data-label="Usually covered">A leak or faulty connection in the supplier’s own work.</td><td data-label="Usually not covered">Problems that start in your gas, water or power supply, or in changes made by someone else.</td></tr>
-        <tr><th scope="row">Bought-in machines</th><td data-label="Usually covered">Often the maker’s own warranty, claimed through the supplier.</td><td data-label="Usually not covered">Damage from misuse or an unstable power supply.</td></tr>
+        <tr><th scope="row">Bought-in machines</th><td data-label="Usually covered">Often the maker’s own cover, claimed through the supplier.</td><td data-label="Usually not covered">Damage from misuse or an unstable power supply.</td></tr>
         </tbody>
         </table>
         </div>
       </section>
 
       <section id="three" aria-labelledby="three-h">
-        <h2 id="three-h">Warranty, maintenance and repair are different</h2>
+        <h2 id="three-h">Warranties, maintenance and repair are different</h2>
         <p>People often mix up three services. Ask what each covers, and for how long.</p>
         <div class="art-pick">
         <div>
-        <h3>Warranty</h3>
-        <p>Puts right faults in the equipment and the work during a stated period. It answers one question: was it made and installed properly?</p>
+        <h3>Fault cover</h3>
+        <p>A supplier’s written promise to put right faults in the equipment and the work during a stated period. It answers one question: was it made and installed properly?</p>
         </div>
         <div>
         <h3>Preventive maintenance</h3>
@@ -1385,10 +1386,10 @@ body{margin:0;background:#fff;color:#0E1116}
         </div>
         <div>
         <h3>Repair service</h3>
-        <p>A call-out to fix a fault, usually after the warranty period or for something the warranty leaves out. Ask who does it and how to reach them.</p>
+        <p>A call-out to fix a fault, usually after the cover has ended or for something it leaves out. Ask who does it and how to reach them.</p>
         </div>
         </div>
-        <p>We give a 12-month warranty on workmanship. Full-kitchen projects can also add 12 months of preventive maintenance service (PMS) with KitchenShield™. The two run for different periods and do different jobs, so ask what happens when each one ends. Our <a href="/guides/preventive-maintenance-commercial-kitchen/">preventive maintenance guide</a> describes a routine.</p>
+        <p>Cover and maintenance can run for different periods and do different jobs, so ask what happens when each one ends. The <a href="/guides/preventive-maintenance-commercial-kitchen/">preventive maintenance guide</a> describes a routine.</p>
       </section>
 
       <section id="ask" aria-labelledby="ask-h">
@@ -1399,10 +1400,10 @@ body{margin:0;background:#fff;color:#0E1116}
         <li>Does it cover the equipment, the installation work, or both?</li>
         <li>Who handles a claim on bought-in machines such as refrigeration and blowers?</li>
         <li>How do I report a problem, who answers, and what first reply can I expect? Ask for the answer in writing.</li>
-        <li>Where are the technicians based, and is a visit outside Metro Manila part of the warranty or arranged separately?</li>
-        <li>What must I do to keep the warranty in force, and what happens when it ends?</li>
+        <li>Where are the technicians based, and is a visit outside Metro Manila part of the cover or arranged separately?</li>
+        <li>What must I do to keep the cover in force, and what happens when it ends?</li>
         </ul>
-        <p>Ask us the same questions. We work from Quezon City across <a href="/areas-we-serve/">Metro Manila and Luzon</a>, and service and support continue after handover. Our <a href="/guides/how-to-choose-commercial-kitchen-contractor/">contractor guide</a> has more to ask.</p>
+        <p>The <a href="/guides/how-to-choose-commercial-kitchen-contractor/">contractor guide</a> has more to ask.</p>
       </section>
 
       <section id="handover" aria-labelledby="handover-h">
@@ -1414,7 +1415,7 @@ body{margin:0;background:#fff;color:#0E1116}
         <li>Open every door and drawer, and check that tables and stoves stand level on their feet.</li>
         <li>Watch the gas line being tested for leaks, and learn where the gas shut-off and the fire suppression manual pull are.</li>
         <li>Run the hood, the blowers and the lights, and listen for rattles.</li>
-        <li>Take dated photos of every item. File them with the quotation, the drawings, the delivery receipt and the warranty wording.</li>
+        <li>Take dated photos of every item. File them with the quotation, the drawings, the delivery receipt and the supplier’s written terms.</li>
         </ul>
         <figure class="art-fig">
         <img src="/site/img/projects/dmmmsu/02.webp" srcset="/site/img/projects/dmmmsu/02-thumb.webp 600w, /site/img/projects/dmmmsu/02.webp 1600w" sizes="(min-width:1024px) 704px, 100vw" width="1600" height="1200" alt="DMMMSU — room installed with stainless-steel tables, racks and shelving" loading="lazy" decoding="async">
@@ -1424,57 +1425,54 @@ body{margin:0;background:#fff;color:#0E1116}
 
       <section id="problem" aria-labelledby="problem-h">
         <h2 id="problem-h">Reporting a problem</h2>
-        <p>Report early, because a small fault left alone often grows. If you smell gas, do not wait for a service visit: follow the steps in our <a href="/guides/gas-leak-safety-commercial-kitchen/">gas leak safety guide</a> first. Otherwise, send what a technician needs:</p>
+        <p>Report early, because a small fault left alone often grows. If you smell gas, do not wait for a service visit: follow the steps in the <a href="/guides/gas-leak-safety-commercial-kitchen/">gas leak safety guide</a> first. Otherwise, send what a technician needs:</p>
         <ul>
         <li>The item, where it stands, what happened and the date.</li>
         <li>What changed before it started: new equipment, a power cut, a new cleaner.</li>
         <li>Photos or a short video, and the quotation or delivery receipt.</li>
         </ul>
-        <p>Do not repair the item yourself, and do not let anyone else alter it or the gas line (Health and Safety Executive [HSE], 2017), because that can affect a claim. Note the date and who you spoke to. With us, start with a message and a photo.</p>
+        <p>Do not repair the item yourself, and do not let anyone else alter it or the gas line (Health and Safety Executive [HSE], 2017), because that can affect a claim. Note the date and who you spoke to.</p>
       </section>
 
       <section id="care" aria-labelledby="care-h">
         <h2 id="care-h">Looking after the equipment</h2>
-        <p>How you use and clean the equipment affects what a warranty will cover.</p>
+        <p>How you use and clean the equipment affects what is covered.</p>
         <ul>
-        <li><strong>Clean it as advised.</strong> Avoid steel wool, abrasive pads and chlorine bleach, and wipe along the grain (ASSDA, n.d.; Baddoo, 2011). See our <a href="/guides/how-to-clean-and-care-for-stainless-steel/">care guide</a>.</li>
+        <li><strong>Clean it as advised.</strong> Avoid steel wool, abrasive pads and chlorine bleach, and wipe along the grain (ASSDA, n.d.; Baddoo, 2011). See the <a href="/guides/how-to-clean-and-care-for-stainless-steel/">care guide</a>.</li>
         <li><strong>Use it as intended.</strong> Do not overload shelves, climb on tables or use a burner for a job it was not built for.</li>
         <li><strong>Keep your supplies in order.</strong> Faults that start in your gas, water or power supply are usually not covered, so keep them in good order.</li>
         <li><strong>Keep the hood clean.</strong> Wash the filters on a routine (American Society of Heating, Refrigerating and Air-Conditioning Engineers [ASHRAE], 2019): see the <a href="/guides/kitchen-exhaust-cleaning-schedule/">exhaust cleaning schedule</a>.</li>
         </ul>
       </section>
 
-      <section id="help" aria-labelledby="help-h">
-        <h2 id="help-h">How Barro Kitchens can help</h2>
-        <p>We design, fabricate, deliver and install, then commission everything on site. Service and support continue after handover. We give a 12-month warranty on workmanship, and full-kitchen projects can add 12 months of preventive maintenance service (PMS) with KitchenShield™. Ask us what is covered for your order before you sign.</p>
-        <p>The quickest way to start is the <a href="/sales/clientinformationrequest/">project brief</a>. You can also browse the <a href="/catalogue/">catalogue</a> and request a quote online, or see how a whole project runs in our <a href="/services/commercial-kitchen-fit-out/">kitchen fit-out</a> service.</p>
-      </section>
-
 <section id="faq" aria-labelledby="faq-h">
     <h2 id="faq-h">Frequently asked questions</h2>
     <div class="faq-list">
       <div class="faq-item">
-        <h3>What does a kitchen equipment warranty usually cover?</h3>
-        <p>Usually faults in fabrication and welding, and parts that fail under normal use within the period. It usually leaves out misuse and accidents, wear parts such as castors and gaskets, damage from improper cleaning, and problems that start in your gas, water or power supply. Read the wording of your own warranty.</p>
+        <h3>What do kitchen equipment warranties usually cover?</h3>
+        <p>Usually faults in fabrication and welding, and parts that fail under normal use within the period. It usually leaves out misuse and accidents, wear parts such as castors and gaskets, damage from improper cleaning, and problems that start in your gas, water or power supply. Read the written terms you are given.</p>
       </div>
       <div class="faq-item">
-        <h3>What warranty do you give on kitchen equipment?</h3>
-        <p>We give a 12-month warranty on workmanship. Full-kitchen projects can also add 12 months of preventive maintenance service (PMS) with KitchenShield™. Ask us what each covers for your order before you sign.</p>
+        <h3>What should I ask a supplier before I sign?</h3>
+        <p>Ask what is covered, for how long and from which date, and whether the cover includes the equipment, the installation work or both. Ask who handles claims on bought-in machines, how to report a problem and who answers, and whether visits outside Metro Manila are included. Ask for the answers in writing.</p>
       </div>
       <div class="faq-item">
         <h3>What is after-sales service for kitchen equipment?</h3>
-        <p>It is the support you get once the equipment is installed: a way to report problems, warranty repairs and preventive maintenance. Ask who answers, how a problem is reported and whether service visits reach your site. With us, service and support continue after handover.</p>
+        <p>It is the support you get once the equipment is installed: a way to report problems, repairs for faults the supplier covers and preventive maintenance. Ask who answers, how a problem is reported and whether service visits reach your site.</p>
       </div>
       <div class="faq-item">
-        <h3>What should I keep for a warranty claim?</h3>
-        <p>Keep the quotation, the drawings, the delivery receipt, the warranty wording and dated photos taken at handover. Add a short log of cleaning, maintenance and any problems. When you report a fault, send the date, a description and photos.</p>
+        <h3>What should I keep for a claim?</h3>
+        <p>Keep the quotation, the drawings, the delivery receipt, the supplier’s written terms and dated photos taken at handover. Add a short log of cleaning, maintenance and any problems. When you report a fault, send the date, a description and photos.</p>
       </div>
       <div class="faq-item">
-        <h3>Can I continue maintenance after the warranty ends?</h3>
-        <p>Ask your supplier what happens when the warranty ends, because arrangements differ. With us, service and support continue after handover, so send a project brief or message us to ask what suits your kitchen.</p>
+        <h3>Can I continue maintenance after the cover ends?</h3>
+        <p>Ask your supplier what happens when the cover ends, because arrangements differ. Ask whether planned maintenance and repair visits can continue, who does them and how to reach them.</p>
       </div>
     </div>
   </section>
+      <aside class="art-endnote" aria-label="About The Kitchen Guide">
+        <p>The Kitchen Guide is written by Barro Kitchens, a stainless-steel kitchen fabricator in Quezon City that makes <a href="/services/commercial-kitchen-fit-out/">complete kitchens</a>. Planning a kitchen? <a href="/sales/clientinformationrequest/">Send us a brief</a>.</p>
+      </aside>
       <p class="art-copy">© 2026 Barro Industries OPC. All rights reserved. The text and designs on this page are our own work and may not be copied or reused without written permission. Photographs are credited where they appear.</p>
     </article>
   </div>
@@ -1529,21 +1527,6 @@ body{margin:0;background:#fff;color:#0E1116}
   </div>
 </section>
 
-<section class="pg-cta" id="get-a-quote" aria-labelledby="cta-h">
-  <div class="site-wrap pg-cta-in">
-    <div>
-      <p class="eyebrow">Get started</p>
-      <h2 id="cta-h">Tell us about your project</h2>
-      <p class="site-lead">Tell us what you need and we will come back with a quotation. No account needed.</p>
-    </div>
-    <div class="pg-cta-actions">
-      <a class="site-btn site-btn-primary" href="/sales/clientinformationrequest/">Send a project brief</a>
-      <a class="site-btn site-btn-outline" href="/catalogue/?quote=1">Get a quote</a>
-      <a class="site-btn site-btn-outline" href="https://m.me/barrokitchens" rel="noopener" target="_blank" data-brand><svg class="msg-ic" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>Message us</a>
-      <p class="pg-cta-or">Sales inquiries: <a href="tel:+639208018475">0920 801 8475</a><br>or call <a href="tel:+639276836300">0927 683 6300</a><br>or email <a href="mailto:hello@barroindustries.com">hello@barroindustries.com</a></p>
-    </div>
-  </div>
-</section>
 </main>
 
 <footer id="site-footer">

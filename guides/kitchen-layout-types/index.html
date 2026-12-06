@@ -10,7 +10,7 @@
      from the JSON-LD data block below) and no style attribute. The scripts are the shared /js/site.js (phone menu) and /js/late-fonts.js. Not in the service
      worker's PRECACHE. Edit the text in the page, then keep the title, description, canonical, Open Graph, JSON-LD (the FAQ and the breadcrumb) and the visible
      text in step: tests/content-assets.test.mjs pins all of them. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com https://connect.facebook.net; style-src 'self' 'sha256-wr4//gmTYh2Xq32nyG30EUxCihpAEfGjaYMYaBClDr4=' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://www.google.com https://googleads.g.doubleclick.net https://www.googleadservices.com https://www.facebook.com; connect-src 'self' https://www.google.com https://googleads.g.doubleclick.net https://www.googleadservices.com https://*.google.com https://www.facebook.com https://connect.facebook.net; frame-src https://td.doubleclick.net https://www.googletagmanager.com; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com https://connect.facebook.net; style-src 'self' 'sha256-1UuzAD+DAYYJsgjZ9N6LTBkkjCLPvVuSpsx0/SUmKfY=' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://www.google.com https://googleads.g.doubleclick.net https://www.googleadservices.com https://www.facebook.com; connect-src 'self' https://www.google.com https://googleads.g.doubleclick.net https://www.googleadservices.com https://*.google.com https://www.facebook.com https://connect.facebook.net; frame-src https://td.doubleclick.net https://www.googletagmanager.com; object-src 'none'; base-uri 'self'; form-action 'self'">
 <title>Kitchen Layout Ideas: L-Shape, U-Shape, Galley | Barro Kitchens</title>
 <meta name="description" content="Kitchen layout ideas for Philippine homes: L-shape, U-shape, galley, island and more, with pros, cons and clearances. By Barro Kitchens (Barro Industries).">
 <link rel="canonical" href="https://barroindustries.com/guides/kitchen-layout-types/">
@@ -228,10 +228,10 @@
         },
         {
           "@type": "Question",
-          "name": "Can Barro Kitchens build counters and sinks for my kitchen layout?",
+          "name": "Can counters and sinks be made to fit my kitchen layout?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Yes. We build stainless-steel counters, sinks, range hoods and shelving to your measurements, and can fabricate stainless-steel items to your drawing. Send a project brief with a sketch and photos, and we confirm what we can build in the quotation."
+            "text": "Yes. A stainless-steel fabricator can make counters, sinks, range hoods and shelving to your measurements. Give the fabricator a sketch with measurements and photos of the room."
           }
         }
       ]
@@ -1053,7 +1053,7 @@ body{margin:0;background:#fff;color:#0E1116}
 #site .art p,#site .art li{color:var(--site-ink);font-size:1.0625rem;line-height:1.72}
 #site .art h2{margin-top:clamp(44px,5.4vw,64px);margin-bottom:0;font-size:clamp(1.75rem,1.5vw + 1.25rem,2.35rem);scroll-margin-top:calc(var(--site-head) + 12px)}
 #site .art h2+*{margin-top:16px}
-#site .art h3{margin-top:34px;margin-bottom:0;font-size:clamp(1.25rem,.6vw + 1.1rem,1.5rem);line-height:1.25}
+#site .art h3{margin-top:34px;margin-bottom:0;font-size:clamp(1.25rem,.6vw + 1.1rem,1.5rem);line-height:1.25}#site .art .pg-card h3{margin:0 0 8px}
 #site .art h3+*{margin-top:10px}
 #site .art a{color:var(--site-navy);text-decoration-color:var(--site-gold);text-underline-offset:3px}
 #site .art a:hover{text-decoration-thickness:2px}
@@ -1074,6 +1074,8 @@ body{margin:0;background:#fff;color:#0E1116}
 #site .art-keys li{font-size:1.0625rem}
 #site .art-note{padding:16px 20px;border-left:3px solid var(--site-gold);background:var(--site-paper);color:var(--site-muted)}
 #site .art-note p{color:var(--site-muted);font-size:1rem;line-height:1.65}
+/* the one quiet note about Barro Kitchens at the end of every guide (owner 2026-12-06: the guide informs; scripts/guide-endnote.js) */
+#site .art-endnote{margin-top:32px}#site .art-endnote p{margin:0;color:var(--site-muted);font-size:.875rem;line-height:1.6}#site .art-endnote a{color:inherit;text-decoration-color:var(--site-line-gold);text-underline-offset:2px}
 
 /* ── a table inside the article: the same stacked-card table as the service pages, set a little tighter ── */
 #site .art .pg-table-wrap{margin-top:22px}
@@ -1314,7 +1316,7 @@ body{margin:0;background:#fff;color:#0E1116}
       <p class="site-lead">A kitchen layout is the shape your counters, sink, stove and fridge make in the room. This guide explains six layouts in plain words and shows which suit a small Filipino home.</p>
       <p class="art-meta"><span>By Barro Kitchens</span><span aria-hidden="true">·</span><time datetime="2026-11-23">November 2026</time><span aria-hidden="true">·</span><span>6 min read</span></p>
       <p class="art-meta-note"><a href="/guides/editorial-standards/">How we research and cite</a></p>
-      <p class="pg-hero-cta"><a class="site-btn site-btn-primary" href="/catalogue/?quote=1">Get a quote</a><a class="site-btn site-btn-outline" href="#triangle">The work triangle</a></p>
+      <p class="pg-hero-cta"><a class="site-btn site-btn-primary" href="#triangle">The work triangle</a></p>
     </div>
     <figure class="pg-hero-media">
       <img src="/site/img/guides/kitchen-layout-types.webp" srcset="/site/img/guides/kitchen-layout-types-thumb.webp 600w, /site/img/guides/kitchen-layout-types-1000.webp 1000w, /site/img/guides/kitchen-layout-types.webp 1600w" sizes="(min-width:900px) 520px, 70vw" width="1600" height="1200" alt="A bright white U-shaped kitchen with cabinets and worktops running along three sides, a sink beneath a window, a glass kettle on the counter and a hob at the far end" fetchpriority="high" decoding="async">
@@ -1337,7 +1339,6 @@ body{margin:0;background:#fff;color:#0E1116}
           <li><a href="#small">Which layout suits a small home</a></li>
           <li><a href="#clearances">Clearances to keep</a></li>
           <li><a href="#plan">Plan the stove, air and gas first</a></li>
-          <li><a href="#help">How Barro Kitchens can help</a></li>
           <li><a href="#faq">Questions and answers</a></li>
       </ol>
     </nav>
@@ -1347,7 +1348,7 @@ body{margin:0;background:#fff;color:#0E1116}
         <ul>
           <li>Six layouts are the usual starting points: single-wall, galley, L-shape, U-shape, peninsula and island. Choose from the shape of your room.</li>
           <li>Keep the sink, stove and fridge close but not cramped. The work triangle suggests each side of 1.2 to 2.7&nbsp;m, and no more than 7.9&nbsp;m in total.</li>
-          <li>Plan about 1067&nbsp;mm between counters for one cook and 1219&nbsp;mm for two. We build stainless-steel counters and sinks to your measurements.</li>
+          <li>Plan about 1067&nbsp;mm between counters for one cook and 1219&nbsp;mm for two.</li>
         </ul>
       </div>
 
@@ -1361,7 +1362,7 @@ body{margin:0;background:#fff;color:#0E1116}
 
       <section id="layouts" aria-labelledby="layouts-h">
         <h2 id="layouts-h">Six kitchen layouts compared</h2>
-        <p>Designers usually describe six shapes (Ravenscroft, 2021). The cautions and room widths below are our own, worked out from the clearances later in this guide.</p>
+        <p>Designers usually describe six shapes (Ravenscroft, 2021). The cautions and room widths below are worked out from the clearances later in this guide.</p>
         <div class="pg-table-wrap">
         <table class="pg-table">
         <caption>Six kitchen layouts</caption>
@@ -1427,12 +1428,6 @@ body{margin:0;background:#fff;color:#0E1116}
         </ul>
       </section>
 
-      <section id="help" aria-labelledby="help-h">
-        <h2 id="help-h">How Barro Kitchens can help</h2>
-        <p>We build stainless-steel counters, sinks, range hoods and shelving, and full commercial kitchens, made to size, across Luzon. Everything is built by our own team in Quezon City, in food-grade SS304 stainless steel as standard or SS316 on request, with seams welded and ground smooth.</p>
-        <p>Send a sketch and photos of your room with its length, width and ceiling height, and we confirm what we can build in the quotation. Start with the <a href="/sales/clientinformationrequest/">project brief</a>, or see our <a href="/products/stainless-steel-sinks/">sinks</a> and <a href="/products/stainless-steel-work-tables/">work tables</a>. We give a 12-month warranty on workmanship. Running a restaurant or café? Read about <a href="/guides/how-to-plan-a-commercial-kitchen-layout/">planning a commercial kitchen layout</a>.</p>
-      </section>
-
 <section id="faq" aria-labelledby="faq-h">
     <h2 id="faq-h">Frequently asked questions</h2>
     <div class="faq-list">
@@ -1453,11 +1448,14 @@ body{margin:0;background:#fff;color:#0E1116}
         <p>An island needs space on every side, about 3.6 metres of room width. In a smaller room, a peninsula or a narrow rolling table adds counter without blocking the way.</p>
       </div>
       <div class="faq-item">
-        <h3>Can Barro Kitchens build counters and sinks for my kitchen layout?</h3>
-        <p>Yes. We build stainless-steel counters, sinks, range hoods and shelving to your measurements, and can fabricate stainless-steel items to your drawing. Send a project brief with a sketch and photos, and we confirm what we can build in the quotation.</p>
+        <h3>Can counters and sinks be made to fit my kitchen layout?</h3>
+        <p>Yes. A stainless-steel fabricator can make counters, sinks, range hoods and shelving to your measurements. Give the fabricator a sketch with measurements and photos of the room.</p>
       </div>
     </div>
   </section>
+      <aside class="art-endnote" aria-label="About The Kitchen Guide">
+        <p>The Kitchen Guide is written by Barro Kitchens, a stainless-steel kitchen fabricator in Quezon City that makes <a href="/products/stainless-steel-sinks/">sinks</a> and <a href="/products/stainless-steel-work-tables/">work tables</a>. Planning a kitchen? <a href="/sales/clientinformationrequest/">Send us a brief</a>.</p>
+      </aside>
       <p class="art-copy">© 2026 Barro Industries OPC. All rights reserved. The text and designs on this page are our own work and may not be copied or reused without written permission. Photographs are credited where they appear.</p>
     </article>
   </div>
@@ -1512,21 +1510,6 @@ body{margin:0;background:#fff;color:#0E1116}
   </div>
 </section>
 
-<section class="pg-cta" id="get-a-quote" aria-labelledby="cta-h">
-  <div class="site-wrap pg-cta-in">
-    <div>
-      <p class="eyebrow">Get started</p>
-      <h2 id="cta-h">Tell us about your project</h2>
-      <p class="site-lead">Tell us what you need and we will come back with a quotation. No account needed.</p>
-    </div>
-    <div class="pg-cta-actions">
-      <a class="site-btn site-btn-primary" href="/sales/clientinformationrequest/">Send a project brief</a>
-      <a class="site-btn site-btn-outline" href="/catalogue/?quote=1">Get a quote</a>
-      <a class="site-btn site-btn-outline" href="https://m.me/barrokitchens" rel="noopener" target="_blank" data-brand><svg class="msg-ic" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>Message us</a>
-      <p class="pg-cta-or">Sales inquiries: <a href="tel:+639208018475">0920 801 8475</a><br>or call <a href="tel:+639276836300">0927 683 6300</a><br>or email <a href="mailto:hello@barroindustries.com">hello@barroindustries.com</a></p>
-    </div>
-  </div>
-</section>
 </main>
 
 <footer id="site-footer">

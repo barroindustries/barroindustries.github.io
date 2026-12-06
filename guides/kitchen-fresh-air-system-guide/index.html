@@ -10,7 +10,7 @@
      from the JSON-LD data block below) and no style attribute. The scripts are the shared /js/site.js (phone menu) and /js/late-fonts.js. Not in the service
      worker's PRECACHE. Edit the text in the page, then keep the title, description, canonical, Open Graph, JSON-LD (the FAQ and the breadcrumb) and the visible
      text in step: tests/content-assets.test.mjs pins all of them. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com https://connect.facebook.net; style-src 'self' 'sha256-wr4//gmTYh2Xq32nyG30EUxCihpAEfGjaYMYaBClDr4=' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://www.google.com https://googleads.g.doubleclick.net https://www.googleadservices.com https://www.facebook.com; connect-src 'self' https://www.google.com https://googleads.g.doubleclick.net https://www.googleadservices.com https://*.google.com https://www.facebook.com https://connect.facebook.net; frame-src https://td.doubleclick.net https://www.googletagmanager.com; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com https://connect.facebook.net; style-src 'self' 'sha256-1UuzAD+DAYYJsgjZ9N6LTBkkjCLPvVuSpsx0/SUmKfY=' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://www.google.com https://googleads.g.doubleclick.net https://www.googleadservices.com https://www.facebook.com; connect-src 'self' https://www.google.com https://googleads.g.doubleclick.net https://www.googleadservices.com https://*.google.com https://www.facebook.com https://connect.facebook.net; frame-src https://td.doubleclick.net https://www.googletagmanager.com; object-src 'none'; base-uri 'self'; form-action 'self'">
 <title>Fresh Air System for Kitchen: Makeup Air Guide | Barro Kitchens</title>
 <meta name="description" content="Fresh air system for kitchen use: why a hood needs makeup air, signs of a starved kitchen and where the intake goes. A guide from Barro Kitchens (Barro Industries).">
 <link rel="canonical" href="https://barroindustries.com/guides/kitchen-fresh-air-system-guide/">
@@ -195,7 +195,7 @@
           "name": "How much makeup air does a kitchen need?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "It depends on the hood, the cooking line and the room, so the designer works it out. As a rule of thumb, most of the air the hood extracts should come from a dedicated supply, not the dining room. Send us your cooking line and room measurements."
+            "text": "It depends on the hood, the cooking line and the room, so the designer works it out. As a rule of thumb, most of the air the hood extracts should come from a dedicated supply, not the dining room. Give the designer your cooking line and room measurements."
           }
         },
         {
@@ -208,10 +208,10 @@
         },
         {
           "@type": "Question",
-          "name": "Can you design and install a fresh air system for my kitchen?",
+          "name": "How is a fresh air system designed and installed for a kitchen?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Yes. We design, fabricate, deliver and install a kitchen fresh air system with the exhaust hood, ducting and blowers, starting with a consultation and a site visit. Send a project brief or request a quote online."
+            "text": "A fresh air system is designed together with the exhaust hood, ducting and blowers, starting with a consultation and a site visit. Ask whether one supplier designs, fabricates, delivers and installs the whole system."
           }
         }
       ]
@@ -1033,7 +1033,7 @@ body{margin:0;background:#fff;color:#0E1116}
 #site .art p,#site .art li{color:var(--site-ink);font-size:1.0625rem;line-height:1.72}
 #site .art h2{margin-top:clamp(44px,5.4vw,64px);margin-bottom:0;font-size:clamp(1.75rem,1.5vw + 1.25rem,2.35rem);scroll-margin-top:calc(var(--site-head) + 12px)}
 #site .art h2+*{margin-top:16px}
-#site .art h3{margin-top:34px;margin-bottom:0;font-size:clamp(1.25rem,.6vw + 1.1rem,1.5rem);line-height:1.25}
+#site .art h3{margin-top:34px;margin-bottom:0;font-size:clamp(1.25rem,.6vw + 1.1rem,1.5rem);line-height:1.25}#site .art .pg-card h3{margin:0 0 8px}
 #site .art h3+*{margin-top:10px}
 #site .art a{color:var(--site-navy);text-decoration-color:var(--site-gold);text-underline-offset:3px}
 #site .art a:hover{text-decoration-thickness:2px}
@@ -1054,6 +1054,8 @@ body{margin:0;background:#fff;color:#0E1116}
 #site .art-keys li{font-size:1.0625rem}
 #site .art-note{padding:16px 20px;border-left:3px solid var(--site-gold);background:var(--site-paper);color:var(--site-muted)}
 #site .art-note p{color:var(--site-muted);font-size:1rem;line-height:1.65}
+/* the one quiet note about Barro Kitchens at the end of every guide (owner 2026-12-06: the guide informs; scripts/guide-endnote.js) */
+#site .art-endnote{margin-top:32px}#site .art-endnote p{margin:0;color:var(--site-muted);font-size:.875rem;line-height:1.6}#site .art-endnote a{color:inherit;text-decoration-color:var(--site-line-gold);text-underline-offset:2px}
 
 /* ── a table inside the article: the same stacked-card table as the service pages, set a little tighter ── */
 #site .art .pg-table-wrap{margin-top:22px}
@@ -1294,7 +1296,7 @@ body{margin:0;background:#fff;color:#0E1116}
       <p class="site-lead">When a hood pulls air out and nothing replaces it, the kitchen turns into a vacuum: smoke spills, doors stick and the room runs hot. This guide explains makeup air and how to plan a fresh air system for kitchens.</p>
       <p class="art-meta"><span>By Barro Kitchens</span><span aria-hidden="true">·</span><time datetime="2026-11-19">November 2026</time><span aria-hidden="true">·</span><span>6 min read</span></p>
       <p class="art-meta-note"><a href="/guides/editorial-standards/">How we research and cite</a></p>
-      <p class="pg-hero-cta"><a class="site-btn site-btn-primary" href="/catalogue/?quote=1">Get a quote</a><a class="site-btn site-btn-outline" href="#starved">See what goes wrong</a></p>
+      <p class="pg-hero-cta"><a class="site-btn site-btn-primary" href="#starved">See what goes wrong</a></p>
     </div>
     <figure class="pg-hero-media">
       <img src="/site/img/guides/kitchen-fresh-air-system-guide.webp" srcset="/site/img/guides/kitchen-fresh-air-system-guide-thumb.webp 600w, /site/img/guides/kitchen-fresh-air-system-guide-1000.webp 1000w, /site/img/guides/kitchen-fresh-air-system-guide.webp 1600w" sizes="(min-width:900px) 520px, 70vw" width="1600" height="1067" alt="A rooftop air-handling unit with four fans, seen from above" fetchpriority="high" decoding="async">
@@ -1319,7 +1321,6 @@ body{margin:0;background:#fff;color:#0E1116}
           <li><a href="#comfort">Comfort and heat</a></li>
           <li><a href="#upkeep">Upkeep</a></li>
           <li><a href="#checklist">A checklist before you plan</a></li>
-          <li><a href="#help">How we can help</a></li>
           <li><a href="#faq">Questions and answers</a></li>
       </ol>
     </nav>
@@ -1356,14 +1357,14 @@ body{margin:0;background:#fff;color:#0E1116}
 
       <section id="what-it-is" aria-labelledby="what-it-is-h">
         <h2 id="what-it-is-h">What a fresh air system is</h2>
-        <p>A fresh air system for kitchen use is the supply half of the ventilation. It brings in outside air, called makeup air, to replace what the <a href="/products/stainless-steel-range-hoods/">range hood</a> sends out. It has:</p>
+        <p>A fresh air system for kitchen use is the supply half of the ventilation. It brings in outside air, called makeup air, to replace what the range hood sends out. It has:</p>
         <ul>
         <li><strong>An intake</strong> outside the building, sometimes with a screen or filter.</li>
         <li><strong>A fresh air blower,</strong> separate from the exhaust blower.</li>
         <li><strong>Ducting</strong> to carry the air to the kitchen.</li>
         <li><strong>Diffusers</strong> that spread it across the zones of the kitchen, or a supply built into the hood.</li>
         </ul>
-        <p>Plan the exhaust and the supply as one kitchen fresh air and exhaust system. See our <a href="/services/fresh-air-systems/">fresh air systems</a> page and the <a href="/guides/commercial-kitchen-exhaust-hood-guide/">exhaust hood guide</a>.</p>
+        <p>Plan the exhaust and the supply as one kitchen fresh air and exhaust system. See the <a href="/guides/commercial-kitchen-exhaust-hood-guide/">exhaust hood guide</a>.</p>
         <figure class="art-fig">
         <img src="/site/img/projects/dmmmsu/01.webp" srcset="/site/img/projects/dmmmsu/01-thumb.webp 600w, /site/img/projects/dmmmsu/01.webp 1600w" sizes="(min-width:1024px) 704px, 100vw" width="1600" height="1200" alt="DMMMSU — finished commercial kitchen with range, hood and work tables" loading="lazy" decoding="async">
         <figcaption>A finished kitchen with a range, hood and work tables at DMMMSU.</figcaption>
@@ -1378,7 +1379,7 @@ body{margin:0;background:#fff;color:#0E1116}
         <li><strong>Away from drains, bins, other exhausts and the <a href="/guides/lpg-gas-line-for-restaurants/">LPG cylinder cage</a>.</strong> LPG is heavier than air and collects low, so keep a low intake well clear (HSE, n.d.).</li>
         <li><strong>Outdoors,</strong> not in a ceiling void or corridor, under a rain louvre with an insect screen, and reachable for cleaning.</li>
         </ul>
-        <p>Cutting a wall or roof opening is building work: ask the city or municipal building office first, and your building administrator if you lease. Our guide to <a href="/guides/kitchen-ventilation-requirements-philippines/">kitchen ventilation requirements in the Philippines</a> says who else to ask.</p>
+        <p>Cutting a wall or roof opening is building work: ask the city or municipal building office first, and your building administrator if you lease. The guide to <a href="/guides/kitchen-ventilation-requirements-philippines/">kitchen ventilation requirements in the Philippines</a> says who else to ask.</p>
       </section>
 
       <section id="balance" aria-labelledby="balance-h">
@@ -1438,12 +1439,6 @@ body{margin:0;background:#fff;color:#0E1116}
         </ul>
       </section>
 
-      <section id="help" aria-labelledby="help-h">
-        <h2 id="help-h">How Barro Kitchens can help</h2>
-        <p>We design, fabricate, deliver and install the fresh air system, and plan it with the <a href="/services/exhaust-and-fresh-air-systems/">exhaust system</a>, the <a href="/services/lpg-gas-line-installation/">gas line</a> and <a href="/services/kitchen-fire-suppression/">fire suppression</a> as one layout. Ours is fresh-air ducting with its own blower, integrated into the hood, and square louvered diffusers that spread the fresh air across the zones of your kitchen.</p>
-        <p>Every project starts with a consultation and a site visit. The quickest way to begin is the <a href="/sales/clientinformationrequest/">project brief</a>: list your cooking line and measure the room. You can also browse the <a href="/catalogue/">catalogue</a> and request a quote online, no account needed. We give a 12-month warranty on workmanship, and full-kitchen projects can add 12 months of preventive maintenance service (PMS) with KitchenShield™.</p>
-      </section>
-
 <section id="faq" aria-labelledby="faq-h">
     <h2 id="faq-h">Frequently asked questions</h2>
     <div class="faq-list">
@@ -1457,18 +1452,21 @@ body{margin:0;background:#fff;color:#0E1116}
       </div>
       <div class="faq-item">
         <h3>How much makeup air does a kitchen need?</h3>
-        <p>It depends on the hood, the cooking line and the room, so the designer works it out. As a rule of thumb, most of the air the hood extracts should come from a dedicated supply, not the dining room. Send us your cooking line and room measurements.</p>
+        <p>It depends on the hood, the cooking line and the room, so the designer works it out. As a rule of thumb, most of the air the hood extracts should come from a dedicated supply, not the dining room. Give the designer your cooking line and room measurements.</p>
       </div>
       <div class="faq-item">
         <h3>How do I know if my kitchen is starved of air?</h3>
         <p>Look for smoke spilling over the canopy edge, doors that stick or slam, leaning gas flames and a hot, stuffy kitchen. At the busiest hour, shut the outside doors, run the hood and open one door a little. A strong rush of air means the supply is short.</p>
       </div>
       <div class="faq-item">
-        <h3>Can you design and install a fresh air system for my kitchen?</h3>
-        <p>Yes. We design, fabricate, deliver and install a kitchen fresh air system with the exhaust hood, ducting and blowers, starting with a consultation and a site visit. Send a project brief or request a quote online.</p>
+        <h3>How is a fresh air system designed and installed for a kitchen?</h3>
+        <p>A fresh air system is designed together with the exhaust hood, ducting and blowers, starting with a consultation and a site visit. Ask whether one supplier designs, fabricates, delivers and installs the whole system.</p>
       </div>
     </div>
   </section>
+      <aside class="art-endnote" aria-label="About The Kitchen Guide">
+        <p>The Kitchen Guide is written by Barro Kitchens, a stainless-steel kitchen fabricator in Quezon City that makes <a href="/services/exhaust-and-fresh-air-systems/">exhaust systems</a>, <a href="/services/lpg-gas-line-installation/">LPG gas lines</a>, <a href="/services/kitchen-fire-suppression/">fire suppression</a> and <a href="/products/stainless-steel-range-hoods/">range hoods</a>. Planning a kitchen? <a href="/sales/clientinformationrequest/">Send us a brief</a>.</p>
+      </aside>
       <p class="art-copy">© 2026 Barro Industries OPC. All rights reserved. The text and designs on this page are our own work and may not be copied or reused without written permission. Photographs are credited where they appear.</p>
     </article>
   </div>
@@ -1518,21 +1516,6 @@ body{margin:0;background:#fff;color:#0E1116}
   </div>
 </section>
 
-<section class="pg-cta" id="get-a-quote" aria-labelledby="cta-h">
-  <div class="site-wrap pg-cta-in">
-    <div>
-      <p class="eyebrow">Get started</p>
-      <h2 id="cta-h">Tell us about your project</h2>
-      <p class="site-lead">Tell us what you need and we will come back with a quotation. No account needed.</p>
-    </div>
-    <div class="pg-cta-actions">
-      <a class="site-btn site-btn-primary" href="/sales/clientinformationrequest/">Send a project brief</a>
-      <a class="site-btn site-btn-outline" href="/catalogue/?quote=1">Get a quote</a>
-      <a class="site-btn site-btn-outline" href="https://m.me/barrokitchens" rel="noopener" target="_blank" data-brand><svg class="msg-ic" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>Message us</a>
-      <p class="pg-cta-or">Sales inquiries: <a href="tel:+639208018475">0920 801 8475</a><br>or call <a href="tel:+639276836300">0927 683 6300</a><br>or email <a href="mailto:hello@barroindustries.com">hello@barroindustries.com</a></p>
-    </div>
-  </div>
-</section>
 </main>
 
 <footer id="site-footer">

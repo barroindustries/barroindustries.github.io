@@ -10,7 +10,7 @@
      from the JSON-LD data block below) and no style attribute. The scripts are the shared /js/site.js (phone menu) and /js/late-fonts.js. Not in the service
      worker's PRECACHE. Edit the text in the page, then keep the title, description, canonical, Open Graph, JSON-LD (the FAQ and the breadcrumb) and the visible
      text in step: tests/content-assets.test.mjs pins all of them. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com https://connect.facebook.net; style-src 'self' 'sha256-wr4//gmTYh2Xq32nyG30EUxCihpAEfGjaYMYaBClDr4=' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://www.google.com https://googleads.g.doubleclick.net https://www.googleadservices.com https://www.facebook.com; connect-src 'self' https://www.google.com https://googleads.g.doubleclick.net https://www.googleadservices.com https://*.google.com https://www.facebook.com https://connect.facebook.net; frame-src https://td.doubleclick.net https://www.googletagmanager.com; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com https://connect.facebook.net; style-src 'self' 'sha256-1UuzAD+DAYYJsgjZ9N6LTBkkjCLPvVuSpsx0/SUmKfY=' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://www.google.com https://googleads.g.doubleclick.net https://www.googleadservices.com https://www.facebook.com; connect-src 'self' https://www.google.com https://googleads.g.doubleclick.net https://www.googleadservices.com https://*.google.com https://www.facebook.com https://connect.facebook.net; frame-src https://td.doubleclick.net https://www.googletagmanager.com; object-src 'none'; base-uri 'self'; form-action 'self'">
 <title>Small Commercial Kitchen Design Tips | Barro Kitchens</title>
 <meta name="description" content="Small commercial kitchen design from Barro Kitchens (Barro Industries): choose a compact layout, build upward, use two-job equipment and never shrink the hood.">
 <link rel="canonical" href="https://barroindustries.com/guides/small-kitchen-design-tips/">
@@ -183,10 +183,10 @@
       "mainEntity": [
         {
           "@type": "Question",
-          "name": "How do you design a small commercial kitchen?",
+          "name": "How should a small commercial kitchen be designed?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Start with the menu and decide what must be inside. Choose a simple layout, put the cooking line under one hood, build upward, and check the aisles on a scaled plan. Send us your measurements and we will plan it with you."
+            "text": "Start with the menu and decide what must be inside. Choose a simple layout, put the cooking line under one hood, build upward, and check the aisles on a scaled plan. Measure the room, the ceiling and every door first."
           }
         },
         {
@@ -210,15 +210,15 @@
           "name": "Can a small kitchen still have a full hood and fresh air?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Yes. Size the canopy to the cooking line, not to the room. A slim canopy fits a low ceiling or a counter line, and our fresh-air supply is integrated into the hood."
+            "text": "Yes. Size the canopy to the cooking line, not to the room. A slim canopy fits a low ceiling or a counter line, and the fresh-air supply can be integrated into the hood."
           }
         },
         {
           "@type": "Question",
-          "name": "Can you make equipment for a very small space?",
+          "name": "Can equipment be made for a very small space?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Yes. Everything we make is made to order, built to your exact dimensions. Tell us the room size and the narrowest door the equipment must pass through, then send a project brief or message us."
+            "text": "Yes. Equipment made to order is built to your exact dimensions. Give the fabricator the room size and the narrowest door the equipment must pass through."
           }
         }
       ]
@@ -1040,7 +1040,7 @@ body{margin:0;background:#fff;color:#0E1116}
 #site .art p,#site .art li{color:var(--site-ink);font-size:1.0625rem;line-height:1.72}
 #site .art h2{margin-top:clamp(44px,5.4vw,64px);margin-bottom:0;font-size:clamp(1.75rem,1.5vw + 1.25rem,2.35rem);scroll-margin-top:calc(var(--site-head) + 12px)}
 #site .art h2+*{margin-top:16px}
-#site .art h3{margin-top:34px;margin-bottom:0;font-size:clamp(1.25rem,.6vw + 1.1rem,1.5rem);line-height:1.25}
+#site .art h3{margin-top:34px;margin-bottom:0;font-size:clamp(1.25rem,.6vw + 1.1rem,1.5rem);line-height:1.25}#site .art .pg-card h3{margin:0 0 8px}
 #site .art h3+*{margin-top:10px}
 #site .art a{color:var(--site-navy);text-decoration-color:var(--site-gold);text-underline-offset:3px}
 #site .art a:hover{text-decoration-thickness:2px}
@@ -1061,6 +1061,8 @@ body{margin:0;background:#fff;color:#0E1116}
 #site .art-keys li{font-size:1.0625rem}
 #site .art-note{padding:16px 20px;border-left:3px solid var(--site-gold);background:var(--site-paper);color:var(--site-muted)}
 #site .art-note p{color:var(--site-muted);font-size:1rem;line-height:1.65}
+/* the one quiet note about Barro Kitchens at the end of every guide (owner 2026-12-06: the guide informs; scripts/guide-endnote.js) */
+#site .art-endnote{margin-top:32px}#site .art-endnote p{margin:0;color:var(--site-muted);font-size:.875rem;line-height:1.6}#site .art-endnote a{color:inherit;text-decoration-color:var(--site-line-gold);text-underline-offset:2px}
 
 /* ── a table inside the article: the same stacked-card table as the service pages, set a little tighter ── */
 #site .art .pg-table-wrap{margin-top:22px}
@@ -1301,7 +1303,7 @@ body{margin:0;background:#fff;color:#0E1116}
       <p class="site-lead">A small kitchen can serve quickly when every piece earns its place. This guide covers compact layouts, building upward, equipment that does two jobs, and the parts you should never shrink.</p>
       <p class="art-meta"><span>By Barro Kitchens</span><span aria-hidden="true">·</span><time datetime="2026-11-19">November 2026</time><span aria-hidden="true">·</span><span>6 min read</span></p>
       <p class="art-meta-note"><a href="/guides/editorial-standards/">How we research and cite</a></p>
-      <p class="pg-hero-cta"><a class="site-btn site-btn-primary" href="/catalogue/?quote=1">Get a quote</a><a class="site-btn site-btn-outline" href="#layout">Pick a layout</a></p>
+      <p class="pg-hero-cta"><a class="site-btn site-btn-primary" href="#layout">Pick a layout</a></p>
     </div>
     <figure class="pg-hero-media">
       <img src="/site/img/guides/small-kitchen-design-tips.webp" srcset="/site/img/guides/small-kitchen-design-tips-thumb.webp 600w, /site/img/guides/small-kitchen-design-tips-1000.webp 1000w, /site/img/guides/small-kitchen-design-tips.webp 1600w" sizes="(min-width:900px) 520px, 70vw" width="1600" height="1067" alt="A small, tidy restaurant kitchen with a steel cooking range, wall fans and a cook at work" fetchpriority="high" decoding="async">
@@ -1325,7 +1327,6 @@ body{margin:0;background:#fff;color:#0E1116}
           <li><a href="#two-jobs">Equipment that does two jobs</a></li>
           <li><a href="#fit">Match the sizes, mind the doors</a></li>
           <li><a href="#air">Aisles, air and gas</a></li>
-          <li><a href="#help">How Barro Kitchens can help</a></li>
           <li><a href="#faq">Questions and answers</a></li>
       </ol>
     </nav>
@@ -1343,7 +1344,7 @@ body{margin:0;background:#fff;color:#0E1116}
       <section id="inside" aria-labelledby="inside-h">
         <h2 id="inside-h">What must be inside the kitchen</h2>
         <p>Good small commercial kitchen design starts with a list, not a drawing. Write down your menu and mark the dishes cooked to order. Those need the cooking line, the hood and a place to plate. Everything else is a candidate to move out: dry goods to a store room, preparation to the hours before service, dishwashing to the far end.</p>
-        <p>Then measure: the room at more than one point, the ceiling height, and every door, corridor and stair the equipment must pass through. In a small space the way in is often the tightest point. Mark each piece on the floor with masking tape and walk through a busy service before you order. See also our <a href="/guides/small-restaurant-kitchen-setup/">small restaurant kitchen setup guide</a>.</p>
+        <p>Then measure: the room at more than one point, the ceiling height, and every door, corridor and stair the equipment must pass through. In a small space the way in is often the tightest point. Mark each piece on the floor with masking tape and walk through a busy service before you order. See also the <a href="/guides/small-restaurant-kitchen-setup/">small restaurant kitchen setup guide</a>.</p>
       </section>
 
       <section id="layout" aria-labelledby="layout-h">
@@ -1363,19 +1364,19 @@ body{margin:0;background:#fff;color:#0E1116}
         <p>Two lines meet at a corner. Keep all the heat on one leg so one hood covers it. The corner is awkward to reach, so use it for storage or a small table, not a burner.</p>
         </div>
         </div>
-        <p>Fix the cooking line, the hood, the fresh-air supply and the gas line first, then fit the rest around them. Our <a href="/guides/how-to-plan-a-commercial-kitchen-layout/">layout guide</a> describes the four common layouts and gives aisle widths as rules of thumb.</p>
+        <p>Fix the cooking line, the hood, the fresh-air supply and the gas line first, then fit the rest around them. The <a href="/guides/how-to-plan-a-commercial-kitchen-layout/">layout guide</a> describes the four common layouts and gives aisle widths as rules of thumb.</p>
       </section>
 
       <section id="height" aria-labelledby="height-h">
         <h2 id="height-h">Build upward</h2>
         <p>A small floor has a lot of wall above it. Move storage up and keep the work surface clear.</p>
         <ul>
-        <li><strong>Upper shelves.</strong> Our <a href="/products/stainless-steel-work-tables/">work tables</a> take up to two, and our <a href="/products/stainless-steel-sinks/">sink tables</a> one, for condiments and small containers.</li>
-        <li><strong>Wall shelving.</strong> <a href="/products/stainless-steel-shelving/">One to three tiers</a>, solid or slotted. A slotted shelf is open, so water drains through, which suits dishes.</li>
-        <li><strong>Wall-hung cabinets.</strong> <a href="/products/stainless-steel-cabinets/">Closed storage</a> above a work table, with swing or sliding doors.</li>
-        <li><strong>Undershelves and racks.</strong> A table takes one or two undershelves, and a <a href="/products/stainless-steel-racks/">rack</a> of three to six tiers can have wheels, so it rolls out of the way.</li>
+        <li><strong>Upper shelves.</strong> Fit them over work tables and sink tables for condiments and small containers.</li>
+        <li><strong>Wall shelving.</strong> One to three tiers, solid or slotted. A slotted shelf is open, so water drains through, which suits dishes.</li>
+        <li><strong>Wall-hung cabinets.</strong> Closed storage above a work table, with swing or sliding doors.</li>
+        <li><strong>Undershelves and racks.</strong> A table takes one or two undershelves, and a rack of three to six tiers can have wheels, so it rolls out of the way.</li>
         </ul>
-        <p>Keep heavy items low and everyday items between hip and shoulder height. Keep paper and plastic off any shelf above the burners (U.S. Fire Administration, 2021). Our <a href="/guides/pot-rack-and-overshelf-guide/">pot rack and overshelf guide</a> goes further.</p>
+        <p>Keep heavy items low and everyday items between hip and shoulder height. Keep paper and plastic off any shelf above the burners (U.S. Fire Administration, 2021). The <a href="/guides/pot-rack-and-overshelf-guide/">pot rack and overshelf guide</a> goes further.</p>
         <figure class="art-fig">
         <img src="/site/img/projects/ispsc/07.webp" srcset="/site/img/projects/ispsc/07-thumb.webp 450w, /site/img/projects/ispsc/07.webp 1200w" sizes="(min-width:1024px) 704px, 100vw" width="1200" height="1600" alt="ISPSC 2026 — range with an overhead shelf" loading="lazy" decoding="async">
         <figcaption>A gas range with an overhead shelf, supplied and installed at ISPSC (March 2026).</figcaption>
@@ -1386,8 +1387,8 @@ body{margin:0;background:#fff;color:#0E1116}
         <h2 id="two-jobs-h">Equipment that does two jobs</h2>
         <p>Fewer pieces mean fewer gaps between them.</p>
         <ul>
-        <li><strong>A stove with an add-on.</strong> Our <a href="/products/commercial-gas-stoves/">gas stoves</a> take a griller, a griddle, an oven or a fryer, in any combination.</li>
-        <li><strong>A sink table.</strong> Set the bowl centred, left or right. The top beside it becomes a drainboard for dishes. See our <a href="/guides/commercial-kitchen-sink-guide/">sink guide</a>.</li>
+        <li><strong>A stove with an add-on.</strong> Ask for a gas stove that takes a griller, a griddle, an oven or a fryer in the combination you need.</li>
+        <li><strong>A sink table.</strong> Set the bowl centred, left or right. The top beside it becomes a drainboard for dishes. See the <a href="/guides/commercial-kitchen-sink-guide/">sink guide</a>.</li>
         <li><strong>A griddle.</strong> One flat plate lets a single cook turn out several menu items.</li>
         </ul>
         <p>Doubling up works for equipment, not for food safety. Never use one surface for raw and ready-to-eat food at the same time: separate them by time, and clean between (U.S. Food and Drug Administration, 2024). See <a href="/guides/raw-and-cooked-food-separation/">raw and cooked food separation</a>.</p>
@@ -1395,11 +1396,11 @@ body{margin:0;background:#fff;color:#0E1116}
 
       <section id="fit" aria-labelledby="fit-h">
         <h2 id="fit-h">Match the sizes, mind the doors</h2>
-        <p>Our tables, sinks and stoves are made to your length, width and height, so every piece can share a depth and a top height and close up into one line. Our griddles, grillers, fryers, wok ranges and dish tables use a standard working height of 850&nbsp;mm, so match the rest to it.</p>
+        <p>Tables, sinks and stoves made to order can be built to your length, width and height, so every piece can share a depth and a top height and close up into one line. As a planning figure, allow a working height of 850&nbsp;mm for griddles, grillers, fryers, wok ranges and dish tables, so match the rest to it, then confirm the height with whoever builds them.</p>
         <ul class="art-check">
-        <li>Close the gap behind a table or stove with a backsplash (add it as a note on your request), or leave room to clean.</li>
+        <li>Close the gap behind a table or stove with a backsplash, or leave room to clean.</li>
         <li>Adjustable bullet feet help a line sit level on a sloping floor.</li>
-        <li>Plan refrigeration under the work surface. The <a href="/catalogue/#cat-refrigeration">catalogue</a> lists an undercounter chiller and an undercounter freezer, which is shown at 1200&nbsp;×&nbsp;600&nbsp;×&nbsp;810&nbsp;mm. They are bought-in machines, so set the opening to the machine.</li>
+        <li>Plan refrigeration under the work surface. An undercounter chiller or freezer is a bought-in machine, so set the opening to the machine.</li>
         <li>A door that opens into an aisle blocks it. Where the aisle is tight, choose sliding doors on cabinets, and allow for oven and refrigerator doors.</li>
         </ul>
       </section>
@@ -1409,25 +1410,19 @@ body{margin:0;background:#fff;color:#0E1116}
         <p>Squeeze everything else before you squeeze these.</p>
         <ul>
         <li><strong>Aisles.</strong> Draw the walking routes. Two cooks should pass with a hot pan in hand, and the route to the dish area and the door should not cross the cooking line.</li>
-        <li><strong>The hood.</strong> A small room heats up fast, so capture at the source matters more, not less. Keep the canopy longer and deeper than the line below it (Frontier Energy &amp; Noresco, 2019). For a low ceiling or a counter line, ask about a slim canopy, no deeper than 500&nbsp;mm, and check that it covers the equipment. See our <a href="/guides/commercial-kitchen-exhaust-hood-guide/">exhaust hood guide</a>.</li>
-        <li><strong>Fresh air.</strong> The air a hood removes has to be replaced, whatever the size of the room (Frontier Energy &amp; Noresco, 2019). Our <a href="/services/fresh-air-systems/">fresh-air supply</a> has its own blower and is integrated into the hood.</li>
-        <li><strong>Gas.</strong> Group the gas appliances to keep the pipe short. Keep the tanks outside in a secured cage, with a leak detector and an emergency auto-shutoff valve (<a href="/services/lpg-gas-line-installation/">LPG gas line installation</a>).</li>
+        <li><strong>The hood.</strong> A small room heats up fast, so capture at the source matters more, not less. Keep the canopy longer and deeper than the line below it (Frontier Energy &amp; Noresco, 2019). For a low ceiling or a counter line, ask about a slim canopy, no deeper than 500&nbsp;mm, and check that it covers the equipment. See the <a href="/guides/commercial-kitchen-exhaust-hood-guide/">exhaust hood guide</a>.</li>
+        <li><strong>Fresh air.</strong> The air a hood removes has to be replaced, whatever the size of the room (Frontier Energy &amp; Noresco, 2019). Ask whether the fresh-air supply has its own blower and is integrated into the hood.</li>
+        <li><strong>Gas.</strong> Group the gas appliances to keep the pipe short. Keep the tanks outside in a secured cage, with a leak detector and an emergency auto-shutoff valve (see the <a href="/guides/lpg-gas-line-for-restaurants/">LPG gas line guide</a>).</li>
         </ul>
-        <p>Ask the Bureau of Fire Protection (BFP) what it expects before the drawings are fixed, and plan <a href="/services/kitchen-fire-suppression/">fire suppression</a> with the hood.</p>
-      </section>
-
-      <section id="help" aria-labelledby="help-h">
-        <h2 id="help-h">How Barro Kitchens can help</h2>
-        <p>Our <a href="/services/commercial-kitchen-fit-out/">commercial kitchen fit-out</a> service starts with a consultation and a site visit. We plan the layout and prepare drawings, then fabricate, deliver, install and commission everything, including the exhaust, fresh-air, gas and fire suppression systems. Everything is made to order, built to your exact dimensions, so equipment can be sized to a small room.</p>
-        <p>The quickest way to start is the <a href="/sales/clientinformationrequest/">project brief</a>. Bring a hand sketch and photos of the room, and leave blank anything you are unsure of. You can also browse the <a href="/catalogue/">catalogue</a> and request a quote online. We give a 12-month warranty on workmanship, and full-kitchen projects can add 12 months of preventive maintenance service (PMS) with KitchenShield™.</p>
+        <p>Ask the Bureau of Fire Protection (BFP) what it expects before the drawings are fixed, and plan fire suppression with the hood.</p>
       </section>
 
 <section id="faq" aria-labelledby="faq-h">
     <h2 id="faq-h">Frequently asked questions</h2>
     <div class="faq-list">
       <div class="faq-item">
-        <h3>How do you design a small commercial kitchen?</h3>
-        <p>Start with the menu and decide what must be inside. Choose a simple layout, put the cooking line under one hood, build upward, and check the aisles on a scaled plan. Send us your measurements and we will plan it with you.</p>
+        <h3>How should a small commercial kitchen be designed?</h3>
+        <p>Start with the menu and decide what must be inside. Choose a simple layout, put the cooking line under one hood, build upward, and check the aisles on a scaled plan. Measure the room, the ceiling and every door first.</p>
       </div>
       <div class="faq-item">
         <h3>Which layout suits a small restaurant kitchen?</h3>
@@ -1439,14 +1434,17 @@ body{margin:0;background:#fff;color:#0E1116}
       </div>
       <div class="faq-item">
         <h3>Can a small kitchen still have a full hood and fresh air?</h3>
-        <p>Yes. Size the canopy to the cooking line, not to the room. A slim canopy fits a low ceiling or a counter line, and our fresh-air supply is integrated into the hood.</p>
+        <p>Yes. Size the canopy to the cooking line, not to the room. A slim canopy fits a low ceiling or a counter line, and the fresh-air supply can be integrated into the hood.</p>
       </div>
       <div class="faq-item">
-        <h3>Can you make equipment for a very small space?</h3>
-        <p>Yes. Everything we make is made to order, built to your exact dimensions. Tell us the room size and the narrowest door the equipment must pass through, then send a project brief or message us.</p>
+        <h3>Can equipment be made for a very small space?</h3>
+        <p>Yes. Equipment made to order is built to your exact dimensions. Give the fabricator the room size and the narrowest door the equipment must pass through.</p>
       </div>
     </div>
   </section>
+      <aside class="art-endnote" aria-label="About The Kitchen Guide">
+        <p>The Kitchen Guide is written by Barro Kitchens, a stainless-steel kitchen fabricator in Quezon City that makes <a href="/services/commercial-kitchen-fit-out/">complete kitchens</a>, <a href="/products/stainless-steel-work-tables/">work tables</a>, <a href="/products/stainless-steel-sinks/">sinks</a> and <a href="/products/stainless-steel-shelving/">shelving</a>. Planning a kitchen? <a href="/sales/clientinformationrequest/">Send us a brief</a>.</p>
+      </aside>
       <p class="art-copy">© 2026 Barro Industries OPC. All rights reserved. The text and designs on this page are our own work and may not be copied or reused without written permission. Photographs are credited where they appear.</p>
     </article>
   </div>
@@ -1499,21 +1497,6 @@ body{margin:0;background:#fff;color:#0E1116}
   </div>
 </section>
 
-<section class="pg-cta" id="get-a-quote" aria-labelledby="cta-h">
-  <div class="site-wrap pg-cta-in">
-    <div>
-      <p class="eyebrow">Get started</p>
-      <h2 id="cta-h">Tell us about your project</h2>
-      <p class="site-lead">Tell us what you need and we will come back with a quotation. No account needed.</p>
-    </div>
-    <div class="pg-cta-actions">
-      <a class="site-btn site-btn-primary" href="/sales/clientinformationrequest/">Send a project brief</a>
-      <a class="site-btn site-btn-outline" href="/catalogue/?quote=1">Get a quote</a>
-      <a class="site-btn site-btn-outline" href="https://m.me/barrokitchens" rel="noopener" target="_blank" data-brand><svg class="msg-ic" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>Message us</a>
-      <p class="pg-cta-or">Sales inquiries: <a href="tel:+639208018475">0920 801 8475</a><br>or call <a href="tel:+639276836300">0927 683 6300</a><br>or email <a href="mailto:hello@barroindustries.com">hello@barroindustries.com</a></p>
-    </div>
-  </div>
-</section>
 </main>
 
 <footer id="site-footer">

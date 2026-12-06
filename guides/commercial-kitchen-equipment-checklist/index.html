@@ -10,7 +10,7 @@
      from the JSON-LD data block below) and no style attribute. The scripts are the shared /js/site.js (phone menu) and /js/late-fonts.js. Not in the service
      worker's PRECACHE. Edit the text in the page, then keep the title, description, canonical, Open Graph, JSON-LD (the FAQ and the breadcrumb) and the visible
      text in step: tests/content-assets.test.mjs pins all of them. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com https://connect.facebook.net; style-src 'self' 'sha256-wr4//gmTYh2Xq32nyG30EUxCihpAEfGjaYMYaBClDr4=' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://www.google.com https://googleads.g.doubleclick.net https://www.googleadservices.com https://www.facebook.com; connect-src 'self' https://www.google.com https://googleads.g.doubleclick.net https://www.googleadservices.com https://*.google.com https://www.facebook.com https://connect.facebook.net; frame-src https://td.doubleclick.net https://www.googletagmanager.com; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com https://connect.facebook.net; style-src 'self' 'sha256-1UuzAD+DAYYJsgjZ9N6LTBkkjCLPvVuSpsx0/SUmKfY=' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://www.google.com https://googleads.g.doubleclick.net https://www.googleadservices.com https://www.facebook.com; connect-src 'self' https://www.google.com https://googleads.g.doubleclick.net https://www.googleadservices.com https://*.google.com https://www.facebook.com https://connect.facebook.net; frame-src https://td.doubleclick.net https://www.googletagmanager.com; object-src 'none'; base-uri 'self'; form-action 'self'">
 <title>Commercial Kitchen Equipment List by Zone | Barro Kitchens</title>
 <meta name="description" content="A commercial kitchen equipment list by zone, from storage to washing, with what each item is for. A guide from Barro Kitchens (Barro Industries).">
 <link rel="canonical" href="https://barroindustries.com/guides/commercial-kitchen-equipment-checklist/">
@@ -223,15 +223,15 @@
           "name": "Which commercial kitchen equipment can be made to my size?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Our work tables, sinks, dish tables, gas stoves, wok ranges, griddles, grillers and fryers, range hoods, cabinets, shelving and racks are all made to order, built to your exact dimensions, in food-grade SS304 as standard."
+            "text": "A fabricator can make work tables, sinks, dish tables, gas stoves, wok ranges, griddles, grillers and fryers, range hoods, cabinets, shelving and racks to your exact dimensions."
           }
         },
         {
           "@type": "Question",
-          "name": "Do you supply refrigeration and dishwashers?",
+          "name": "Where do refrigeration and dishwashers come from?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "The catalogue lists chillers and freezers under Refrigeration, and a fit-out can include them. Dishwashers are not in our catalogue, but our dish tables are built with the machine on the left or on the right."
+            "text": "Chillers, freezers and dishwashers are separate machines, bought from an equipment supplier. Plan them alongside the stainless-steel items, and decide whether the dishwasher sits on the left or on the right of the dish tables."
           }
         },
         {
@@ -239,7 +239,7 @@
           "name": "How much is commercial kitchen equipment?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Prices depend on size and options. Get an estimated range online in minutes — no account needed. Choose your equipment and sizes in the online quote request, then we review it and send you the final quotation."
+            "text": "It depends on size and options. Ask each supplier to quote the same equipment, sizes and options in writing, so you can compare like with like."
           }
         }
       ]
@@ -1061,7 +1061,7 @@ body{margin:0;background:#fff;color:#0E1116}
 #site .art p,#site .art li{color:var(--site-ink);font-size:1.0625rem;line-height:1.72}
 #site .art h2{margin-top:clamp(44px,5.4vw,64px);margin-bottom:0;font-size:clamp(1.75rem,1.5vw + 1.25rem,2.35rem);scroll-margin-top:calc(var(--site-head) + 12px)}
 #site .art h2+*{margin-top:16px}
-#site .art h3{margin-top:34px;margin-bottom:0;font-size:clamp(1.25rem,.6vw + 1.1rem,1.5rem);line-height:1.25}
+#site .art h3{margin-top:34px;margin-bottom:0;font-size:clamp(1.25rem,.6vw + 1.1rem,1.5rem);line-height:1.25}#site .art .pg-card h3{margin:0 0 8px}
 #site .art h3+*{margin-top:10px}
 #site .art a{color:var(--site-navy);text-decoration-color:var(--site-gold);text-underline-offset:3px}
 #site .art a:hover{text-decoration-thickness:2px}
@@ -1082,6 +1082,8 @@ body{margin:0;background:#fff;color:#0E1116}
 #site .art-keys li{font-size:1.0625rem}
 #site .art-note{padding:16px 20px;border-left:3px solid var(--site-gold);background:var(--site-paper);color:var(--site-muted)}
 #site .art-note p{color:var(--site-muted);font-size:1rem;line-height:1.65}
+/* the one quiet note about Barro Kitchens at the end of every guide (owner 2026-12-06: the guide informs; scripts/guide-endnote.js) */
+#site .art-endnote{margin-top:32px}#site .art-endnote p{margin:0;color:var(--site-muted);font-size:.875rem;line-height:1.6}#site .art-endnote a{color:inherit;text-decoration-color:var(--site-line-gold);text-underline-offset:2px}
 
 /* ── a table inside the article: the same stacked-card table as the service pages, set a little tighter ── */
 #site .art .pg-table-wrap{margin-top:22px}
@@ -1322,7 +1324,7 @@ body{margin:0;background:#fff;color:#0E1116}
       <p class="site-lead">Every commercial kitchen does the same five jobs: store food, prepare it, cook it, clear the heat and smoke, and wash up. This checklist follows that order and says what each item is for, so you can build your own equipment list.</p>
       <p class="art-meta"><span>By Barro Kitchens</span><span aria-hidden="true">·</span><time datetime="2026-10-28">October 2026</time><span aria-hidden="true">·</span><span>6 min read</span></p>
       <p class="art-meta-note">Updated <time datetime="2026-11-23">November 2026</time><span aria-hidden="true">·</span><a href="/guides/editorial-standards/">How we research and cite</a></p>
-      <p class="pg-hero-cta"><a class="site-btn site-btn-primary" href="/catalogue/?quote=1">Get a quote</a><a class="site-btn site-btn-outline" href="#receiving-storage">Start the checklist</a></p>
+      <p class="pg-hero-cta"><a class="site-btn site-btn-primary" href="#receiving-storage">Start the checklist</a></p>
     </div>
     <figure class="pg-hero-media">
       <img src="/site/img/guides/commercial-kitchen-equipment-checklist.webp" srcset="/site/img/guides/commercial-kitchen-equipment-checklist-thumb.webp 600w, /site/img/guides/commercial-kitchen-equipment-checklist-1000.webp 1000w, /site/img/guides/commercial-kitchen-equipment-checklist.webp 1600w" sizes="(min-width:900px) 520px, 70vw" width="1600" height="1200" alt="A stack of copper-bottomed frying pans on a stainless-steel shelf above a range with a griddle and a stockpot, against a white-tiled wall" fetchpriority="high" decoding="async">
@@ -1347,7 +1349,6 @@ body{margin:0;background:#fff;color:#0E1116}
           <li><a href="#ventilation-safety">Ventilation and safety</a></li>
           <li><a href="#washing">Washing</a></li>
           <li><a href="#choosing">Before you order</a></li>
-          <li><a href="#help">How we can help</a></li>
           <li><a href="#faq">Questions and answers</a></li>
       </ol>
     </nav>
@@ -1364,18 +1365,18 @@ body{margin:0;background:#fff;color:#0E1116}
       <section id="how-to-use" aria-labelledby="how-to-use-h">
         <h2 id="how-to-use-h">How to use this list</h2>
         <p>The right list depends on what you cook, how many guests you serve and the size of your room. A noodle shop and a hotel banquet kitchen share the same five zones but not the same equipment, so write your menu first and tick only what each dish needs.</p>
-        <p>Names that are links lead to our page for the item, made to order or listed in the catalogue. Items without a link are general items to buy from a specialist supplier. Smallwares such as knives and pots are not listed.</p>
-        <div class="art-note"><p>Rules depend on your city and what you serve. Ask your city health office and the local Bureau of Fire Protection (BFP) office what applies, and the Food and Drug Administration (FDA) too if you pack food for sale. Our <a href="/guides/commissary-kitchen-requirements-philippines/#rules">commissary guide</a> explains who to ask.</p></div>
+        <p>Most of the stainless-steel items here can be made to order by a fabricator, and the rest are general items to buy from a specialist supplier. Smallwares such as knives and pots are not listed.</p>
+        <div class="art-note"><p>Rules depend on your city and what you serve. Ask your city health office and the local Bureau of Fire Protection (BFP) office what applies, and the Food and Drug Administration (FDA) too if you pack food for sale. The <a href="/guides/commissary-kitchen-requirements-philippines/#rules">commissary guide</a> explains who to ask.</p></div>
       </section>
 
       <section id="receiving-storage" aria-labelledby="receiving-storage-h">
         <h2 id="receiving-storage-h">Receiving and storage</h2>
         <p>Food arrives, is checked and goes straight to the right store: dry, chilled or frozen.</p>
         <ul class="art-check">
-          <li><a href="/products/stainless-steel-work-tables/"><strong>Receiving table</strong></a>: a steady surface by the delivery door, where goods are checked against the order before they move on.</li>
-          <li><a href="/products/stainless-steel-shelving/"><strong>Shelving</strong></a> and <a href="/products/stainless-steel-racks/"><strong>racks</strong></a>: keep dry goods and packed ingredients off the floor. Wall shelving has one to three tiers, and floor racks have three to six.</li>
-          <li><a href="/products/stainless-steel-cabinets/"><strong>Cabinets</strong></a>: closed storage for utensils, containers and supplies, floor-standing or wall-hung, with swing or sliding doors.</li>
-          <li><a href="/catalogue/#cat-refrigeration"><strong>Chillers and freezers</strong></a>: hold chilled and frozen food at temperature, close to receiving and preparation. The catalogue lists them under Refrigeration.</li>
+          <li><strong>Receiving table</strong>: a steady surface by the delivery door, where goods are checked against the order before they move on.</li>
+          <li><strong>Shelving</strong> and <strong>racks</strong>: keep dry goods and packed ingredients off the floor.</li>
+          <li><strong>Cabinets</strong>: closed storage for utensils, containers and supplies, floor-standing or wall-hung, with swing or sliding doors.</li>
+          <li><strong>Chillers and freezers</strong>: hold chilled and frozen food at temperature, close to receiving and preparation.</li>
           <li><strong>Scale and trolleys</strong>: weigh deliveries and move them without carrying.</li>
         </ul>
       </section>
@@ -1384,10 +1385,10 @@ body{margin:0;background:#fff;color:#0E1116}
         <h2 id="preparation-h">Preparation</h2>
         <p>Ingredients are washed, cut, portioned and mixed here, apart from cooked food (U.S. Food and Drug Administration, 2024).</p>
         <ul class="art-check">
-          <li><a href="/products/stainless-steel-work-tables/"><strong>Work tables</strong></a>: the surface for cutting, portioning and assembling. Choose one to three layers and up to two upper shelves, then set your own length, width and height.</li>
-          <li><a href="/products/stainless-steel-sinks/"><strong>Preparation sink</strong></a>: washes vegetables, meat and fish, apart from the hand-wash sink and the pot-wash sink. Choose one to four sinks, with an undershelf or an upper shelf if you want them.</li>
+          <li><strong>Work tables</strong>: the surface for cutting, portioning and assembling. Decide the number of shelves and the length, width and height before you order.</li>
+          <li><strong>Preparation sink</strong>: washes vegetables, meat and fish, apart from the hand-wash sink and the pot-wash sink. Decide how many bowls it needs, and whether it has an undershelf or an upper shelf.</li>
           <li><strong>Hand-wash sink</strong>: a basin used only for washing hands, at the kitchen entrance and in each zone (Food Safety Authority of Ireland, n.d.).</li>
-          <li><a href="/catalogue/#cat-cooking"><strong>Slicer and grinder</strong></a>: machines for volume preparation. The cooking category of the catalogue lists a meat grinder and a meat slicer.</li>
+          <li><strong>Slicer and grinder</strong>: machines for slicing and grinding meat in volume, bought from a specialist supplier.</li>
         </ul>
       </section>
 
@@ -1395,11 +1396,11 @@ body{margin:0;background:#fff;color:#0E1116}
         <h2 id="cooking-h">Cooking</h2>
         <p>Group the cooking equipment in one line under one hood, so the heat, smoke and gas are handled together.</p>
         <ul class="art-check">
-          <li><a href="/products/commercial-gas-stoves/"><strong>Gas stove</strong></a>: the core of the line. Choose up to six burner positions one by one, with a griller, griddle, oven or fryer added where the menu needs one.</li>
-          <li><a href="/products/commercial-wok-ranges/"><strong>Wok range</strong></a>: high-pressure burners in recessed wok rings for stir-frying, with one to three wok holes.</li>
-          <li><a href="/products/commercial-griddles-grillers-and-fryers/"><strong>Griddle, griller and fryer</strong></a>: a flat griddle, a lava-rock griller or a fryer, each on its own stand and built to your size.</li>
-          <li><a href="/catalogue/#cat-cooking"><strong>Pugon pandesal oven</strong></a>: bakes pandesal and everyday bread, with one deck of four trays or two decks of eight.</li>
-          <li><a href="/catalogue/#cat-cooking"><strong>Steamers and warmers</strong></a>: a steamer cooks rice in volume, and a warmer holds cooked food hot. The catalogue lists a gas rice steamer and a display warmer.</li>
+          <li><strong>Gas stove</strong>: the core of the line. Choose each burner position by use, with a griller, griddle, oven or fryer added where the menu needs one.</li>
+          <li><strong>Wok range</strong>: high-pressure burners in recessed wok rings for stir-frying, with as many wok holes as the menu needs.</li>
+          <li><strong>Griddle, griller and fryer</strong>: a flat griddle, a lava-rock griller or a fryer, each on its own stand.</li>
+          <li><strong>Pugon pandesal oven</strong>: an oven that bakes pandesal and everyday bread, sized to the batches you sell each day.</li>
+          <li><strong>Steamers and warmers</strong>: a steamer cooks rice in volume, and a warmer holds cooked food hot.</li>
         </ul>
         <figure class="art-fig">
           <img src="/site/img/projects/dmmmsu/01.webp" srcset="/site/img/projects/dmmmsu/01-thumb.webp 600w, /site/img/projects/dmmmsu/01.webp 1600w" sizes="(min-width:1024px) 704px, 100vw" width="1600" height="1200" alt="Finished commercial kitchen with a range, hood and stainless-steel work tables" loading="lazy" decoding="async">
@@ -1411,11 +1412,11 @@ body{margin:0;background:#fff;color:#0E1116}
         <h2 id="ventilation-safety-h">Ventilation and safety</h2>
         <p>Cooking releases heat, smoke, grease and gas. These items belong to the same layout as the cooking line, so plan them together.</p>
         <ul class="art-check">
-          <li><a href="/products/stainless-steel-range-hoods/"><strong>Range hood</strong></a>: the canopy over the cooking line that captures heat, smoke and grease (London Fire Brigade, 2022): wall, island or slim, with baffle filters and lighting.</li>
-          <li><a href="/services/exhaust-and-fresh-air-systems/"><strong>Exhaust ducting and blower</strong></a>: carry what the hood captures to the outside through fully welded ducting, with an access door for maintenance.</li>
-          <li><a href="/services/fresh-air-systems/"><strong>Fresh-air supply</strong></a>: replaces the air the exhaust removes, through ducting, a blower and room diffusers, so the kitchen is not starved of air (Health and Safety Executive, 2017).</li>
-          <li><a href="/services/lpg-gas-line-installation/"><strong>LPG gas line</strong></a>: tanks stand outside in a secured cage, and fully welded black-iron pipes carry gas to each appliance, with leak detection and an emergency auto-shutoff valve.</li>
-          <li><a href="/services/kitchen-fire-suppression/"><strong>Fire suppression</strong></a>: a wet chemical system integrated with the hood protects the cooking surface and the exhaust path, with detectors and a manual pull (City of Lafayette, Indiana, n.d.).</li>
+          <li><strong>Range hood</strong>: the canopy over the cooking line that captures heat, smoke and grease (London Fire Brigade, 2022): wall, island or slim, with baffle filters and lighting.</li>
+          <li><strong>Exhaust ducting and blower</strong>: carry what the hood captures to the outside through fully welded ducting, with an access door for maintenance.</li>
+          <li><strong>Fresh-air supply</strong>: replaces the air the exhaust removes, through ducting, a blower and room diffusers, so the kitchen is not starved of air (Health and Safety Executive, 2017).</li>
+          <li><strong>LPG gas line</strong>: tanks stand outside in a secured cage, and fully welded black-iron pipes carry gas to each appliance, with leak detection and an emergency auto-shutoff valve.</li>
+          <li><strong>Fire suppression</strong>: a wet chemical system integrated with the hood protects the cooking surface and the exhaust path, with detectors and a manual pull (City of Lafayette, Indiana, n.d.).</li>
           <li><strong>Portable extinguishers and first-aid kit</strong>: keep them within reach, and ask the BFP what it expects.</li>
         </ul>
       </section>
@@ -1424,24 +1425,18 @@ body{margin:0;background:#fff;color:#0E1116}
         <h2 id="washing-h">Washing</h2>
         <p>Pots, trays and dishes are washed away from food, and clean items go straight back to storage.</p>
         <ul class="art-check">
-          <li><a href="/products/stainless-steel-sinks/"><strong>Pot-wash sink</strong></a>: two or three compartments to wash, rinse and sanitise pots and trays (Georgia Department of Agriculture, n.d.), with a pre-rinse spray faucet if you want one.</li>
-          <li><a href="/products/stainless-steel-dish-tables/"><strong>Dish tables</strong></a>: a soiled table where dirty dishes are loaded and a clean table where washed dishes land, either side of the dishwasher.</li>
-          <li><strong>Dishwasher</strong>: the machine itself is not in our catalogue. Our dish tables sit beside it, with the machine on the left or on the right.</li>
-          <li><a href="/products/stainless-steel-racks/"><strong>Dish and drying racks</strong></a>: let washed pots, trays and plates drain and dry before they return to storage.</li>
+          <li><strong>Pot-wash sink</strong>: two or three compartments to wash, rinse and sanitise pots and trays (Georgia Department of Agriculture, n.d.), with a pre-rinse spray faucet if you want one.</li>
+          <li><strong>Dish tables</strong>: a soiled table where dirty dishes are loaded and a clean table where washed dishes land, either side of the dishwasher.</li>
+          <li><strong>Dishwasher</strong>: a separate machine, bought from a specialist supplier. Decide whether it sits on the left or on the right of the dish tables.</li>
+          <li><strong>Dish and drying racks</strong>: let washed pots, trays and plates drain and dry before they return to storage.</li>
           <li><strong>Grease trap, bins and a store for cleaning chemicals</strong>: plan these with your plumber, and ask your local government unit what is needed.</li>
         </ul>
       </section>
 
       <section id="choosing" aria-labelledby="choosing-h">
         <h2 id="choosing-h">Before you order: grade, size and finish</h2>
-        <p>Our stainless-steel equipment is built to order in food-grade SS304 as standard, or laboratory-grade SS316 on request, with seams welded and ground smooth. Our standard finish is hairline, with brushed, mirror or satin on request. Most kitchens use SS304, and our <a href="/guides/ss304-vs-ss316-stainless-steel/">SS304 vs SS316 guide</a> explains when SS316 is worth considering.</p>
-        <p>Tables, sinks, stoves, hoods, cabinets, shelving and racks are all built to your exact dimensions, so measure your room, and the doors the equipment must pass through, before you give sizes. Our guide to <a href="/guides/how-to-plan-a-commercial-kitchen-layout/">planning a commercial kitchen layout</a> shows how.</p>
-      </section>
-
-      <section id="help" aria-labelledby="help-h">
-        <h2 id="help-h">How Barro Kitchens can help</h2>
-        <p>We design, fabricate, deliver and install commercial kitchens, and commission everything on site, including the exhaust, fresh-air, gas and fire suppression systems. If you have a menu and a room, send us a <a href="/sales/clientinformationrequest/">project brief</a> and we will turn your list into a layout with you. See our <a href="/services/commercial-kitchen-fit-out/">commercial kitchen fit-outs</a> and the <a href="/catalogue/">catalogue</a>.</p>
-        <p>We give a 12-month warranty on workmanship, and full-kitchen projects can add 12 months of preventive maintenance service (PMS) with KitchenShield™.</p>
+        <p>Most kitchens use SS304, and the <a href="/guides/ss304-vs-ss316-stainless-steel/">SS304 vs SS316 guide</a> explains when SS316 is worth considering. The <a href="/guides/stainless-steel-finishes-guide/">stainless steel finishes guide</a> compares the finishes.</p>
+        <p>Tables, sinks, stoves, hoods, cabinets, shelving and racks can all be built to your exact dimensions, so measure your room, and the doors the equipment must pass through, before you give sizes. The guide to <a href="/guides/how-to-plan-a-commercial-kitchen-layout/">planning a commercial kitchen layout</a> shows how.</p>
       </section>
 
 <section id="faq" aria-labelledby="faq-h">
@@ -1457,18 +1452,21 @@ body{margin:0;background:#fff;color:#0E1116}
       </div>
       <div class="faq-item">
         <h3>Which commercial kitchen equipment can be made to my size?</h3>
-        <p>Our work tables, sinks, dish tables, gas stoves, wok ranges, griddles, grillers and fryers, range hoods, cabinets, shelving and racks are all made to order, built to your exact dimensions, in food-grade SS304 as standard.</p>
+        <p>A fabricator can make work tables, sinks, dish tables, gas stoves, wok ranges, griddles, grillers and fryers, range hoods, cabinets, shelving and racks to your exact dimensions.</p>
       </div>
       <div class="faq-item">
-        <h3>Do you supply refrigeration and dishwashers?</h3>
-        <p>The catalogue lists chillers and freezers under Refrigeration, and a fit-out can include them. Dishwashers are not in our catalogue, but our dish tables are built with the machine on the left or on the right.</p>
+        <h3>Where do refrigeration and dishwashers come from?</h3>
+        <p>Chillers, freezers and dishwashers are separate machines, bought from an equipment supplier. Plan them alongside the stainless-steel items, and decide whether the dishwasher sits on the left or on the right of the dish tables.</p>
       </div>
       <div class="faq-item">
         <h3>How much is commercial kitchen equipment?</h3>
-        <p>Prices depend on size and options. <a href="/catalogue/?quote=1">Get an estimated range online in minutes — no account needed.</a> Choose your equipment and sizes in the online quote request, then we review it and send you the final quotation.</p>
+        <p>It depends on size and options. Ask each supplier to quote the same equipment, sizes and options in writing, so you can compare like with like.</p>
       </div>
     </div>
   </section>
+      <aside class="art-endnote" aria-label="About The Kitchen Guide">
+        <p>The Kitchen Guide is written by Barro Kitchens, a stainless-steel kitchen fabricator in Quezon City that makes <a href="/services/commercial-kitchen-fit-out/">complete kitchens</a>, <a href="/products/stainless-steel-work-tables/">work tables</a>, <a href="/products/stainless-steel-shelving/">shelving</a> and <a href="/products/stainless-steel-racks/">racks</a>. Planning a kitchen? <a href="/sales/clientinformationrequest/">Send us a brief</a>.</p>
+      </aside>
       <p class="art-copy">© 2026 Barro Industries OPC. All rights reserved. The text and designs on this page are our own work and may not be copied or reused without written permission. Photographs are credited where they appear.</p>
     </article>
   </div>
@@ -1521,21 +1519,6 @@ body{margin:0;background:#fff;color:#0E1116}
   </div>
 </section>
 
-<section class="pg-cta" id="get-a-quote" aria-labelledby="cta-h">
-  <div class="site-wrap pg-cta-in">
-    <div>
-      <p class="eyebrow">Get started</p>
-      <h2 id="cta-h">Tell us about your project</h2>
-      <p class="site-lead">Tell us what you need and we will come back with a quotation. No account needed.</p>
-    </div>
-    <div class="pg-cta-actions">
-      <a class="site-btn site-btn-primary" href="/catalogue/?quote=1">Get a quote</a>
-      
-      <a class="site-btn site-btn-outline" href="https://m.me/barrokitchens" rel="noopener" target="_blank" data-brand><svg class="msg-ic" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>Message us</a>
-      <p class="pg-cta-or">Sales inquiries: <a href="tel:+639208018475">0920 801 8475</a><br>or call <a href="tel:+639276836300">0927 683 6300</a><br>or email <a href="mailto:hello@barroindustries.com">hello@barroindustries.com</a><br>or send us a <a href="/sales/clientinformationrequest/">full project brief</a></p>
-    </div>
-  </div>
-</section>
 </main>
 
 <footer id="site-footer">

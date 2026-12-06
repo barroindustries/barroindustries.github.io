@@ -10,7 +10,7 @@
      from the JSON-LD data block below) and no style attribute. The scripts are the shared /js/site.js (phone menu) and /js/late-fonts.js. Not in the service
      worker's PRECACHE. Edit the text in the page, then keep the title, description, canonical, Open Graph, JSON-LD (the FAQ and the breadcrumb) and the visible
      text in step: tests/content-assets.test.mjs pins all of them. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com https://connect.facebook.net; style-src 'self' 'sha256-wr4//gmTYh2Xq32nyG30EUxCihpAEfGjaYMYaBClDr4=' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://www.google.com https://googleads.g.doubleclick.net https://www.googleadservices.com https://www.facebook.com; connect-src 'self' https://www.google.com https://googleads.g.doubleclick.net https://www.googleadservices.com https://*.google.com https://www.facebook.com https://connect.facebook.net; frame-src https://td.doubleclick.net https://www.googletagmanager.com; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com https://connect.facebook.net; style-src 'self' 'sha256-1UuzAD+DAYYJsgjZ9N6LTBkkjCLPvVuSpsx0/SUmKfY=' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://www.google.com https://googleads.g.doubleclick.net https://www.googleadservices.com https://www.facebook.com; connect-src 'self' https://www.google.com https://googleads.g.doubleclick.net https://www.googleadservices.com https://*.google.com https://www.facebook.com https://connect.facebook.net; frame-src https://td.doubleclick.net https://www.googletagmanager.com; object-src 'none'; base-uri 'self'; form-action 'self'">
 <title>Kitchen Renovation in the Philippines: A Guide | Barro Kitchens</title>
 <meta name="description" content="Plan a kitchen renovation in the Philippines: needs, layout, permits, contractor, timeline and cooking during the work. By Barro Kitchens (Barro Industries).">
 <link rel="canonical" href="https://barroindustries.com/guides/kitchen-renovation-philippines/">
@@ -218,10 +218,10 @@
         },
         {
           "@type": "Question",
-          "name": "Can you make stainless steel counters and sinks for a home kitchen renovation?",
+          "name": "Can stainless steel counters and sinks be made for a home kitchen renovation?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Yes. We make stainless-steel work tables, sink tables, shelving, cabinets and hoods to your exact size, for homes as well as commercial kitchens. Send photos and measurements, and we confirm what we can build in the quotation."
+            "text": "Yes. Stainless-steel work tables, sink tables, shelving, cabinets and hoods can be made to your exact size, for homes as well as commercial kitchens. Give the fabricator photos and measurements, and ask it to confirm in the quotation what it can build."
           }
         }
       ]
@@ -1043,7 +1043,7 @@ body{margin:0;background:#fff;color:#0E1116}
 #site .art p,#site .art li{color:var(--site-ink);font-size:1.0625rem;line-height:1.72}
 #site .art h2{margin-top:clamp(44px,5.4vw,64px);margin-bottom:0;font-size:clamp(1.75rem,1.5vw + 1.25rem,2.35rem);scroll-margin-top:calc(var(--site-head) + 12px)}
 #site .art h2+*{margin-top:16px}
-#site .art h3{margin-top:34px;margin-bottom:0;font-size:clamp(1.25rem,.6vw + 1.1rem,1.5rem);line-height:1.25}
+#site .art h3{margin-top:34px;margin-bottom:0;font-size:clamp(1.25rem,.6vw + 1.1rem,1.5rem);line-height:1.25}#site .art .pg-card h3{margin:0 0 8px}
 #site .art h3+*{margin-top:10px}
 #site .art a{color:var(--site-navy);text-decoration-color:var(--site-gold);text-underline-offset:3px}
 #site .art a:hover{text-decoration-thickness:2px}
@@ -1064,6 +1064,8 @@ body{margin:0;background:#fff;color:#0E1116}
 #site .art-keys li{font-size:1.0625rem}
 #site .art-note{padding:16px 20px;border-left:3px solid var(--site-gold);background:var(--site-paper);color:var(--site-muted)}
 #site .art-note p{color:var(--site-muted);font-size:1rem;line-height:1.65}
+/* the one quiet note about Barro Kitchens at the end of every guide (owner 2026-12-06: the guide informs; scripts/guide-endnote.js) */
+#site .art-endnote{margin-top:32px}#site .art-endnote p{margin:0;color:var(--site-muted);font-size:.875rem;line-height:1.6}#site .art-endnote a{color:inherit;text-decoration-color:var(--site-line-gold);text-underline-offset:2px}
 
 /* ── a table inside the article: the same stacked-card table as the service pages, set a little tighter ── */
 #site .art .pg-table-wrap{margin-top:22px}
@@ -1304,7 +1306,7 @@ body{margin:0;background:#fff;color:#0E1116}
       <p class="site-lead">A kitchen renovation goes better when you plan first. These steps cover what you need, the layout, permits, who does the work, how long it takes and how to live through it.</p>
       <p class="art-meta"><span>By Barro Kitchens</span><span aria-hidden="true">·</span><time datetime="2026-11-23">November 2026</time><span aria-hidden="true">·</span><span>6 min read</span></p>
       <p class="art-meta-note"><a href="/guides/editorial-standards/">How we research and cite</a></p>
-      <p class="pg-hero-cta"><a class="site-btn site-btn-primary" href="/catalogue/?quote=1">Get a quote</a><a class="site-btn site-btn-outline" href="#timeline">See the timeline</a></p>
+      <p class="pg-hero-cta"><a class="site-btn site-btn-primary" href="#timeline">See the timeline</a></p>
     </div>
     <figure class="pg-hero-media">
       <img src="/site/img/guides/kitchen-renovation-philippines.webp" srcset="/site/img/guides/kitchen-renovation-philippines-thumb.webp 600w, /site/img/guides/kitchen-renovation-philippines-1000.webp 1000w, /site/img/guides/kitchen-renovation-philippines.webp 1600w" sizes="(min-width:900px) 520px, 70vw" width="1600" height="1200" alt="A kitchen in the middle of renovation, with white cabinets and the worktop covered in plastic sheeting, brown protective paper taped around the splashback and range hood, and a stepladder by the window" fetchpriority="high" decoding="async">
@@ -1328,7 +1330,6 @@ body{margin:0;background:#fff;color:#0E1116}
           <li><a href="#contractor">Choose who does the work</a></li>
           <li><a href="#timeline">How long will it take?</a></li>
           <li><a href="#living">Living through the work</a></li>
-          <li><a href="#help">How Barro Kitchens can help</a></li>
           <li><a href="#faq">Questions and answers</a></li>
       </ol>
     </nav>
@@ -1351,11 +1352,11 @@ body{margin:0;background:#fff;color:#0E1116}
       <section id="layout" aria-labelledby="layout-h">
         <h2 id="layout-h">Fix the layout, utilities and materials</h2>
         <h3>Layout</h3>
-        <p>Keep the sink, stove and fridge close, with clear counter beside the sink and the stove. Our <a href="/guides/small-kitchen-ideas-philippine-homes/">small kitchen ideas</a> guide has aisle sizes and storage ideas.</p>
+        <p>Keep the sink, stove and fridge close, with clear counter beside the sink and the stove. The <a href="/guides/small-kitchen-ideas-philippine-homes/">small kitchen ideas</a> guide has aisle sizes and storage ideas.</p>
         <h3>Utilities</h3>
         <p>Mark where the water supply, the drain, the gas, the power and the exhaust are. Moving a sink or a stove means moving pipes or wiring, which adds work. If you cook on LPG (the gas in a steel cylinder), decide where the cylinder and the hose go before the counters are made.</p>
         <h3>Materials</h3>
-        <p>Philippine kitchens are hot and humid, so choose surfaces that take water, heat and daily cleaning. Stainless steel does: see our <a href="/guides/stainless-steel-countertops/">stainless steel countertops guide</a>.</p>
+        <p>Philippine kitchens are hot and humid, so choose surfaces that take water, heat and daily cleaning. Stainless steel does: see the <a href="/guides/stainless-steel-countertops/">stainless steel countertops guide</a>.</p>
         <figure class="art-fig">
         <img src="/site/img/projects/ispsc/04.webp" srcset="/site/img/projects/ispsc/04-thumb.webp 600w, /site/img/projects/ispsc/04.webp 1600w" sizes="(min-width:1024px) 704px, 100vw" width="1600" height="1200" alt="ISPSC 2026 — stainless-steel work tables with the protective film still on" loading="lazy" decoding="async">
         <figcaption>New stainless-steel tables with the protective film still on, at ISPSC (March 2026). Leave the film on until the piece is installed.</figcaption>
@@ -1372,7 +1373,7 @@ body{margin:0;background:#fff;color:#0E1116}
       <section id="contractor" aria-labelledby="contractor-h">
         <h2 id="contractor-h">Choose who does the work</h2>
         <p>Get several estimates and compare them line by line. The US Federal Trade Commission (FTC, 2022) advises getting several bids, asking people you trust for recommendations and reading reviews with a critical eye. A written estimate should list the work, the materials, the completion date and the total, and the contract should include promises made in conversation. Do not pay the full amount up front, and do not make the final payment until the work is done and you are satisfied.</p>
-        <p>Also ask who connects the gas, water and power, what the warranty covers, and what the quotation leaves out. Planning a restaurant kitchen? See our guide to <a href="/guides/how-to-choose-commercial-kitchen-contractor/">choosing a commercial kitchen contractor</a>.</p>
+        <p>Also ask who connects the gas, water and power, what the after-sales cover includes, and what the quotation leaves out. Planning a restaurant kitchen? See the guide to <a href="/guides/how-to-choose-commercial-kitchen-contractor/">choosing a commercial kitchen contractor</a>.</p>
       </section>
 
       <section id="timeline" aria-labelledby="timeline-h">
@@ -1400,12 +1401,6 @@ body{margin:0;background:#fff;color:#0E1116}
         <p>Keep food sealed, and wipe dust from dishes before you use them. Tell your neighbours or building administrator when the noisy work will happen. Keep children and pets out of the work area, and eat out on the hardest days. When the work ends, wipe the dust from shelves, tools and the sink before you cook.</p>
       </section>
 
-      <section id="help" aria-labelledby="help-h">
-        <h2 id="help-h">How Barro Kitchens can help</h2>
-        <p>We design, fabricate, deliver and install, with 23 years in business, from Quezon City across Metro Manila and Luzon. Our made-to-order stainless-steel counters, sink tables, shelving, cabinets and hoods are fabricated first and delivered finished, so cutting and welding do not happen in your kitchen. They are built to your exact size by our own team, for homes as well as commercial kitchens.</p>
-        <p>Send photos and measurements, and we confirm what we can build in the quotation. Start with the <a href="/sales/clientinformationrequest/">project brief</a>, or <a href="/catalogue/?quote=1">request a quote online</a>. We give a 12-month warranty on workmanship, and full-kitchen projects can add 12 months of preventive maintenance service (PMS) with KitchenShield™. Running a restaurant? Read how to <a href="/guides/kitchen-renovation-without-closing/">renovate a commercial kitchen without closing for long</a>.</p>
-      </section>
-
 <section id="faq" aria-labelledby="faq-h">
     <h2 id="faq-h">Frequently asked questions</h2>
     <div class="faq-list">
@@ -1426,11 +1421,14 @@ body{margin:0;background:#fff;color:#0E1116}
         <p>Usually not while the main work is going on. Set up a temporary kitchen away from the dust, keep food sealed, and never use an LPG or charcoal grill indoors.</p>
       </div>
       <div class="faq-item">
-        <h3>Can you make stainless steel counters and sinks for a home kitchen renovation?</h3>
-        <p>Yes. We make stainless-steel work tables, sink tables, shelving, cabinets and hoods to your exact size, for homes as well as commercial kitchens. Send photos and measurements, and we confirm what we can build in the quotation.</p>
+        <h3>Can stainless steel counters and sinks be made for a home kitchen renovation?</h3>
+        <p>Yes. Stainless-steel work tables, sink tables, shelving, cabinets and hoods can be made to your exact size, for homes as well as commercial kitchens. Give the fabricator photos and measurements, and ask it to confirm in the quotation what it can build.</p>
       </div>
     </div>
   </section>
+      <aside class="art-endnote" aria-label="About The Kitchen Guide">
+        <p>The Kitchen Guide is written by Barro Kitchens, a stainless-steel kitchen fabricator in Quezon City. Planning a kitchen? <a href="/sales/clientinformationrequest/">Send us a brief</a>.</p>
+      </aside>
       <p class="art-copy">© 2026 Barro Industries OPC. All rights reserved. The text and designs on this page are our own work and may not be copied or reused without written permission. Photographs are credited where they appear.</p>
     </article>
   </div>
@@ -1484,21 +1482,6 @@ body{margin:0;background:#fff;color:#0E1116}
   </div>
 </section>
 
-<section class="pg-cta" id="get-a-quote" aria-labelledby="cta-h">
-  <div class="site-wrap pg-cta-in">
-    <div>
-      <p class="eyebrow">Get started</p>
-      <h2 id="cta-h">Tell us about your project</h2>
-      <p class="site-lead">Tell us what you need and we will come back with a quotation. No account needed.</p>
-    </div>
-    <div class="pg-cta-actions">
-      <a class="site-btn site-btn-primary" href="/sales/clientinformationrequest/">Send a project brief</a>
-      <a class="site-btn site-btn-outline" href="/catalogue/?quote=1">Get a quote</a>
-      <a class="site-btn site-btn-outline" href="https://m.me/barrokitchens" rel="noopener" target="_blank" data-brand><svg class="msg-ic" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>Message us</a>
-      <p class="pg-cta-or">Sales inquiries: <a href="tel:+639208018475">0920 801 8475</a><br>or call <a href="tel:+639276836300">0927 683 6300</a><br>or email <a href="mailto:hello@barroindustries.com">hello@barroindustries.com</a></p>
-    </div>
-  </div>
-</section>
 </main>
 
 <footer id="site-footer">

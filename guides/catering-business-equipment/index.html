@@ -10,7 +10,7 @@
      from the JSON-LD data block below) and no style attribute. The scripts are the shared /js/site.js (phone menu) and /js/late-fonts.js. Not in the service
      worker's PRECACHE. Edit the text in the page, then keep the title, description, canonical, Open Graph, JSON-LD (the FAQ and the breadcrumb) and the visible
      text in step: tests/content-assets.test.mjs pins all of them. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com https://connect.facebook.net; style-src 'self' 'sha256-wr4//gmTYh2Xq32nyG30EUxCihpAEfGjaYMYaBClDr4=' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://www.google.com https://googleads.g.doubleclick.net https://www.googleadservices.com https://www.facebook.com; connect-src 'self' https://www.google.com https://googleads.g.doubleclick.net https://www.googleadservices.com https://*.google.com https://www.facebook.com https://connect.facebook.net; frame-src https://td.doubleclick.net https://www.googletagmanager.com; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com https://connect.facebook.net; style-src 'self' 'sha256-1UuzAD+DAYYJsgjZ9N6LTBkkjCLPvVuSpsx0/SUmKfY=' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://www.google.com https://googleads.g.doubleclick.net https://www.googleadservices.com https://www.facebook.com; connect-src 'self' https://www.google.com https://googleads.g.doubleclick.net https://www.googleadservices.com https://*.google.com https://www.facebook.com https://connect.facebook.net; frame-src https://td.doubleclick.net https://www.googletagmanager.com; object-src 'none'; base-uri 'self'; form-action 'self'">
 <title>Catering Equipment: Cook, Hold and Transport | Barro Kitchens</title>
 <meta name="description" content="Catering equipment in the Philippines, from Barro Kitchens (Barro Industries): cook in volume, hold food at serving temperature and carry it to the venue.">
 <link rel="canonical" href="https://barroindustries.com/guides/catering-business-equipment/">
@@ -187,7 +187,7 @@
           "name": "How do I plan a catering kitchen setup?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Start with the biggest event you will take and work backwards: serving time, arrival, loading, packing and cooking. Size the cooking line, the holding units and the trolleys to match. Send us your menu and floor plan in a project brief and we will plan the layout with you."
+            "text": "Start with the biggest event you will take and work backwards: serving time, arrival, loading, packing and cooking. Size the cooking line, the holding units and the trolleys to match. Give your menu and floor plan to the person who plans the layout."
           }
         },
         {
@@ -200,18 +200,18 @@
         },
         {
           "@type": "Question",
-          "name": "Do you make food transport trolleys?",
+          "name": "Can food transport trolleys be made to size?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Yes. We make stainless steel trolleys, built in SS304 to your kitchen’s sizes, and racks with wheels in three to six tiers. Request a quote and send the sizes, the load and the route. Insulated carriers are not on our list, so buy them from a specialist supplier."
+            "text": "Yes. A fabricator can build stainless steel trolleys to your kitchen’s sizes, and racks with wheels. Give the fabricator the sizes, the load and the route. Insulated carriers are bought from a specialist supplier."
           }
         },
         {
           "@type": "Question",
-          "name": "Can you design and install a catering kitchen?",
+          "name": "Who can design and install a catering kitchen?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Yes. We design, fabricate, deliver and install from Quezon City across Metro Manila and Luzon, and we commission everything on site, including the hood, exhaust, fresh-air, gas and fire suppression systems. Send a project brief to begin."
+            "text": "A kitchen fabricator or contractor can design, build and install it, then commission everything on site, including the hood, exhaust, fresh-air, gas and fire suppression systems."
           }
         }
       ]
@@ -1033,7 +1033,7 @@ body{margin:0;background:#fff;color:#0E1116}
 #site .art p,#site .art li{color:var(--site-ink);font-size:1.0625rem;line-height:1.72}
 #site .art h2{margin-top:clamp(44px,5.4vw,64px);margin-bottom:0;font-size:clamp(1.75rem,1.5vw + 1.25rem,2.35rem);scroll-margin-top:calc(var(--site-head) + 12px)}
 #site .art h2+*{margin-top:16px}
-#site .art h3{margin-top:34px;margin-bottom:0;font-size:clamp(1.25rem,.6vw + 1.1rem,1.5rem);line-height:1.25}
+#site .art h3{margin-top:34px;margin-bottom:0;font-size:clamp(1.25rem,.6vw + 1.1rem,1.5rem);line-height:1.25}#site .art .pg-card h3{margin:0 0 8px}
 #site .art h3+*{margin-top:10px}
 #site .art a{color:var(--site-navy);text-decoration-color:var(--site-gold);text-underline-offset:3px}
 #site .art a:hover{text-decoration-thickness:2px}
@@ -1054,6 +1054,8 @@ body{margin:0;background:#fff;color:#0E1116}
 #site .art-keys li{font-size:1.0625rem}
 #site .art-note{padding:16px 20px;border-left:3px solid var(--site-gold);background:var(--site-paper);color:var(--site-muted)}
 #site .art-note p{color:var(--site-muted);font-size:1rem;line-height:1.65}
+/* the one quiet note about Barro Kitchens at the end of every guide (owner 2026-12-06: the guide informs; scripts/guide-endnote.js) */
+#site .art-endnote{margin-top:32px}#site .art-endnote p{margin:0;color:var(--site-muted);font-size:.875rem;line-height:1.6}#site .art-endnote a{color:inherit;text-decoration-color:var(--site-line-gold);text-underline-offset:2px}
 
 /* ── a table inside the article: the same stacked-card table as the service pages, set a little tighter ── */
 #site .art .pg-table-wrap{margin-top:22px}
@@ -1294,7 +1296,7 @@ body{margin:0;background:#fff;color:#0E1116}
       <p class="site-lead">A caterer cooks in one place, serves in another and answers for the food in between. This guide follows that chain: cooking in volume, holding, transport and event set-up.</p>
       <p class="art-meta"><span>By Barro Kitchens</span><span aria-hidden="true">·</span><time datetime="2026-11-19">November 2026</time><span aria-hidden="true">·</span><span>6 min read</span></p>
       <p class="art-meta-note"><a href="/guides/editorial-standards/">How we research and cite</a></p>
-      <p class="pg-hero-cta"><a class="site-btn site-btn-primary" href="/catalogue/?quote=1">Get a quote</a><a class="site-btn site-btn-outline" href="#chain">Start with the three links</a></p>
+      <p class="pg-hero-cta"><a class="site-btn site-btn-primary" href="#chain">Start with the three links</a></p>
     </div>
     <figure class="pg-hero-media">
       <img src="/site/img/guides/catering-business-equipment.webp" srcset="/site/img/guides/catering-business-equipment-thumb.webp 600w, /site/img/guides/catering-business-equipment-1000.webp 1000w, /site/img/guides/catering-business-equipment.webp 1600w" sizes="(min-width:900px) 520px, 70vw" width="1600" height="1200" alt="Silver chafing dishes of prepared food on a catering table decorated with white flowers and stones" fetchpriority="high" decoding="async">
@@ -1318,7 +1320,6 @@ body{margin:0;background:#fff;color:#0E1116}
           <li><a href="#transport">Transport: trolleys, racks and the vehicle</a></li>
           <li><a href="#event">Setting up at the event</a></li>
           <li><a href="#return">The return trip: washing and storage</a></li>
-          <li><a href="#help">How Barro Kitchens can help</a></li>
           <li><a href="#faq">Questions and answers</a></li>
       </ol>
     </nav>
@@ -1354,24 +1355,24 @@ body{margin:0;background:#fff;color:#0E1116}
         <h2 id="cooking-h">Cooking in volume</h2>
         <p>Choose equipment by method, not by name. List your ten most-ordered dishes, the method for each and your largest batch.</p>
         <ul>
-        <li><a href="/products/commercial-gas-stoves/"><strong>Gas stoves</strong></a> are built burner by burner, and each position can be a wok, high-pressure, low-pressure or soup burner. For catering kitchens our stove page describes longer cooking lines with a soup burner for stock pots. See our <a href="/guides/stock-pot-burner-guide/">stock pot burner guide</a>.</li>
-        <li><a href="/products/commercial-wok-ranges/"><strong>Wok ranges</strong></a> take one to three wok holes. <a href="/products/commercial-griddles-grillers-and-fryers/"><strong>Griddles, grillers and fryers</strong></a> come with up to three burners or three fry baskets.</li>
-        <li><strong>Rice</strong> is the largest volume on most Filipino menus. The catalogue lists a six-tray gas rice steamer, 700 × 700 × 1200&nbsp;mm. See our <a href="/guides/commercial-rice-steamer-guide/">rice steamer guide</a>.</li>
-        <li>Our <strong>grilling line</strong> includes <a href="/guides/lechon-business-equipment/">lechon roasters</a> and <a href="/guides/skewer-grill-barbecue-isaw/">skewer grills</a>, made to order: ask for the size in your request. Our cooking and grilling modules share the same depth and height, so they line up into one clean cooking line.</li>
+        <li><strong>Gas stoves</strong> can be built burner by burner, and each position can be a wok, high-pressure, low-pressure or soup burner. A catering kitchen may want a longer cooking line with a soup burner for stock pots. See the <a href="/guides/stock-pot-burner-guide/">stock pot burner guide</a>.</li>
+        <li><strong>Wok ranges, griddles, grillers and fryers</strong> are sized by the number of wok holes, burners or fry baskets you need.</li>
+        <li><strong>Rice</strong> is the largest volume on most Filipino menus. See the <a href="/guides/commercial-rice-steamer-guide/">rice steamer guide</a>.</li>
+        <li>A <strong>grilling line</strong> can include <a href="/guides/lechon-business-equipment/">lechon roasters</a> and <a href="/guides/skewer-grill-barbecue-isaw/">skewer grills</a>, made to order: ask for the size you need. Ask for cooking and grilling pieces of the same depth and height, so they line up into one clean cooking line.</li>
         </ul>
-        <p>Add long <a href="/products/stainless-steel-work-tables/">prep tables</a>, made to your length, and <a href="/products/stainless-steel-sinks/">sink tables</a> with up to four sinks. Put every heat source under one hood: our <a href="/guides/commercial-kitchen-exhaust-hood-guide/">exhaust hood guide</a> and <a href="/guides/lpg-gas-line-for-restaurants/">LPG gas line guide</a> explain the rest.</p>
+        <p>Add long prep tables, made to your length, and sink tables. Put every heat source under one hood: the <a href="/guides/commercial-kitchen-exhaust-hood-guide/">exhaust hood guide</a> and <a href="/guides/lpg-gas-line-for-restaurants/">LPG gas line guide</a> explain the rest.</p>
       </section>
 
       <section id="holding" aria-labelledby="holding-h">
         <h2 id="holding-h">Holding food until it is served</h2>
-        <p>Holding keeps cooked food hot, or cold dishes cold, until it is eaten (U.S. Food and Drug Administration [FDA], 2024b). It does not cook or chill, so food goes in at the right temperature. Hot holding cabinets, a bain marie and insulated carriers are the usual tools. They are not products on our list, so buy them from a specialist supplier and give us their sizes. The catalogue lists a three-shelf display warmer.</p>
-        <p>Count pans, not guests: the pans your biggest event needs, plus a spare or two, set the size. Finishing some dishes late, such as frying or grilling on site, shortens the wait. See our guides to <a href="/guides/hot-holding-cabinet-guide/">hot holding cabinets</a> and the <a href="/guides/bain-marie-guide/">bain marie</a>. Ask your city or municipal health office which temperatures and times apply to you.</p>
+        <p>Holding keeps cooked food hot, or cold dishes cold, until it is eaten (U.S. Food and Drug Administration [FDA], 2024b). It does not cook or chill, so food goes in at the right temperature. Hot holding cabinets, a bain marie and insulated carriers are the usual tools. Buy them from a specialist supplier, and note their sizes before you plan the steel around them.</p>
+        <p>Count pans, not guests: the pans your biggest event needs, plus a spare or two, set the size. Finishing some dishes late, such as frying or grilling on site, shortens the wait. See the guides to <a href="/guides/hot-holding-cabinet-guide/">hot holding cabinets</a> and the <a href="/guides/bain-marie-guide/">bain marie</a>. Ask your city or municipal health office which temperatures and times apply to you.</p>
       </section>
 
       <section id="transport" aria-labelledby="transport-h">
         <h2 id="transport-h">Transport: trolleys, racks and the vehicle</h2>
         <p>Food travels on wheels, so measure the route before you choose a size: the vehicle door and ramp, the venue lift or stairs, the narrowest doorway and any step. A trolley that does not fit the van is a mistake you find on the day.</p>
-        <p>Carry pans on a rack or trolley, not loose in boxes. We make trolleys, built in SS304 to your kitchen’s sizes, and the <a href="/catalogue/">catalogue</a> lists them. Our <a href="/products/stainless-steel-racks/">stainless steel racks</a> have three to six tiers, with or without wheels, built to your length, width and height, and a rack on wheels moves to where it is needed. Our <a href="/guides/kitchen-trolley-guide/">kitchen trolley guide</a> explains the types.</p>
+        <p>Carry pans on a rack or trolley, not loose in boxes. A fabricator can build trolleys to your kitchen’s sizes, and racks to your length, width and height, with or without wheels. A rack on wheels moves to where it is needed. The <a href="/guides/kitchen-trolley-guide/">kitchen trolley guide</a> explains the types.</p>
         <figure class="art-fig">
         <img src="/site/img/projects/dmmmsu/03.webp" srcset="/site/img/projects/dmmmsu/03-thumb.webp 600w, /site/img/projects/dmmmsu/03.webp 1600w" sizes="(min-width:1024px) 704px, 100vw" width="1600" height="1200" alt="DMMMSU — stainless-steel tables and racks installed in the room" loading="lazy" decoding="async">
         <figcaption>Stainless-steel tables and racks installed in the room at DMMMSU.</figcaption>
@@ -1383,19 +1384,13 @@ body{margin:0;background:#fff;color:#0E1116}
       <section id="event" aria-labelledby="event-h">
         <h2 id="event-h">Setting up at the event</h2>
         <p>At the venue you cook little and serve a lot. You need a stable table, a way to keep hot food hot, somewhere to wash hands and a place for waste (FDA, 2024a, 2024b). Ask the venue what it provides, such as power, water, shade and parking, and what open flames and gas cylinders it allows.</p>
-        <p>Portable tables and serving counters are not on our product list, but we can fabricate stainless-steel items to your drawing: see our <a href="/services/stainless-steel-fabrication/">stainless-steel fabrication</a>. Send a sketch with the sizes, the load and how the piece will be moved, and we confirm what can be made in the quotation.</p>
+        <p>A fabricator can build portable tables and serving counters to your drawing. Give the fabricator a sketch with the sizes, the load and how the piece will be moved. See the <a href="/guides/custom-stainless-steel-fabrication-guide/">custom stainless-steel fabrication guide</a>.</p>
       </section>
 
       <section id="return" aria-labelledby="return-h">
         <h2 id="return-h">The return trip: washing and storage</h2>
-        <p>Everything comes back at once. Plan a drop-off table, a pre-rinse sink, a wash line and racks where it all drains and dries (Georgia Department of Agriculture, n.d.). Our <a href="/products/stainless-steel-dish-tables/">dish tables</a> come as a soiled table, with an optional pre-rinse sink and spray faucet, or a clean table where washed items land, with the dishwasher on the left or the right. See our <a href="/guides/pre-rinse-dishwashing-station/">dishwashing station guide</a>.</p>
-        <p><a href="/products/stainless-steel-shelving/">Wall shelving</a> can be slotted so that water drains, and racks keep pans off the floor. Our <a href="/guides/commercial-storage-rack-guide/">storage rack guide</a> covers the choices.</p>
-      </section>
-
-      <section id="help" aria-labelledby="help-h">
-        <h2 id="help-h">How Barro Kitchens can help</h2>
-        <p>We design, fabricate, deliver and install, and we have 23 years in business. Our <a href="/services/commercial-kitchen-fit-out/">kitchen fit-outs</a> cover the cooking line, tables, sinks, storage, hood, fresh air, gas line and fire suppression, commissioned on site.</p>
-        <p>Start with the <a href="/sales/clientinformationrequest/">project brief</a>: add your menu, your biggest event and your floor plan. Or configure items in the <a href="/catalogue/">catalogue</a> and request a quote online. An estimated range appears as your list grows, then our team sends the final quotation. No account is needed. We give a 12-month warranty on workmanship, and full-kitchen projects can add 12 months of preventive maintenance service (PMS) with KitchenShield™.</p>
+        <p>Everything comes back at once. Plan a drop-off table, a pre-rinse sink, a wash line and racks where it all drains and dries (Georgia Department of Agriculture, n.d.). Dish tables come as a soiled table, with a pre-rinse sink and spray faucet if you want one, and a clean table where washed items land, with the dishwasher on the left or the right of them. See the <a href="/guides/pre-rinse-dishwashing-station/">dishwashing station guide</a>.</p>
+        <p>Wall shelving can be slotted so that water drains, and racks keep pans off the floor. The <a href="/guides/commercial-storage-rack-guide/">storage rack guide</a> covers the choices.</p>
       </section>
 
 <section id="faq" aria-labelledby="faq-h">
@@ -1407,22 +1402,25 @@ body{margin:0;background:#fff;color:#0E1116}
       </div>
       <div class="faq-item">
         <h3>How do I plan a catering kitchen setup?</h3>
-        <p>Start with the biggest event you will take and work backwards: serving time, arrival, loading, packing and cooking. Size the cooking line, the holding units and the trolleys to match. Send us your menu and floor plan in a project brief and we will plan the layout with you.</p>
+        <p>Start with the biggest event you will take and work backwards: serving time, arrival, loading, packing and cooking. Size the cooking line, the holding units and the trolleys to match. Give your menu and floor plan to the person who plans the layout.</p>
       </div>
       <div class="faq-item">
         <h3>How do I transport hot food to an event?</h3>
         <p>Bring the food up to temperature, pack it in hot holding cabinets or insulated carriers, and load it on a rack or trolley that fits the vehicle and the venue lift. Ask your city or municipal health office which temperatures and times apply to you.</p>
       </div>
       <div class="faq-item">
-        <h3>Do you make food transport trolleys?</h3>
-        <p>Yes. We make stainless steel trolleys, built in SS304 to your kitchen’s sizes, and racks with wheels in three to six tiers. Request a quote and send the sizes, the load and the route. Insulated carriers are not on our list, so buy them from a specialist supplier.</p>
+        <h3>Can food transport trolleys be made to size?</h3>
+        <p>Yes. A fabricator can build stainless steel trolleys to your kitchen’s sizes, and racks with wheels. Give the fabricator the sizes, the load and the route. Insulated carriers are bought from a specialist supplier.</p>
       </div>
       <div class="faq-item">
-        <h3>Can you design and install a catering kitchen?</h3>
-        <p>Yes. We design, fabricate, deliver and install from Quezon City across Metro Manila and Luzon, and we commission everything on site, including the hood, exhaust, fresh-air, gas and fire suppression systems. Send a project brief to begin.</p>
+        <h3>Who can design and install a catering kitchen?</h3>
+        <p>A kitchen fabricator or contractor can design, build and install it, then commission everything on site, including the hood, exhaust, fresh-air, gas and fire suppression systems.</p>
       </div>
     </div>
   </section>
+      <aside class="art-endnote" aria-label="About The Kitchen Guide">
+        <p>The Kitchen Guide is written by Barro Kitchens, a stainless-steel kitchen fabricator in Quezon City that makes <a href="/services/commercial-kitchen-fit-out/">complete kitchens</a>, <a href="/products/commercial-gas-stoves/">gas stoves</a>, <a href="/products/commercial-wok-ranges/">wok ranges</a> and <a href="/products/commercial-griddles-grillers-and-fryers/">griddles, grillers and fryers</a>. Planning a kitchen? <a href="/sales/clientinformationrequest/">Send us a brief</a>.</p>
+      </aside>
       <p class="art-copy">© 2026 Barro Industries OPC. All rights reserved. The text and designs on this page are our own work and may not be copied or reused without written permission. Photographs are credited where they appear.</p>
     </article>
   </div>
@@ -1475,21 +1473,6 @@ body{margin:0;background:#fff;color:#0E1116}
   </div>
 </section>
 
-<section class="pg-cta" id="get-a-quote" aria-labelledby="cta-h">
-  <div class="site-wrap pg-cta-in">
-    <div>
-      <p class="eyebrow">Get started</p>
-      <h2 id="cta-h">Tell us about your project</h2>
-      <p class="site-lead">Tell us what you need and we will come back with a quotation. No account needed.</p>
-    </div>
-    <div class="pg-cta-actions">
-      <a class="site-btn site-btn-primary" href="/sales/clientinformationrequest/">Send a project brief</a>
-      <a class="site-btn site-btn-outline" href="/catalogue/?quote=1">Get a quote</a>
-      <a class="site-btn site-btn-outline" href="https://m.me/barrokitchens" rel="noopener" target="_blank" data-brand><svg class="msg-ic" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>Message us</a>
-      <p class="pg-cta-or">Sales inquiries: <a href="tel:+639208018475">0920 801 8475</a><br>or call <a href="tel:+639276836300">0927 683 6300</a><br>or email <a href="mailto:hello@barroindustries.com">hello@barroindustries.com</a></p>
-    </div>
-  </div>
-</section>
 </main>
 
 <footer id="site-footer">

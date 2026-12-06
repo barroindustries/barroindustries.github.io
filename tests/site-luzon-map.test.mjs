@@ -21,6 +21,8 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { createRequire as yibRequire } from 'node:module';
+const YEARS = yibRequire(import.meta.url)('../scripts/years-in-business.js').years();   // years in business: rises each year on the anniversary (scripts/years-in-business.js, 2026-12-06)
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const read = (rel) => fs.readFileSync(path.join(ROOT, rel), 'utf8');
@@ -345,7 +347,7 @@ describe('No project-count claim (owner, 2026-10-21: "500+ projects" removed, it
   const items = [...proof.matchAll(/<li>([\s\S]*?)<\/li>/g)].map(m => visibleText(m[1]));
 
   it('has exactly the owner\'s four proof points (2026-11-19), 23 years first', () => {
-    assert.deepEqual(items, ['23 years in business', 'Built by our own team', 'SS304 food grade', '12-month warranty on workmanship']);
+    assert.deepEqual(items, [`${YEARS} years in business`, 'Built by our own team', 'SS304 food grade', '12-month warranty on workmanship']);
   });
 
   it('About keeps the family-business line and the SEC-registered wording, with no project count', () => {

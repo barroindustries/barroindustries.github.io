@@ -10,7 +10,7 @@
      from the JSON-LD data block below) and no style attribute. The scripts are the shared /js/site.js (phone menu) and /js/late-fonts.js. Not in the service
      worker's PRECACHE. Edit the text in the page, then keep the title, description, canonical, Open Graph, JSON-LD (the FAQ and the breadcrumb) and the visible
      text in step: tests/content-assets.test.mjs pins all of them. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com https://connect.facebook.net; style-src 'self' 'sha256-wr4//gmTYh2Xq32nyG30EUxCihpAEfGjaYMYaBClDr4=' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://www.google.com https://googleads.g.doubleclick.net https://www.googleadservices.com https://www.facebook.com; connect-src 'self' https://www.google.com https://googleads.g.doubleclick.net https://www.googleadservices.com https://*.google.com https://www.facebook.com https://connect.facebook.net; frame-src https://td.doubleclick.net https://www.googletagmanager.com; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com https://connect.facebook.net; style-src 'self' 'sha256-1UuzAD+DAYYJsgjZ9N6LTBkkjCLPvVuSpsx0/SUmKfY=' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://www.google.com https://googleads.g.doubleclick.net https://www.googleadservices.com https://www.facebook.com; connect-src 'self' https://www.google.com https://googleads.g.doubleclick.net https://www.googleadservices.com https://*.google.com https://www.facebook.com https://connect.facebook.net; frame-src https://td.doubleclick.net https://www.googletagmanager.com; object-src 'none'; base-uri 'self'; form-action 'self'">
 <title>Small Kitchen Design Ideas for Philippine Homes | Barro Kitchens</title>
 <meta name="description" content="Small kitchen design ideas for Philippine homes and condos: layout, wall storage, a slim hood, a compact sink and light. By Barro Kitchens (Barro Industries).">
 <link rel="canonical" href="https://barroindustries.com/guides/small-kitchen-ideas-philippine-homes/">
@@ -218,10 +218,10 @@
         },
         {
           "@type": "Question",
-          "name": "Can you make stainless steel shelves and counters for a small home kitchen?",
+          "name": "Can stainless steel shelves and counters be made for a small home kitchen?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Yes. We make stainless-steel work tables, sink tables, shelving, cabinets and hoods to your exact size, for homes as well as commercial kitchens. Send photos and measurements, and we confirm what we can build in the quotation."
+            "text": "Stainless-steel work tables, sink tables, shelving, cabinets and hoods can be made to your exact size, for homes as well as commercial kitchens. Give the fabricator photos and measurements, and ask for what can be built to be confirmed in the quotation."
           }
         }
       ]
@@ -1043,7 +1043,7 @@ body{margin:0;background:#fff;color:#0E1116}
 #site .art p,#site .art li{color:var(--site-ink);font-size:1.0625rem;line-height:1.72}
 #site .art h2{margin-top:clamp(44px,5.4vw,64px);margin-bottom:0;font-size:clamp(1.75rem,1.5vw + 1.25rem,2.35rem);scroll-margin-top:calc(var(--site-head) + 12px)}
 #site .art h2+*{margin-top:16px}
-#site .art h3{margin-top:34px;margin-bottom:0;font-size:clamp(1.25rem,.6vw + 1.1rem,1.5rem);line-height:1.25}
+#site .art h3{margin-top:34px;margin-bottom:0;font-size:clamp(1.25rem,.6vw + 1.1rem,1.5rem);line-height:1.25}#site .art .pg-card h3{margin:0 0 8px}
 #site .art h3+*{margin-top:10px}
 #site .art a{color:var(--site-navy);text-decoration-color:var(--site-gold);text-underline-offset:3px}
 #site .art a:hover{text-decoration-thickness:2px}
@@ -1064,6 +1064,8 @@ body{margin:0;background:#fff;color:#0E1116}
 #site .art-keys li{font-size:1.0625rem}
 #site .art-note{padding:16px 20px;border-left:3px solid var(--site-gold);background:var(--site-paper);color:var(--site-muted)}
 #site .art-note p{color:var(--site-muted);font-size:1rem;line-height:1.65}
+/* the one quiet note about Barro Kitchens at the end of every guide (owner 2026-12-06: the guide informs; scripts/guide-endnote.js) */
+#site .art-endnote{margin-top:32px}#site .art-endnote p{margin:0;color:var(--site-muted);font-size:.875rem;line-height:1.6}#site .art-endnote a{color:inherit;text-decoration-color:var(--site-line-gold);text-underline-offset:2px}
 
 /* ── a table inside the article: the same stacked-card table as the service pages, set a little tighter ── */
 #site .art .pg-table-wrap{margin-top:22px}
@@ -1304,7 +1306,7 @@ body{margin:0;background:#fff;color:#0E1116}
       <p class="site-lead">A small kitchen can work hard. Here are plain ideas for condos, townhouses and Filipino homes: layout, wall storage, a compact sink, a slim hood and good air.</p>
       <p class="art-meta"><span>By Barro Kitchens</span><span aria-hidden="true">·</span><time datetime="2026-11-23">November 2026</time><span aria-hidden="true">·</span><span>6 min read</span></p>
       <p class="art-meta-note"><a href="/guides/editorial-standards/">How we research and cite</a></p>
-      <p class="pg-hero-cta"><a class="site-btn site-btn-primary" href="/catalogue/?quote=1">Get a quote</a><a class="site-btn site-btn-outline" href="#layout">See the layouts</a></p>
+      <p class="pg-hero-cta"><a class="site-btn site-btn-primary" href="#layout">See the layouts</a></p>
     </div>
     <figure class="pg-hero-media">
       <img src="/site/img/guides/small-kitchen-ideas-philippine-homes.webp" srcset="/site/img/guides/small-kitchen-ideas-philippine-homes-thumb.webp 600w, /site/img/guides/small-kitchen-ideas-philippine-homes-1000.webp 1000w, /site/img/guides/small-kitchen-ideas-philippine-homes.webp 1600w" sizes="(min-width:900px) 520px, 70vw" width="1600" height="1200" alt="A compact white kitchen seen across a wooden counter, with a stainless-steel gas range, dark worktops, a small sink, a round wall exhaust fan and a potted fern" fetchpriority="high" decoding="async">
@@ -1328,7 +1330,6 @@ body{margin:0;background:#fff;color:#0E1116}
           <li><a href="#sink">A compact sink and a counter you can work on</a></li>
           <li><a href="#air">Light, colour and air</a></li>
           <li><a href="#dirty">Add a dirty kitchen if you have the space</a></li>
-          <li><a href="#help">How Barro Kitchens can help</a></li>
           <li><a href="#faq">Questions and answers</a></li>
       </ol>
     </nav>
@@ -1369,9 +1370,9 @@ body{margin:0;background:#fff;color:#0E1116}
         <h2 id="up-h">Build up, not out</h2>
         <p>A small floor has a lot of wall above it. Move storage up and keep the counter clear.</p>
         <ul>
-        <li><strong>Wall shelves.</strong> One to three tiers (levels), solid or slotted. A slotted shelf is open, so water drains through. See our <a href="/products/stainless-steel-shelving/">stainless steel shelving</a>.</li>
-        <li><strong>An overhead shelf.</strong> Our work tables take up to two upper shelves, and our sink tables one.</li>
-        <li><strong>Wall-hung cabinets.</strong> Closed storage with swing or sliding doors. Sliding doors suit a tight aisle. See our <a href="/products/stainless-steel-cabinets/">stainless steel cabinets</a>.</li>
+        <li><strong>Wall shelves.</strong> One to three tiers (levels), solid or slotted. A slotted shelf is open, so water drains through.</li>
+        <li><strong>An overhead shelf.</strong> A shelf above a work table or a sink table frees the counter.</li>
+        <li><strong>Wall-hung cabinets.</strong> Closed storage with swing or sliding doors. Sliding doors suit a tight aisle.</li>
         <li><strong>Rails and hooks.</strong> Ladles and pans hang within reach and leave more room in the drawers.</li>
         </ul>
         <p>Keep shelves clear of the flame: NKBA (n.d.) suggests 24&nbsp;inches (about 610&nbsp;mm) between the cooking surface and a protected surface above it that cannot burn, and the National Fire Protection Association (NFPA, 2016) says to keep oven mitts, wooden utensils, food packaging, towels and curtains away from the stovetop.</p>
@@ -1385,26 +1386,20 @@ body{margin:0;background:#fff;color:#0E1116}
         <h2 id="sink-h">A compact sink and a counter you can work on</h2>
         <p>A small kitchen needs one good sink, not a big one. A single bowl with a drainboard beside it gives wet dishes somewhere to rest. (A drainboard is the flat part of the sink top next to the bowl.)</p>
         <p>Keep clear counter beside the sink and the stove. NKBA (n.d.) suggests at least 36 by 24&nbsp;inches (about 0.9 by 0.6&nbsp;metre) next to the sink for preparing food, and room for hot pans beside the burners.</p>
-        <p>Stainless steel takes heat and water and wipes clean. At home, choose a hairline finish (fine straight lines in the steel) or a satin finish, which hide fine scratches better than mirror. Our <a href="/products/stainless-steel-sinks/">sink tables</a> and <a href="/products/stainless-steel-work-tables/">work tables</a> are made to your size.</p>
+        <p>Stainless steel takes heat and water and wipes clean. At home, choose a hairline finish (fine straight lines in the steel) or a satin finish, which hide fine scratches better than mirror. Sink tables and work tables can be made to your size.</p>
       </section>
 
       <section id="air" aria-labelledby="air-h">
         <h2 id="air-h">Light, colour and air</h2>
         <p>Pale walls and light counters bounce light around, so a small room feels larger. NKBA (n.d.) says every work surface should have task lighting, which is a light aimed at the place where you chop, wash and cook. A strip light under a wall shelf does this.</p>
         <p>Smoke, steam and heat have nowhere to go in a small kitchen. A range hood is the metal canopy over the stove that pulls smoke up. A ducted hood sends smoke, steam, grease and odours outside through a pipe. A recirculating hood only filters the air and returns it to the room, so it cannot clear all the smoke or fine particles, and its carbon filters wear out (Ciaramidaro, 2026). Use one only where a duct is not possible, as in some older apartments.</p>
-        <p>A slim hood suits a low ceiling or a counter line. Ours is no deeper than 500&nbsp;mm: see our <a href="/guides/range-hood-types-compared/">range hood types guide</a>. Keep a window you can open: with no mechanical ventilation, the National Building Code asks for windows that open to a court, yard, street or alley, with an opening area of at least one-tenth of the floor area (Presidential Decree No. 1096, 1977, § 808).</p>
+        <p>A slim hood suits a low ceiling or a counter line: see the <a href="/guides/range-hood-types-compared/">range hood types guide</a>. Keep a window you can open: with no mechanical ventilation, the National Building Code asks for windows that open to a court, yard, street or alley, with an opening area of at least one-tenth of the floor area (Presidential Decree No. 1096, 1977, § 808).</p>
       </section>
 
       <section id="dirty" aria-labelledby="dirty-h">
         <h2 id="dirty-h">Add a dirty kitchen if you have the space</h2>
-        <p>A dirty kitchen is a second, working kitchen at the back or side of the house, often open to the air, for smoky and greasy cooking such as frying fish and grilling. It keeps smoke and oil out of the main kitchen, so the indoor kitchen can stay small, light and clean. Read our guide to <a href="/guides/dirty-kitchen-design-philippines/">dirty kitchen design in the Philippines</a>.</p>
-        <p>Planning for a small restaurant or carinderia? See our <a href="/guides/small-kitchen-design-tips/">small commercial kitchen design guide</a>.</p>
-      </section>
-
-      <section id="help" aria-labelledby="help-h">
-        <h2 id="help-h">How Barro Kitchens can help</h2>
-        <p>We design, fabricate, deliver and install, with 23 years in business, from Quezon City across Metro Manila and Luzon. Our stainless-steel work tables, sink tables, shelving, cabinets and range hoods are built to your exact dimensions by our own team, for homes as well as commercial kitchens.</p>
-        <p>For a house, townhouse or condo, send photos and measurements, and we confirm what we can build in the quotation. Start with the <a href="/sales/clientinformationrequest/">project brief</a>, or <a href="/catalogue/?quote=1">request a quote online</a>. We give a 12-month warranty on workmanship, and full-kitchen projects can add 12 months of preventive maintenance service (PMS) with KitchenShield™.</p>
+        <p>A dirty kitchen is a second, working kitchen at the back or side of the house, often open to the air, for smoky and greasy cooking such as frying fish and grilling. It keeps smoke and oil out of the main kitchen, so the indoor kitchen can stay small, light and clean. Read the guide to <a href="/guides/dirty-kitchen-design-philippines/">dirty kitchen design in the Philippines</a>.</p>
+        <p>Planning for a small restaurant or carinderia? See the <a href="/guides/small-kitchen-design-tips/">small commercial kitchen design guide</a>.</p>
       </section>
 
 <section id="faq" aria-labelledby="faq-h">
@@ -1427,11 +1422,14 @@ body{margin:0;background:#fff;color:#0E1116}
         <p>Yes. Smoke, steam and heat build up fast in a small room. A slim hood that sends the air outside works well. Where a duct is not possible, a recirculating hood is a second choice, and its filters need regular cleaning.</p>
       </div>
       <div class="faq-item">
-        <h3>Can you make stainless steel shelves and counters for a small home kitchen?</h3>
-        <p>Yes. We make stainless-steel work tables, sink tables, shelving, cabinets and hoods to your exact size, for homes as well as commercial kitchens. Send photos and measurements, and we confirm what we can build in the quotation.</p>
+        <h3>Can stainless steel shelves and counters be made for a small home kitchen?</h3>
+        <p>Stainless-steel work tables, sink tables, shelving, cabinets and hoods can be made to your exact size, for homes as well as commercial kitchens. Give the fabricator photos and measurements, and ask for what can be built to be confirmed in the quotation.</p>
       </div>
     </div>
   </section>
+      <aside class="art-endnote" aria-label="About The Kitchen Guide">
+        <p>The Kitchen Guide is written by Barro Kitchens, a stainless-steel kitchen fabricator in Quezon City that makes <a href="/products/stainless-steel-shelving/">shelving</a>, <a href="/products/stainless-steel-cabinets/">cabinets</a>, <a href="/products/stainless-steel-sinks/">sinks</a> and <a href="/products/stainless-steel-work-tables/">work tables</a>. Planning a kitchen? <a href="/sales/clientinformationrequest/">Send us a brief</a>.</p>
+      </aside>
       <p class="art-copy">© 2026 Barro Industries OPC. All rights reserved. The text and designs on this page are our own work and may not be copied or reused without written permission. Photographs are credited where they appear.</p>
     </article>
   </div>
@@ -1485,21 +1483,6 @@ body{margin:0;background:#fff;color:#0E1116}
   </div>
 </section>
 
-<section class="pg-cta" id="get-a-quote" aria-labelledby="cta-h">
-  <div class="site-wrap pg-cta-in">
-    <div>
-      <p class="eyebrow">Get started</p>
-      <h2 id="cta-h">Tell us about your project</h2>
-      <p class="site-lead">Tell us what you need and we will come back with a quotation. No account needed.</p>
-    </div>
-    <div class="pg-cta-actions">
-      <a class="site-btn site-btn-primary" href="/sales/clientinformationrequest/">Send a project brief</a>
-      <a class="site-btn site-btn-outline" href="/catalogue/?quote=1">Get a quote</a>
-      <a class="site-btn site-btn-outline" href="https://m.me/barrokitchens" rel="noopener" target="_blank" data-brand><svg class="msg-ic" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>Message us</a>
-      <p class="pg-cta-or">Sales inquiries: <a href="tel:+639208018475">0920 801 8475</a><br>or call <a href="tel:+639276836300">0927 683 6300</a><br>or email <a href="mailto:hello@barroindustries.com">hello@barroindustries.com</a></p>
-    </div>
-  </div>
-</section>
 </main>
 
 <footer id="site-footer">

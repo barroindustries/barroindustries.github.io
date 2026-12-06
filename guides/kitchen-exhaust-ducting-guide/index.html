@@ -10,7 +10,7 @@
      from the JSON-LD data block below) and no style attribute. The scripts are the shared /js/site.js (phone menu) and /js/late-fonts.js. Not in the service
      worker's PRECACHE. Edit the text in the page, then keep the title, description, canonical, Open Graph, JSON-LD (the FAQ and the breadcrumb) and the visible
      text in step: tests/content-assets.test.mjs pins all of them. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com https://connect.facebook.net; style-src 'self' 'sha256-wr4//gmTYh2Xq32nyG30EUxCihpAEfGjaYMYaBClDr4=' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://www.google.com https://googleads.g.doubleclick.net https://www.googleadservices.com https://www.facebook.com; connect-src 'self' https://www.google.com https://googleads.g.doubleclick.net https://www.googleadservices.com https://*.google.com https://www.facebook.com https://connect.facebook.net; frame-src https://td.doubleclick.net https://www.googletagmanager.com; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com https://connect.facebook.net; style-src 'self' 'sha256-1UuzAD+DAYYJsgjZ9N6LTBkkjCLPvVuSpsx0/SUmKfY=' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://www.google.com https://googleads.g.doubleclick.net https://www.googleadservices.com https://www.facebook.com; connect-src 'self' https://www.google.com https://googleads.g.doubleclick.net https://www.googleadservices.com https://*.google.com https://www.facebook.com https://connect.facebook.net; frame-src https://td.doubleclick.net https://www.googletagmanager.com; object-src 'none'; base-uri 'self'; form-action 'self'">
 <title>Kitchen Exhaust Ducting: Materials and Routes | Barro Kitchens</title>
 <meta name="description" content="How a kitchen exhaust duct is built and routed: materials, size, slope, bends and cleaning access doors. By Barro Kitchens (Barro Industries).">
 <link rel="canonical" href="https://barroindustries.com/guides/kitchen-exhaust-ducting-guide/">
@@ -190,7 +190,7 @@
           "name": "What is a kitchen exhaust duct made of?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Welded steel sheet. Our standard example is fully welded rectangular duct in black iron (BI) sheet, with foil insulation and an access door for maintenance. Stainless steel sheet-metal work can be made to your drawing, and our standard fresh-air example uses galvanised iron (GI)."
+            "text": "Welded steel sheet, such as black iron (BI) in fully welded rectangular duct with foil insulation and an access door for maintenance. Stainless steel sheet-metal work can be made to your drawing, and a fresh-air duct can use galvanised iron (GI)."
           }
         },
         {
@@ -219,10 +219,10 @@
         },
         {
           "@type": "Question",
-          "name": "Do you do kitchen duct installation, or extend an existing duct?",
+          "name": "Can a kitchen duct be installed, or an existing duct extended?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "We design, fabricate and install new ducting with the hood and blower. For an existing duct, whether it can be extended or rerouted depends on its material, condition and route, so send photographs and measurements through a project brief and we check it at a site visit."
+            "text": "New ducting is designed, fabricated and installed with the hood and blower. For an existing duct, whether it can be extended or rerouted depends on its material, condition and route, so give the installer photographs and measurements and ask for it to be checked at a site visit."
           }
         }
       ]
@@ -1044,7 +1044,7 @@ body{margin:0;background:#fff;color:#0E1116}
 #site .art p,#site .art li{color:var(--site-ink);font-size:1.0625rem;line-height:1.72}
 #site .art h2{margin-top:clamp(44px,5.4vw,64px);margin-bottom:0;font-size:clamp(1.75rem,1.5vw + 1.25rem,2.35rem);scroll-margin-top:calc(var(--site-head) + 12px)}
 #site .art h2+*{margin-top:16px}
-#site .art h3{margin-top:34px;margin-bottom:0;font-size:clamp(1.25rem,.6vw + 1.1rem,1.5rem);line-height:1.25}
+#site .art h3{margin-top:34px;margin-bottom:0;font-size:clamp(1.25rem,.6vw + 1.1rem,1.5rem);line-height:1.25}#site .art .pg-card h3{margin:0 0 8px}
 #site .art h3+*{margin-top:10px}
 #site .art a{color:var(--site-navy);text-decoration-color:var(--site-gold);text-underline-offset:3px}
 #site .art a:hover{text-decoration-thickness:2px}
@@ -1065,6 +1065,8 @@ body{margin:0;background:#fff;color:#0E1116}
 #site .art-keys li{font-size:1.0625rem}
 #site .art-note{padding:16px 20px;border-left:3px solid var(--site-gold);background:var(--site-paper);color:var(--site-muted)}
 #site .art-note p{color:var(--site-muted);font-size:1rem;line-height:1.65}
+/* the one quiet note about Barro Kitchens at the end of every guide (owner 2026-12-06: the guide informs; scripts/guide-endnote.js) */
+#site .art-endnote{margin-top:32px}#site .art-endnote p{margin:0;color:var(--site-muted);font-size:.875rem;line-height:1.6}#site .art-endnote a{color:inherit;text-decoration-color:var(--site-line-gold);text-underline-offset:2px}
 
 /* ── a table inside the article: the same stacked-card table as the service pages, set a little tighter ── */
 #site .art .pg-table-wrap{margin-top:22px}
@@ -1305,7 +1307,7 @@ body{margin:0;background:#fff;color:#0E1116}
       <p class="site-lead">The duct carries greasy air from the hood to the outside. It must be sealed, strong and easy to reach, because grease that settles in a duct is fuel.</p>
       <p class="art-meta"><span>By Barro Kitchens</span><span aria-hidden="true">·</span><time datetime="2026-11-19">November 2026</time><span aria-hidden="true">·</span><span>6 min read</span></p>
       <p class="art-meta-note"><a href="/guides/editorial-standards/">How we research and cite</a></p>
-      <p class="pg-hero-cta"><a class="site-btn site-btn-primary" href="/catalogue/?quote=1">Get a quote</a><a class="site-btn site-btn-outline" href="#materials">Materials and construction</a></p>
+      <p class="pg-hero-cta"><a class="site-btn site-btn-primary" href="#materials">Materials and construction</a></p>
     </div>
     <figure class="pg-hero-media">
       <img src="/site/img/guides/kitchen-exhaust-ducting-guide.webp" srcset="/site/img/guides/kitchen-exhaust-ducting-guide-thumb.webp 600w, /site/img/guides/kitchen-exhaust-ducting-guide-1000.webp 1000w, /site/img/guides/kitchen-exhaust-ducting-guide.webp 1600w" sizes="(min-width:900px) 520px, 70vw" width="1600" height="1067" alt="Blue-toned metal spiral ductwork running along a ceiling" fetchpriority="high" decoding="async">
@@ -1329,7 +1331,6 @@ body{margin:0;background:#fff;color:#0E1116}
           <li><a href="#access">Access and cleaning</a></li>
           <li><a href="#fire">Fire safety</a></li>
           <li><a href="#ask">Questions to ask</a></li>
-          <li><a href="#help">How we can help</a></li>
           <li><a href="#faq">Questions and answers</a></li>
       </ol>
     </nav>
@@ -1347,7 +1348,7 @@ body{margin:0;background:#fff;color:#0E1116}
       <section id="role" aria-labelledby="role-h">
         <h2 id="role-h">What the exhaust duct does</h2>
         <p>The hood captures heat, smoke and grease. The exhaust duct carries them to the outside, and the blower at the end pulls them through. Unlike ducting for clean air, it carries grease vapour that cools and settles on the walls of the duct. The coating thickens over time, and grease in a duct is fuel (Health and Safety Executive [HSE], 2017a).</p>
-        <p>That is why a kitchen exhaust duct is built differently from ordinary air ducting. It needs sealed seams, a route that lets grease drain back, and doors to reach the inside (American Society of Heating, Refrigerating and Air-Conditioning Engineers [ASHRAE], 2019; HSE, 2017b). Our <a href="/guides/commercial-kitchen-exhaust-hood-guide/">exhaust hood guide</a> shows where the duct sits in the whole path, and our <a href="/guides/kitchen-exhaust-blower-guide/">blower guide</a> covers the fan at its end.</p>
+        <p>That is why a kitchen exhaust duct is built differently from ordinary air ducting. It needs sealed seams, a route that lets grease drain back, and doors to reach the inside (American Society of Heating, Refrigerating and Air-Conditioning Engineers [ASHRAE], 2019; HSE, 2017b). The <a href="/guides/commercial-kitchen-exhaust-hood-guide/">exhaust hood guide</a> shows where the duct sits in the whole path, and the <a href="/guides/kitchen-exhaust-blower-guide/">blower guide</a> covers the fan at its end.</p>
       </section>
 
       <section id="materials" aria-labelledby="materials-h">
@@ -1355,18 +1356,18 @@ body{margin:0;background:#fff;color:#0E1116}
         <div class="art-pick">
         <div>
         <h3>Black iron (BI)</h3>
-        <p>Mild steel sheet. Our standard exhaust example is fully welded BI sheet. Bare, it rusts, so protect it, especially outdoors.</p>
+        <p>Mild steel sheet. Bare, it rusts, so protect it, especially outdoors.</p>
         </div>
         <div>
         <h3>Stainless steel</h3>
-        <p>Resists corrosion. Our fabrication service covers sheet-metal work in stainless or mild steel to your drawing. See our <a href="/guides/ss304-vs-ss316-stainless-steel/">SS304 vs SS316 guide</a> for coastal sites.</p>
+        <p>Resists corrosion. Sheet-metal work in stainless or mild steel can be made to your drawing. See the <a href="/guides/ss304-vs-ss316-stainless-steel/">SS304 vs SS316 guide</a> for coastal sites.</p>
         </div>
         <div>
         <h3>Galvanised iron (GI)</h3>
-        <p>Zinc-coated steel. Our standard fresh-air example is a GI duct system. It carries clean outside air, not grease.</p>
+        <p>Zinc-coated steel. It suits ducts that carry clean outside air, not grease.</p>
         </div>
         </div>
-        <p>Our exhaust ducting is fully welded rectangular duct, with foil insulation and an access door for maintenance. Welded seams are generally less likely to leak than screwed or sealed joints, and a leak in a grease duct lets grease out into the ceiling. Steam also condenses on cool metal and carries grease with it, so insulation matters on a long run through a cool space. Ask any fabricator what the duct is made of, how thick the sheet is and how the seams are joined.</p>
+        <p>Look for fully welded rectangular duct, with foil insulation and an access door for maintenance. Welded seams are generally less likely to leak than screwed or sealed joints, and a leak in a grease duct lets grease out into the ceiling. Steam also condenses on cool metal and carries grease with it, so insulation matters on a long run through a cool space. Ask any fabricator what the duct is made of, how thick the sheet is and how the seams are joined.</p>
       </section>
 
       <section id="route" aria-labelledby="route-h">
@@ -1386,14 +1387,14 @@ body{margin:0;background:#fff;color:#0E1116}
 
       <section id="access" aria-labelledby="access-h">
         <h2 id="access-h">Access doors and cleaning</h2>
-        <p>You cannot clean what you cannot reach. Fit access doors at every bend, at the foot of any vertical rise and at intervals along long straight runs, so the whole duct can be inspected and cleaned (HSE, 2017b). Ask the designer to mark each door on the drawing and to check that it can be opened: a door above a fixed ceiling or behind a beam is not an access door. Our standard example has an access door for maintenance, and a longer or bendier route needs more.</p>
-        <p>How often to clean depends on what you cook. A line that fries or woks all day lays down grease faster than one that steams or bakes. Have a duct specialist clean it on a schedule, and look inside through the access doors between cleanings. See our <a href="/guides/kitchen-exhaust-cleaning-schedule/">exhaust cleaning schedule guide</a>.</p>
+        <p>You cannot clean what you cannot reach. Fit access doors at every bend, at the foot of any vertical rise and at intervals along long straight runs, so the whole duct can be inspected and cleaned (HSE, 2017b). Ask the designer to mark each door on the drawing and to check that it can be opened: a door above a fixed ceiling or behind a beam is not an access door. A longer or bendier route needs more doors.</p>
+        <p>How often to clean depends on what you cook. A line that fries or woks all day lays down grease faster than one that steams or bakes. Have a duct specialist clean it on a schedule, and look inside through the access doors between cleanings. See the <a href="/guides/kitchen-exhaust-cleaning-schedule/">exhaust cleaning schedule guide</a>.</p>
       </section>
 
       <section id="fire" aria-labelledby="fire-h">
         <h2 id="fire-h">Fire safety, and where the duct passes through</h2>
-        <p>Grease is fuel, so the duct is part of your fire plan. Keep it clear of combustible materials such as timber, ceiling boards and stored goods. A wet chemical <a href="/services/kitchen-fire-suppression/">fire suppression system</a> integrated with the hood protects the cooking surface and the exhaust path (ASHRAE, 2019), with nozzles in the hood and at the start of the duct. Plan the two together.</p>
-        <p>Where the duct passes through a floor, a wall or the roof, the building has its own rules. Ask the Bureau of Fire Protection (BFP) and the city or municipal building office what they expect, and your building administrator if you lease, before the route is fixed. Our <a href="/guides/kitchen-ventilation-requirements-philippines/">ventilation requirements guide</a> says who to ask.</p>
+        <p>Grease is fuel, so the duct is part of your fire plan. Keep it clear of combustible materials such as timber, ceiling boards and stored goods. A wet chemical fire suppression system integrated with the hood protects the cooking surface and the exhaust path (ASHRAE, 2019), with nozzles in the hood and at the start of the duct. Plan the two together.</p>
+        <p>Where the duct passes through a floor, a wall or the roof, the building has its own rules. Ask the Bureau of Fire Protection (BFP) and the city or municipal building office what they expect, and your building administrator if you lease, before the route is fixed. The <a href="/guides/kitchen-ventilation-requirements-philippines/">ventilation requirements guide</a> says who to ask.</p>
       </section>
 
       <section id="ask" aria-labelledby="ask-h">
@@ -1409,18 +1410,12 @@ body{margin:0;background:#fff;color:#0E1116}
         </ul>
       </section>
 
-      <section id="help" aria-labelledby="help-h">
-        <h2 id="help-h">How Barro Kitchens can help</h2>
-        <p>Our <a href="/services/exhaust-and-fresh-air-systems/">exhaust and fresh-air systems</a> service starts with a consultation and a site visit. We design, fabricate, deliver, install and commission the hood, the fully welded ducting, the blowers and the fresh-air supply, planned as one system, from Quezon City across Metro Manila and Luzon. For an existing duct, send photographs and measurements: whether it can be extended or rerouted depends on its material, condition and route, so we check it at a site visit.</p>
-        <p>The quickest way to start is the <a href="/sales/clientinformationrequest/">project brief</a>. List your cooking line, measure the room and the ceiling height, and note where the duct can leave the building. Or request a quote online from the <a href="/catalogue/">catalogue</a>. We give a 12-month warranty on workmanship, and full-kitchen projects can add 12 months of preventive maintenance service (PMS) with KitchenShield™.</p>
-      </section>
-
 <section id="faq" aria-labelledby="faq-h">
     <h2 id="faq-h">Frequently asked questions</h2>
     <div class="faq-list">
       <div class="faq-item">
         <h3>What is a kitchen exhaust duct made of?</h3>
-        <p>Welded steel sheet. Our standard example is fully welded rectangular duct in black iron (BI) sheet, with foil insulation and an access door for maintenance. Stainless steel sheet-metal work can be made to your drawing, and our standard fresh-air example uses galvanised iron (GI).</p>
+        <p>Welded steel sheet, such as black iron (BI) in fully welded rectangular duct with foil insulation and an access door for maintenance. Stainless steel sheet-metal work can be made to your drawing, and a fresh-air duct can use galvanised iron (GI).</p>
       </div>
       <div class="faq-item">
         <h3>How should a kitchen exhaust duct be routed?</h3>
@@ -1435,11 +1430,14 @@ body{margin:0;background:#fff;color:#0E1116}
         <p>It depends on what you cook. A line that fries or woks all day needs it more often than one that steams or bakes. Have a duct specialist clean it on a schedule, and look inside through the access doors between cleanings.</p>
       </div>
       <div class="faq-item">
-        <h3>Do you do kitchen duct installation, or extend an existing duct?</h3>
-        <p>We design, fabricate and install new ducting with the hood and blower. For an existing duct, whether it can be extended or rerouted depends on its material, condition and route, so send photographs and measurements through a project brief and we check it at a site visit.</p>
+        <h3>Can a kitchen duct be installed, or an existing duct extended?</h3>
+        <p>New ducting is designed, fabricated and installed with the hood and blower. For an existing duct, whether it can be extended or rerouted depends on its material, condition and route, so give the installer photographs and measurements and ask for it to be checked at a site visit.</p>
       </div>
     </div>
   </section>
+      <aside class="art-endnote" aria-label="About The Kitchen Guide">
+        <p>The Kitchen Guide is written by Barro Kitchens, a stainless-steel kitchen fabricator in Quezon City that makes <a href="/services/exhaust-and-fresh-air-systems/">exhaust systems</a> and <a href="/services/kitchen-fire-suppression/">fire suppression</a>. Planning a kitchen? <a href="/sales/clientinformationrequest/">Send us a brief</a>.</p>
+      </aside>
       <p class="art-copy">© 2026 Barro Industries OPC. All rights reserved. The text and designs on this page are our own work and may not be copied or reused without written permission. Photographs are credited where they appear.</p>
     </article>
   </div>
@@ -1490,21 +1488,6 @@ body{margin:0;background:#fff;color:#0E1116}
   </div>
 </section>
 
-<section class="pg-cta" id="get-a-quote" aria-labelledby="cta-h">
-  <div class="site-wrap pg-cta-in">
-    <div>
-      <p class="eyebrow">Get started</p>
-      <h2 id="cta-h">Tell us about your project</h2>
-      <p class="site-lead">Tell us what you need and we will come back with a quotation. No account needed.</p>
-    </div>
-    <div class="pg-cta-actions">
-      <a class="site-btn site-btn-primary" href="/sales/clientinformationrequest/">Send a project brief</a>
-      <a class="site-btn site-btn-outline" href="/catalogue/?quote=1">Get a quote</a>
-      <a class="site-btn site-btn-outline" href="https://m.me/barrokitchens" rel="noopener" target="_blank" data-brand><svg class="msg-ic" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>Message us</a>
-      <p class="pg-cta-or">Sales inquiries: <a href="tel:+639208018475">0920 801 8475</a><br>or call <a href="tel:+639276836300">0927 683 6300</a><br>or email <a href="mailto:hello@barroindustries.com">hello@barroindustries.com</a></p>
-    </div>
-  </div>
-</section>
 </main>
 
 <footer id="site-footer">

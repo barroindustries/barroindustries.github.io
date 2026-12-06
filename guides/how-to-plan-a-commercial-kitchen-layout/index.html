@@ -10,7 +10,7 @@
      from the JSON-LD data block below) and no style attribute. The scripts are the shared /js/site.js (phone menu) and /js/late-fonts.js. Not in the service
      worker's PRECACHE. Edit the text in the page, then keep the title, description, canonical, Open Graph, JSON-LD (the FAQ and the breadcrumb) and the visible
      text in step: tests/content-assets.test.mjs pins all of them. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com https://connect.facebook.net; style-src 'self' 'sha256-wr4//gmTYh2Xq32nyG30EUxCihpAEfGjaYMYaBClDr4=' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://www.google.com https://googleads.g.doubleclick.net https://www.googleadservices.com https://www.facebook.com; connect-src 'self' https://www.google.com https://googleads.g.doubleclick.net https://www.googleadservices.com https://*.google.com https://www.facebook.com https://connect.facebook.net; frame-src https://td.doubleclick.net https://www.googletagmanager.com; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com https://connect.facebook.net; style-src 'self' 'sha256-1UuzAD+DAYYJsgjZ9N6LTBkkjCLPvVuSpsx0/SUmKfY=' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://www.google.com https://googleads.g.doubleclick.net https://www.googleadservices.com https://www.facebook.com; connect-src 'self' https://www.google.com https://googleads.g.doubleclick.net https://www.googleadservices.com https://*.google.com https://www.facebook.com https://connect.facebook.net; frame-src https://td.doubleclick.net https://www.googletagmanager.com; object-src 'none'; base-uri 'self'; form-action 'self'">
 <title>How to Plan a Commercial Kitchen Layout | Barro Kitchens</title>
 <meta name="description" content="How to design and plan a commercial kitchen layout: workflow, aisles, ventilation, gas and measuring. A guide from Barro Kitchens (Barro Industries).">
 <link rel="canonical" href="https://barroindustries.com/guides/how-to-plan-a-commercial-kitchen-layout/">
@@ -180,7 +180,7 @@
           "name": "How do I design a commercial kitchen layout?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Start with the flow of food: receiving, storage, preparation, cooking and service, with washing kept apart. Pick the layout that fits your room, place the cooking line under one hood, then check the aisles on a scaled drawing. Send us your menu and measurements and we will plan it with you."
+            "text": "Start with the flow of food: receiving, storage, preparation, cooking and service, with washing kept apart. Pick the layout that fits your room, place the cooking line under one hood, then check the aisles on a scaled drawing."
           }
         },
         {
@@ -209,10 +209,10 @@
         },
         {
           "@type": "Question",
-          "name": "Can you plan my kitchen layout?",
+          "name": "What do I need to give a designer to plan my kitchen layout?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Yes. Our fit-out service starts with a consultation and a site visit, then we plan the layout and prepare drawings. To start, send a project brief or message us."
+            "text": "Your menu, the room’s measurements taken at more than one point, the narrowest door or stair on the way in, fixed items such as drains, water and gas points, the size of machines you already have, and a photo of the room with a rough plan. Ask for drawings to scale, and walk through a busy service on paper before you commit."
           }
         }
       ]
@@ -1034,7 +1034,7 @@ body{margin:0;background:#fff;color:#0E1116}
 #site .art p,#site .art li{color:var(--site-ink);font-size:1.0625rem;line-height:1.72}
 #site .art h2{margin-top:clamp(44px,5.4vw,64px);margin-bottom:0;font-size:clamp(1.75rem,1.5vw + 1.25rem,2.35rem);scroll-margin-top:calc(var(--site-head) + 12px)}
 #site .art h2+*{margin-top:16px}
-#site .art h3{margin-top:34px;margin-bottom:0;font-size:clamp(1.25rem,.6vw + 1.1rem,1.5rem);line-height:1.25}
+#site .art h3{margin-top:34px;margin-bottom:0;font-size:clamp(1.25rem,.6vw + 1.1rem,1.5rem);line-height:1.25}#site .art .pg-card h3{margin:0 0 8px}
 #site .art h3+*{margin-top:10px}
 #site .art a{color:var(--site-navy);text-decoration-color:var(--site-gold);text-underline-offset:3px}
 #site .art a:hover{text-decoration-thickness:2px}
@@ -1055,6 +1055,8 @@ body{margin:0;background:#fff;color:#0E1116}
 #site .art-keys li{font-size:1.0625rem}
 #site .art-note{padding:16px 20px;border-left:3px solid var(--site-gold);background:var(--site-paper);color:var(--site-muted)}
 #site .art-note p{color:var(--site-muted);font-size:1rem;line-height:1.65}
+/* the one quiet note about Barro Kitchens at the end of every guide (owner 2026-12-06: the guide informs; scripts/guide-endnote.js) */
+#site .art-endnote{margin-top:32px}#site .art-endnote p{margin:0;color:var(--site-muted);font-size:.875rem;line-height:1.6}#site .art-endnote a{color:inherit;text-decoration-color:var(--site-line-gold);text-underline-offset:2px}
 
 /* ── a table inside the article: the same stacked-card table as the service pages, set a little tighter ── */
 #site .art .pg-table-wrap{margin-top:22px}
@@ -1295,7 +1297,7 @@ body{margin:0;background:#fff;color:#0E1116}
       <p class="site-lead">A good kitchen layout lets food move one way and keeps washing, heat and gas where they belong. This guide covers the workflow, four common layouts, aisles, ventilation, gas and measuring for made-to-size steel.</p>
       <p class="art-meta"><span>By Barro Kitchens</span><span aria-hidden="true">·</span><time datetime="2026-10-28">October 2026</time><span aria-hidden="true">·</span><span>6 min read</span></p>
       <p class="art-meta-note">Updated <time datetime="2026-11-23">November 2026</time><span aria-hidden="true">·</span><a href="/guides/editorial-standards/">How we research and cite</a></p>
-      <p class="pg-hero-cta"><a class="site-btn site-btn-primary" href="/catalogue/?quote=1">Get a quote</a><a class="site-btn site-btn-outline" href="#workflow">Start with the workflow</a></p>
+      <p class="pg-hero-cta"><a class="site-btn site-btn-primary" href="#workflow">Start with the workflow</a></p>
     </div>
     <figure class="pg-hero-media">
       <img src="/site/img/guides/how-to-plan-a-commercial-kitchen-layout.webp" srcset="/site/img/guides/how-to-plan-a-commercial-kitchen-layout-thumb.webp 600w, /site/img/guides/how-to-plan-a-commercial-kitchen-layout-1000.webp 1000w, /site/img/guides/how-to-plan-a-commercial-kitchen-layout.webp 1600w" sizes="(min-width:900px) 520px, 70vw" width="1600" height="1067" alt="Hands drawing a floor plan with a scale ruler and pen, with a calculator beside the plan" fetchpriority="high" decoding="async">
@@ -1318,7 +1320,6 @@ body{margin:0;background:#fff;color:#0E1116}
           <li><a href="#aisles">Aisles, clearances and heights</a></li>
           <li><a href="#air-gas-fire">Ventilation, gas and fire safety</a></li>
           <li><a href="#measuring">Measuring for made-to-size steel</a></li>
-          <li><a href="#help">How we can help</a></li>
           <li><a href="#faq">Questions and answers</a></li>
       </ol>
     </nav>
@@ -1341,7 +1342,7 @@ body{margin:0;background:#fff;color:#0E1116}
           <li><strong>Cooking is close to preparation and to the pass,</strong> and out of the way of the dishwashing route.</li>
           <li><strong>Washing stays apart from food.</strong> Dirty dishes return by their own route to the pot-wash and dish area, and clean items go straight to storage.</li>
         </ul>
-        <p>Our <a href="/guides/commercial-kitchen-equipment-checklist/">commercial kitchen equipment list</a> shows what belongs in each zone, and our <a href="/guides/commissary-kitchen-requirements-philippines/">commissary guide</a> applies the same flow to a production kitchen.</p>
+        <p>The <a href="/guides/commercial-kitchen-equipment-checklist/">commercial kitchen equipment list</a> shows what belongs in each zone, and the <a href="/guides/commissary-kitchen-requirements-philippines/">commissary guide</a> applies the same flow to a production kitchen.</p>
       </section>
 
       <section id="layouts" aria-labelledby="layouts-h">
@@ -1354,7 +1355,7 @@ body{margin:0;background:#fff;color:#0E1116}
           </div>
           <div>
             <h3>Island</h3>
-            <p>A cooking block stands in the middle, with preparation and washing around it, under an <a href="/products/stainless-steel-range-hoods/">island hood</a>. It suits a wide, open room and keeps the cooks in sight of each other, but it needs space on all four sides.</p>
+            <p>A cooking block stands in the middle, with preparation and washing around it, under an island hood. It suits a wide, open room and keeps the cooks in sight of each other, but it needs space on all four sides.</p>
           </div>
           <div>
             <h3>Zone</h3>
@@ -1378,7 +1379,7 @@ body{margin:0;background:#fff;color:#0E1116}
             <tbody>
               <tr><th scope="row">Working aisle between two facing lines</th><td data-label="Rule of thumb">About 1 metre, enough for one cook to work.</td></tr>
               <tr><th scope="row">Main aisle</th><td data-label="Rule of thumb">About 1.2 to 1.5 metres where two people pass or a trolley rolls.</td></tr>
-              <tr><th scope="row">Working height</th><td data-label="Rule of thumb">About 850 to 900&nbsp;mm for tables and cooking equipment. Our dish tables, wok ranges, griddles, grillers and fryers use a standard 850&nbsp;mm.</td></tr>
+              <tr><th scope="row">Working height</th><td data-label="Rule of thumb">About 850 to 900&nbsp;mm for tables and cooking equipment.</td></tr>
               <tr><th scope="row">Walls behind equipment</th><td data-label="Rule of thumb">Close the gap with a backsplash, or leave enough room to clean behind.</td></tr>
             </tbody>
           </table>
@@ -1389,13 +1390,13 @@ body{margin:0;background:#fff;color:#0E1116}
         <h2 id="air-gas-fire-h">Ventilation, gas and fire safety</h2>
         <p>These systems sit over and behind the cooking line, so they decide where it can go. If you move the line later, the hood, ducts, gas pipes and fire suppression move with it.</p>
         <h3>Hood and exhaust</h3>
-        <p>Put the heat-producing equipment under one hood, longer and deeper than the line below it (American Society of Heating, Refrigerating and Air-Conditioning Engineers [ASHRAE], 2019; Health and Safety Executive [HSE], 2017). Decide the duct route to the outside early, as short and direct as the building allows, and check the ceiling height: a slim canopy suits a low ceiling. See our <a href="/services/exhaust-and-fresh-air-systems/">exhaust and fresh-air systems</a> and <a href="/products/stainless-steel-range-hoods/">range hoods</a>.</p>
+        <p>Put the heat-producing equipment under one hood, longer and deeper than the line below it (American Society of Heating, Refrigerating and Air-Conditioning Engineers [ASHRAE], 2019; Health and Safety Executive [HSE], 2017). Decide the duct route to the outside early, as short and direct as the building allows, and check the ceiling height: a slim canopy suits a low ceiling. See the <a href="/guides/commercial-kitchen-exhaust-hood-guide/">exhaust hood guide</a>.</p>
         <h3>Fresh air</h3>
-        <p>Air pulled out must be replaced (ASHRAE, 2019; HSE, 2017). A fresh-air supply with its own blower and room diffusers keeps the kitchen from turning into a vacuum and spreads air across the zones, so mark where the diffusers can go. See <a href="/services/fresh-air-systems/">fresh-air systems</a>.</p>
+        <p>Air pulled out must be replaced (ASHRAE, 2019; HSE, 2017). A fresh-air supply with its own blower and room diffusers keeps the kitchen from turning into a vacuum and spreads air across the zones, so mark where the diffusers can go. See the <a href="/guides/kitchen-fresh-air-system-guide/">fresh-air guide</a>.</p>
         <h3>LPG gas</h3>
-        <p>Group the gas appliances to keep the pipe run short. LPG tanks stand outside in a secured cage, and fully welded black-iron pipes carry the gas to each appliance, with leak detection and an emergency auto-shutoff valve. Decide where the tanks go before you fix the cooking line. See <a href="/services/lpg-gas-line-installation/">LPG gas line installation</a>.</p>
+        <p>Group the gas appliances to keep the pipe run short. Keep LPG tanks outside in a secured cage, and ask for fully welded black-iron pipes to each appliance, with leak detection and an emergency auto-shutoff valve. Decide where the tanks go before you fix the cooking line. See the <a href="/guides/lpg-gas-line-for-restaurants/">LPG gas line guide</a>.</p>
         <h3>Fire suppression</h3>
-        <p>A wet chemical system integrated with the hood protects the cooking surface and the exhaust path (ASHRAE, 2019), so design it with the hood. Ask the BFP what it expects before the drawings are fixed. See <a href="/services/kitchen-fire-suppression/">kitchen fire suppression</a>.</p>
+        <p>A wet chemical system integrated with the hood protects the cooking surface and the exhaust path (ASHRAE, 2019), so design it with the hood. Ask the BFP what it expects before the drawings are fixed. See the <a href="/guides/fire-code-kitchen-exhaust-and-suppression/">guide to kitchen hoods and fire suppression</a>.</p>
         <figure class="art-fig">
           <img src="/site/img/projects/ispsc/05.webp" srcset="/site/img/projects/ispsc/05-thumb.webp 600w, /site/img/projects/ispsc/05.webp 1600w" sizes="(min-width:1024px) 704px, 100vw" width="1600" height="1200" alt="ISPSC 2026 — cooking station with range oven and sink" loading="lazy" decoding="async">
           <figcaption>Overhead exhaust hoods above the cooking stations at ISPSC (March 2026).</figcaption>
@@ -1404,23 +1405,17 @@ body{margin:0;background:#fff;color:#0E1116}
 
       <section id="measuring" aria-labelledby="measuring-h">
         <h2 id="measuring-h">Measuring for made-to-size steel</h2>
-        <p>Our tables, sinks, stoves, hoods, cabinets, shelves and racks are built to your exact dimensions, so the drawing is only as good as the measurements. Have these ready:</p>
+        <p>Made-to-size tables, sinks, stoves, hoods, cabinets, shelves and racks are built to your exact dimensions, so the drawing is only as good as the measurements. Have these ready:</p>
         <ul class="art-check">
           <li>The length, width and ceiling height of the room, measured at more than one point, because walls are rarely square.</li>
           <li>The doors, corridors, stairs and elevators the equipment must pass through, measured at the narrowest point.</li>
           <li>Fixed items: windows, columns, drains, water and gas points, power outlets and any existing exhaust opening.</li>
           <li>The size and door swing of machines you already have or will buy, such as a dishwasher or a chiller.</li>
-          <li>Which tables and shelves touch a wall, so you can ask for a backsplash there as a note on your request.</li>
-          <li>Whether the floor slopes to a drain. Our floor-standing tables, sinks, stoves and cabinets stand on adjustable bullet feet, which help them sit level.</li>
+          <li>Which tables and shelves touch a wall, so you can ask for a backsplash there.</li>
+          <li>Whether the floor slopes to a drain, which affects how a piece sits level.</li>
           <li>A photo of the room and a rough plan, even a hand sketch.</li>
         </ul>
-        <p>If you are unsure of a measurement, we can take it at a site visit. Our online configurator also checks sizes against your options: a dish table with a pre-rinse sink stays at least 1200&nbsp;mm long.</p>
-      </section>
-
-      <section id="help" aria-labelledby="help-h">
-        <h2 id="help-h">How Barro Kitchens can help</h2>
-        <p>Our <a href="/services/commercial-kitchen-fit-out/">commercial kitchen fit-out</a> service starts with a consultation and a site visit. We assess your space, your operational flow and your requirements, then plan the layout and prepare drawings. We then fabricate, deliver, install and commission everything, including the exhaust, fresh-air, gas and fire suppression systems.</p>
-        <p>The quickest way to start is the <a href="/sales/clientinformationrequest/">project brief</a>. It takes 5 to 10 minutes and asks about your menu, your floor area, whether you have a floor plan and what utilities are on site. Anything you are unsure of can be left blank; we go through it together.</p>
+        <p>If you are unsure of a measurement, ask whoever builds the equipment to take it at a site visit.</p>
       </section>
 
 <section id="faq" aria-labelledby="faq-h">
@@ -1428,7 +1423,7 @@ body{margin:0;background:#fff;color:#0E1116}
     <div class="faq-list">
       <div class="faq-item">
         <h3>How do I design a commercial kitchen layout?</h3>
-        <p>Start with the flow of food: receiving, storage, preparation, cooking and service, with washing kept apart. Pick the layout that fits your room, place the cooking line under one hood, then check the aisles on a scaled drawing. Send us your menu and measurements and we will plan it with you.</p>
+        <p>Start with the flow of food: receiving, storage, preparation, cooking and service, with washing kept apart. Pick the layout that fits your room, place the cooking line under one hood, then check the aisles on a scaled drawing.</p>
       </div>
       <div class="faq-item">
         <h3>Which layout suits a small commercial kitchen?</h3>
@@ -1443,11 +1438,14 @@ body{margin:0;background:#fff;color:#0E1116}
         <p>Over and behind the cooking line, planned with it. The hood sits over the cooking equipment, the exhaust duct runs outside, the gas line feeds each appliance from tanks stored outside, and fire suppression is integrated with the hood.</p>
       </div>
       <div class="faq-item">
-        <h3>Can you plan my kitchen layout?</h3>
-        <p>Yes. Our fit-out service starts with a consultation and a site visit, then we plan the layout and prepare drawings. To start, send a project brief or message us.</p>
+        <h3>What do I need to give a designer to plan my kitchen layout?</h3>
+        <p>Your menu, the room’s measurements taken at more than one point, the narrowest door or stair on the way in, fixed items such as drains, water and gas points, the size of machines you already have, and a photo of the room with a rough plan. Ask for drawings to scale, and walk through a busy service on paper before you commit.</p>
       </div>
     </div>
   </section>
+      <aside class="art-endnote" aria-label="About The Kitchen Guide">
+        <p>The Kitchen Guide is written by Barro Kitchens, a stainless-steel kitchen fabricator in Quezon City that makes <a href="/services/commercial-kitchen-fit-out/">complete kitchens</a>, <a href="/products/stainless-steel-range-hoods/">range hoods</a>, <a href="/services/exhaust-and-fresh-air-systems/">exhaust systems</a> and <a href="/services/fresh-air-systems/">fresh-air systems</a>. Planning a kitchen? <a href="/sales/clientinformationrequest/">Send us a brief</a>.</p>
+      </aside>
       <p class="art-copy">© 2026 Barro Industries OPC. All rights reserved. The text and designs on this page are our own work and may not be copied or reused without written permission. Photographs are credited where they appear.</p>
     </article>
   </div>
@@ -1497,21 +1495,6 @@ body{margin:0;background:#fff;color:#0E1116}
   </div>
 </section>
 
-<section class="pg-cta" id="get-a-quote" aria-labelledby="cta-h">
-  <div class="site-wrap pg-cta-in">
-    <div>
-      <p class="eyebrow">Get started</p>
-      <h2 id="cta-h">Tell us about your project</h2>
-      <p class="site-lead">Tell us what you need and we will come back with a quotation. No account needed.</p>
-    </div>
-    <div class="pg-cta-actions">
-      <a class="site-btn site-btn-primary" href="/sales/clientinformationrequest/">Send a project brief</a>
-      <a class="site-btn site-btn-outline" href="/catalogue/?quote=1">Get a quote</a>
-      <a class="site-btn site-btn-outline" href="https://m.me/barrokitchens" rel="noopener" target="_blank" data-brand><svg class="msg-ic" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>Message us</a>
-      <p class="pg-cta-or">Sales inquiries: <a href="tel:+639208018475">0920 801 8475</a><br>or call <a href="tel:+639276836300">0927 683 6300</a><br>or email <a href="mailto:hello@barroindustries.com">hello@barroindustries.com</a></p>
-    </div>
-  </div>
-</section>
 </main>
 
 <footer id="site-footer">

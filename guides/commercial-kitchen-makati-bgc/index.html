@@ -10,7 +10,7 @@
      from the JSON-LD data block below) and no style attribute. The scripts are the shared /js/site.js (phone menu) and /js/late-fonts.js. Not in the service
      worker's PRECACHE. Edit the text in the page, then keep the title, description, canonical, Open Graph, JSON-LD (the FAQ and the breadcrumb) and the visible
      text in step: tests/content-assets.test.mjs pins all of them. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com https://connect.facebook.net; style-src 'self' 'sha256-wr4//gmTYh2Xq32nyG30EUxCihpAEfGjaYMYaBClDr4=' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://www.google.com https://googleads.g.doubleclick.net https://www.googleadservices.com https://www.facebook.com; connect-src 'self' https://www.google.com https://googleads.g.doubleclick.net https://www.googleadservices.com https://*.google.com https://www.facebook.com https://connect.facebook.net; frame-src https://td.doubleclick.net https://www.googletagmanager.com; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com https://connect.facebook.net; style-src 'self' 'sha256-1UuzAD+DAYYJsgjZ9N6LTBkkjCLPvVuSpsx0/SUmKfY=' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://www.google.com https://googleads.g.doubleclick.net https://www.googleadservices.com https://www.facebook.com; connect-src 'self' https://www.google.com https://googleads.g.doubleclick.net https://www.googleadservices.com https://*.google.com https://www.facebook.com https://connect.facebook.net; frame-src https://td.doubleclick.net https://www.googletagmanager.com; object-src 'none'; base-uri 'self'; form-action 'self'">
 <title>Restaurant Kitchen Fit-Outs in Makati and BGC | Barro Kitchens</title>
 <meta name="description" content="How to plan a restaurant kitchen fit-out in a Makati or BGC building with Barro Kitchens (Barro Industries): approval drawings, exhaust routes, gas and work hours.">
 <link rel="canonical" href="https://barroindustries.com/guides/commercial-kitchen-makati-bgc/">
@@ -180,15 +180,15 @@
           "name": "Do I need the building’s approval before ordering kitchen equipment in a Makati or BGC unit?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Usually the drawings are approved first. Ask your building administrator which drawings it needs and in what form, then send its guidelines with your project brief. Our equipment is made to order, so order made-to-size pieces only after the layout is approved."
+            "text": "Usually the drawings are approved first. Ask your building administrator which drawings it needs and in what form, then give its guidelines to the designer. Equipment made to order is built to size, so order made-to-size pieces only after the layout is approved."
           }
         },
         {
           "@type": "Question",
-          "name": "Can you fit out a unit that already has a hood and duct?",
+          "name": "Can a unit that already has a hood and duct be fitted out?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "We start with a site visit. We check the hood, the duct and the cooking line, and tell you whether fire suppression can be integrated with the hood you have or whether the hood should change too. Ask the building whether the existing duct may be kept."
+            "text": "Start with a site visit. It should check the hood, the duct and the cooking line, and say whether fire suppression can be integrated with the hood you have or whether the hood should change too. Ask the building whether the existing duct may be kept."
           }
         },
         {
@@ -196,7 +196,7 @@
           "name": "Can kitchen equipment be installed at night in a Makati or BGC building?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "That depends on the building, because many set the hours for deliveries and noisy work. Ask your administrator first and tell us those hours in your project brief. Our equipment is built by our own team, so the work on site is delivery, installation and commissioning."
+            "text": "That depends on the building, because many set the hours for deliveries and noisy work. Ask your administrator first and share those hours with the fabricator. Made-to-order equipment is built before it arrives, so the work on site is delivery, installation and commissioning."
           }
         },
         {
@@ -209,10 +209,10 @@
         },
         {
           "@type": "Question",
-          "name": "Can you supply equipment for a very small restaurant kitchen?",
+          "name": "What equipment suits a very small restaurant kitchen?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Yes. Everything is made to order, built to your exact dimensions, so tables, sinks, cabinets, shelving and racks can be sized to your space. A slim canopy for a low ceiling is no deeper than 500 mm, and wall-hung cabinets and wall shelving clear the floor."
+            "text": "Pieces made to order can be sized to the space: tables, sinks, cabinets, shelving and racks. As a planning figure, a slim canopy for a low ceiling is no deeper than 500 mm, and wall-hung cabinets and wall shelving clear the floor."
           }
         }
       ]
@@ -1034,7 +1034,7 @@ body{margin:0;background:#fff;color:#0E1116}
 #site .art p,#site .art li{color:var(--site-ink);font-size:1.0625rem;line-height:1.72}
 #site .art h2{margin-top:clamp(44px,5.4vw,64px);margin-bottom:0;font-size:clamp(1.75rem,1.5vw + 1.25rem,2.35rem);scroll-margin-top:calc(var(--site-head) + 12px)}
 #site .art h2+*{margin-top:16px}
-#site .art h3{margin-top:34px;margin-bottom:0;font-size:clamp(1.25rem,.6vw + 1.1rem,1.5rem);line-height:1.25}
+#site .art h3{margin-top:34px;margin-bottom:0;font-size:clamp(1.25rem,.6vw + 1.1rem,1.5rem);line-height:1.25}#site .art .pg-card h3{margin:0 0 8px}
 #site .art h3+*{margin-top:10px}
 #site .art a{color:var(--site-navy);text-decoration-color:var(--site-gold);text-underline-offset:3px}
 #site .art a:hover{text-decoration-thickness:2px}
@@ -1055,6 +1055,8 @@ body{margin:0;background:#fff;color:#0E1116}
 #site .art-keys li{font-size:1.0625rem}
 #site .art-note{padding:16px 20px;border-left:3px solid var(--site-gold);background:var(--site-paper);color:var(--site-muted)}
 #site .art-note p{color:var(--site-muted);font-size:1rem;line-height:1.65}
+/* the one quiet note about Barro Kitchens at the end of every guide (owner 2026-12-06: the guide informs; scripts/guide-endnote.js) */
+#site .art-endnote{margin-top:32px}#site .art-endnote p{margin:0;color:var(--site-muted);font-size:.875rem;line-height:1.6}#site .art-endnote a{color:inherit;text-decoration-color:var(--site-line-gold);text-underline-offset:2px}
 
 /* ── a table inside the article: the same stacked-card table as the service pages, set a little tighter ── */
 #site .art .pg-table-wrap{margin-top:22px}
@@ -1290,12 +1292,12 @@ body{margin:0;background:#fff;color:#0E1116}
   <div class="site-wrap pg-hero-in">
     <div class="pg-hero-copy">
       <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/guides/">The Kitchen Guide</a></li><li><span aria-current="page">Kitchen fit-outs in Makati and BGC</span></li></ol></nav>
-      <p class="eyebrow kg-kicker"><a href="/guides/#areas">Areas we serve</a></p>
+      <p class="eyebrow kg-kicker"><a href="/guides/#areas">Guides by area</a></p>
       <h1>Restaurant Kitchen Fit-Outs in Makati and BGC: Building Rules, Exhaust and Tight Spaces</h1>
       <p class="site-lead">Makati and BGC kitchens sit inside malls, towers and podiums, so the building sets many of the rules before you buy a table. This guide shows how the questions change with the building, and how to take over a used unit.</p>
       <p class="art-meta"><span>By Barro Kitchens</span><span aria-hidden="true">·</span><time datetime="2026-11-19">November 2026</time><span aria-hidden="true">·</span><span>6 min read</span></p>
       <p class="art-meta-note"><a href="/guides/editorial-standards/">How we research and cite</a></p>
-      <p class="pg-hero-cta"><a class="site-btn site-btn-primary" href="/catalogue/?quote=1">Get a quote</a><a class="site-btn site-btn-outline" href="#buildings">See the three kinds of building</a></p>
+      <p class="pg-hero-cta"><a class="site-btn site-btn-primary" href="#buildings">See the three kinds of building</a></p>
     </div>
     <figure class="pg-hero-media">
       <img src="/site/img/guides/commercial-kitchen-makati-bgc.webp" srcset="/site/img/guides/commercial-kitchen-makati-bgc-thumb.webp 600w, /site/img/guides/commercial-kitchen-makati-bgc-1000.webp 1000w, /site/img/guides/commercial-kitchen-makati-bgc.webp 1600w" sizes="(min-width:900px) 520px, 70vw" width="1600" height="1200" alt="A stainless-steel pass counter in a dim restaurant kitchen, with heat lamps overhead, a plate, serving trays and stacked bowls" fetchpriority="high" decoding="async">
@@ -1308,7 +1310,7 @@ body{margin:0;background:#fff;color:#0E1116}
   <div class="site-wrap art-wrap has-answer">
     <div class="art-answer">
       <p class="art-answer-title">Quick answer</p>
-      <p>A restaurant kitchen in Makati or BGC answers to its building first, so ask which drawings it needs, plan the exhaust route first, and order made-to-size equipment only after the layout is approved. Barro Kitchens, based in Quezon City, builds it to order with its own team, then delivers and installs it.</p>
+      <p>A restaurant kitchen in Makati or BGC answers to its building first, so ask which drawings it needs, plan the exhaust route first, and order made-to-size equipment only after the layout is approved. Confirm the delivery hours and the service lift too.</p>
     </div>
     <nav class="art-toc" aria-label="In this guide">
       <p class="art-toc-title">In this guide</p>
@@ -1319,7 +1321,6 @@ body{margin:0;background:#fff;color:#0E1116}
           <li><a href="#existing">Taking over a used kitchen unit</a></li>
           <li><a href="#small">Equipment for a small footprint</a></li>
           <li><a href="#work">Delivery, lifts and working hours</a></li>
-          <li><a href="#help">How Barro Kitchens can help</a></li>
           <li><a href="#faq">Questions and answers</a></li>
       </ol>
     </nav>
@@ -1340,7 +1341,7 @@ body{margin:0;background:#fff;color:#0E1116}
         <div class="art-pick">
         <div>
         <h3>A mall</h3>
-        <p>The leasing or building office sets tenant guidelines and approves tenant drawings. See our guide to <a href="/guides/mall-kitchen-fit-out-requirements/">kitchen fit-out requirements in a mall</a>.</p>
+        <p>The leasing or building office sets tenant guidelines and approves tenant drawings. See the guide to <a href="/guides/mall-kitchen-fit-out-requirements/">kitchen fit-out requirements in a mall</a>.</p>
         </div>
         <div>
         <h3>An office tower or podium</h3>
@@ -1351,13 +1352,13 @@ body{margin:0;background:#fff;color:#0E1116}
         <p>The landlord is your first contact. The duct still has to reach the outside, without troubling neighbours.</p>
         </div>
         </div>
-        <p>Whichever you are in, ask for its answers in writing and send them with your <a href="/sales/clientinformationrequest/">project brief</a>. Ask the Bureau of Fire Protection (BFP) about fire protection too.</p>
+        <p>Whichever you are in, ask for its answers in writing and share them with the fabricator. Ask the Bureau of Fire Protection (BFP) about fire protection too.</p>
       </section>
 
       <section id="drawings" aria-labelledby="drawings-h">
         <h2 id="drawings-h">Drawings and approval</h2>
-        <p>Each piece is made to order, built to your exact dimensions, so the drawings must be right before steel is cut. In a building, they must also be approved first.</p>
-        <p>Our design and layout step plans your kitchen and prepares drawings of it. Ask the building which drawings it wants and in what form, then send its guidelines with your brief, together with:</p>
+        <p>Pieces made to order are built to exact dimensions, so the drawings must be right before steel is cut. In a building, they must also be approved first.</p>
+        <p>A design and layout step plans the kitchen and prepares the drawings. Ask the building which drawings it wants and in what form, then give its guidelines to the designer, together with:</p>
         <ul class="art-check">
         <li>The floor plan of your unit and the ceiling height.</li>
         <li>Where the exhaust shaft or route is, and how large the duct may be.</li>
@@ -1370,20 +1371,20 @@ body{margin:0;background:#fff;color:#0E1116}
         <h2 id="exhaust-h">Exhaust, gas and fire protection</h2>
         <p>In a tower, the air leaves by a shaft or route the building sets, and it can be long. Plan it first with the building engineer, because the hood, duct and blower all follow from it (Health and Safety Executive, 2017).</p>
         <ul>
-        <li><strong>Keep the duct short and straight, and size the blower for the whole run.</strong> Bends slow the air and give grease more places to settle, and a small blower lets smoke spill. Our exhaust ducting is fully welded, with an access door. See our <a href="/guides/commercial-kitchen-exhaust-hood-guide/">exhaust hood guide</a>.</li>
-        <li><strong>Plan the fresh air.</strong> A unit with no opening window cannot easily replace the air the hood removes: ask how fresh air will reach it (Health and Safety Executive, 2017). Our <a href="/services/fresh-air-systems/">fresh-air system</a> has its own ducting and blower.</li>
-        <li><strong>Fire suppression.</strong> A <a href="/services/kitchen-fire-suppression/">wet chemical system</a> is integrated with the hood: plan them together, and ask the building and the BFP what they expect (Hart, 2021).</li>
-        <li><strong>Gas.</strong> Our stoves, wok ranges, griddles, grillers, fryers and Pugon pandesal oven are gas-fired. If the building allows only electric cooking, settle that before you choose equipment.</li>
+        <li><strong>Keep the duct short and straight, and size the blower for the whole run.</strong> Bends slow the air and give grease more places to settle, and a small blower lets smoke spill. See the <a href="/guides/commercial-kitchen-exhaust-hood-guide/">exhaust hood guide</a>.</li>
+        <li><strong>Plan the fresh air.</strong> A unit with no opening window cannot easily replace the air the hood removes: ask how fresh air will reach it (Health and Safety Executive, 2017).</li>
+        <li><strong>Fire suppression.</strong> A wet chemical system is integrated with the hood: plan them together, and ask the building and the BFP what they expect (Hart, 2021).</li>
+        <li><strong>Gas.</strong> Gas-fired stoves, wok ranges, griddles, grillers, fryers and pandesal ovens need a gas supply. If the building allows only electric cooking, settle that before you choose equipment.</li>
         </ul>
       </section>
 
       <section id="existing" aria-labelledby="existing-h">
         <h2 id="existing-h">Taking over a used kitchen unit</h2>
-        <p>Many units were kitchens before you arrived. Do not assume you can reuse what the last tenant left. Photograph it all for your brief, and ask:</p>
+        <p>Many units were kitchens before you arrived. Do not assume you can reuse what the last tenant left. Photograph it all for the fabricator, and ask:</p>
         <ul class="art-check">
-        <li><strong>The hood and duct.</strong> Is the duct clean, reachable and the right size for your line, and will the building let you keep it? On a site visit we check the hood, duct and cooking line, and tell you whether fire suppression can be integrated with the hood you have or whether the hood should change too.</li>
-        <li><strong>The grease trap.</strong> Where is it, and who empties it (FOGwise, 2023)? See our <a href="/guides/grease-trap-guide-restaurants/">grease trap guide</a>.</li>
-        <li><strong>Floors and drains.</strong> Do the floors fall to drains where your sinks will stand? See our <a href="/guides/kitchen-flooring-and-drainage/">flooring and drainage guide</a>.</li>
+        <li><strong>The hood and duct.</strong> Is the duct clean, reachable and the right size for your line, and will the building let you keep it? A site visit should check the hood, duct and cooking line, and settle whether fire suppression can be integrated with the hood you have or whether the hood should change too.</li>
+        <li><strong>The grease trap.</strong> Where is it, and who empties it (FOGwise, 2023)? See the <a href="/guides/grease-trap-guide-restaurants/">grease trap guide</a>.</li>
+        <li><strong>Floors and drains.</strong> Do the floors fall to drains where your sinks will stand? See the <a href="/guides/kitchen-flooring-and-drainage/">flooring and drainage guide</a>.</li>
         <li><strong>Gas.</strong> Do not reuse a gas arrangement you cannot trace: ask the building and the BFP what is allowed, and have any line tested.</li>
         </ul>
       </section>
@@ -1392,12 +1393,12 @@ body{margin:0;background:#fff;color:#0E1116}
         <h2 id="small-h">Equipment for a small footprint</h2>
         <p>Units are often small, so go vertical and keep every line the same depth.</p>
         <ul>
-        <li><strong>A slim or wall canopy.</strong> A slim canopy is no deeper than 500&nbsp;mm and about 350&nbsp;mm high, for a low ceiling or a counter line; a wall canopy is at least 500&nbsp;mm deep. See our <a href="/products/stainless-steel-range-hoods/">range hoods</a>.</li>
-        <li><strong>Tables with shelves.</strong> A <a href="/products/stainless-steel-work-tables/">work table</a> has one to three layers and up to two upper shelves, to your size.</li>
-        <li><strong>Wall-hung cabinets, wall shelving and racks on wheels.</strong> The first two clear the floor, and a <a href="/products/stainless-steel-racks/">rack</a> of three to six tiers rolls out of the way.</li>
-        <li><strong>A range that does more than one job.</strong> A <a href="/products/commercial-gas-stoves/">gas range</a> can carry an oven, a griller, a griddle or a fryer.</li>
+        <li><strong>A slim or wall canopy.</strong> As planning figures, a slim canopy is no deeper than 500&nbsp;mm and about 350&nbsp;mm high, for a low ceiling or a counter line, and a wall canopy is at least 500&nbsp;mm deep.</li>
+        <li><strong>Tables with shelves.</strong> A work table can carry layers below and shelves above, made to the size of the space.</li>
+        <li><strong>Wall-hung cabinets, wall shelving and racks on wheels.</strong> The first two clear the floor, and a rack on wheels rolls out of the way.</li>
+        <li><strong>A range that does more than one job.</strong> Some ranges combine an oven, a griller, a griddle or a fryer.</li>
         </ul>
-        <p>Because every piece is made to order, ask for one depth and one height along the line, so the pieces sit flush.</p>
+        <p>Where pieces are made to order, ask for one depth and one height along the line, so the pieces sit flush.</p>
         <figure class="art-fig">
         <img src="/site/img/projects/ispsc/05.webp" srcset="/site/img/projects/ispsc/05-thumb.webp 600w, /site/img/projects/ispsc/05.webp 1600w" sizes="(min-width:1024px) 704px, 100vw" width="1600" height="1200" alt="ISPSC 2026 — cooking station with range oven and sink" loading="lazy" decoding="async">
         <figcaption>A cooking station with a range oven and sink at ISPSC (March 2026).</figcaption>
@@ -1406,14 +1407,8 @@ body{margin:0;background:#fff;color:#0E1116}
 
       <section id="work" aria-labelledby="work-h">
         <h2 id="work-h">Delivery, lifts and working hours</h2>
-        <p>Our equipment is built by our own team before it reaches you. The cutting, bending, welding and grinding happen before delivery, so what remains for your unit is delivery, installation and commissioning.</p>
-        <p>Ask the building which lift or loading dock you may use, how large it is and in which hours. Tell us the narrowest point on the route: a piece that will not pass the service lift cannot be delivered. Put the building’s hours for deliveries and noisy work in your brief, so installation can be planned around them.</p>
-      </section>
-
-      <section id="help" aria-labelledby="help-h">
-        <h2 id="help-h">How Barro Kitchens can help</h2>
-        <p>We are based in Tandang Sora, Quezon City, in Metro Manila: see our <a href="/guides/commercial-kitchen-equipment-quezon-city/">Quezon City guide</a>. We design, fabricate, deliver and install, with 23 years in business, and our <a href="/services/commercial-kitchen-fit-out/">commercial kitchen fit-out</a> and <a href="/services/exhaust-and-fresh-air-systems/">exhaust and fresh-air systems</a> are planned together, starting with a consultation and a site visit.</p>
-        <p>Send the <a href="/sales/clientinformationrequest/">project brief</a> with your unit’s plan and the building’s answers, or <a href="/catalogue/">browse the catalogue</a> and request a quote online. An estimated range appears, then our team sends the final quotation. No account is needed. We give a 12-month warranty on workmanship, and full-kitchen projects can add 12 months of preventive maintenance service (PMS) with KitchenShield™.</p>
+        <p>Made-to-order equipment is built before it reaches the unit. The cutting, bending, welding and grinding happen before delivery, so what remains for your unit is delivery, installation and commissioning.</p>
+        <p>Ask the building which lift or loading dock you may use, how large it is and in which hours. Tell the fabricator the narrowest point on the route: a piece that will not pass the service lift cannot be delivered. Share the building’s hours for deliveries and noisy work with the fabricator, so installation can be planned around them.</p>
       </section>
 
 <section id="faq" aria-labelledby="faq-h">
@@ -1421,26 +1416,29 @@ body{margin:0;background:#fff;color:#0E1116}
     <div class="faq-list">
       <div class="faq-item">
         <h3>Do I need the building’s approval before ordering kitchen equipment in a Makati or BGC unit?</h3>
-        <p>Usually the drawings are approved first. Ask your building administrator which drawings it needs and in what form, then send its guidelines with your project brief. Our equipment is made to order, so order made-to-size pieces only after the layout is approved.</p>
+        <p>Usually the drawings are approved first. Ask your building administrator which drawings it needs and in what form, then give its guidelines to the designer. Equipment made to order is built to size, so order made-to-size pieces only after the layout is approved.</p>
       </div>
       <div class="faq-item">
-        <h3>Can you fit out a unit that already has a hood and duct?</h3>
-        <p>We start with a site visit. We check the hood, the duct and the cooking line, and tell you whether fire suppression can be integrated with the hood you have or whether the hood should change too. Ask the building whether the existing duct may be kept.</p>
+        <h3>Can a unit that already has a hood and duct be fitted out?</h3>
+        <p>Start with a site visit. It should check the hood, the duct and the cooking line, and say whether fire suppression can be integrated with the hood you have or whether the hood should change too. Ask the building whether the existing duct may be kept.</p>
       </div>
       <div class="faq-item">
         <h3>Can kitchen equipment be installed at night in a Makati or BGC building?</h3>
-        <p>That depends on the building, because many set the hours for deliveries and noisy work. Ask your administrator first and tell us those hours in your project brief. Our equipment is built by our own team, so the work on site is delivery, installation and commissioning.</p>
+        <p>That depends on the building, because many set the hours for deliveries and noisy work. Ask your administrator first and share those hours with the fabricator. Made-to-order equipment is built before it arrives, so the work on site is delivery, installation and commissioning.</p>
       </div>
       <div class="faq-item">
         <h3>What is the hardest part of fitting out a restaurant kitchen in a tower?</h3>
         <p>Usually the exhaust. The route is set by the building and can be long, and the hood, the duct and the blower all follow from it. Plan it first with the building engineer, and keep the duct as short and straight as the building allows.</p>
       </div>
       <div class="faq-item">
-        <h3>Can you supply equipment for a very small restaurant kitchen?</h3>
-        <p>Yes. Everything is made to order, built to your exact dimensions, so tables, sinks, cabinets, shelving and racks can be sized to your space. A slim canopy for a low ceiling is no deeper than 500 mm, and wall-hung cabinets and wall shelving clear the floor.</p>
+        <h3>What equipment suits a very small restaurant kitchen?</h3>
+        <p>Pieces made to order can be sized to the space: tables, sinks, cabinets, shelving and racks. As a planning figure, a slim canopy for a low ceiling is no deeper than 500 mm, and wall-hung cabinets and wall shelving clear the floor.</p>
       </div>
     </div>
   </section>
+      <aside class="art-endnote" aria-label="About The Kitchen Guide">
+        <p>The Kitchen Guide is written by Barro Kitchens, a stainless-steel kitchen fabricator in Quezon City that makes <a href="/services/commercial-kitchen-fit-out/">complete kitchens</a>, <a href="/services/exhaust-and-fresh-air-systems/">exhaust systems</a>, <a href="/services/fresh-air-systems/">fresh-air systems</a> and <a href="/services/kitchen-fire-suppression/">fire suppression</a>. Planning a kitchen? <a href="/sales/clientinformationrequest/">Send us a brief</a>.</p>
+      </aside>
       <p class="art-copy">© 2026 Barro Industries OPC. All rights reserved. The text and designs on this page are our own work and may not be copied or reused without written permission. Photographs are credited where they appear.</p>
     </article>
   </div>
@@ -1489,25 +1487,10 @@ body{margin:0;background:#fff;color:#0E1116}
         </div>
       </article>
     </div>
-    <p class="kg-up"><a class="link-arrow" href="/guides/#areas">More in Areas we serve</a></p>
+    <p class="kg-up"><a class="link-arrow" href="/guides/#areas">More in Guides by area</a></p>
   </div>
 </section>
 
-<section class="pg-cta" id="get-a-quote" aria-labelledby="cta-h">
-  <div class="site-wrap pg-cta-in">
-    <div>
-      <p class="eyebrow">Get started</p>
-      <h2 id="cta-h">Tell us about your project</h2>
-      <p class="site-lead">Tell us what you need and we will come back with a quotation. No account needed.</p>
-    </div>
-    <div class="pg-cta-actions">
-      <a class="site-btn site-btn-primary" href="/sales/clientinformationrequest/">Send a project brief</a>
-      <a class="site-btn site-btn-outline" href="/catalogue/?quote=1">Get a quote</a>
-      <a class="site-btn site-btn-outline" href="https://m.me/barrokitchens" rel="noopener" target="_blank" data-brand><svg class="msg-ic" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>Message us</a>
-      <p class="pg-cta-or">Sales inquiries: <a href="tel:+639208018475">0920 801 8475</a><br>or call <a href="tel:+639276836300">0927 683 6300</a><br>or email <a href="mailto:hello@barroindustries.com">hello@barroindustries.com</a></p>
-    </div>
-  </div>
-</section>
 </main>
 
 <footer id="site-footer">

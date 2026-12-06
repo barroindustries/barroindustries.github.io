@@ -10,7 +10,7 @@
      from the JSON-LD data block below) and no style attribute. The scripts are the shared /js/site.js (phone menu) and /js/late-fonts.js. Not in the service
      worker's PRECACHE. Edit the text in the page, then keep the title, description, canonical, Open Graph, JSON-LD (the FAQ and the breadcrumb) and the visible
      text in step: tests/content-assets.test.mjs pins all of them. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com https://connect.facebook.net; style-src 'self' 'sha256-wr4//gmTYh2Xq32nyG30EUxCihpAEfGjaYMYaBClDr4=' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://www.google.com https://googleads.g.doubleclick.net https://www.googleadservices.com https://www.facebook.com; connect-src 'self' https://www.google.com https://googleads.g.doubleclick.net https://www.googleadservices.com https://*.google.com https://www.facebook.com https://connect.facebook.net; frame-src https://td.doubleclick.net https://www.googletagmanager.com; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com https://connect.facebook.net; style-src 'self' 'sha256-1UuzAD+DAYYJsgjZ9N6LTBkkjCLPvVuSpsx0/SUmKfY=' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://www.google.com https://googleads.g.doubleclick.net https://www.googleadservices.com https://www.facebook.com; connect-src 'self' https://www.google.com https://googleads.g.doubleclick.net https://www.googleadservices.com https://*.google.com https://www.facebook.com https://connect.facebook.net; frame-src https://td.doubleclick.net https://www.googletagmanager.com; object-src 'none'; base-uri 'self'; form-action 'self'">
 <title>Fire Code for Kitchen Hoods and Suppression | Barro Kitchens</title>
 <meta name="description" content="Fire Code basics for kitchen hoods: the fire safety certificate, hood suppression, extinguishers and LPG piping. A guide by Barro Kitchens (Barro Industries).">
 <link rel="canonical" href="https://barroindustries.com/guides/fire-code-kitchen-exhaust-and-suppression/">
@@ -180,7 +180,7 @@
           "name": "Does every restaurant kitchen need a hood fire suppression system?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "The 2019 rules we read say cooking equipment must be protected by an automatic one, with two exceptions: places under 50 occupants using only outdoor, portable or food-warming equipment, and restaurants using small appliances with no hood or exhaust ducting. The BFP inspector decides which applies to you."
+            "text": "The 2019 rules, as read, say cooking equipment must be protected by an automatic one, with two exceptions: places under 50 occupants using only outdoor, portable or food-warming equipment, and restaurants using small appliances with no hood or exhaust ducting. The BFP inspector decides which applies to you."
           }
         },
         {
@@ -196,7 +196,7 @@
           "name": "What fire extinguishers does a cooking area need?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "The 2019 rules we read class cooking areas as high hazard: at least 4-A for Class A and 40-B for Class B, no more than 10 metres to walk, and each extinguisher covering no more than 75 square metres. Your BFP inspector confirms the types and ratings."
+            "text": "The 2019 rules, as read, class cooking areas as high hazard: at least 4-A for Class A and 40-B for Class B, no more than 10 metres to walk, and each extinguisher covering no more than 75 square metres. Your BFP inspector confirms the types and ratings."
           }
         },
         {
@@ -204,7 +204,7 @@
           "name": "Where can LPG pipes not run inside a building?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "In the 2019 rules we read, not through basements or confined spaces, and not in flues, chimneys, gas vents, ventilating ducts, enclosed staircases, unventilated voids or escape corridors, or under load-bearing foundations or walls. Ask the BFP about cylinders outside."
+            "text": "In the 2019 rules as read, not through basements or confined spaces, and not in flues, chimneys, gas vents, ventilating ducts, enclosed staircases, unventilated voids or escape corridors, or under load-bearing foundations or walls. Ask the BFP about cylinders outside."
           }
         },
         {
@@ -212,7 +212,7 @@
           "name": "Who has the final say on fire safety in my kitchen?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "The BFP inspector. This article is general information based on the Fire Code and a published copy of its 2019 rules, so check the BFP’s own text. We build to the approved plans and coordinate with your architect or engineer; we do not issue approvals."
+            "text": "The BFP inspector. This article is general information based on the Fire Code and a published copy of its 2019 rules, so check the BFP’s own text. A kitchen fabricator builds to the approved plans and does not issue approvals."
           }
         }
       ]
@@ -1034,7 +1034,7 @@ body{margin:0;background:#fff;color:#0E1116}
 #site .art p,#site .art li{color:var(--site-ink);font-size:1.0625rem;line-height:1.72}
 #site .art h2{margin-top:clamp(44px,5.4vw,64px);margin-bottom:0;font-size:clamp(1.75rem,1.5vw + 1.25rem,2.35rem);scroll-margin-top:calc(var(--site-head) + 12px)}
 #site .art h2+*{margin-top:16px}
-#site .art h3{margin-top:34px;margin-bottom:0;font-size:clamp(1.25rem,.6vw + 1.1rem,1.5rem);line-height:1.25}
+#site .art h3{margin-top:34px;margin-bottom:0;font-size:clamp(1.25rem,.6vw + 1.1rem,1.5rem);line-height:1.25}#site .art .pg-card h3{margin:0 0 8px}
 #site .art h3+*{margin-top:10px}
 #site .art a{color:var(--site-navy);text-decoration-color:var(--site-gold);text-underline-offset:3px}
 #site .art a:hover{text-decoration-thickness:2px}
@@ -1055,6 +1055,8 @@ body{margin:0;background:#fff;color:#0E1116}
 #site .art-keys li{font-size:1.0625rem}
 #site .art-note{padding:16px 20px;border-left:3px solid var(--site-gold);background:var(--site-paper);color:var(--site-muted)}
 #site .art-note p{color:var(--site-muted);font-size:1rem;line-height:1.65}
+/* the one quiet note about Barro Kitchens at the end of every guide (owner 2026-12-06: the guide informs; scripts/guide-endnote.js) */
+#site .art-endnote{margin-top:32px}#site .art-endnote p{margin:0;color:var(--site-muted);font-size:.875rem;line-height:1.6}#site .art-endnote a{color:inherit;text-decoration-color:var(--site-line-gold);text-underline-offset:2px}
 
 /* ── a table inside the article: the same stacked-card table as the service pages, set a little tighter ── */
 #site .art .pg-table-wrap{margin-top:22px}
@@ -1295,7 +1297,7 @@ body{margin:0;background:#fff;color:#0E1116}
       <p class="site-lead">The Fire Code decides how a kitchen may cook and when it may open. This guide explains in plain words what it says about hoods, suppression systems, extinguishers and LPG, and what to settle with the Bureau of Fire Protection (BFP).</p>
       <p class="art-meta"><span>By Barro Kitchens</span><span aria-hidden="true">·</span><time datetime="2026-11-23">November 2026</time><span aria-hidden="true">·</span><span>6 min read</span></p>
       <p class="art-meta-note"><a href="/guides/editorial-standards/">How we research and cite</a></p>
-      <p class="pg-hero-cta"><a class="site-btn site-btn-primary" href="/catalogue/?quote=1">Get a quote</a><a class="site-btn site-btn-outline" href="#law">See the hood rules</a></p>
+      <p class="pg-hero-cta"><a class="site-btn site-btn-primary" href="#law">See the hood rules</a></p>
     </div>
     <figure class="pg-hero-media">
       <img src="/site/img/guides/fire-code-kitchen-exhaust-and-suppression.webp" srcset="/site/img/guides/fire-code-kitchen-exhaust-and-suppression-thumb.webp 600w, /site/img/guides/fire-code-kitchen-exhaust-and-suppression-1000.webp 1000w, /site/img/guides/fire-code-kitchen-exhaust-and-suppression.webp 1600w" sizes="(min-width:900px) 520px, 70vw" width="1600" height="1067" alt="Cooks seen from behind at a flaming wok range under a steel extraction hood in a restaurant kitchen" fetchpriority="high" decoding="async">
@@ -1319,7 +1321,6 @@ body{margin:0;background:#fff;color:#0E1116}
           <li><a href="#count">How the BFP counts to 50</a></li>
           <li><a href="#extinguishers">Extinguishers around the cooking line</a></li>
           <li><a href="#lpg">LPG piping and cylinders</a></li>
-          <li><a href="#help">How Barro Kitchens can help</a></li>
           <li><a href="#faq">Questions and answers</a></li>
       </ol>
     </nav>
@@ -1328,7 +1329,7 @@ body{margin:0;background:#fff;color:#0E1116}
         <p class="art-keys-title">In plain words</p>
         <ul>
           <li>The Fire Code (Republic Act No. 9514) says no occupancy permit or business permit is issued without a Fire Safety Inspection Certificate (FSIC) from the Bureau of Fire Protection (BFP).</li>
-          <li>Its 2019 rules, as we read them in a published copy, call for an automatic hood fire suppression system over cooking equipment, with exceptions for very small set-ups.</li>
+          <li>Its 2019 rules, as read in a published copy, call for an automatic hood fire suppression system over cooking equipment, with exceptions for very small set-ups.</li>
           <li>Those 2019 points are partly verified: check them against the BFP’s own text.</li>
         </ul>
       </div>
@@ -1337,7 +1338,7 @@ body{margin:0;background:#fff;color:#0E1116}
 
       <section id="law" aria-labelledby="law-h">
         <h2 id="law-h">What the Fire Code is</h2>
-<p>The Revised Fire Code of the Philippines is Republic Act (RA) No. 9514, approved on 19 December 2008 (Republic Act No. 9514, 2008); a Republic Act is a law passed by Congress. It has the BFP issue implementing rules and regulations (IRR), the detailed rulebook, and set fees and administrative penalties (Republic Act No. 9514, 2008, §&nbsp;5(a)). The rulebook we read is the Revised 2019 IRR, in a published copy (Bureau of Fire Protection [BFP], 2019). We did not check for later amendments.</p>
+<p>The Revised Fire Code of the Philippines is Republic Act (RA) No. 9514, approved on 19 December 2008 (Republic Act No. 9514, 2008); a Republic Act is a law passed by Congress. It has the BFP issue implementing rules and regulations (IRR), the detailed rulebook, and set fees and administrative penalties (Republic Act No. 9514, 2008, §&nbsp;5(a)). The rulebook that was read is the Revised 2019 IRR, in a published copy (Bureau of Fire Protection [BFP], 2019). Later amendments were not checked.</p>
       </section>
 
       <section id="fsic" aria-labelledby="fsic-h">
@@ -1347,8 +1348,8 @@ body{margin:0;background:#fff;color:#0E1116}
 
       <section id="hood" aria-labelledby="hood-h">
         <h2 id="hood-h">Hood fire suppression and its exceptions</h2>
-<p>A hood fire suppression system is a fixed system that sprays a fire-fighting agent over the cooking line, hood and duct when a fire starts. The 2019 rules say cooking equipment must be protected by an automatic one, following two named standards: NFPA 96 (ventilation control and fire protection of commercial cooking operations) and NFPA 17A (wet chemical extinguishing systems) (BFP, 2019, §&nbsp;10.2.7.1). The rules adopt those standards by reference, so they give no hood, duct, clearance or suppression numbers, and we give none.</p>
-        <p>The exceptions, as the copy we read words them:</p>
+<p>A hood fire suppression system is a fixed system that sprays a fire-fighting agent over the cooking line, hood and duct when a fire starts. The 2019 rules say cooking equipment must be protected by an automatic one, following two named standards: NFPA 96 (ventilation control and fire protection of commercial cooking operations) and NFPA 17A (wet chemical extinguishing systems) (BFP, 2019, §&nbsp;10.2.7.1). The rules adopt those standards by reference, so they give no hood, duct, clearance or suppression numbers, and none are given here.</p>
+        <p>The exceptions, as the copy that was read words them:</p>
         <ul>
         <li>Restaurants and similar places with an occupant load under 50, classed as mercantile (the Fire Code’s shop class), such as fast food, carinderias, food stalls, food trucks and food counters, that use only outdoor equipment, portable equipment or equipment used only for food warming.</li>
         <li>Restaurants that use small cooking appliances and have no kitchen hood and exhaust ducting.</li>
@@ -1362,7 +1363,7 @@ body{margin:0;background:#fff;color:#0E1116}
 
       <section id="count" aria-labelledby="count-h">
         <h2 id="count-h">How the BFP counts to 50</h2>
-<p>The Fire Code class depends on occupant load, the number of people the BFP counts for a space. Assembly means places where 50 or more people gather to eat, drink, worship or be entertained; restaurants and drinking places under 50 are mercantile (BFP, 2019, Rule 10, Div. 3). For a dining room the rules count one person per 1.4&nbsp;m² of net (usable) floor area (BFP, 2019, §&nbsp;10.2.8.1), so a 70&nbsp;m² dining room counts as 50. The Building Code draws its line at 100: see our <a href="/guides/national-building-code-commercial-kitchens/">Building Code article</a>.</p>
+<p>The Fire Code class depends on occupant load, the number of people the BFP counts for a space. Assembly means places where 50 or more people gather to eat, drink, worship or be entertained; restaurants and drinking places under 50 are mercantile (BFP, 2019, Rule 10, Div. 3). For a dining room the rules count one person per 1.4&nbsp;m² of net (usable) floor area (BFP, 2019, §&nbsp;10.2.8.1), so a 70&nbsp;m² dining room counts as 50. The Building Code draws its line at 100: see the <a href="/guides/national-building-code-commercial-kitchens/">Building Code article</a>.</p>
       </section>
 
       <section id="extinguishers" aria-labelledby="extinguishers-h">
@@ -1391,13 +1392,7 @@ body{margin:0;background:#fff;color:#0E1116}
         <li>The main isolating valve, the building’s main shut-off, must be in an accessible place.</li>
         <li>Piping may not run in flues, chimneys, gas vents, ventilating ducts, enclosed staircases, unventilated voids, protected corridors that are escape routes, or under load-bearing foundations and walls.</li>
         </ul>
-        <p>Distances for cylinders outside a building come from a table (Annex A, Table 36) that the copy we read does not show. The LPG Industry Regulation Act gives the BFP its Fire Code role over LPG storage, handling and use, including fire safety devices (Republic Act No. 11592, 2021, §&nbsp;9). We give no cylinder counts: ask the BFP and your LPG supplier.</p>
-      </section>
-
-      <section id="help" aria-labelledby="help-h">
-        <h2 id="help-h">How Barro Kitchens can help</h2>
-<p>Our <a href="/services/kitchen-fire-suppression/">kitchen fire suppression</a> service integrates a wet chemical system with the hood, to protect the cooking surface and the exhaust path. We also build the <a href="/services/lpg-gas-line-installation/">LPG gas line</a>: tanks in a secured cage outside, fully welded black-iron pipes, and a gas leak detection system with an emergency auto-shutoff valve. All of it is built by our own team.</p>
-        <p>We do not issue approvals or the FSIC: those come from the BFP. We build to the approved plans and coordinate with your architect or engineer. Start with a <a href="/sales/clientinformationrequest/">project brief</a>. We give a 12-month warranty on workmanship, and full-kitchen projects can add 12 months of preventive maintenance service (PMS) with KitchenShield™.</p>
+        <p>Distances for cylinders outside a building come from a table (Annex A, Table 36) that the copy that was read does not show. The LPG Industry Regulation Act gives the BFP its Fire Code role over LPG storage, handling and use, including fire safety devices (Republic Act No. 11592, 2021, §&nbsp;9). No cylinder counts are given: ask the BFP and your LPG supplier.</p>
       </section>
 
 <section id="faq" aria-labelledby="faq-h">
@@ -1405,7 +1400,7 @@ body{margin:0;background:#fff;color:#0E1116}
     <div class="faq-list">
       <div class="faq-item">
         <h3>Does every restaurant kitchen need a hood fire suppression system?</h3>
-        <p>The 2019 rules we read say cooking equipment must be protected by an automatic one, with two exceptions: places under 50 occupants using only outdoor, portable or food-warming equipment, and restaurants using small appliances with no hood or exhaust ducting. The BFP inspector decides which applies to you.</p>
+        <p>The 2019 rules, as read, say cooking equipment must be protected by an automatic one, with two exceptions: places under 50 occupants using only outdoor, portable or food-warming equipment, and restaurants using small appliances with no hood or exhaust ducting. The BFP inspector decides which applies to you.</p>
       </div>
       <div class="faq-item">
         <h3>What is the FSIC and when do I need it?</h3>
@@ -1413,18 +1408,21 @@ body{margin:0;background:#fff;color:#0E1116}
       </div>
       <div class="faq-item">
         <h3>What fire extinguishers does a cooking area need?</h3>
-        <p>The 2019 rules we read class cooking areas as high hazard: at least 4-A for Class A and 40-B for Class B, no more than 10 metres to walk, and each extinguisher covering no more than 75 square metres. Your BFP inspector confirms the types and ratings.</p>
+        <p>The 2019 rules, as read, class cooking areas as high hazard: at least 4-A for Class A and 40-B for Class B, no more than 10 metres to walk, and each extinguisher covering no more than 75 square metres. Your BFP inspector confirms the types and ratings.</p>
       </div>
       <div class="faq-item">
         <h3>Where can LPG pipes not run inside a building?</h3>
-        <p>In the 2019 rules we read, not through basements or confined spaces, and not in flues, chimneys, gas vents, ventilating ducts, enclosed staircases, unventilated voids or escape corridors, or under load-bearing foundations or walls. Ask the BFP about cylinders outside.</p>
+        <p>In the 2019 rules as read, not through basements or confined spaces, and not in flues, chimneys, gas vents, ventilating ducts, enclosed staircases, unventilated voids or escape corridors, or under load-bearing foundations or walls. Ask the BFP about cylinders outside.</p>
       </div>
       <div class="faq-item">
         <h3>Who has the final say on fire safety in my kitchen?</h3>
-        <p>The BFP inspector. This article is general information based on the Fire Code and a published copy of its 2019 rules, so check the BFP’s own text. We build to the approved plans and coordinate with your architect or engineer; we do not issue approvals.</p>
+        <p>The BFP inspector. This article is general information based on the Fire Code and a published copy of its 2019 rules, so check the BFP’s own text. A kitchen fabricator builds to the approved plans and does not issue approvals.</p>
       </div>
     </div>
   </section>
+      <aside class="art-endnote" aria-label="About The Kitchen Guide">
+        <p>The Kitchen Guide is written by Barro Kitchens, a stainless-steel kitchen fabricator in Quezon City that makes <a href="/services/kitchen-fire-suppression/">fire suppression</a> and <a href="/services/lpg-gas-line-installation/">LPG gas lines</a>. Planning a kitchen? <a href="/sales/clientinformationrequest/">Send us a brief</a>.</p>
+      </aside>
       <p class="art-copy">© 2026 Barro Industries OPC. All rights reserved. The text and designs on this page are our own work and may not be copied or reused without written permission. Photographs are credited where they appear.</p>
     </article>
   </div>
@@ -1474,21 +1472,6 @@ body{margin:0;background:#fff;color:#0E1116}
   </div>
 </section>
 
-<section class="pg-cta" id="get-a-quote" aria-labelledby="cta-h">
-  <div class="site-wrap pg-cta-in">
-    <div>
-      <p class="eyebrow">Get started</p>
-      <h2 id="cta-h">Tell us about your project</h2>
-      <p class="site-lead">Tell us what you need and we will come back with a quotation. No account needed.</p>
-    </div>
-    <div class="pg-cta-actions">
-      <a class="site-btn site-btn-primary" href="/sales/clientinformationrequest/">Send a project brief</a>
-      <a class="site-btn site-btn-outline" href="/catalogue/?quote=1">Get a quote</a>
-      <a class="site-btn site-btn-outline" href="https://m.me/barrokitchens" rel="noopener" target="_blank" data-brand><svg class="msg-ic" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>Message us</a>
-      <p class="pg-cta-or">Sales inquiries: <a href="tel:+639208018475">0920 801 8475</a><br>or call <a href="tel:+639276836300">0927 683 6300</a><br>or email <a href="mailto:hello@barroindustries.com">hello@barroindustries.com</a></p>
-    </div>
-  </div>
-</section>
 </main>
 
 <footer id="site-footer">

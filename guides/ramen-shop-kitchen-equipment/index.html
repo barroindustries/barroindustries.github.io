@@ -10,7 +10,7 @@
      from the JSON-LD data block below) and no style attribute. The scripts are the shared /js/site.js (phone menu) and /js/late-fonts.js. Not in the service
      worker's PRECACHE. Edit the text in the page, then keep the title, description, canonical, Open Graph, JSON-LD (the FAQ and the breadcrumb) and the visible
      text in step: tests/content-assets.test.mjs pins all of them. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com https://connect.facebook.net; style-src 'self' 'sha256-wr4//gmTYh2Xq32nyG30EUxCihpAEfGjaYMYaBClDr4=' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://www.google.com https://googleads.g.doubleclick.net https://www.googleadservices.com https://www.facebook.com; connect-src 'self' https://www.google.com https://googleads.g.doubleclick.net https://www.googleadservices.com https://*.google.com https://www.facebook.com https://connect.facebook.net; frame-src https://td.doubleclick.net https://www.googletagmanager.com; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com https://connect.facebook.net; style-src 'self' 'sha256-1UuzAD+DAYYJsgjZ9N6LTBkkjCLPvVuSpsx0/SUmKfY=' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://www.google.com https://googleads.g.doubleclick.net https://www.googleadservices.com https://www.facebook.com; connect-src 'self' https://www.google.com https://googleads.g.doubleclick.net https://www.googleadservices.com https://*.google.com https://www.facebook.com https://connect.facebook.net; frame-src https://td.doubleclick.net https://www.googletagmanager.com; object-src 'none'; base-uri 'self'; form-action 'self'">
 <title>Ramen Shop Equipment: Broth, Noodles, Toppings | Barro Kitchens</title>
 <meta name="description" content="Ramen shop equipment for broth, noodles and toppings: stock pot burners, a noodle boiler and steam control. A guide from Barro Kitchens (Barro Industries).">
 <link rel="canonical" href="https://barroindustries.com/guides/ramen-shop-kitchen-equipment/">
@@ -188,15 +188,15 @@
           "name": "Can a stock pot burner stay lit for a long simmer?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "It needs a low, steady flame and a pot that sits firmly on the grate. Our stoves can include a soup burner for stock pots, and our wok ranges can have a rear stock burner. Tell us how long your pots stay on, so the gas line and hood are planned for it."
+            "text": "It needs a low, steady flame and a pot that sits firmly on the grate. Ask for a soup burner for stock pots on a stove, or a rear stock burner on a wok range. Say how long your pots stay on, so the gas line and hood are planned for it."
           }
         },
         {
           "@type": "Question",
-          "name": "Do you make noodle boilers?",
+          "name": "Can a noodle boiler be made to order?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Yes. Our catalogue lists a noodle boiler under the cooking line, and it is made to order. Request a quote with the number of baskets and the height of your line, and we plan the hood and gas line around it."
+            "text": "A noodle boiler can be made to order. Give the maker the number of baskets and the height of your line, and plan the hood and gas line around it."
           }
         },
         {
@@ -1034,7 +1034,7 @@ body{margin:0;background:#fff;color:#0E1116}
 #site .art p,#site .art li{color:var(--site-ink);font-size:1.0625rem;line-height:1.72}
 #site .art h2{margin-top:clamp(44px,5.4vw,64px);margin-bottom:0;font-size:clamp(1.75rem,1.5vw + 1.25rem,2.35rem);scroll-margin-top:calc(var(--site-head) + 12px)}
 #site .art h2+*{margin-top:16px}
-#site .art h3{margin-top:34px;margin-bottom:0;font-size:clamp(1.25rem,.6vw + 1.1rem,1.5rem);line-height:1.25}
+#site .art h3{margin-top:34px;margin-bottom:0;font-size:clamp(1.25rem,.6vw + 1.1rem,1.5rem);line-height:1.25}#site .art .pg-card h3{margin:0 0 8px}
 #site .art h3+*{margin-top:10px}
 #site .art a{color:var(--site-navy);text-decoration-color:var(--site-gold);text-underline-offset:3px}
 #site .art a:hover{text-decoration-thickness:2px}
@@ -1055,6 +1055,8 @@ body{margin:0;background:#fff;color:#0E1116}
 #site .art-keys li{font-size:1.0625rem}
 #site .art-note{padding:16px 20px;border-left:3px solid var(--site-gold);background:var(--site-paper);color:var(--site-muted)}
 #site .art-note p{color:var(--site-muted);font-size:1rem;line-height:1.65}
+/* the one quiet note about Barro Kitchens at the end of every guide (owner 2026-12-06: the guide informs; scripts/guide-endnote.js) */
+#site .art-endnote{margin-top:32px}#site .art-endnote p{margin:0;color:var(--site-muted);font-size:.875rem;line-height:1.6}#site .art-endnote a{color:inherit;text-decoration-color:var(--site-line-gold);text-underline-offset:2px}
 
 /* ── a table inside the article: the same stacked-card table as the service pages, set a little tighter ── */
 #site .art .pg-table-wrap{margin-top:22px}
@@ -1295,7 +1297,7 @@ body{margin:0;background:#fff;color:#0E1116}
       <p class="site-lead">A ramen shop runs on three things: broth, noodles and toppings. Build the kitchen around them, from the stock pot burner to the bowl rack, and plan for steam.</p>
       <p class="art-meta"><span>By Barro Kitchens</span><span aria-hidden="true">·</span><time datetime="2026-11-19">November 2026</time><span aria-hidden="true">·</span><span>6 min read</span></p>
       <p class="art-meta-note"><a href="/guides/editorial-standards/">How we research and cite</a></p>
-      <p class="pg-hero-cta"><a class="site-btn site-btn-primary" href="/catalogue/?quote=1">Get a quote</a><a class="site-btn site-btn-outline" href="#line">See the three stations</a></p>
+      <p class="pg-hero-cta"><a class="site-btn site-btn-primary" href="#line">See the three stations</a></p>
     </div>
     <figure class="pg-hero-media">
       <img src="/site/img/guides/ramen-shop-kitchen-equipment.webp" srcset="/site/img/guides/ramen-shop-kitchen-equipment-thumb.webp 600w, /site/img/guides/ramen-shop-kitchen-equipment-1000.webp 1000w, /site/img/guides/ramen-shop-kitchen-equipment.webp 1600w" sizes="(min-width:900px) 520px, 70vw" width="1600" height="1067" alt="A bowl of ramen with sliced pork, a soft egg, narutomaki and scallions, with chopsticks resting on the rim" fetchpriority="high" decoding="async">
@@ -1319,7 +1321,6 @@ body{margin:0;background:#fff;color:#0E1116}
           <li><a href="#toppings">Toppings, eggs and assembly</a></li>
           <li><a href="#steam">Steam, smell and ventilation</a></li>
           <li><a href="#washing">Bowls, racks and dishwashing</a></li>
-          <li><a href="#help">How we can help</a></li>
           <li><a href="#faq">Questions and answers</a></li>
       </ol>
     </nav>
@@ -1335,7 +1336,7 @@ body{margin:0;background:#fff;color:#0E1116}
 
       <section id="line" aria-labelledby="line-h">
         <h2 id="line-h">The ramen line: three stations and a counter</h2>
-        <p>A bowl of ramen needs broth, noodles and toppings at the same moment, so a ramen kitchen setup is a plan for bringing three things to one counter. Put the noodle boiler within reach of that counter, because noodles go into the bowl as soon as they are drained. Draw the stations first; our <a href="/guides/how-to-plan-a-commercial-kitchen-layout/">layout guide</a> shows how to check the aisles.</p>
+        <p>A bowl of ramen needs broth, noodles and toppings at the same moment, so a ramen kitchen setup is a plan for bringing three things to one counter. Put the noodle boiler within reach of that counter, because noodles go into the bowl as soon as they are drained. Draw the stations first; the <a href="/guides/how-to-plan-a-commercial-kitchen-layout/">layout guide</a> shows how to check the aisles.</p>
         <div class="pg-table-wrap">
         <table class="pg-table">
         <caption>The stations and where to put them</caption>
@@ -1353,8 +1354,8 @@ body{margin:0;background:#fff;color:#0E1116}
 
       <section id="broth" aria-labelledby="broth-h">
         <h2 id="broth-h">Broth: stock pot burners and big pots</h2>
-        <p>Broth is the slow, heavy job. Pots of stock simmer for hours, so the burner must hold a low, steady flame and the pot must sit firmly on its grate. A full stock pot is tall and heavy, so check that your cooks can stir and lift it at the working height. Our <a href="/products/commercial-gas-stoves/">gas stoves</a> are made to the height you set, and one burner position can be a soup burner for stock pots. Our <a href="/products/commercial-wok-ranges/">wok ranges</a> can take a rear stock burner, a low burner at the back for stock pots.</p>
-        <p>Stock burners running for hours draw a lot of LPG. Tell us every burner you plan, so the gas line is sized for everything running at once: see our <a href="/guides/lpg-gas-line-for-restaurants/">LPG gas line guide</a>. Plan where cooked broth cools, with a sink where a pot can stand in cold water and cold storage close by (U.S. Food and Drug Administration [FDA], 2026).</p>
+        <p>Broth is the slow, heavy job. Pots of stock simmer for hours, so the burner must hold a low, steady flame and the pot must sit firmly on its grate. A full stock pot is tall and heavy, so check that your cooks can stir and lift it at the working height. Ask the stove maker to build to the height you set, with a soup burner position for stock pots, or choose a wok range with a rear stock burner, a low burner at the back for stock pots.</p>
+        <p>Stock burners running for hours draw a lot of LPG. List every burner you plan, so the gas line is sized for everything running at once: see the <a href="/guides/lpg-gas-line-for-restaurants/">LPG gas line guide</a>. Plan where cooked broth cools, with a sink where a pot can stand in cold water and cold storage close by (U.S. Food and Drug Administration [FDA], 2026).</p>
       </section>
 
       <section id="noodles" aria-labelledby="noodles-h">
@@ -1365,20 +1366,20 @@ body{margin:0;background:#fff;color:#0E1116}
         <li>A drain valve, and a water inlet to top up.</li>
         <li>A rail to hang the baskets while they drain.</li>
         </ul>
-        <p>Starch builds up during service, so refresh the water to keep noodles from turning sticky. Our <a href="/guides/noodle-boiler-guide/">noodle boiler guide</a> covers sizing by baskets. A small shop can cook in pots with strainers on a stove.</p>
-        <div class="art-note"><p>We make noodle boilers: our <a href="/catalogue/#cat-cooking">catalogue</a> lists one under the cooking line, made to order. <a href="/catalogue/?quote=1">Request a quote</a> and tell us the baskets you need and the height of your line.</p></div>
+        <p>Starch builds up during service, so refresh the water to keep noodles from turning sticky. The <a href="/guides/noodle-boiler-guide/">noodle boiler guide</a> covers sizing by baskets. A small shop can cook in pots with strainers on a stove.</p>
+        <div class="art-note"><p>When you ask for a noodle boiler, give the maker the baskets you need and the height of your line.</p></div>
       </section>
 
       <section id="toppings" aria-labelledby="toppings-h">
         <h2 id="toppings-h">Toppings, eggs and assembly</h2>
-        <p>Chashu, eggs, menma, spring onion, nori and corn each need their own handling. Warm toppings are cooked on a stove, a griddle or a teppanyaki grill. Our <a href="/products/commercial-griddles-grillers-and-fryers/">griddles, grillers and fryers</a> have one, two or three burners. Our teppanyaki grill has a 12&nbsp;mm cooking plate for even heat across the whole surface, with a grease trough and drawer for fast clean-up, in 900 and 1200&nbsp;mm widths: see <a href="/guides/griddle-vs-teppanyaki-grill/">griddle vs teppanyaki</a>, or <a href="/catalogue/?quote=1">request a quote</a>.</p>
-        <p>Chashu is often seared just before it goes on the bowl, with a torch or an overhead broiler called a salamander; the catalogue lists a salamander oven (broiler) under <a href="/catalogue/#cat-cooking">Cooking</a>.</p>
-        <p>Cold toppings need a chilled rail or an undercounter chiller. The catalogue lists <a href="/catalogue/#cat-refrigeration">undercounter chillers</a> and an undercounter freezer; a chilled rail is a general item. Our <a href="/products/stainless-steel-work-tables/">work tables</a> take an undershelf and one or two upper shelves for containers. At the assembly counter, set the bowls, ladles and toppings in the order you use them, so no cook reaches across the broth.</p>
+        <p>Chashu, eggs, menma, spring onion, nori and corn each need their own handling. Warm toppings are cooked on a stove, a griddle or a teppanyaki grill: see <a href="/guides/griddle-vs-teppanyaki-grill/">griddle vs teppanyaki</a>. A griddle, griller or fryer can have one, two or three burners, so match the count to your volume. For a teppanyaki grill, look for a plate that heats evenly across the whole surface, and a grease trough and drawer for fast clean-up.</p>
+        <p>Chashu is often seared just before it goes on the bowl, with a torch or an overhead broiler called a salamander.</p>
+        <p>Cold toppings need a chilled rail or an undercounter chiller. Give the work table an undershelf and upper shelves for containers. At the assembly counter, set the bowls, ladles and toppings in the order you use them, so no cook reaches across the broth.</p>
       </section>
 
       <section id="steam" aria-labelledby="steam-h">
         <h2 id="steam-h">Steam, smell and ventilation</h2>
-        <p>Long-simmered broth releases a lot of steam and smell. Put the stock pots and the noodle boiler under a hood, with an exhaust duct and a fresh-air supply planned together (Health and Safety Executive, 2017). A wall canopy suits a line against a wall, and a slim canopy suits a low ceiling or a counter line: see our <a href="/products/stainless-steel-range-hoods/">range hoods</a>. Steam condenses on cool metal and carries grease with it, so keep the filters clean (FDA, 2026): see our <a href="/guides/commercial-kitchen-exhaust-hood-guide/">exhaust hood guide</a> and <a href="/guides/kitchen-exhaust-problems/">kitchen exhaust problems</a>.</p>
+        <p>Long-simmered broth releases a lot of steam and smell. Put the stock pots and the noodle boiler under a hood, with an exhaust duct and a fresh-air supply planned together (Health and Safety Executive, 2017). A wall canopy suits a line against a wall, and a slim canopy suits a low ceiling or a counter line. Steam condenses on cool metal and carries grease with it, so keep the filters clean (FDA, 2026): see the <a href="/guides/commercial-kitchen-exhaust-hood-guide/">exhaust hood guide</a> and <a href="/guides/kitchen-exhaust-problems/">kitchen exhaust problems</a>.</p>
         <p>If diners sit at a counter beside the line, the smell reaches them first. Keep the duct outlet away from windows, neighbours and fresh-air intakes (Health and Safety Executive, 2017). Ask the Bureau of Fire Protection (BFP) and the city or municipal building office what applies before the drawings are fixed.</p>
         <figure class="art-fig">
         <img src="/site/img/projects/dmmmsu/01.webp" srcset="/site/img/projects/dmmmsu/01-thumb.webp 600w, /site/img/projects/dmmmsu/01.webp 1600w" sizes="(min-width:1024px) 704px, 100vw" width="1600" height="1200" alt="DMMMSU — finished commercial kitchen with range, hood and work tables" loading="lazy" decoding="async">
@@ -1388,14 +1389,8 @@ body{margin:0;background:#fff;color:#0E1116}
 
       <section id="washing" aria-labelledby="washing-h">
         <h2 id="washing-h">Bowls, racks and dishwashing</h2>
-        <p>Ramen bowls are heavy, wide and slick with fat, and they all come back at once after a rush. Plan sturdy <a href="/products/stainless-steel-racks/">racks</a> of three to six tiers, on wheels if you want to roll bowls between the wash area and the line. A <a href="/products/stainless-steel-dish-tables/">dish table</a> has a soiled side where dirty bowls are loaded and a clean side where washed ones land, with the dishwasher on the left or the right. A pre-rinse sink with a spray faucet sits on the soiled side.</p>
-        <p>Scrape and rinse before washing, because noodle starch and broth fat clog drains (U.S. Environmental Protection Agency, 2012; FDA, 2026). We make grease traps and <a href="/guides/hand-sink-guide-food-business/">hand sinks</a>, sized for your workflow and plumbing: see our <a href="/guides/grease-trap-guide-restaurants/">grease trap guide</a> and <a href="/guides/pre-rinse-dishwashing-station/">dishwashing station guide</a>.</p>
-      </section>
-
-      <section id="help" aria-labelledby="help-h">
-        <h2 id="help-h">How Barro Kitchens can help</h2>
-        <p>We design, fabricate, deliver and install, from Quezon City across Metro Manila and Luzon. For a ramen shop we make gas stoves, griddles, teppanyaki grills, noodle boilers, work tables, sink tables, dish tables, racks and hoods to order, in food-grade SS304 as standard, and we plan the exhaust, fresh air, gas line and fire suppression with them: see our <a href="/services/commercial-kitchen-fit-out/">commercial kitchen fit-outs</a>.</p>
-        <p>Send your menu and floor plan with the <a href="/sales/clientinformationrequest/">project brief</a>. Or configure items in the <a href="/catalogue/">catalogue</a> and request a quote online: an estimated range appears, then our team sends the final quotation. We give a 12-month warranty on workmanship, and full-kitchen projects can add 12 months of preventive maintenance service (PMS) with KitchenShield™.</p>
+        <p>Ramen bowls are heavy, wide and slick with fat, and they all come back at once after a rush. Plan sturdy racks of three to six tiers, on wheels if you want to roll bowls between the wash area and the line. A dish table has a soiled side where dirty bowls are loaded and a clean side where washed ones land, with the dishwasher on the left or the right. A pre-rinse sink with a spray faucet sits on the soiled side.</p>
+        <p>Scrape and rinse before washing, because noodle starch and broth fat clog drains (U.S. Environmental Protection Agency, 2012; FDA, 2026). Plan a grease trap and <a href="/guides/hand-sink-guide-food-business/">hand sinks</a>, sized for your workflow and plumbing: see the <a href="/guides/grease-trap-guide-restaurants/">grease trap guide</a> and <a href="/guides/pre-rinse-dishwashing-station/">dishwashing station guide</a>.</p>
       </section>
 
 <section id="faq" aria-labelledby="faq-h">
@@ -1407,11 +1402,11 @@ body{margin:0;background:#fff;color:#0E1116}
       </div>
       <div class="faq-item">
         <h3>Can a stock pot burner stay lit for a long simmer?</h3>
-        <p>It needs a low, steady flame and a pot that sits firmly on the grate. Our stoves can include a soup burner for stock pots, and our wok ranges can have a rear stock burner. Tell us how long your pots stay on, so the gas line and hood are planned for it.</p>
+        <p>It needs a low, steady flame and a pot that sits firmly on the grate. Ask for a soup burner for stock pots on a stove, or a rear stock burner on a wok range. Say how long your pots stay on, so the gas line and hood are planned for it.</p>
       </div>
       <div class="faq-item">
-        <h3>Do you make noodle boilers?</h3>
-        <p>Yes. Our catalogue lists a noodle boiler under the cooking line, and it is made to order. Request a quote with the number of baskets and the height of your line, and we plan the hood and gas line around it.</p>
+        <h3>Can a noodle boiler be made to order?</h3>
+        <p>A noodle boiler can be made to order. Give the maker the number of baskets and the height of your line, and plan the hood and gas line around it.</p>
       </div>
       <div class="faq-item">
         <h3>Does a ramen shop need a hood?</h3>
@@ -1423,6 +1418,9 @@ body{margin:0;background:#fff;color:#0E1116}
       </div>
     </div>
   </section>
+      <aside class="art-endnote" aria-label="About The Kitchen Guide">
+        <p>The Kitchen Guide is written by Barro Kitchens, a stainless-steel kitchen fabricator in Quezon City that makes <a href="/services/commercial-kitchen-fit-out/">complete kitchens</a>, <a href="/products/commercial-gas-stoves/">gas stoves</a>, <a href="/products/commercial-wok-ranges/">wok ranges</a> and <a href="/products/commercial-griddles-grillers-and-fryers/">griddles, grillers and fryers</a>. Planning a kitchen? <a href="/sales/clientinformationrequest/">Send us a brief</a>.</p>
+      </aside>
       <p class="art-copy">© 2026 Barro Industries OPC. All rights reserved. The text and designs on this page are our own work and may not be copied or reused without written permission. Photographs are credited where they appear.</p>
     </article>
   </div>
@@ -1472,21 +1470,6 @@ body{margin:0;background:#fff;color:#0E1116}
   </div>
 </section>
 
-<section class="pg-cta" id="get-a-quote" aria-labelledby="cta-h">
-  <div class="site-wrap pg-cta-in">
-    <div>
-      <p class="eyebrow">Get started</p>
-      <h2 id="cta-h">Tell us about your project</h2>
-      <p class="site-lead">Tell us what you need and we will come back with a quotation. No account needed.</p>
-    </div>
-    <div class="pg-cta-actions">
-      <a class="site-btn site-btn-primary" href="/sales/clientinformationrequest/">Send a project brief</a>
-      <a class="site-btn site-btn-outline" href="/catalogue/?quote=1">Get a quote</a>
-      <a class="site-btn site-btn-outline" href="https://m.me/barrokitchens" rel="noopener" target="_blank" data-brand><svg class="msg-ic" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>Message us</a>
-      <p class="pg-cta-or">Sales inquiries: <a href="tel:+639208018475">0920 801 8475</a><br>or call <a href="tel:+639276836300">0927 683 6300</a><br>or email <a href="mailto:hello@barroindustries.com">hello@barroindustries.com</a></p>
-    </div>
-  </div>
-</section>
 </main>
 
 <footer id="site-footer">

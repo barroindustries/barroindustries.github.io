@@ -1,0 +1,291 @@
+{
+  "_readme": "Photographs for the \"equipment at a glance\" cards in guides (scripts/build-equipment-lineups.js). Each is a free-licence stock photo, credited on the card and never shown as Barro Kitchens work. Files: site/img/equipment/<key>.webp (600 x 450) and <key>-320.webp (320 x 240). Owner ruling 2026-11-23 (guide photos may be free-licence).",
+  "espresso-machine": {
+    "src": "/site/img/equipment/espresso-machine.webp",
+    "src320": "/site/img/equipment/espresso-machine-320.webp",
+    "alt": "A barista pulling an espresso shot into a paper cup on a chrome espresso machine",
+    "photographer": "Kevin Schmid",
+    "source_page": "https://unsplash.com/photos/black-and-silver-coffee-maker-ftA71vetxuo",
+    "licence": "Unsplash License"
+  },
+  "coffee-grinder": {
+    "src": "/site/img/equipment/coffee-grinder.webp",
+    "src320": "/site/img/equipment/coffee-grinder-320.webp",
+    "alt": "Two espresso grinders with bean hoppers standing side by side on a cafe counter",
+    "photographer": "Crew",
+    "source_page": "https://unsplash.com/photos/black-coffee-maker-0cpACSYMnCo",
+    "licence": "Unsplash License"
+  },
+  "espresso-tamper": {
+    "src": "/site/img/equipment/espresso-tamper.webp",
+    "src320": "/site/img/equipment/espresso-tamper-320.webp",
+    "alt": "A hand holding a portafilter of freshly tamped ground coffee over an espresso machine drip tray",
+    "photographer": "Hanny Naibaho",
+    "source_page": "https://unsplash.com/photos/person-holding-the-espresso-portafilter-zvvgwYoThjs",
+    "licence": "Unsplash License"
+  },
+  "milk-pitcher": {
+    "src": "/site/img/equipment/milk-pitcher.webp",
+    "src320": "/site/img/equipment/milk-pitcher-320.webp",
+    "alt": "A stainless-steel milk pitcher under the steam wand of an espresso machine",
+    "photographer": "Jackson Schaal",
+    "source_page": "https://unsplash.com/photos/selective-focus-photography-of-gray-container-VJI_6N_Yb5s",
+    "licence": "Unsplash License"
+  },
+  "ice-machine": {
+    "src": "/site/img/equipment/ice-machine.webp",
+    "src320": "/site/img/equipment/ice-machine-320.webp",
+    "alt": "A bag being filled with clear ice cubes from an ice machine",
+    "photographer": "Ice Family",
+    "source_page": "https://unsplash.com/photos/a-bag-is-filled-with-cubed-ice-xS5cQc27iEs",
+    "licence": "Unsplash License"
+  },
+  "commercial-blender": {
+    "src": "/site/img/equipment/commercial-blender.webp",
+    "src320": "/site/img/equipment/commercial-blender-320.webp",
+    "alt": "Two commercial blenders with fruit smoothie in their jars on an outdoor drinks counter",
+    "photographer": "Pille R. Priske",
+    "source_page": "https://unsplash.com/photos/two-silver-electric-blenders-zFOzKXnFpII",
+    "licence": "Unsplash License"
+  },
+  "pastry-display": {
+    "src": "/site/img/equipment/pastry-display.webp",
+    "src320": "/site/img/equipment/pastry-display-320.webp",
+    "alt": "A glass display counter of cakes and pastries in a cafe",
+    "photographer": "Patrick Langwallner",
+    "source_page": "https://unsplash.com/photos/a-display-case-filled-with-lots-of-pastries-eWy6Yvcsppc",
+    "licence": "Unsplash License"
+  },
+  "drinks-chiller": {
+    "src": "/site/img/equipment/drinks-chiller.webp",
+    "src320": "/site/img/equipment/drinks-chiller-320.webp",
+    "alt": "A glass-door refrigerator stocked with bottled drinks and cans",
+    "photographer": "Haberdoedas",
+    "source_page": "https://unsplash.com/photos/refrigerated-display-case-with-drinks-Z5jA52ubtxA",
+    "licence": "Unsplash License"
+  },
+  "coffee-bar-counter": {
+    "src": "/site/img/equipment/coffee-bar-counter.webp",
+    "src320": "/site/img/equipment/coffee-bar-counter-320.webp",
+    "alt": "A cafe back counter with an espresso machine, grinders and tools under warm light",
+    "photographer": "Seyed Amir Mohammad Tabatabaee",
+    "source_page": "https://unsplash.com/photos/a-kitchen-counter-with-a-lot-of-utensils-on-it-DIBecFg89Zo",
+    "licence": "Unsplash License"
+  },
+  "commercial-freezer": {
+    "src": "/site/img/equipment/commercial-freezer.webp",
+    "src320": "/site/img/equipment/commercial-freezer-320.webp",
+    "alt": "Frozen food stacked in the bins of a stainless-steel commercial chest freezer",
+    "photographer": "Eduardo Soares",
+    "source_page": "https://unsplash.com/photos/assorted-food-in-silver-commercial-refrigerator-N6zB7z7MEvk",
+    "licence": "Unsplash License"
+  },
+  "cleaver-chopping": {
+    "src": "/site/img/equipment/cleaver-chopping.webp",
+    "src320": "/site/img/equipment/cleaver-chopping-320.webp",
+    "alt": "A cook chopping roasted meat with a heavy cleaver",
+    "photographer": "James Lo",
+    "source_page": "https://unsplash.com/photos/chef-chopping-roasted-meat-with-a-cleaver-hT7tF4QGizk",
+    "licence": "Unsplash License"
+  },
+  "batch-coffee-brewer": {
+    "src": "/site/img/equipment/batch-coffee-brewer.webp",
+    "src320": "/site/img/equipment/batch-coffee-brewer-320.webp",
+    "alt": "A filter coffee maker with a glass carafe on a counter",
+    "photographer": "Ronan Furuta",
+    "source_page": "https://unsplash.com/photos/white-and-black-coffeemaker-AjcABUQ7WuA",
+    "licence": "Unsplash License"
+  },
+  "cart-fire-extinguisher": {
+    "src": "/site/img/equipment/cart-fire-extinguisher.webp",
+    "src320": "/site/img/equipment/cart-fire-extinguisher-320.webp",
+    "alt": "A red fire extinguisher mounted on a grey wall",
+    "photographer": "Tak Kei Wong",
+    "source_page": "https://unsplash.com/photos/red-fire-extinguisher-on-gray-wall-PWOV__8cRpw",
+    "licence": "Unsplash License"
+  },
+  "charcoal-chimney": {
+    "src": "/site/img/equipment/charcoal-chimney.webp",
+    "src320": "/site/img/equipment/charcoal-chimney-320.webp",
+    "alt": "Glowing charcoal poured from a chimney starter into a grill",
+    "photographer": "Los Muertos Crew",
+    "source_page": "https://www.pexels.com/photo/person-putting-charcoal-on-a-griller-8477223/",
+    "licence": "Pexels License"
+  },
+  "citrus-juicer": {
+    "src": "/site/img/equipment/citrus-juicer.webp",
+    "src320": "/site/img/equipment/citrus-juicer-320.webp",
+    "alt": "A citrus juicer surrounded by halved oranges and lemons",
+    "photographer": "Moment InFocus",
+    "source_page": "https://unsplash.com/photos/citrus-juicer-with-oranges-and-lemons-N6q2nOC8XvY",
+    "licence": "Unsplash License"
+  },
+  "commercial-rice-cooker": {
+    "src": "/site/img/equipment/commercial-rice-cooker.webp",
+    "src320": "/site/img/equipment/commercial-rice-cooker-320.webp",
+    "alt": "An electric rice cooker with its lid closed",
+    "photographer": "MChe Lee",
+    "source_page": "https://unsplash.com/photos/white-and-black-rice-cooker-UFs77dHcxQc",
+    "licence": "Unsplash License"
+  },
+  "cup-sealer": {
+    "src": "/site/img/equipment/cup-sealer.webp",
+    "src320": "/site/img/equipment/cup-sealer-320.webp",
+    "alt": "An automatic cup sealing machine on a drinks counter",
+    "photographer": "Theodore Nguyen",
+    "source_page": "https://www.pexels.com/photo/mechanical-coffee-machine-at-a-cafe-26904229/",
+    "licence": "Pexels License"
+  },
+  "hot-pot-divided-pot": {
+    "src": "/site/img/equipment/hot-pot-divided-pot.webp",
+    "src320": "/site/img/equipment/hot-pot-divided-pot-320.webp",
+    "alt": "A large metal hot pot of red broth on the table",
+    "photographer": "CX LEE",
+    "source_page": "https://www.pexels.com/photo/spicy-hot-pot-with-rich-red-broth-36120991/",
+    "licence": "Pexels License"
+  },
+  "ice-shaver": {
+    "src": "/site/img/equipment/ice-shaver.webp",
+    "src320": "/site/img/equipment/ice-shaver-320.webp",
+    "alt": "A vendor at an electric ice shaver with a bowl set under the chute",
+    "photographer": "Surendra Basnet",
+    "source_page": "https://www.pexels.com/photo/an-elderly-woman-in-a-store-13916974/",
+    "licence": "Pexels License"
+  },
+  "induction-cooktop": {
+    "src": "/site/img/equipment/induction-cooktop.webp",
+    "src320": "/site/img/equipment/induction-cooktop-320.webp",
+    "alt": "A pot on a portable induction cooktop on a wooden table",
+    "photographer": "Vlada Karpovich",
+    "source_page": "https://www.pexels.com/photo/pot-standing-on-an-electric-stove-on-a-wooden-table-6755621/",
+    "licence": "Pexels License"
+  },
+  "meat-slicer": {
+    "src": "/site/img/equipment/meat-slicer.webp",
+    "src320": "/site/img/equipment/meat-slicer-320.webp",
+    "alt": "A metal meat slicer with its round blade in a kitchen",
+    "photographer": "Ruslan Rozanov",
+    "source_page": "https://www.pexels.com/photo/a-slicer-machine-in-close-up-shot-11733649/",
+    "licence": "Pexels License"
+  },
+  "probe-thermometer": {
+    "src": "/site/img/equipment/probe-thermometer.webp",
+    "src320": "/site/img/equipment/probe-thermometer-320.webp",
+    "alt": "A digital probe thermometer checking the temperature of a liquid",
+    "photographer": "Vlada Karpovich",
+    "source_page": "https://www.pexels.com/photo/person-holding-thermometer-in-metal-mug-6755611/",
+    "licence": "Pexels License"
+  },
+  "roast-duck-oven": {
+    "src": "/site/img/equipment/roast-duck-oven.webp",
+    "src320": "/site/img/equipment/roast-duck-oven-320.webp",
+    "alt": "A cook preparing roasted ducks hanging in a restaurant kitchen",
+    "photographer": "Willian Justen de Vasconcellos",
+    "source_page": "https://unsplash.com/photos/chef-preparing-roasted-ducks-in-a-restaurant-kitchen-2D-LVmNxIGI",
+    "licence": "Unsplash License"
+  },
+  "sauce-condiment-tray": {
+    "src": "/site/img/equipment/sauce-condiment-tray.webp",
+    "src320": "/site/img/equipment/sauce-condiment-tray-320.webp",
+    "alt": "Small white cups of dipping sauces on a wooden table",
+    "photographer": "Jonathan Borba",
+    "source_page": "https://unsplash.com/photos/a-wooden-table-topped-with-white-cups-filled-with-sauces-YRg1q2qCq8A",
+    "licence": "Unsplash License"
+  },
+  "sauce-pot-ladle": {
+    "src": "/site/img/equipment/sauce-pot-ladle.webp",
+    "src320": "/site/img/equipment/sauce-pot-ladle-320.webp",
+    "alt": "A metal pot with a ladle against a yellow wall",
+    "photographer": "Yanping Ma",
+    "source_page": "https://unsplash.com/photos/metal-pot-and-ladle-against-a-yellow-wall-vC7_hrmJg4I",
+    "licence": "Unsplash License"
+  },
+  "sizzling-plate": {
+    "src": "/site/img/equipment/sizzling-plate.webp",
+    "src320": "/site/img/equipment/sizzling-plate-320.webp",
+    "alt": "A stir-fried dish served on a cast-iron sizzling platter",
+    "photographer": "Zayed Ahmed Zadu",
+    "source_page": "https://unsplash.com/photos/spicy-stir-fried-dish-on-a-sizzling-platter-with-fresh-vegetables-M-RuWOS2vdA",
+    "licence": "Unsplash License"
+  },
+  "sushi-display-case": {
+    "src": "/site/img/equipment/sushi-display-case.webp",
+    "src320": "/site/img/equipment/sushi-display-case-320.webp",
+    "alt": "Sushi laid out in a chilled display case",
+    "photographer": "Shanu Azhikode",
+    "source_page": "https://www.pexels.com/photo/selecting-sushi-with-chopsticks-in-grocery-display-32623663/",
+    "licence": "Pexels License"
+  },
+  "sushi-knives": {
+    "src": "/site/img/equipment/sushi-knives.webp",
+    "src320": "/site/img/equipment/sushi-knives-320.webp",
+    "alt": "A Japanese-style kitchen knife on a wooden chopping board",
+    "photographer": "Janko Ferlič",
+    "source_page": "https://unsplash.com/photos/black-and-silver-knife-on-brown-wooden-chopping-board-wgmFnnLz2gw",
+    "licence": "Unsplash License"
+  },
+  "sushi-rice-tub": {
+    "src": "/site/img/equipment/sushi-rice-tub.webp",
+    "src320": "/site/img/equipment/sushi-rice-tub-320.webp",
+    "alt": "Cooks mixing and spreading sushi rice with a paddle",
+    "photographer": "Huy Phan",
+    "source_page": "https://www.pexels.com/photo/person-holding-white-plastic-ladle-1422385/",
+    "licence": "Pexels License"
+  },
+  "tabletop-gas-burner": {
+    "src": "/site/img/equipment/tabletop-gas-burner.webp",
+    "src320": "/site/img/equipment/tabletop-gas-burner-320.webp",
+    "alt": "A portable gas burner with its canister under a cooking pot",
+    "photographer": "Will Truettner",
+    "source_page": "https://unsplash.com/photos/red-portable-gas-tank-and-black-steel-pot-_vVzm7TouUM",
+    "licence": "Unsplash License"
+  },
+  "wire-draining-rack": {
+    "src": "/site/img/equipment/wire-draining-rack.webp",
+    "src320": "/site/img/equipment/wire-draining-rack-320.webp",
+    "alt": "Fried snacks draining in a metal strainer",
+    "photographer": "Abhijit Biswas",
+    "source_page": "https://unsplash.com/photos/crispy-pakoras-being-drained-in-a-metal-strainer-AYMjfwDjePk",
+    "licence": "Unsplash License"
+  },
+  "wire-skimmer": {
+    "src": "/site/img/equipment/wire-skimmer.webp",
+    "src320": "/site/img/equipment/wire-skimmer-320.webp",
+    "alt": "A cook lifting fried food from hot oil with a wire skimmer",
+    "photographer": "RDNE Stock project",
+    "source_page": "https://www.pexels.com/photo/person-holding-a-spider-strainer-while-frying-food-5779896/",
+    "licence": "Pexels License"
+  },
+  "wok-spatula-ladle": {
+    "src": "/site/img/equipment/wok-spatula-ladle.webp",
+    "src320": "/site/img/equipment/wok-spatula-ladle-320.webp",
+    "alt": "Wok ladles and a spatula resting in a large wok",
+    "photographer": "HOT WOK",
+    "source_page": "https://www.pexels.com/photo/photo-of-ladles-in-a-wok-5363907/",
+    "licence": "Pexels License"
+  },
+  "sauce-squeeze-bottles": {
+    "src": "/site/img/equipment/sauce-squeeze-bottles.webp",
+    "src320": "/site/img/equipment/sauce-squeeze-bottles-320.webp",
+    "alt": "Condiment squeeze bottles lined up at a food prep counter",
+    "photographer": "Tima Miroshnichenko",
+    "source_page": "https://www.pexels.com/photo/condiments-in-squeeze-bottles-5793770/",
+    "licence": "Pexels License"
+  },
+  "shawarma-knife": {
+    "src": "/site/img/equipment/shawarma-knife.webp",
+    "src320": "/site/img/equipment/shawarma-knife-320.webp",
+    "alt": "A long kitchen knife with a black handle",
+    "photographer": "Marios Gkortsilas",
+    "source_page": "https://unsplash.com/photos/black-handled-knife-on-white-background-aAiy88ytl0c",
+    "licence": "Unsplash License"
+  },
+  "shawarma-broiler": {
+    "src": "/site/img/equipment/shawarma-broiler.webp",
+    "src320": "/site/img/equipment/shawarma-broiler-320.webp",
+    "alt": "Meat roasting on a vertical spit in front of the burners",
+    "photographer": "Kishor",
+    "source_page": "https://unsplash.com/photos/brown-wooden-post-with-fire-during-daytime-eDTqOGCdtCw",
+    "licence": "Unsplash License"
+  }
+}

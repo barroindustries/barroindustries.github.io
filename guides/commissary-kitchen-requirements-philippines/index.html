@@ -10,7 +10,7 @@
      from the JSON-LD data block below) and no style attribute. The scripts are the shared /js/site.js (phone menu) and /js/late-fonts.js. Not in the service
      worker's PRECACHE. Edit the text in the page, then keep the title, description, canonical, Open Graph, JSON-LD (the FAQ and the breadcrumb) and the visible
      text in step: tests/content-assets.test.mjs pins all of them. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com https://connect.facebook.net; style-src 'self' 'sha256-wr4//gmTYh2Xq32nyG30EUxCihpAEfGjaYMYaBClDr4=' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://www.google.com https://googleads.g.doubleclick.net https://www.googleadservices.com https://www.facebook.com; connect-src 'self' https://www.google.com https://googleads.g.doubleclick.net https://www.googleadservices.com https://*.google.com https://www.facebook.com https://connect.facebook.net; frame-src https://td.doubleclick.net https://www.googletagmanager.com; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com https://connect.facebook.net; style-src 'self' 'sha256-1UuzAD+DAYYJsgjZ9N6LTBkkjCLPvVuSpsx0/SUmKfY=' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://www.google.com https://googleads.g.doubleclick.net https://www.googleadservices.com https://www.facebook.com; connect-src 'self' https://www.google.com https://googleads.g.doubleclick.net https://www.googleadservices.com https://*.google.com https://www.facebook.com https://connect.facebook.net; frame-src https://td.doubleclick.net https://www.googletagmanager.com; object-src 'none'; base-uri 'self'; form-action 'self'">
 <title>Commissary Kitchen Requirements, Philippines | Barro Kitchens</title>
 <meta name="description" content="How to plan a commissary kitchen in the Philippines: zones, equipment, stainless surfaces, ventilation and gas. A guide from Barro Kitchens (Barro Industries).">
 <link rel="canonical" href="https://barroindustries.com/guides/commissary-kitchen-requirements-philippines/">
@@ -217,7 +217,7 @@
           "name": "Which permits does a commissary kitchen need in the Philippines?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "It depends on your city, your building and what you produce, so we do not list permits here. Ask your local government unit, the sanitary or health office and the fire safety inspector what applies to your project, and ask before the layout is fixed."
+            "text": "It depends on your city, your building and what you produce, so this guide does not list permits. Ask your local government unit, the sanitary or health office and the fire safety inspector what applies to your project, and ask before the layout is fixed."
           }
         },
         {
@@ -233,15 +233,15 @@
           "name": "What should work tables and sinks be made of?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Stainless steel is the usual choice for work tables, sinks, shelving and cabinets. We make them to order in food-grade SS304 as standard, with seams welded and ground smooth. Our standard finish is hairline, with brushed, mirror or satin on request."
+            "text": "Stainless steel is the usual choice for work tables, sinks, shelving and cabinets. Food-grade SS304 is the usual grade, and seams should be welded and ground smooth. Ask for the grade and the finish in writing."
           }
         },
         {
           "@type": "Question",
-          "name": "Can Barro Kitchens plan and build the whole kitchen?",
+          "name": "Can one fabricator plan and build the whole kitchen?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Yes. We design, fabricate, deliver and install, including exhaust and fresh-air systems, gas lines and fire suppression, and we commission everything on site. For a commissary, send us a project brief."
+            "text": "It can be one job or several. Ask whether one fabricator will design, fabricate, deliver and install, including exhaust and fresh-air systems, gas lines and fire suppression, and commission everything on site. For a commissary, prepare a brief of what you will produce, in what volume, and the equipment each zone needs."
           }
         }
       ]
@@ -1063,7 +1063,7 @@ body{margin:0;background:#fff;color:#0E1116}
 #site .art p,#site .art li{color:var(--site-ink);font-size:1.0625rem;line-height:1.72}
 #site .art h2{margin-top:clamp(44px,5.4vw,64px);margin-bottom:0;font-size:clamp(1.75rem,1.5vw + 1.25rem,2.35rem);scroll-margin-top:calc(var(--site-head) + 12px)}
 #site .art h2+*{margin-top:16px}
-#site .art h3{margin-top:34px;margin-bottom:0;font-size:clamp(1.25rem,.6vw + 1.1rem,1.5rem);line-height:1.25}
+#site .art h3{margin-top:34px;margin-bottom:0;font-size:clamp(1.25rem,.6vw + 1.1rem,1.5rem);line-height:1.25}#site .art .pg-card h3{margin:0 0 8px}
 #site .art h3+*{margin-top:10px}
 #site .art a{color:var(--site-navy);text-decoration-color:var(--site-gold);text-underline-offset:3px}
 #site .art a:hover{text-decoration-thickness:2px}
@@ -1084,6 +1084,8 @@ body{margin:0;background:#fff;color:#0E1116}
 #site .art-keys li{font-size:1.0625rem}
 #site .art-note{padding:16px 20px;border-left:3px solid var(--site-gold);background:var(--site-paper);color:var(--site-muted)}
 #site .art-note p{color:var(--site-muted);font-size:1rem;line-height:1.65}
+/* the one quiet note about Barro Kitchens at the end of every guide (owner 2026-12-06: the guide informs; scripts/guide-endnote.js) */
+#site .art-endnote{margin-top:32px}#site .art-endnote p{margin:0;color:var(--site-muted);font-size:.875rem;line-height:1.6}#site .art-endnote a{color:inherit;text-decoration-color:var(--site-line-gold);text-underline-offset:2px}
 
 /* ── a table inside the article: the same stacked-card table as the service pages, set a little tighter ── */
 #site .art .pg-table-wrap{margin-top:22px}
@@ -1324,7 +1326,7 @@ body{margin:0;background:#fff;color:#0E1116}
       <p class="site-lead">A commissary kitchen works well when food moves one way, from receiving to dispatch. This guide covers its zones, equipment, surfaces, ventilation, gas and fire safety.</p>
       <p class="art-meta"><span>By Barro Kitchens</span><span aria-hidden="true">·</span><time datetime="2026-10-22">October 2026</time><span aria-hidden="true">·</span><span>6 min read</span></p>
       <p class="art-meta-note">Updated <time datetime="2026-11-23">November 2026</time><span aria-hidden="true">·</span><a href="/guides/editorial-standards/">How we research and cite</a></p>
-      <p class="pg-hero-cta"><a class="site-btn site-btn-primary" href="/catalogue/?quote=1">Get a quote</a><a class="site-btn site-btn-outline" href="#checklist">Planning checklist</a></p>
+      <p class="pg-hero-cta"><a class="site-btn site-btn-primary" href="#checklist">Planning checklist</a></p>
     </div>
     <figure class="pg-hero-media">
       <img src="/site/img/guides/commissary-kitchen-requirements-philippines.webp" srcset="/site/img/guides/commissary-kitchen-requirements-philippines-thumb.webp 600w, /site/img/guides/commissary-kitchen-requirements-philippines-1000.webp 1000w, /site/img/guides/commissary-kitchen-requirements-philippines.webp 1600w" sizes="(min-width:900px) 520px, 70vw" width="1600" height="1200" alt="A spacious stainless-steel kitchen with a conveyor dishwasher, a rolling rack and a trolley on a clean pale floor" fetchpriority="high" decoding="async">
@@ -1347,7 +1349,6 @@ body{margin:0;background:#fff;color:#0E1116}
           <li><a href="#surfaces">Stainless steel and materials</a></li>
           <li><a href="#air-gas-fire">Exhaust, gas and fire safety</a></li>
           <li><a href="#checklist">A planning checklist</a></li>
-          <li><a href="#help">How we can help</a></li>
           <li><a href="#faq">Questions and answers</a></li>
       </ol>
     </nav>
@@ -1363,7 +1364,7 @@ body{margin:0;background:#fff;color:#0E1116}
 
       <section id="rules" aria-labelledby="rules-h">
         <h2 id="rules-h">Start with the rules that apply to you</h2>
-        <p>Rules for food production kitchens are set locally and differ with the city, the building and the food you make. We do not list permits or code requirements here, because they change and an out-of-date list would mislead you.</p>
+        <p>Rules for food production kitchens are set locally and differ with the city, the building and the food you make. This guide does not list permits or code requirements, because they change and an out-of-date list would mislead you.</p>
         <p>Before you finalise the layout, ask these offices what applies to your project:</p>
         <ul>
           <li><strong>Your local government unit (LGU):</strong> what your business and building work need before you open.</li>
@@ -1383,15 +1384,15 @@ body{margin:0;background:#fff;color:#0E1116}
             <thead><tr><th scope="col">Zone</th><th scope="col">What happens there</th><th scope="col">Typical equipment</th></tr></thead>
             <tbody>
               <tr><th scope="row">Receiving</th><td data-label="What happens there">Deliveries are checked and moved on.</td><td data-label="Typical equipment">Receiving table, scale, trolleys and a hand-wash sink.</td></tr>
-              <tr><th scope="row">Storage</th><td data-label="What happens there">Dry, chilled and frozen goods are kept apart.</td><td data-label="Typical equipment"><a href="/products/stainless-steel-racks/">Racks</a>, <a href="/products/stainless-steel-shelving/">shelving</a>, <a href="/products/stainless-steel-cabinets/">cabinets</a>, chillers and freezers.</td></tr>
-              <tr><th scope="row">Preparation</th><td data-label="What happens there">Ingredients are cleaned, cut, portioned and mixed.</td><td data-label="Typical equipment"><a href="/products/stainless-steel-work-tables/">Work tables</a>, <a href="/products/stainless-steel-sinks/">sinks</a>, a hand-wash sink, slicers and grinders.</td></tr>
-              <tr><th scope="row">Cooking</th><td data-label="What happens there">Food is cooked, baked, fried or steamed.</td><td data-label="Typical equipment"><a href="/products/commercial-gas-stoves/">Gas stoves</a>, fryers, griddles, ovens and steamers under the exhaust hood.</td></tr>
+              <tr><th scope="row">Storage</th><td data-label="What happens there">Dry, chilled and frozen goods are kept apart.</td><td data-label="Typical equipment">Racks, shelving, cabinets, chillers and freezers.</td></tr>
+              <tr><th scope="row">Preparation</th><td data-label="What happens there">Ingredients are cleaned, cut, portioned and mixed.</td><td data-label="Typical equipment">Work tables, sinks, a hand-wash sink, slicers and grinders.</td></tr>
+              <tr><th scope="row">Cooking</th><td data-label="What happens there">Food is cooked, baked, fried or steamed.</td><td data-label="Typical equipment">Gas stoves, fryers, griddles, ovens and steamers under the exhaust hood.</td></tr>
               <tr><th scope="row">Washing</th><td data-label="What happens there">Pots, trays and utensils are washed away from food.</td><td data-label="Typical equipment">Pot-wash sinks with two or three compartments, and drying racks.</td></tr>
               <tr><th scope="row">Packing and dispatch</th><td data-label="What happens there">Cooled food is portioned, labelled and sent out.</td><td data-label="Typical equipment">Packing tables, chillers, racks and trolleys.</td></tr>
             </tbody>
           </table>
         </div>
-        <p>Every stainless-steel item above can be made to order, built to your exact dimensions, in food-grade SS304 as standard. See the <a href="/catalogue/">catalogue</a> for sizes, notes and specifications.</p>
+        <p>Every stainless-steel item above can be made to order, built to your exact dimensions. Ask each fabricator for sizes, notes and specifications in writing.</p>
         <h3>Flow rules that save trouble later</h3>
         <ul>
           <li>Keep raw preparation apart from ready-to-eat preparation, with their own tables and sinks.</li>
@@ -1404,7 +1405,7 @@ body{margin:0;background:#fff;color:#0E1116}
       <section id="surfaces" aria-labelledby="surfaces-h">
         <h2 id="surfaces-h">Stainless steel and sanitation-friendly materials</h2>
         <h3>Stainless-steel work surfaces</h3>
-        <p>Stainless steel takes heat and frequent washing, and it has no coating to chip. With seams welded and ground smooth there are no joints for food and moisture to collect in, so the surface stays easy to clean (International Stainless Steel Forum, n.d.). Food-grade SS304 is the usual choice for work tables, sinks, shelving and cabinets; our <a href="/guides/ss304-vs-ss316-stainless-steel/">SS304 vs SS316 guide</a> explains when SS316 is worth considering.</p>
+        <p>Stainless steel takes heat and frequent washing, and it has no coating to chip. With seams welded and ground smooth there are no joints for food and moisture to collect in, so the surface stays easy to clean (International Stainless Steel Forum, n.d.). Food-grade SS304 is the usual choice for work tables, sinks, shelving and cabinets; the <a href="/guides/ss304-vs-ss316-stainless-steel/">SS304 vs SS316 guide</a> explains when SS316 is worth considering.</p>
         <p>Ask for a backsplash against the wall, turned-down edges and adjustable feet, so that tables sit level and can be cleaned underneath.</p>
         <h3>Floors, walls and drains</h3>
         <p>These points are good practice, not a legal list. Your sanitary office will tell you what it requires.</p>
@@ -1420,11 +1421,11 @@ body{margin:0;background:#fff;color:#0E1116}
         <h2 id="air-gas-fire-h">Exhaust, gas and fire safety</h2>
         <p>These systems sit above and behind the cooking line, so plan them with it: the hood, the exhaust, the fresh-air supply, the gas line and the fire suppression belong to one layout.</p>
         <h3>Exhaust and fresh air</h3>
-        <p>Cooking releases heat, smoke and grease. A hood over every cooking line captures them, ducting and a blower carry them outside, and a fresh-air supply replaces the air that was removed, so the kitchen does not turn into a vacuum (Frontier Energy, Inc., 2019; Health and Safety Executive, 2017). Plan the duct route to the outside early, keep it as short and direct as the building allows, and fit access doors so the ducting can be inspected and cleaned (Health and Safety Executive, 2017; London Fire Brigade, 2022). See <a href="/services/exhaust-and-fresh-air-systems/">exhaust and fresh-air systems</a> and <a href="/services/fresh-air-systems/">fresh-air systems</a>.</p>
+        <p>Cooking releases heat, smoke and grease. A hood over every cooking line captures them, ducting and a blower carry them outside, and a fresh-air supply replaces the air that was removed, so the kitchen does not turn into a vacuum (Frontier Energy, Inc., 2019; Health and Safety Executive, 2017). Plan the duct route to the outside early, keep it as short and direct as the building allows, and fit access doors so the ducting can be inspected and cleaned (Health and Safety Executive, 2017; London Fire Brigade, 2022). See the <a href="/guides/commercial-kitchen-exhaust-hood-guide/">exhaust hood guide</a> and the <a href="/guides/kitchen-fresh-air-system-guide/">fresh air system guide</a>.</p>
         <h3>LPG gas lines</h3>
-        <p>A centralised LPG supply keeps the tanks outside the kitchen: they stand in a secured cage in an external storage area (Canadian Centre for Occupational Health and Safety, 2022), and a fully welded black-iron (BI) pipe network carries the gas to each appliance. A gas leak detection system paired with an emergency auto-shutoff valve adds a safety layer. See <a href="/services/lpg-gas-line-installation/">LPG gas line installation</a>.</p>
+        <p>A centralised LPG supply keeps the tanks outside the kitchen: they stand in a secured cage in an external storage area (Canadian Centre for Occupational Health and Safety, 2022), and a fully welded black-iron (BI) pipe network carries the gas to each appliance. A gas leak detection system paired with an emergency auto-shutoff valve adds a safety layer. See the <a href="/guides/lpg-gas-line-for-restaurants/">LPG gas line guide</a>.</p>
         <h3>Fire suppression</h3>
-        <p>A wet chemical fire suppression system integrated with the range hood protects the cooking surface and the exhaust path, and a manual pull lets people operate it by hand. Ask the fire safety inspector what they expect before the drawings are fixed. See <a href="/services/kitchen-fire-suppression/">kitchen fire suppression</a>.</p>
+        <p>A wet chemical fire suppression system integrated with the range hood protects the cooking surface and the exhaust path, and a manual pull lets people operate it by hand. Ask the fire safety inspector what they expect before the drawings are fixed.</p>
       </section>
 
       <section id="checklist" aria-labelledby="checklist-h">
@@ -1446,12 +1447,6 @@ body{margin:0;background:#fff;color:#0E1116}
         </ul>
       </section>
 
-      <section id="help" aria-labelledby="help-h">
-        <h2 id="help-h">How Barro Kitchens can help</h2>
-        <p>We design, fabricate, deliver and install commercial and commissary kitchens in food-grade SS304 stainless steel, including the exhaust, fresh-air, gas and fire suppression systems, as one team. Read about our <a href="/services/commercial-kitchen-fit-out/">commercial kitchen fit-outs</a>.</p>
-        <p>For a commissary, send us a <a href="/sales/clientinformationrequest/">full project brief</a>. It helps us plan your layout, equipment, exhaust and utilities before our site visit.</p>
-      </section>
-
 <section id="faq" aria-labelledby="faq-h">
     <h2 id="faq-h">Frequently asked questions</h2>
     <div class="faq-list">
@@ -1461,7 +1456,7 @@ body{margin:0;background:#fff;color:#0E1116}
       </div>
       <div class="faq-item">
         <h3>Which permits does a commissary kitchen need in the Philippines?</h3>
-        <p>It depends on your city, your building and what you produce, so we do not list permits here. Ask your local government unit, the sanitary or health office and the fire safety inspector what applies to your project, and ask before the layout is fixed.</p>
+        <p>It depends on your city, your building and what you produce, so this guide does not list permits. Ask your local government unit, the sanitary or health office and the fire safety inspector what applies to your project, and ask before the layout is fixed.</p>
       </div>
       <div class="faq-item">
         <h3>Why does a commissary kitchen need exhaust and fresh air?</h3>
@@ -1469,14 +1464,17 @@ body{margin:0;background:#fff;color:#0E1116}
       </div>
       <div class="faq-item">
         <h3>What should work tables and sinks be made of?</h3>
-        <p>Stainless steel is the usual choice for work tables, sinks, shelving and cabinets. We make them to order in food-grade SS304 as standard, with seams welded and ground smooth. Our standard finish is hairline, with brushed, mirror or satin on request.</p>
+        <p>Stainless steel is the usual choice for work tables, sinks, shelving and cabinets. Food-grade SS304 is the usual grade, and seams should be welded and ground smooth. Ask for the grade and the finish in writing.</p>
       </div>
       <div class="faq-item">
-        <h3>Can Barro Kitchens plan and build the whole kitchen?</h3>
-        <p>Yes. We design, fabricate, deliver and install, including exhaust and fresh-air systems, gas lines and fire suppression, and we commission everything on site. For a commissary, send us a project brief.</p>
+        <h3>Can one fabricator plan and build the whole kitchen?</h3>
+        <p>It can be one job or several. Ask whether one fabricator will design, fabricate, deliver and install, including exhaust and fresh-air systems, gas lines and fire suppression, and commission everything on site. For a commissary, prepare a brief of what you will produce, in what volume, and the equipment each zone needs.</p>
       </div>
     </div>
   </section>
+      <aside class="art-endnote" aria-label="About The Kitchen Guide">
+        <p>The Kitchen Guide is written by Barro Kitchens, a stainless-steel kitchen fabricator in Quezon City that makes <a href="/services/commercial-kitchen-fit-out/">complete kitchens</a>, <a href="/products/stainless-steel-racks/">racks</a>, <a href="/products/stainless-steel-shelving/">shelving</a> and <a href="/products/stainless-steel-cabinets/">cabinets</a>. Planning a kitchen? <a href="/sales/clientinformationrequest/">Send us a brief</a>.</p>
+      </aside>
       <p class="art-copy">© 2026 Barro Industries OPC. All rights reserved. The text and designs on this page are our own work and may not be copied or reused without written permission. Photographs are credited where they appear.</p>
     </article>
   </div>
@@ -1529,21 +1527,6 @@ body{margin:0;background:#fff;color:#0E1116}
   </div>
 </section>
 
-<section class="pg-cta" id="get-a-quote" aria-labelledby="cta-h">
-  <div class="site-wrap pg-cta-in">
-    <div>
-      <p class="eyebrow">Get started</p>
-      <h2 id="cta-h">Tell us about your project</h2>
-      <p class="site-lead">Tell us what you need and we will come back with a quotation. No account needed.</p>
-    </div>
-    <div class="pg-cta-actions">
-      <a class="site-btn site-btn-primary" href="/sales/clientinformationrequest/">Send a project brief</a>
-      <a class="site-btn site-btn-outline" href="/catalogue/?quote=1">Get a quote</a>
-      <a class="site-btn site-btn-outline" href="https://m.me/barrokitchens" rel="noopener" target="_blank" data-brand><svg class="msg-ic" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>Message us</a>
-      <p class="pg-cta-or">Sales inquiries: <a href="tel:+639208018475">0920 801 8475</a><br>or call <a href="tel:+639276836300">0927 683 6300</a><br>or email <a href="mailto:hello@barroindustries.com">hello@barroindustries.com</a></p>
-    </div>
-  </div>
-</section>
 </main>
 
 <footer id="site-footer">

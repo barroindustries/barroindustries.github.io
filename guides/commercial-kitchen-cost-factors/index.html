@@ -10,7 +10,7 @@
      from the JSON-LD data block below) and no style attribute. The scripts are the shared /js/site.js (phone menu) and /js/late-fonts.js. Not in the service
      worker's PRECACHE. Edit the text in the page, then keep the title, description, canonical, Open Graph, JSON-LD (the FAQ and the breadcrumb) and the visible
      text in step: tests/content-assets.test.mjs pins all of them. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com https://connect.facebook.net; style-src 'self' 'sha256-wr4//gmTYh2Xq32nyG30EUxCihpAEfGjaYMYaBClDr4=' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://www.google.com https://googleads.g.doubleclick.net https://www.googleadservices.com https://www.facebook.com; connect-src 'self' https://www.google.com https://googleads.g.doubleclick.net https://www.googleadservices.com https://*.google.com https://www.facebook.com https://connect.facebook.net; frame-src https://td.doubleclick.net https://www.googletagmanager.com; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com https://connect.facebook.net; style-src 'self' 'sha256-1UuzAD+DAYYJsgjZ9N6LTBkkjCLPvVuSpsx0/SUmKfY=' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://www.google.com https://googleads.g.doubleclick.net https://www.googleadservices.com https://www.facebook.com; connect-src 'self' https://www.google.com https://googleads.g.doubleclick.net https://www.googleadservices.com https://*.google.com https://www.facebook.com https://connect.facebook.net; frame-src https://td.doubleclick.net https://www.googletagmanager.com; object-src 'none'; base-uri 'self'; form-action 'self'">
 <title>Commercial Kitchen Cost: What Drives It | Barro Kitchens</title>
 <meta name="description" content="What drives the cost of a commercial kitchen in the Philippines, and what to send for an accurate quote. By Barro Kitchens (Barro Industries) in Quezon City.">
 <link rel="canonical" href="https://barroindustries.com/guides/commercial-kitchen-cost-factors/">
@@ -192,7 +192,7 @@
           "name": "How much does it cost to build a commercial kitchen?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "There is no single figure. The total depends on the size, the scope, the ventilation, gas and fire suppression, the steel grade and the site. Send a floor plan, your menu and a project brief, and we will quote your kitchen. For single items, the catalogue shows a starting figure marked “From”."
+            "text": "There is no single figure. The total depends on the size, the scope, the ventilation, gas and fire suppression, the steel grade and the site. Give each supplier a floor plan and your menu, and ask for a quotation for your kitchen."
           }
         },
         {
@@ -208,7 +208,7 @@
           "name": "What does a commercial kitchen fit-out include?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "A fit-out is the whole job of building the kitchen. It can include the layout, cooking lines, preparation and washing stations, storage, exhaust, fresh air, a gas line, fire suppression, delivery, installation and commissioning. You can ask us to quote only some of these."
+            "text": "A fit-out is the whole job of building the kitchen. It can include the layout, cooking lines, preparation and washing stations, storage, exhaust, fresh air, a gas line, fire suppression, delivery, installation and commissioning. You can ask for only some of these to be quoted."
           }
         },
         {
@@ -216,7 +216,7 @@
           "name": "What should I send to get an accurate quote?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Send a floor plan or sketch with the room’s length, width and ceiling height. Add your menu, photos of the room, the utilities on site and your opening date. Leave blank anything you are unsure of. We confirm it at the site visit."
+            "text": "Send a floor plan or sketch with the room’s length, width and ceiling height. Add your menu, photos of the room, the utilities on site and your opening date. Leave blank anything you are unsure of; it can be confirmed at the site visit."
           }
         },
         {
@@ -224,7 +224,7 @@
           "name": "Can I get an estimate before the site visit?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Yes, for single items. The online quote request shows an estimated range as you choose options. Our team then reviews it and sends the final quotation. For a whole kitchen, send a project brief."
+            "text": "Yes, for single items, from a list of what you need and the sizes. For a whole kitchen, send a floor plan, a menu and photos, and expect a site visit before the final quotation."
           }
         }
       ]
@@ -1046,7 +1046,7 @@ body{margin:0;background:#fff;color:#0E1116}
 #site .art p,#site .art li{color:var(--site-ink);font-size:1.0625rem;line-height:1.72}
 #site .art h2{margin-top:clamp(44px,5.4vw,64px);margin-bottom:0;font-size:clamp(1.75rem,1.5vw + 1.25rem,2.35rem);scroll-margin-top:calc(var(--site-head) + 12px)}
 #site .art h2+*{margin-top:16px}
-#site .art h3{margin-top:34px;margin-bottom:0;font-size:clamp(1.25rem,.6vw + 1.1rem,1.5rem);line-height:1.25}
+#site .art h3{margin-top:34px;margin-bottom:0;font-size:clamp(1.25rem,.6vw + 1.1rem,1.5rem);line-height:1.25}#site .art .pg-card h3{margin:0 0 8px}
 #site .art h3+*{margin-top:10px}
 #site .art a{color:var(--site-navy);text-decoration-color:var(--site-gold);text-underline-offset:3px}
 #site .art a:hover{text-decoration-thickness:2px}
@@ -1067,6 +1067,8 @@ body{margin:0;background:#fff;color:#0E1116}
 #site .art-keys li{font-size:1.0625rem}
 #site .art-note{padding:16px 20px;border-left:3px solid var(--site-gold);background:var(--site-paper);color:var(--site-muted)}
 #site .art-note p{color:var(--site-muted);font-size:1rem;line-height:1.65}
+/* the one quiet note about Barro Kitchens at the end of every guide (owner 2026-12-06: the guide informs; scripts/guide-endnote.js) */
+#site .art-endnote{margin-top:32px}#site .art-endnote p{margin:0;color:var(--site-muted);font-size:.875rem;line-height:1.6}#site .art-endnote a{color:inherit;text-decoration-color:var(--site-line-gold);text-underline-offset:2px}
 
 /* ── a table inside the article: the same stacked-card table as the service pages, set a little tighter ── */
 #site .art .pg-table-wrap{margin-top:22px}
@@ -1307,7 +1309,7 @@ body{margin:0;background:#fff;color:#0E1116}
       <p class="site-lead">No honest figure exists for a commercial kitchen until someone knows its size, scope and site. Here is what drives the cost, and what to send for an accurate quote.</p>
       <p class="art-meta"><span>By Barro Kitchens</span><span aria-hidden="true">·</span><time datetime="2026-11-23">November 2026</time><span aria-hidden="true">·</span><span>6 min read</span></p>
       <p class="art-meta-note"><a href="/guides/editorial-standards/">How we research and cite</a></p>
-      <p class="pg-hero-cta"><a class="site-btn site-btn-primary" href="/catalogue/?quote=1">Get a quote</a><a class="site-btn site-btn-outline" href="#drivers">See what drives it</a></p>
+      <p class="pg-hero-cta"><a class="site-btn site-btn-primary" href="#drivers">See what drives it</a></p>
     </div>
     <figure class="pg-hero-media">
       <img src="/site/img/guides/commercial-kitchen-cost-factors.webp" srcset="/site/img/guides/commercial-kitchen-cost-factors-thumb.webp 600w, /site/img/guides/commercial-kitchen-cost-factors-1000.webp 1000w, /site/img/guides/commercial-kitchen-cost-factors.webp 1600w" sizes="(min-width:900px) 520px, 70vw" width="1600" height="1200" alt="Polished stainless-steel stockpots and saucepans on a steel counter under a hood, in warm light" fetchpriority="high" decoding="async">
@@ -1331,7 +1333,6 @@ body{margin:0;background:#fff;color:#0E1116}
           <li><a href="#spec">Custom sizes, steel grade and finish</a></li>
           <li><a href="#timeline">The site, utilities and timeline</a></li>
           <li><a href="#quote">How to get an accurate quote</a></li>
-          <li><a href="#help">How Barro Kitchens can help</a></li>
           <li><a href="#faq">Questions and answers</a></li>
       </ol>
     </nav>
@@ -1341,7 +1342,7 @@ body{margin:0;background:#fff;color:#0E1116}
         <ul>
           <li>There is no single figure for a commercial kitchen. The cost depends on size, scope, air and gas systems, steel, the site and your date.</li>
           <li>Compare quotations by scope first. Does each one cover equipment only, or the whole kitchen?</li>
-          <li>Send a floor plan, menu and project brief. The catalogue shows a “From” figure for single items.</li>
+          <li>Give each supplier the same floor plan, menu and site details, and ask for an itemised quotation.</li>
         </ul>
       </div>
 
@@ -1353,15 +1354,15 @@ body{margin:0;background:#fff;color:#0E1116}
         <div class="pg-table-wrap">
         <table class="pg-table">
         <caption>What drives the cost of a commercial kitchen</caption>
-        <thead><tr><th scope="col">Factor</th><th scope="col">Why it changes the total</th><th scope="col">What to tell us</th></tr></thead>
+        <thead><tr><th scope="col">Factor</th><th scope="col">Why it changes the total</th><th scope="col">What to tell the supplier</th></tr></thead>
         <tbody>
-        <tr><th scope="row">Size and stations</th><td data-label="Why it changes the total">More tables, sinks and burners mean more steel and more work. A longer cooking line needs a longer hood.</td><td data-label="What to tell us">Your menu, and how many cooks work at once.</td></tr>
-        <tr><th scope="row">Scope</th><td data-label="Why it changes the total">Scope means the work that is included: equipment only, or the whole kitchen.</td><td data-label="What to tell us">Which parts you want quoted.</td></tr>
-        <tr><th scope="row">Air, gas and fire safety</th><td data-label="Why it changes the total">The hood, duct, blower, fresh air, gas line and fire suppression must suit your equipment and building.</td><td data-label="What to tell us">The cooking line, and what you cook on it.</td></tr>
-        <tr><th scope="row">Custom or standard sizes</th><td data-label="Why it changes the total">A made-to-size piece is drawn to your room. A standard size is only a starting point.</td><td data-label="What to tell us">Your measured room, or a plan.</td></tr>
-        <tr><th scope="row">Steel grade and finish</th><td data-label="Why it changes the total">SS304 is food-grade stainless steel and our standard. SS316 is on request.</td><td data-label="What to tell us">Sea air or strong cleaners nearby.</td></tr>
-        <tr><th scope="row">Site and utilities</th><td data-label="Why it changes the total">Access, floors, drains, water, power and gas points all affect the installation.</td><td data-label="What to tell us">Photos, and the narrowest door.</td></tr>
-        <tr><th scope="row">Timeline</th><td data-label="Why it changes the total">A tight date, or building rules on working hours, limit the options.</td><td data-label="What to tell us">Your opening date.</td></tr>
+        <tr><th scope="row">Size and stations</th><td data-label="Why it changes the total">More tables, sinks and burners mean more steel and more work. A longer cooking line needs a longer hood.</td><td data-label="What to tell the supplier">Your menu, and how many cooks work at once.</td></tr>
+        <tr><th scope="row">Scope</th><td data-label="Why it changes the total">Scope means the work that is included: equipment only, or the whole kitchen.</td><td data-label="What to tell the supplier">Which parts you want quoted.</td></tr>
+        <tr><th scope="row">Air, gas and fire safety</th><td data-label="Why it changes the total">The hood, duct, blower, fresh air, gas line and fire suppression must suit your equipment and building.</td><td data-label="What to tell the supplier">The cooking line, and what you cook on it.</td></tr>
+        <tr><th scope="row">Custom or standard sizes</th><td data-label="Why it changes the total">A made-to-size piece is drawn to your room. A standard size is only a starting point.</td><td data-label="What to tell the supplier">Your measured room, or a plan.</td></tr>
+        <tr><th scope="row">Steel grade and finish</th><td data-label="Why it changes the total">SS304 is food-grade stainless steel. SS316 is a second grade, chosen for sea air or strong cleaners.</td><td data-label="What to tell the supplier">Sea air or strong cleaners nearby.</td></tr>
+        <tr><th scope="row">Site and utilities</th><td data-label="Why it changes the total">Access, floors, drains, water, power and gas points all affect the installation.</td><td data-label="What to tell the supplier">Photos, and the narrowest door.</td></tr>
+        <tr><th scope="row">Timeline</th><td data-label="Why it changes the total">A tight date, or building rules on working hours, limit the options.</td><td data-label="What to tell the supplier">Your opening date.</td></tr>
         </tbody>
         </table>
         </div>
@@ -1370,8 +1371,8 @@ body{margin:0;background:#fff;color:#0E1116}
       <section id="scope" aria-labelledby="scope-h">
         <h2 id="scope-h">Equipment only, or the whole kitchen</h2>
         <p>Scope is the work a quotation covers. It is the biggest reason two quotations differ.</p>
-        <p>Equipment only means pieces such as tables, sinks, stoves and shelving. A full fit-out covers the whole job. That means the layout and drawings, the hood and exhaust, fresh air, the gas line, fire suppression, installation and commissioning, which is testing that it all works. See our <a href="/services/commercial-kitchen-fit-out/">commercial kitchen fit-out</a> service.</p>
-        <p>Check that each quotation covers the same list. Our <a href="/guides/commercial-kitchen-design-and-build-process/">design and build process guide</a> explains the six steps. The <a href="/guides/commercial-kitchen-equipment-checklist/">equipment list</a> shows what each zone needs.</p>
+        <p>Equipment only means pieces such as tables, sinks, stoves and shelving. A full fit-out covers the whole job. That means the layout and drawings, the hood and exhaust, fresh air, the gas line, fire suppression, installation and commissioning, which is testing that it all works.</p>
+        <p>Check that each quotation covers the same list. The <a href="/guides/commercial-kitchen-design-and-build-process/">design and build process guide</a> explains the six steps. The <a href="/guides/commercial-kitchen-equipment-checklist/">equipment list</a> shows what each zone needs.</p>
         <figure class="art-fig">
         <img src="/site/img/projects/dmmmsu/01.webp" srcset="/site/img/projects/dmmmsu/01-thumb.webp 600w, /site/img/projects/dmmmsu/01.webp 1600w" sizes="(min-width:1024px) 704px, 100vw" width="1600" height="1200" alt="DMMMSU — finished commercial kitchen with range, hood and work tables" loading="lazy" decoding="async">
         <figcaption>A finished kitchen with a range, hood and work tables at DMMMSU.</figcaption>
@@ -1382,16 +1383,16 @@ body{margin:0;background:#fff;color:#0E1116}
         <h2 id="air-h">Ventilation, gas and fire suppression</h2>
         <p>Ventilation is easy to overlook in a first estimate. It has four parts. The hood catches smoke, heat and grease. A duct, which is a metal pipe, carries them outside. A blower, which is a fan, moves the air. Fresh air, also called make-up air, replaces what leaves.</p>
         <p>Britain’s Health and Safety Executive (2017) says the design must suit the cooking load, the equipment and the layout of the kitchen. The fan’s extraction rate, which is how much air it moves, should come from the appliance information. The air taken out should be replaced with fresh air from outside.</p>
-        <p>So the four parts are planned together. Their size follows your equipment and your building. Read our <a href="/guides/commercial-kitchen-exhaust-hood-guide/">exhaust hood guide</a>, <a href="/guides/kitchen-fresh-air-system-guide/">fresh air guide</a> and <a href="/guides/commercial-range-hood-quotation-guide/">range hood quotation guide</a>.</p>
+        <p>So the four parts are planned together. Their size follows your equipment and your building. Read the <a href="/guides/commercial-kitchen-exhaust-hood-guide/">exhaust hood guide</a>, <a href="/guides/kitchen-fresh-air-system-guide/">fresh air guide</a> and <a href="/guides/commercial-range-hood-quotation-guide/">range hood quotation guide</a>.</p>
         <h3>Gas and fire suppression</h3>
-        <p>Cooking gas, called LPG, runs in a pipe from the tanks to each appliance. A fire suppression system on the hood protects the cooking surface and the exhaust. Both are planned with the cooking line. See <a href="/services/lpg-gas-line-installation/">LPG gas line installation</a> and <a href="/services/kitchen-fire-suppression/">kitchen fire suppression</a>.</p>
+        <p>Cooking gas, called LPG, runs in a pipe from the tanks to each appliance. A fire suppression system on the hood protects the cooking surface and the exhaust. Both are planned with the cooking line. See the <a href="/guides/lpg-gas-line-for-restaurants/">LPG gas line guide</a> and the <a href="/guides/fire-code-kitchen-exhaust-and-suppression/">fire code guide</a>.</p>
       </section>
 
       <section id="spec" aria-labelledby="spec-h">
         <h2 id="spec-h">Custom sizes, steel grade and finish</h2>
-        <p>A made-to-size piece is drawn to your room. A standard size is quicker to order but may leave gaps. Our guide to <a href="/guides/custom-vs-standard-kitchen-equipment/">custom or standard sizes</a> weighs the two.</p>
-        <p>Steel grade changes the quotation too. SS304 is the stainless steel normally used for food equipment. SS316 is SS304 with molybdenum added, which resists salt better (Partington, 2006). We build in food-grade SS304 as standard. Laboratory-grade SS316 is on request, for sea air or strong chlorine cleaners. See <a href="/guides/ss304-vs-ss316-stainless-steel/">SS304 vs SS316</a>.</p>
-        <p>The standard finish is hairline, a fine straight grain. Brushed, mirror or satin finishes are on request: see <a href="/guides/stainless-steel-finishes-guide/">stainless steel finishes</a>.</p>
+        <p>A made-to-size piece is drawn to your room. A standard size is quicker to order but may leave gaps. The guide to <a href="/guides/custom-vs-standard-kitchen-equipment/">custom or standard sizes</a> weighs the two.</p>
+        <p>Steel grade changes the quotation too. SS304 is the stainless steel normally used for food equipment. SS316 is SS304 with molybdenum added, which resists salt better (Partington, 2006). Laboratory-grade SS316 is worth asking for in sea air or with strong chlorine cleaners. See <a href="/guides/ss304-vs-ss316-stainless-steel/">SS304 vs SS316</a>.</p>
+        <p>Hairline is a fine straight grain. Brushed, mirror and satin are other finishes: see <a href="/guides/stainless-steel-finishes-guide/">stainless steel finishes</a>.</p>
       </section>
 
       <section id="timeline" aria-labelledby="timeline-h">
@@ -1410,13 +1411,7 @@ body{margin:0;background:#fff;color:#0E1116}
         <li>The utilities on site: LPG, electricity, water, drainage and any existing exhaust.</li>
         <li>Which parts you want quoted, and your opening date.</li>
         </ul>
-        <p>For single items, the product pages show a starting figure marked “From”. The <a href="/catalogue/?quote=1">online quote request</a> shows an estimated range as your list grows. No account is needed. Our team then reviews it and sends the final quotation. Browse the <a href="/catalogue/">catalogue</a>, and ask for an itemised quotation, which lists each item separately.</p>
-      </section>
-
-      <section id="help" aria-labelledby="help-h">
-        <h2 id="help-h">How Barro Kitchens can help</h2>
-        <p>We design, fabricate, deliver, install and commission commercial kitchens. Our equipment is built by our own team in food-grade SS304 stainless steel. We have been in business for 23 years, from Quezon City across Metro Manila and Luzon.</p>
-        <p>To begin, send a <a href="/sales/clientinformationrequest/">project brief</a>, or <a href="/catalogue/?quote=1">request a quote</a> for single items. We give a 12-month warranty on workmanship. Full-kitchen projects can add 12 months of preventive maintenance service (PMS) with KitchenShield™.</p>
+        <p>Ask each supplier for an itemised quotation, which lists each item separately, so the quotations can be compared line by line.</p>
       </section>
 
 <section id="faq" aria-labelledby="faq-h">
@@ -1424,7 +1419,7 @@ body{margin:0;background:#fff;color:#0E1116}
     <div class="faq-list">
       <div class="faq-item">
         <h3>How much does it cost to build a commercial kitchen?</h3>
-        <p>There is no single figure. The total depends on the size, the scope, the ventilation, gas and fire suppression, the steel grade and the site. Send a floor plan, your menu and a project brief, and we will quote your kitchen. For single items, the catalogue shows a starting figure marked “From”.</p>
+        <p>There is no single figure. The total depends on the size, the scope, the ventilation, gas and fire suppression, the steel grade and the site. Give each supplier a floor plan and your menu, and ask for a quotation for your kitchen.</p>
       </div>
       <div class="faq-item">
         <h3>Why do two quotations for the same kitchen differ?</h3>
@@ -1432,18 +1427,21 @@ body{margin:0;background:#fff;color:#0E1116}
       </div>
       <div class="faq-item">
         <h3>What does a commercial kitchen fit-out include?</h3>
-        <p>A fit-out is the whole job of building the kitchen. It can include the layout, cooking lines, preparation and washing stations, storage, exhaust, fresh air, a gas line, fire suppression, delivery, installation and commissioning. You can ask us to quote only some of these.</p>
+        <p>A fit-out is the whole job of building the kitchen. It can include the layout, cooking lines, preparation and washing stations, storage, exhaust, fresh air, a gas line, fire suppression, delivery, installation and commissioning. You can ask for only some of these to be quoted.</p>
       </div>
       <div class="faq-item">
         <h3>What should I send to get an accurate quote?</h3>
-        <p>Send a floor plan or sketch with the room’s length, width and ceiling height. Add your menu, photos of the room, the utilities on site and your opening date. Leave blank anything you are unsure of. We confirm it at the site visit.</p>
+        <p>Send a floor plan or sketch with the room’s length, width and ceiling height. Add your menu, photos of the room, the utilities on site and your opening date. Leave blank anything you are unsure of; it can be confirmed at the site visit.</p>
       </div>
       <div class="faq-item">
         <h3>Can I get an estimate before the site visit?</h3>
-        <p>Yes, for single items. The online quote request shows an estimated range as you choose options. Our team then reviews it and sends the final quotation. For a whole kitchen, send a project brief.</p>
+        <p>Yes, for single items, from a list of what you need and the sizes. For a whole kitchen, send a floor plan, a menu and photos, and expect a site visit before the final quotation.</p>
       </div>
     </div>
   </section>
+      <aside class="art-endnote" aria-label="About The Kitchen Guide">
+        <p>The Kitchen Guide is written by Barro Kitchens, a stainless-steel kitchen fabricator in Quezon City that makes <a href="/services/commercial-kitchen-fit-out/">complete kitchens</a>, <a href="/services/lpg-gas-line-installation/">LPG gas lines</a> and <a href="/services/kitchen-fire-suppression/">fire suppression</a>. Planning a kitchen? <a href="/sales/clientinformationrequest/">Send us a brief</a>.</p>
+      </aside>
       <p class="art-copy">© 2026 Barro Industries OPC. All rights reserved. The text and designs on this page are our own work and may not be copied or reused without written permission. Photographs are credited where they appear.</p>
     </article>
   </div>
@@ -1497,21 +1495,6 @@ body{margin:0;background:#fff;color:#0E1116}
   </div>
 </section>
 
-<section class="pg-cta" id="get-a-quote" aria-labelledby="cta-h">
-  <div class="site-wrap pg-cta-in">
-    <div>
-      <p class="eyebrow">Get started</p>
-      <h2 id="cta-h">Tell us about your project</h2>
-      <p class="site-lead">Tell us what you need and we will come back with a quotation. No account needed.</p>
-    </div>
-    <div class="pg-cta-actions">
-      <a class="site-btn site-btn-primary" href="/sales/clientinformationrequest/">Send a project brief</a>
-      <a class="site-btn site-btn-outline" href="/catalogue/?quote=1">Get a quote</a>
-      <a class="site-btn site-btn-outline" href="https://m.me/barrokitchens" rel="noopener" target="_blank" data-brand><svg class="msg-ic" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>Message us</a>
-      <p class="pg-cta-or">Sales inquiries: <a href="tel:+639208018475">0920 801 8475</a><br>or call <a href="tel:+639276836300">0927 683 6300</a><br>or email <a href="mailto:hello@barroindustries.com">hello@barroindustries.com</a></p>
-    </div>
-  </div>
-</section>
 </main>
 
 <footer id="site-footer">

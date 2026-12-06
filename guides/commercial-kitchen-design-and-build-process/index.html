@@ -10,7 +10,7 @@
      from the JSON-LD data block below) and no style attribute. The scripts are the shared /js/site.js (phone menu) and /js/late-fonts.js. Not in the service
      worker's PRECACHE. Edit the text in the page, then keep the title, description, canonical, Open Graph, JSON-LD (the FAQ and the breadcrumb) and the visible
      text in step: tests/content-assets.test.mjs pins all of them. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com https://connect.facebook.net; style-src 'self' 'sha256-wr4//gmTYh2Xq32nyG30EUxCihpAEfGjaYMYaBClDr4=' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://www.google.com https://googleads.g.doubleclick.net https://www.googleadservices.com https://www.facebook.com; connect-src 'self' https://www.google.com https://googleads.g.doubleclick.net https://www.googleadservices.com https://*.google.com https://www.facebook.com https://connect.facebook.net; frame-src https://td.doubleclick.net https://www.googletagmanager.com; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com https://connect.facebook.net; style-src 'self' 'sha256-1UuzAD+DAYYJsgjZ9N6LTBkkjCLPvVuSpsx0/SUmKfY=' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://www.google.com https://googleads.g.doubleclick.net https://www.googleadservices.com https://www.facebook.com; connect-src 'self' https://www.google.com https://googleads.g.doubleclick.net https://www.googleadservices.com https://*.google.com https://www.facebook.com https://connect.facebook.net; frame-src https://td.doubleclick.net https://www.googletagmanager.com; object-src 'none'; base-uri 'self'; form-action 'self'">
 <title>Commercial Kitchen Design and Build Process | Barro Kitchens</title>
 <meta name="description" content="How commercial kitchen design and build works with Barro Kitchens (Barro Industries): the six steps, what to bring, what a fit-out includes and a checklist.">
 <link rel="canonical" href="https://barroindustries.com/guides/commercial-kitchen-design-and-build-process/">
@@ -178,7 +178,7 @@
           "name": "What is commercial kitchen design and build?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "It means one contractor takes a commercial kitchen from drawings to commissioning. We design, fabricate, deliver and install, so you deal with one team instead of a designer, a fabricator and several installers."
+            "text": "It means one contractor takes a commercial kitchen from drawings to commissioning. You deal with one team instead of a designer, a fabricator and several installers."
           }
         },
         {
@@ -207,10 +207,10 @@
         },
         {
           "@type": "Question",
-          "name": "Do you design and build commercial kitchens in Metro Manila?",
+          "name": "Who designs and builds commercial kitchens in Metro Manila?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Yes. We design, fabricate, deliver and install commercial kitchens from Quezon City across Metro Manila and Luzon, and commission everything on site. Send a project brief or message us to start."
+            "text": "Design-build contractors can design, fabricate, deliver and install a commercial kitchen in Metro Manila, and commission everything on site. Ask each contractor which of these steps it carries out itself and which it passes to others."
           }
         }
       ]
@@ -1032,7 +1032,7 @@ body{margin:0;background:#fff;color:#0E1116}
 #site .art p,#site .art li{color:var(--site-ink);font-size:1.0625rem;line-height:1.72}
 #site .art h2{margin-top:clamp(44px,5.4vw,64px);margin-bottom:0;font-size:clamp(1.75rem,1.5vw + 1.25rem,2.35rem);scroll-margin-top:calc(var(--site-head) + 12px)}
 #site .art h2+*{margin-top:16px}
-#site .art h3{margin-top:34px;margin-bottom:0;font-size:clamp(1.25rem,.6vw + 1.1rem,1.5rem);line-height:1.25}
+#site .art h3{margin-top:34px;margin-bottom:0;font-size:clamp(1.25rem,.6vw + 1.1rem,1.5rem);line-height:1.25}#site .art .pg-card h3{margin:0 0 8px}
 #site .art h3+*{margin-top:10px}
 #site .art a{color:var(--site-navy);text-decoration-color:var(--site-gold);text-underline-offset:3px}
 #site .art a:hover{text-decoration-thickness:2px}
@@ -1053,6 +1053,8 @@ body{margin:0;background:#fff;color:#0E1116}
 #site .art-keys li{font-size:1.0625rem}
 #site .art-note{padding:16px 20px;border-left:3px solid var(--site-gold);background:var(--site-paper);color:var(--site-muted)}
 #site .art-note p{color:var(--site-muted);font-size:1rem;line-height:1.65}
+/* the one quiet note about Barro Kitchens at the end of every guide (owner 2026-12-06: the guide informs; scripts/guide-endnote.js) */
+#site .art-endnote{margin-top:32px}#site .art-endnote p{margin:0;color:var(--site-muted);font-size:.875rem;line-height:1.6}#site .art-endnote a{color:inherit;text-decoration-color:var(--site-line-gold);text-underline-offset:2px}
 
 /* ── a table inside the article: the same stacked-card table as the service pages, set a little tighter ── */
 #site .art .pg-table-wrap{margin-top:22px}
@@ -1293,7 +1295,7 @@ body{margin:0;background:#fff;color:#0E1116}
       <p class="site-lead">Commercial kitchen design and build puts one contractor in charge from the first drawing to commissioning. This guide walks through the six steps, and what to prepare and decide at each.</p>
       <p class="art-meta"><span>By Barro Kitchens</span><span aria-hidden="true">·</span><time datetime="2026-11-19">November 2026</time><span aria-hidden="true">·</span><span>6 min read</span></p>
       <p class="art-meta-note"><a href="/guides/editorial-standards/">How we research and cite</a></p>
-      <p class="pg-hero-cta"><a class="site-btn site-btn-primary" href="/catalogue/?quote=1">Get a quote</a><a class="site-btn site-btn-outline" href="#design-build">Start with what design-build means</a></p>
+      <p class="pg-hero-cta"><a class="site-btn site-btn-primary" href="#design-build">Start with what design-build means</a></p>
     </div>
     <figure class="pg-hero-media">
       <img src="/site/img/guides/commercial-kitchen-design-and-build-process.webp" srcset="/site/img/guides/commercial-kitchen-design-and-build-process-thumb.webp 600w, /site/img/guides/commercial-kitchen-design-and-build-process-1000.webp 1000w, /site/img/guides/commercial-kitchen-design-and-build-process.webp 1600w" sizes="(min-width:900px) 520px, 70vw" width="1600" height="1200" alt="Hands holding a triangular scale ruler over a kitchen floor plan drawing on a desk" fetchpriority="high" decoding="async">
@@ -1318,7 +1320,6 @@ body{margin:0;background:#fff;color:#0E1116}
           <li><a href="#timeline">What affects the timeline</a></li>
           <li><a href="#mistakes">Common mistakes</a></li>
           <li><a href="#checklist">A checklist before you approve</a></li>
-          <li><a href="#help">How we can help</a></li>
           <li><a href="#faq">Questions and answers</a></li>
       </ol>
     </nav>
@@ -1327,7 +1328,7 @@ body{margin:0;background:#fff;color:#0E1116}
         <p class="art-keys-title">In short</p>
         <ul>
           <li>Design-build means one contractor takes your kitchen from drawings to commissioning, instead of you coordinating several firms.</li>
-          <li>Our process has six steps, from consultation and site visit to commissioning and after-sales support.</li>
+          <li>The process has six steps, from consultation and site visit to commissioning and after-sales support.</li>
           <li>Bring your menu, volumes, floor plan, utilities and photos to the first meeting, and settle the drawings before anything is made.</li>
         </ul>
       </div>
@@ -1335,11 +1336,11 @@ body{margin:0;background:#fff;color:#0E1116}
 
       <section id="design-build" aria-labelledby="design-build-h">
         <h2 id="design-build-h">What commercial kitchen design and build means</h2>
-        <p>A <a href="/services/commercial-kitchen-fit-out/">design-build contractor</a> is responsible for both the plan and the build (Federal Highway Administration, n.d.). For a commercial kitchen, one team draws the layout, fabricates the equipment, delivers it, installs it and commissions it.</p>
+        <p>A design-build contractor is responsible for both the plan and the build (Federal Highway Administration, n.d.). For a commercial kitchen, one team draws the layout, fabricates the equipment, delivers it, installs it and commissions it.</p>
         <div class="art-pick">
         <div>
         <h3>Piece by piece</h3>
-        <p>You choose each item and arrange delivery and installation yourself. It suits one or two items, and the <a href="/catalogue/">catalogue</a> lets you request a quote online.</p>
+        <p>You choose each item and arrange delivery and installation yourself. It suits one or two items.</p>
         </div>
         <div>
         <h3>Designer, then contractors</h3>
@@ -1354,7 +1355,7 @@ body{margin:0;background:#fff;color:#0E1116}
 
       <section id="brief" aria-labelledby="brief-h">
         <h2 id="brief-h">What to bring to the first meeting</h2>
-        <p>Restaurant kitchen design starts with the menu (Health and Safety Executive [HSE], 2017). Our <a href="/sales/clientinformationrequest/">project brief</a> asks for what follows. Anything you are unsure of can be left blank, and we go through it together.</p>
+        <p>Restaurant kitchen design starts with the menu (Health and Safety Executive [HSE], 2017). Bring what follows to the first meeting. Anything you are unsure of can be left blank, and the designer can go through it with you.</p>
         <ul class="art-check">
         <li><strong>The menu.</strong> What you cook and how: grilling, frying, wok cooking, baking or steaming.</li>
         <li><strong>Your volumes.</strong> Seats or covers, and meals or orders per day. A rough average is fine.</li>
@@ -1368,37 +1369,37 @@ body{margin:0;background:#fff;color:#0E1116}
       <section id="steps" aria-labelledby="steps-h">
         <h2 id="steps-h">The six steps, from first meeting to handover</h2>
         <h3>1. Consultation and site visit</h3>
-        <p>We listen to your requirements and visit your site to take measurements. <strong>Your part:</strong> bring the brief and someone who knows the building. If you lease, ask the landlord early about ducts, gas storage and openings in walls or roofs.</p>
+        <p>The designer listens to your requirements and visits your site to take measurements. <strong>Your part:</strong> bring the brief and someone who knows the building. If you lease, ask the landlord early about ducts, gas storage and openings in walls or roofs.</p>
         <h3>2. Design and layout</h3>
-        <p>We assess your space, your operational flow and your requirements, then plan the layout and prepare drawings. The general layout of a commercial kitchen follows the flow of food (see our <a href="/guides/how-to-plan-a-commercial-kitchen-layout/">layout guide</a>). <strong>Your part:</strong> approve the layout and equipment list, check where the duct exits and the gas tanks stand, and choose the grade and finish. Ask for changes now: steel built to your exact dimensions is hard to alter once made.</p>
+        <p>The designer assesses your space, your operational flow and your requirements, then plans the layout and prepares drawings. The general layout of a commercial kitchen follows the flow of food (see the <a href="/guides/how-to-plan-a-commercial-kitchen-layout/">layout guide</a>). <strong>Your part:</strong> approve the layout and equipment list, check where the duct exits and the gas tanks stand, and choose the grade and finish. Ask for changes now: steel built to your exact dimensions is hard to alter once made.</p>
         <div class="art-note"><p>Before the drawings are fixed, ask the Bureau of Fire Protection (BFP), the city or municipal health office and the city or municipal building office what applies.</p></div>
         <h3>3. Fabrication</h3>
-        <p>Our stainless-steel equipment is built to order in food-grade SS304 as standard, or laboratory-grade SS316 on request (<a href="/guides/ss304-vs-ss316-stainless-steel/">SS304 vs SS316</a>). Our standard finish is hairline, and seams are welded and ground smooth. <strong>Your part:</strong> agree who is responsible for the floors, walls, drains, water and power that meet our equipment.</p>
+        <p>Stainless-steel equipment is built to order. Ask which grade is used, food-grade SS304 or laboratory-grade SS316 (<a href="/guides/ss304-vs-ss316-stainless-steel/">SS304 vs SS316</a>), and ask for seams welded and ground smooth. <strong>Your part:</strong> agree who is responsible for the floors, walls, drains, water and power that meet the equipment.</p>
         <h3>4. Delivery</h3>
         <p>Your finished equipment is delivered to your site. <strong>Your part:</strong> keep a clear way in, measured at its narrowest point, and check each item against the drawings on arrival.</p>
         <h3>5. Installation and commissioning</h3>
-        <p>We install everything on site and commission it for use, connecting your cooking equipment to the gas line and testing the installation for leaks. <strong>Your part:</strong> have the people who will cook there present, so they know where the gas shut-off and the fire suppression manual pull are.</p>
+        <p>Everything is installed on site and commissioned for use, with the cooking equipment connected to the gas line and the installation tested for leaks. <strong>Your part:</strong> have the people who will cook there present, so they know where the gas shut-off and the fire suppression manual pull are.</p>
         <h3>6. After-sales support</h3>
-        <p>Service and support continue after handover. We give a 12-month warranty on workmanship, and full-kitchen projects can add 12 months of preventive maintenance service (PMS) with KitchenShield™. <strong>Your part:</strong> keep a cleaning routine, using our <a href="/guides/how-to-clean-and-care-for-stainless-steel/">stainless steel care guide</a>.</p>
+        <p>Service and support continue after handover. Ask what support is included, for how long, and whether preventive maintenance can be added. <strong>Your part:</strong> keep a cleaning routine, using the <a href="/guides/how-to-clean-and-care-for-stainless-steel/">stainless steel care guide</a>.</p>
       </section>
 
       <section id="included" aria-labelledby="included-h">
         <h2 id="included-h">What a kitchen fit-out includes</h2>
         <p>Everything the kitchen needs, planned together and built by one team:</p>
         <ul>
-        <li><strong>Cooking lines:</strong> <a href="/products/commercial-gas-stoves/">gas stoves</a>, <a href="/products/commercial-griddles-grillers-and-fryers/">fryers, griddles, grillers</a> and ovens.</li>
-        <li><strong>Preparation and washing:</strong> <a href="/products/stainless-steel-work-tables/">work tables</a> and <a href="/products/stainless-steel-sinks/">sinks</a> built to your sizes.</li>
-        <li><strong>Baking:</strong> insulated SS304 dough proofing cabinets and the <a href="/catalogue/#cat-cooking">Pugon pandesal oven</a>.</li>
-        <li><strong>Storage and refrigeration:</strong> <a href="/products/stainless-steel-cabinets/">cabinets</a>, <a href="/products/stainless-steel-shelving/">shelving</a>, <a href="/products/stainless-steel-racks/">racks</a>, <a href="/catalogue/#cat-refrigeration">chillers and freezers</a>.</li>
-        <li><strong>Exhaust and fresh air:</strong> <a href="/products/stainless-steel-range-hoods/">range hoods</a>, ducting and a supply that replaces what the exhaust removes (HSE, 2017). See <a href="/services/exhaust-and-fresh-air-systems/">exhaust and fresh-air systems</a>.</li>
-        <li><strong>Gas line:</strong> an <a href="/services/lpg-gas-line-installation/">LPG gas line</a> from your tank storage to the cooking line.</li>
-        <li><strong>Fire suppression:</strong> a wet chemical system integrated with the range hood (City of Lafayette, Indiana, n.d.). See <a href="/services/kitchen-fire-suppression/">kitchen fire suppression</a>.</li>
+        <li><strong>Cooking lines:</strong> gas stoves, fryers, griddles, grillers and ovens.</li>
+        <li><strong>Preparation and washing:</strong> work tables and sinks built to your sizes.</li>
+        <li><strong>Baking:</strong> dough proofing cabinets and a pugon pandesal oven.</li>
+        <li><strong>Storage and refrigeration:</strong> cabinets, shelving, racks, chillers and freezers.</li>
+        <li><strong>Exhaust and fresh air:</strong> range hoods, ducting and a supply that replaces what the exhaust removes (HSE, 2017). See the <a href="/guides/commercial-kitchen-exhaust-hood-guide/">exhaust hood guide</a> and the <a href="/guides/kitchen-fresh-air-system-guide/">fresh-air guide</a>.</li>
+        <li><strong>Gas line:</strong> an LPG gas line from your tank storage to the cooking line.</li>
+        <li><strong>Fire suppression:</strong> a wet chemical system integrated with the range hood (City of Lafayette, Indiana, n.d.). See the <a href="/guides/fire-code-kitchen-exhaust-and-suppression/">guide to kitchen hoods and fire suppression</a>.</li>
         </ul>
         <figure class="art-fig">
         <img src="/site/img/projects/ispsc/01.webp" srcset="/site/img/projects/ispsc/01-thumb.webp 600w, /site/img/projects/ispsc/01.webp 1600w" sizes="(min-width:1024px) 704px, 100vw" width="1600" height="1200" alt="ISPSC 2026 — wide view of the cooking stations with range ovens, sinks and overhead hoods" loading="lazy" decoding="async">
         <figcaption>Overhead hoods above the cooking stations at ISPSC (March 2026).</figcaption>
         </figure>
-        <p>Our <a href="/guides/commercial-kitchen-equipment-checklist/">equipment list</a> shows what each zone needs.</p>
+        <p>The <a href="/guides/commercial-kitchen-equipment-checklist/">equipment list</a> shows what each zone needs.</p>
       </section>
 
       <section id="timeline" aria-labelledby="timeline-h">
@@ -1417,7 +1418,7 @@ body{margin:0;background:#fff;color:#0E1116}
         <h2 id="mistakes-h">Common mistakes to avoid</h2>
         <ul>
         <li><strong>Buying equipment before the layout.</strong> It may not fit the room, the door or the utilities.</li>
-        <li><strong>Leaving air and gas until last.</strong> The hood, <a href="/services/fresh-air-systems/">fresh air</a>, gas line and fire suppression decide where the cooking line can go.</li>
+        <li><strong>Leaving air and gas until last.</strong> The hood, fresh air, gas line and fire suppression decide where the cooking line can go.</li>
         <li><strong>Changing the menu late.</strong> A line planned for steaming is not planned for frying.</li>
         <li><strong>Measuring once, loosely.</strong> Walls are rarely square, so measure at more than one point.</li>
         </ul>
@@ -1434,18 +1435,12 @@ body{margin:0;background:#fff;color:#0E1116}
         </ul>
       </section>
 
-      <section id="help" aria-labelledby="help-h">
-        <h2 id="help-h">How Barro Kitchens can help</h2>
-        <p>Our <a href="/services/commercial-kitchen-fit-out/">commercial kitchen design and build</a> service is one team from drawings to commissioning. We design, fabricate, deliver and install from Quezon City across <a href="/areas-we-serve/">Metro Manila and Luzon</a>, and we have been in business for 23 years. See our <a href="/work/">completed projects</a>.</p>
-        <p>The quickest way to start is the <a href="/sales/clientinformationrequest/">project brief</a>. If you only need equipment, <a href="/catalogue/">browse the catalogue</a> and request a quote online. No account is needed.</p>
-      </section>
-
 <section id="faq" aria-labelledby="faq-h">
     <h2 id="faq-h">Frequently asked questions</h2>
     <div class="faq-list">
       <div class="faq-item">
         <h3>What is commercial kitchen design and build?</h3>
-        <p>It means one contractor takes a commercial kitchen from drawings to commissioning. We design, fabricate, deliver and install, so you deal with one team instead of a designer, a fabricator and several installers.</p>
+        <p>It means one contractor takes a commercial kitchen from drawings to commissioning. You deal with one team instead of a designer, a fabricator and several installers.</p>
       </div>
       <div class="faq-item">
         <h3>What should I bring to a kitchen design consultation?</h3>
@@ -1460,11 +1455,14 @@ body{margin:0;background:#fff;color:#0E1116}
         <p>It depends on the size and scope of the kitchen, how complete your brief is, how quickly drawings are approved, how ready the site is and when inspections happen. A realistic schedule needs a site visit and agreed drawings.</p>
       </div>
       <div class="faq-item">
-        <h3>Do you design and build commercial kitchens in Metro Manila?</h3>
-        <p>Yes. We design, fabricate, deliver and install commercial kitchens from Quezon City across Metro Manila and Luzon, and commission everything on site. Send a project brief or message us to start.</p>
+        <h3>Who designs and builds commercial kitchens in Metro Manila?</h3>
+        <p>Design-build contractors can design, fabricate, deliver and install a commercial kitchen in Metro Manila, and commission everything on site. Ask each contractor which of these steps it carries out itself and which it passes to others.</p>
       </div>
     </div>
   </section>
+      <aside class="art-endnote" aria-label="About The Kitchen Guide">
+        <p>The Kitchen Guide is written by Barro Kitchens, a stainless-steel kitchen fabricator in Quezon City that makes <a href="/services/commercial-kitchen-fit-out/">complete kitchens</a>, <a href="/products/commercial-gas-stoves/">gas stoves</a>, <a href="/products/commercial-griddles-grillers-and-fryers/">griddles, grillers and fryers</a> and <a href="/products/stainless-steel-work-tables/">work tables</a>. Planning a kitchen? <a href="/sales/clientinformationrequest/">Send us a brief</a>.</p>
+      </aside>
       <p class="art-copy">© 2026 Barro Industries OPC. All rights reserved. The text and designs on this page are our own work and may not be copied or reused without written permission. Photographs are credited where they appear.</p>
     </article>
   </div>
@@ -1514,21 +1512,6 @@ body{margin:0;background:#fff;color:#0E1116}
   </div>
 </section>
 
-<section class="pg-cta" id="get-a-quote" aria-labelledby="cta-h">
-  <div class="site-wrap pg-cta-in">
-    <div>
-      <p class="eyebrow">Get started</p>
-      <h2 id="cta-h">Tell us about your project</h2>
-      <p class="site-lead">Tell us what you need and we will come back with a quotation. No account needed.</p>
-    </div>
-    <div class="pg-cta-actions">
-      <a class="site-btn site-btn-primary" href="/sales/clientinformationrequest/">Send a project brief</a>
-      <a class="site-btn site-btn-outline" href="/catalogue/?quote=1">Get a quote</a>
-      <a class="site-btn site-btn-outline" href="https://m.me/barrokitchens" rel="noopener" target="_blank" data-brand><svg class="msg-ic" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>Message us</a>
-      <p class="pg-cta-or">Sales inquiries: <a href="tel:+639208018475">0920 801 8475</a><br>or call <a href="tel:+639276836300">0927 683 6300</a><br>or email <a href="mailto:hello@barroindustries.com">hello@barroindustries.com</a></p>
-    </div>
-  </div>
-</section>
 </main>
 
 <footer id="site-footer">

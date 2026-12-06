@@ -39,6 +39,8 @@ import os from 'node:os';
 import path from 'node:path';
 import vm from 'node:vm';
 import { fileURLToPath } from 'node:url';
+import { createRequire as yibRequire } from 'node:module';
+const YEARS = yibRequire(import.meta.url)('../scripts/years-in-business.js').years();   // years in business: rises each year on the anniversary (scripts/years-in-business.js, 2026-12-06)
 
 const require = createRequire(import.meta.url);
 const B = require('../scripts/build-catalogue.js');
@@ -1319,23 +1321,23 @@ describe('the committed homepage (index.html): a business feature first, NO prod
   });
 
   it('puts "23 years in business" first in the hero and the proof bar, and mentions the family business only in About', () => {
-    assert.match(hero, /<p class="hero-years"><span class="hero-years-num">23<\/span><span class="hero-years-label">years in business<\/span><\/p>/);
+    assert.ok(hero.includes(`<p class="hero-years"><span class="hero-years-num">${YEARS}</span><span class="hero-years-label">years in business</span></p>`));
     assert.ok(!/family/i.test(visibleText(hero) + attrText(hero)), 'the hero mentions the family business');
     assert.ok(!/family business/i.test(attrText(homeHead) + home.match(/<title>[^<]*<\/title>/)[0]), 'a head tag mentions the family business');
     const proof = homeSite.match(/<ul class="proof-bar"[\s\S]*?<\/ul>/)[0];
     const items = [...proof.matchAll(/<li>([\s\S]*?)<\/li>/g)].map(m => visibleText(m[1]));
     assert.equal(items.length, 4);
-    assert.equal(items[0], '23 years in business');
+    assert.equal(items[0], `${YEARS} years in business`);
     assert.ok(!items.some(t => /family|products?\b|categories/i.test(t)));
     assert.match(visibleText(homeSite.match(/<section id="about"[\s\S]*?<\/section>/)[0]), /began as a family business/);
-    assert.ok(homeSite.match(/<section id="about"[\s\S]*?<\/section>/)[0].includes('<span class="about-years-num">23</span>'));
+    assert.ok(homeSite.match(/<section id="about"[\s\S]*?<\/section>/)[0].includes(`<span class="about-years-num">${YEARS}</span>`));
   });
 
   it('leads with the owner\'s plain h1 (2026-11-19, no hype words), with the concrete specifics behind it', () => {
     assert.match(visibleText(hero), /Stainless steel kitchens for restaurants, hotels and bakeries/);
     assert.ok(!/premium|high[- ]quality|world[- ]class|finest|best-in-class|top-quality/i.test(visibleText(homeSite)), 'a hype word on the homepage');
     const text = visibleText(homeSite);
-    for (const fact of ['food-grade SS304', 'laboratory-grade SS316', 'Our standard finish is hairline, with brushed, mirror or satin on request', 'built to order', 'welded and ground smooth', 'professional finish', '23 years in business']) {
+    for (const fact of ['food-grade SS304', 'laboratory-grade SS316', 'Our standard finish is hairline, with brushed, mirror or satin on request', 'built to order', 'welded and ground smooth', 'professional finish', `${YEARS} years in business`]) {
       assert.ok(text.includes(fact) || text.includes(fact.replace(/ /g, ' ')), `the specific "${fact}" is missing`);
     }
     assert.match(homeHead, /name="description" content="Commercial kitchen equipment[^"]*SS304 or SS316/);

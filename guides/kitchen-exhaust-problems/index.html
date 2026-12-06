@@ -10,7 +10,7 @@
      from the JSON-LD data block below) and no style attribute. The scripts are the shared /js/site.js (phone menu) and /js/late-fonts.js. Not in the service
      worker's PRECACHE. Edit the text in the page, then keep the title, description, canonical, Open Graph, JSON-LD (the FAQ and the breadcrumb) and the visible
      text in step: tests/content-assets.test.mjs pins all of them. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com https://connect.facebook.net; style-src 'self' 'sha256-wr4//gmTYh2Xq32nyG30EUxCihpAEfGjaYMYaBClDr4=' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://www.google.com https://googleads.g.doubleclick.net https://www.googleadservices.com https://www.facebook.com; connect-src 'self' https://www.google.com https://googleads.g.doubleclick.net https://www.googleadservices.com https://*.google.com https://www.facebook.com https://connect.facebook.net; frame-src https://td.doubleclick.net https://www.googletagmanager.com; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com https://connect.facebook.net; style-src 'self' 'sha256-1UuzAD+DAYYJsgjZ9N6LTBkkjCLPvVuSpsx0/SUmKfY=' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://www.google.com https://googleads.g.doubleclick.net https://www.googleadservices.com https://www.facebook.com; connect-src 'self' https://www.google.com https://googleads.g.doubleclick.net https://www.googleadservices.com https://*.google.com https://www.facebook.com https://connect.facebook.net; frame-src https://td.doubleclick.net https://www.googletagmanager.com; object-src 'none'; base-uri 'self'; form-action 'self'">
 <title>Kitchen Exhaust Problems: Smoke, Heat, Smells | Barro Kitchens</title>
 <meta name="description" content="Kitchen exhaust problems and how to fix them: smoke spilling past the hood, a hot kitchen, smells and dripping grease. By Barro Kitchens (Barro Industries).">
 <link rel="canonical" href="https://barroindustries.com/guides/kitchen-exhaust-problems/">
@@ -212,7 +212,7 @@
           "name": "Should I clean, repair or redesign my kitchen exhaust?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Clean it when the pull fades slowly, repair it when something breaks or gets noisy, and redesign it when it never worked well or failed after new equipment. We design, fabricate, deliver and install hoods, ducting, blowers and fresh-air supply: send a project brief."
+            "text": "Clean it when the pull fades slowly, repair it when something breaks or gets noisy, and redesign it when it never worked well or failed after new equipment."
           }
         }
       ]
@@ -1034,7 +1034,7 @@ body{margin:0;background:#fff;color:#0E1116}
 #site .art p,#site .art li{color:var(--site-ink);font-size:1.0625rem;line-height:1.72}
 #site .art h2{margin-top:clamp(44px,5.4vw,64px);margin-bottom:0;font-size:clamp(1.75rem,1.5vw + 1.25rem,2.35rem);scroll-margin-top:calc(var(--site-head) + 12px)}
 #site .art h2+*{margin-top:16px}
-#site .art h3{margin-top:34px;margin-bottom:0;font-size:clamp(1.25rem,.6vw + 1.1rem,1.5rem);line-height:1.25}
+#site .art h3{margin-top:34px;margin-bottom:0;font-size:clamp(1.25rem,.6vw + 1.1rem,1.5rem);line-height:1.25}#site .art .pg-card h3{margin:0 0 8px}
 #site .art h3+*{margin-top:10px}
 #site .art a{color:var(--site-navy);text-decoration-color:var(--site-gold);text-underline-offset:3px}
 #site .art a:hover{text-decoration-thickness:2px}
@@ -1055,6 +1055,8 @@ body{margin:0;background:#fff;color:#0E1116}
 #site .art-keys li{font-size:1.0625rem}
 #site .art-note{padding:16px 20px;border-left:3px solid var(--site-gold);background:var(--site-paper);color:var(--site-muted)}
 #site .art-note p{color:var(--site-muted);font-size:1rem;line-height:1.65}
+/* the one quiet note about Barro Kitchens at the end of every guide (owner 2026-12-06: the guide informs; scripts/guide-endnote.js) */
+#site .art-endnote{margin-top:32px}#site .art-endnote p{margin:0;color:var(--site-muted);font-size:.875rem;line-height:1.6}#site .art-endnote a{color:inherit;text-decoration-color:var(--site-line-gold);text-underline-offset:2px}
 
 /* ── a table inside the article: the same stacked-card table as the service pages, set a little tighter ── */
 #site .art .pg-table-wrap{margin-top:22px}
@@ -1295,7 +1297,7 @@ body{margin:0;background:#fff;color:#0E1116}
       <p class="site-lead">Smoke, heat, smells and dripping grease each have a cause you can find. Start with your symptom below.</p>
       <p class="art-meta"><span>By Barro Kitchens</span><span aria-hidden="true">·</span><time datetime="2026-11-19">November 2026</time><span aria-hidden="true">·</span><span>6 min read</span></p>
       <p class="art-meta-note"><a href="/guides/editorial-standards/">How we research and cite</a></p>
-      <p class="pg-hero-cta"><a class="site-btn site-btn-primary" href="/catalogue/?quote=1">Get a quote</a><a class="site-btn site-btn-outline" href="#symptoms">Find your symptom</a></p>
+      <p class="pg-hero-cta"><a class="site-btn site-btn-primary" href="#symptoms">Find your symptom</a></p>
     </div>
     <figure class="pg-hero-media">
       <img src="/site/img/guides/kitchen-exhaust-problems.webp" srcset="/site/img/guides/kitchen-exhaust-problems-thumb.webp 600w, /site/img/guides/kitchen-exhaust-problems-1000.webp 1000w, /site/img/guides/kitchen-exhaust-problems.webp 1600w" sizes="(min-width:900px) 520px, 70vw" width="1600" height="1067" alt="A cook silhouetted against thick steam and smoke rising in a dim kitchen" fetchpriority="high" decoding="async">
@@ -1320,7 +1322,6 @@ body{margin:0;background:#fff;color:#0E1116}
           <li><a href="#grease">Grease dripping</a></li>
           <li><a href="#blower-duct">Noisy fan, duct trouble</a></li>
           <li><a href="#decide">Clean, repair or redesign?</a></li>
-          <li><a href="#help">How we can help</a></li>
           <li><a href="#faq">Questions and answers</a></li>
       </ol>
     </nav>
@@ -1360,8 +1361,8 @@ body{margin:0;background:#fff;color:#0E1116}
         <li><strong>Draughts.</strong> A door, ceiling fan or air-conditioner jet across the canopy edge pushes smoke out (American Society of Heating, Refrigerating and Air-Conditioning Engineers [ASHRAE], 2019; Health and Safety Executive [HSE], 2017b). Close it, redirect it, and keep pedestal fans away.</li>
         <li><strong>Clogged filters.</strong> Grease chokes the airflow. Wash the baffle filters and refit them the way they were made to sit.</li>
         <li><strong>A weak blower.</strong> Check that it runs, turns the right way (a backwards motor moves far less air) and has a tight belt. Then ask for the airflow to be measured against the design.</li>
-        <li><strong>No fresh air.</strong> The hood can only pull what the room can replace (ASHRAE, 2019). Try the door test: open a door well away from the hood. If the smoke now rises into the canopy, you are short of <a href="/services/fresh-air-systems/">makeup air</a>. Sticking doors and flickering flames are other signs.</li>
-        <li><strong>A small or high canopy.</strong> It must reach past the cooking line and over the front burners, low enough to catch the plume. Our <a href="/guides/commercial-kitchen-exhaust-hood-guide/">exhaust hood guide</a> has the rules of thumb.</li>
+        <li><strong>No fresh air.</strong> The hood can only pull what the room can replace (ASHRAE, 2019). Try the door test: open a door well away from the hood. If the smoke now rises into the canopy, you are short of makeup air. Sticking doors and flickering flames are other signs.</li>
+        <li><strong>A small or high canopy.</strong> It must reach past the cooking line and over the front burners, low enough to catch the plume. The <a href="/guides/commercial-kitchen-exhaust-hood-guide/">exhaust hood guide</a> has the rules of thumb.</li>
         </ul>
         <div class="art-note">
         <p>Never remove the filters for more pull: the grease goes into the duct.</p>
@@ -1373,7 +1374,7 @@ body{margin:0;background:#fff;color:#0E1116}
         <p>Weak extraction lets heat spill into the room, and heat has other sources:</p>
         <ul>
         <li><strong>Equipment with no hood.</strong> Steamers, ovens, rice cookers and the dish area give off heat and steam. Outside the hood, it stays in the room.</li>
-        <li><strong>No fresh air.</strong> Without replacement air the room turns stale and warm. Our fresh-air systems spread outside air across the zones of your kitchen through room diffusers. Outside air will not chill the room, but it keeps the air moving.</li>
+        <li><strong>No fresh air.</strong> Without replacement air the room turns stale and warm. A fresh-air system spreads outside air across the zones of your kitchen through room diffusers. Outside air will not chill the room, but it keeps the air moving.</li>
         </ul>
       </section>
 
@@ -1382,8 +1383,8 @@ body{margin:0;background:#fff;color:#0E1116}
         <p>Air is carrying fumes where they should not go:</p>
         <ul>
         <li><strong>Fumes escape the hood.</strong> Any smoke cause above lets vapour into the room, and each opened door carries it out.</li>
-        <li><strong>Air moves the wrong way.</strong> You want a gentle flow from the dining area into the kitchen (ASHRAE, 2019). A kitchen starved of air loses the hood’s grip, and a supply stronger than the exhaust pushes smells out. We plan the exhaust and the fresh-air supply as one system for this reason.</li>
-        <li><strong>A badly placed outlet.</strong> If the discharge is low, or near a window, a neighbour’s wall or an air intake, the smell blows back in (HSE, 2017b). Ask the city or municipal building office what applies before moving it; our <a href="/guides/kitchen-ventilation-requirements-philippines/">ventilation requirements guide</a> says who to ask.</li>
+        <li><strong>Air moves the wrong way.</strong> You want a gentle flow from the dining area into the kitchen (ASHRAE, 2019). A kitchen starved of air loses the hood’s grip, and a supply stronger than the exhaust pushes smells out. Plan the exhaust and the fresh-air supply as one system for this reason.</li>
+        <li><strong>A badly placed outlet.</strong> If the discharge is low, or near a window, a neighbour’s wall or an air intake, the smell blows back in (HSE, 2017b). Ask the city or municipal building office what applies before moving it; the <a href="/guides/kitchen-ventilation-requirements-philippines/">ventilation requirements guide</a> says who to ask.</li>
         <li><strong>Old grease.</strong> Dirty filters and a greasy duct smell even when the line is cold.</li>
         </ul>
         <figure class="art-fig">
@@ -1398,9 +1399,9 @@ body{margin:0;background:#fff;color:#0E1116}
         <ul>
         <li><strong>Filters missing, loose or the wrong way round.</strong> Baffle filters must sit as made, so grease runs down to the trough and oil cup.</li>
         <li><strong>Filters or trough full.</strong> A full filter stops draining and drips. Empty the trough and oil cup as they fill, daily on a busy line.</li>
-        <li><strong>Condensation or a leaking joint.</strong> Steam condenses on cool metal and carries grease with it, and grease weeps at a loose seam. Our exhaust ducting is fully welded, with foil insulation and an access door for maintenance.</li>
+        <li><strong>Condensation or a leaking joint.</strong> Steam condenses on cool metal and carries grease with it, and grease weeps at a loose seam. Ask for ducting that is fully welded, with foil insulation and an access door for maintenance.</li>
         </ul>
-        <p>Grease in the duct is fuel (HSE, 2017a). A <a href="/services/kitchen-fire-suppression/">fire suppression system</a> protects the exhaust path, and the Bureau of Fire Protection (BFP) can say what it expects.</p>
+        <p>Grease in the duct is fuel (HSE, 2017a). A fire suppression system protects the exhaust path, and the Bureau of Fire Protection (BFP) can say what it expects.</p>
       </section>
 
       <section id="blower-duct" aria-labelledby="blower-duct-h">
@@ -1446,12 +1447,6 @@ body{margin:0;background:#fff;color:#0E1116}
         </ul>
       </section>
 
-      <section id="help" aria-labelledby="help-h">
-        <h2 id="help-h">How Barro Kitchens can help</h2>
-        <p>A new canopy, new ducting or a fresh-air supply is work we do. Our <a href="/services/exhaust-and-fresh-air-systems/">exhaust and fresh-air systems</a> service starts with a consultation and a site visit, and our <a href="/products/stainless-steel-range-hoods/">range hoods</a> are made to your length and depth.</p>
-        <p>Start with the <a href="/sales/clientinformationrequest/">project brief</a>: describe the problem and list your cooking line. Or request a quote online from the <a href="/catalogue/">catalogue</a>. We give a 12-month warranty on workmanship, and full-kitchen projects can add 12 months of preventive maintenance service (PMS) with KitchenShield™.</p>
-      </section>
-
 <section id="faq" aria-labelledby="faq-h">
     <h2 id="faq-h">Frequently asked questions</h2>
     <div class="faq-list">
@@ -1473,10 +1468,13 @@ body{margin:0;background:#fff;color:#0E1116}
       </div>
       <div class="faq-item">
         <h3>Should I clean, repair or redesign my kitchen exhaust?</h3>
-        <p>Clean it when the pull fades slowly, repair it when something breaks or gets noisy, and redesign it when it never worked well or failed after new equipment. We design, fabricate, deliver and install hoods, ducting, blowers and fresh-air supply: send a project brief.</p>
+        <p>Clean it when the pull fades slowly, repair it when something breaks or gets noisy, and redesign it when it never worked well or failed after new equipment.</p>
       </div>
     </div>
   </section>
+      <aside class="art-endnote" aria-label="About The Kitchen Guide">
+        <p>The Kitchen Guide is written by Barro Kitchens, a stainless-steel kitchen fabricator in Quezon City that makes <a href="/services/exhaust-and-fresh-air-systems/">exhaust systems</a>, <a href="/products/stainless-steel-range-hoods/">range hoods</a>, <a href="/services/fresh-air-systems/">fresh-air systems</a> and <a href="/services/kitchen-fire-suppression/">fire suppression</a>. Planning a kitchen? <a href="/sales/clientinformationrequest/">Send us a brief</a>.</p>
+      </aside>
       <p class="art-copy">© 2026 Barro Industries OPC. All rights reserved. The text and designs on this page are our own work and may not be copied or reused without written permission. Photographs are credited where they appear.</p>
     </article>
   </div>
@@ -1526,21 +1524,6 @@ body{margin:0;background:#fff;color:#0E1116}
   </div>
 </section>
 
-<section class="pg-cta" id="get-a-quote" aria-labelledby="cta-h">
-  <div class="site-wrap pg-cta-in">
-    <div>
-      <p class="eyebrow">Get started</p>
-      <h2 id="cta-h">Tell us about your project</h2>
-      <p class="site-lead">Tell us what you need and we will come back with a quotation. No account needed.</p>
-    </div>
-    <div class="pg-cta-actions">
-      <a class="site-btn site-btn-primary" href="/sales/clientinformationrequest/">Send a project brief</a>
-      <a class="site-btn site-btn-outline" href="/catalogue/?quote=1">Get a quote</a>
-      <a class="site-btn site-btn-outline" href="https://m.me/barrokitchens" rel="noopener" target="_blank" data-brand><svg class="msg-ic" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>Message us</a>
-      <p class="pg-cta-or">Sales inquiries: <a href="tel:+639208018475">0920 801 8475</a><br>or call <a href="tel:+639276836300">0927 683 6300</a><br>or email <a href="mailto:hello@barroindustries.com">hello@barroindustries.com</a></p>
-    </div>
-  </div>
-</section>
 </main>
 
 <footer id="site-footer">

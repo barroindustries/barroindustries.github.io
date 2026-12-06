@@ -10,7 +10,7 @@
      from the JSON-LD data block below) and no style attribute. The scripts are the shared /js/site.js (phone menu) and /js/late-fonts.js. Not in the service
      worker's PRECACHE. Edit the text in the page, then keep the title, description, canonical, Open Graph, JSON-LD (the FAQ and the breadcrumb) and the visible
      text in step: tests/content-assets.test.mjs pins all of them. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com https://connect.facebook.net; style-src 'self' 'sha256-wr4//gmTYh2Xq32nyG30EUxCihpAEfGjaYMYaBClDr4=' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://www.google.com https://googleads.g.doubleclick.net https://www.googleadservices.com https://www.facebook.com; connect-src 'self' https://www.google.com https://googleads.g.doubleclick.net https://www.googleadservices.com https://*.google.com https://www.facebook.com https://connect.facebook.net; frame-src https://td.doubleclick.net https://www.googletagmanager.com; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com https://connect.facebook.net; style-src 'self' 'sha256-1UuzAD+DAYYJsgjZ9N6LTBkkjCLPvVuSpsx0/SUmKfY=' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://www.google.com https://googleads.g.doubleclick.net https://www.googleadservices.com https://www.facebook.com; connect-src 'self' https://www.google.com https://googleads.g.doubleclick.net https://www.googleadservices.com https://*.google.com https://www.facebook.com https://connect.facebook.net; frame-src https://td.doubleclick.net https://www.googletagmanager.com; object-src 'none'; base-uri 'self'; form-action 'self'">
 <title>Commercial Wok Stove Guide, Philippines | Barro Kitchens</title>
 <meta name="description" content="Commercial wok stove guide: how many holes, the rear stock burner, the faucet, high-pressure gas and the hood. From Barro Kitchens (Barro Industries).">
 <link rel="canonical" href="https://barroindustries.com/guides/commercial-wok-stove-guide/">
@@ -210,7 +210,7 @@
           "name": "How many holes should a commercial wok stove have?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "One hole suits a single station, a small menu or a canteen. Two suit a restaurant with a steady stir-fry menu, and three suit hotel, commissary and catering kitchens. Each hole takes 600 mm of length on our ranges, so a two-hole range starts at 1200 mm."
+            "text": "One hole suits a single station, a small menu or a canteen. Two suit a restaurant with a steady stir-fry menu, and three suit hotel, commissary and catering kitchens. As a planning figure, each hole takes about 600 mm of length, so a two-hole range starts at about 1200 mm."
           }
         },
         {
@@ -218,7 +218,7 @@
           "name": "Does a Chinese range need high-pressure gas?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Yes. Our ranges have high-pressure burners in recessed rings, so the regulator and gas pipe must be sized for high pressure and for every burner running at once. Tell us how many holes will run together and which fuel you use."
+            "text": "Yes. A Chinese range has high-pressure burners in recessed rings, so the regulator and gas pipe must be sized for high pressure and for every burner running at once. Tell your designer how many holes will run together and which fuel you use."
           }
         },
         {
@@ -226,7 +226,7 @@
           "name": "Can a Chinese range have a rear stock burner and a faucet?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Yes, both are optional on ours. A rear stock burner is a low burner at the back for stock pots, and it needs a width of at least 800 mm. A swan-neck faucet over the range is for topping up and rinsing."
+            "text": "Yes, both are options, so ask whether the range you choose can take them. A rear stock burner is a low burner at the back for stock pots, and as a planning figure it needs a width of at least 800 mm. A swan-neck faucet over the range is for topping up and rinsing."
           }
         },
         {
@@ -239,10 +239,10 @@
         },
         {
           "@type": "Question",
-          "name": "Do you make and install a commercial wok stove?",
+          "name": "What should I ask a maker of a commercial wok stove?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Yes. We design, fabricate, deliver and install ranges with one to three holes, made to your length and width in food-grade SS304 stainless steel as standard, or laboratory-grade SS316 on request. Send a project brief, or request a quote in the catalogue."
+            "text": "Ask what type of high-pressure burner it uses, how each one is lit and what happens if the flame goes out. Ask how the flame is controlled, whether the burner parts lift out for cleaning, and whether replacement burners and valves are easy to get in the Philippines."
           }
         }
       ]
@@ -1064,7 +1064,7 @@ body{margin:0;background:#fff;color:#0E1116}
 #site .art p,#site .art li{color:var(--site-ink);font-size:1.0625rem;line-height:1.72}
 #site .art h2{margin-top:clamp(44px,5.4vw,64px);margin-bottom:0;font-size:clamp(1.75rem,1.5vw + 1.25rem,2.35rem);scroll-margin-top:calc(var(--site-head) + 12px)}
 #site .art h2+*{margin-top:16px}
-#site .art h3{margin-top:34px;margin-bottom:0;font-size:clamp(1.25rem,.6vw + 1.1rem,1.5rem);line-height:1.25}
+#site .art h3{margin-top:34px;margin-bottom:0;font-size:clamp(1.25rem,.6vw + 1.1rem,1.5rem);line-height:1.25}#site .art .pg-card h3{margin:0 0 8px}
 #site .art h3+*{margin-top:10px}
 #site .art a{color:var(--site-navy);text-decoration-color:var(--site-gold);text-underline-offset:3px}
 #site .art a:hover{text-decoration-thickness:2px}
@@ -1085,6 +1085,8 @@ body{margin:0;background:#fff;color:#0E1116}
 #site .art-keys li{font-size:1.0625rem}
 #site .art-note{padding:16px 20px;border-left:3px solid var(--site-gold);background:var(--site-paper);color:var(--site-muted)}
 #site .art-note p{color:var(--site-muted);font-size:1rem;line-height:1.65}
+/* the one quiet note about Barro Kitchens at the end of every guide (owner 2026-12-06: the guide informs; scripts/guide-endnote.js) */
+#site .art-endnote{margin-top:32px}#site .art-endnote p{margin:0;color:var(--site-muted);font-size:.875rem;line-height:1.6}#site .art-endnote a{color:inherit;text-decoration-color:var(--site-line-gold);text-underline-offset:2px}
 
 /* ── a table inside the article: the same stacked-card table as the service pages, set a little tighter ── */
 #site .art .pg-table-wrap{margin-top:22px}
@@ -1325,7 +1327,7 @@ body{margin:0;background:#fff;color:#0E1116}
       <p class="site-lead">Stir-frying needs intense, direct heat that an ordinary burner cannot give. Here is how a wok stove is built, how many holes to choose, and how to plan the gas and the hood.</p>
       <p class="art-meta"><span>By Barro Kitchens</span><span aria-hidden="true">·</span><time datetime="2026-11-19">November 2026</time><span aria-hidden="true">·</span><span>6 min read</span></p>
       <p class="art-meta-note"><a href="/guides/editorial-standards/">How we research and cite</a></p>
-      <p class="pg-hero-cta"><a class="site-btn site-btn-primary" href="/catalogue/?quote=1">Get a quote</a><a class="site-btn site-btn-outline" href="#holes">See how many holes</a></p>
+      <p class="pg-hero-cta"><a class="site-btn site-btn-primary" href="#holes">See how many holes</a></p>
     </div>
     <figure class="pg-hero-media">
       <img src="/site/img/guides/commercial-wok-stove-guide.webp" srcset="/site/img/guides/commercial-wok-stove-guide-thumb.webp 600w, /site/img/guides/commercial-wok-stove-guide-1000.webp 1000w, /site/img/guides/commercial-wok-stove-guide.webp 1600w" sizes="(min-width:900px) 520px, 70vw" width="1600" height="1200" alt="A carbon-steel wok of stir-fried vegetables over a flame, with long chopsticks resting in it and a lid beside it" fetchpriority="high" decoding="async">
@@ -1350,7 +1352,6 @@ body{margin:0;background:#fff;color:#0E1116}
           <li><a href="#gas">High-pressure gas</a></li>
           <li><a href="#hood">Hood, smoke and fire safety</a></li>
           <li><a href="#station">Planning the station</a></li>
-          <li><a href="#help">How we can help</a></li>
           <li><a href="#faq">Questions and answers</a></li>
       </ol>
     </nav>
@@ -1359,7 +1360,7 @@ body{margin:0;background:#fff;color:#0E1116}
         <p class="art-keys-title">In short</p>
         <ul>
           <li>A stove for stir-frying sets the pan in a recessed ring over a high-pressure burner, so the flame wraps around it.</li>
-          <li>Choose the holes by your busiest hour. Each hole takes 600&nbsp;mm of length on our ranges, with an optional rear stock burner and water faucet.</li>
+          <li>Choose the holes by your busiest hour. As a planning figure, allow about 600&nbsp;mm of length per hole.</li>
           <li>Plan the high-pressure gas line and a strong hood first. Stir-frying makes heavy smoke and flying grease.</li>
         </ul>
       </div>
@@ -1367,16 +1368,16 @@ body{margin:0;background:#fff;color:#0E1116}
       <section id="what-it-is" aria-labelledby="what-it-is-h">
         <h2 id="what-it-is-h">What makes a wok stove different</h2>
         <p>Fried rice, pancit, noodles and many Filipino-Chinese dishes need intense, direct heat. An ordinary burner cannot give it, because a round-bottomed pan sits unsteadily on a grate and only a small part of it touches the flame.</p>
-        <p>A stove for stir-frying, also called a Chinese range, is built for the job. Ours are gas ranges with high-pressure burners set in recessed rings. The ring holds the pan low and steady, so the flame wraps around it and heats it fast.</p>
-        <p>Each range can add a rear stock burner and a swan-neck water faucet. Both are covered below.</p>
+        <p>A stove for stir-frying, also called a Chinese range, is built for the job. It is a gas range with high-pressure burners set in recessed rings. The ring holds the pan low and steady, so the flame wraps around it and heats it fast.</p>
+        <p>Some ranges add a rear stock burner and a swan-neck water faucet. Both are covered below.</p>
       </section>
 
       <section id="holes" aria-labelledby="holes-h">
         <h2 id="holes-h">How many holes</h2>
-        <p>Count the pans that must work at once in your busiest hour. Our ranges have one, two or three holes, and each hole takes 600&nbsp;mm of length. You can make the range longer, up to 2400&nbsp;mm.</p>
+        <p>Count the pans that must work at once in your busiest hour. A range has one, two or three holes, and as a planning figure each hole takes about 600&nbsp;mm of length. Confirm the exact length with whoever builds the range.</p>
         <div class="pg-table-wrap">
         <table class="pg-table">
-        <caption>Holes, and the shortest length each needs on our ranges</caption>
+        <caption>Holes, and a planning figure for the length each needs</caption>
         <thead><tr><th scope="col">Holes</th><th scope="col">Length from</th><th scope="col">Suits</th></tr></thead>
         <tbody>
         <tr><th scope="row">One</th><td data-label="Length from">600&nbsp;mm</td><td data-label="Suits">A single station, a small menu, a school or a canteen.</td></tr>
@@ -1385,15 +1386,15 @@ body{margin:0;background:#fff;color:#0E1116}
         </tbody>
         </table>
         </div>
-        <p>Plan for the cooks as well as the pans, since a hole nobody has time to tend is wasted length. A range built for round pans is not made for pots, so add a <a href="/products/commercial-gas-stoves/">gas stove</a> beside it for those.</p>
+        <p>Plan for the cooks as well as the pans, since a hole nobody has time to tend is wasted length. A range built for round pans is not made for pots, so add a gas stove beside it for those.</p>
       </section>
 
       <section id="extras" aria-labelledby="extras-h">
         <h2 id="extras-h">Rear stock burner and swan-neck faucet</h2>
-        <p>Both extras are optional on our ranges.</p>
+        <p>Both extras are options, so ask whether a range can take them.</p>
         <ul>
-        <li><strong>Rear stock burner.</strong> A low burner at the back for a stock pot, so stock or soup can simmer beside the stir-fry. It needs a width of at least 800&nbsp;mm.</li>
-        <li><strong>Swan-neck faucet.</strong> A faucet over the range, for topping up and rinsing. Water on the station carries oil, so plan where it drains. See our <a href="/guides/grease-trap-guide-restaurants/">grease trap guide</a>.</li>
+        <li><strong>Rear stock burner.</strong> A low burner at the back for a stock pot, so stock or soup can simmer beside the stir-fry. As a planning figure, allow a width of at least 800&nbsp;mm.</li>
+        <li><strong>Swan-neck faucet.</strong> A faucet over the range, for topping up and rinsing. Water on the station carries oil, so plan where it drains. See the <a href="/guides/grease-trap-guide-restaurants/">grease trap guide</a>.</li>
         </ul>
       </section>
 
@@ -1407,7 +1408,7 @@ body{margin:0;background:#fff;color:#0E1116}
         <li>Whether replacement burners and valves are easy to get in the Philippines.</li>
         <li>Whether the burner parts lift out for cleaning.</li>
         </ul>
-        <p>Send your questions with your brief.</p>
+        <p>Ask for the answers in writing.</p>
       </section>
 
       <section id="gas" aria-labelledby="gas-h">
@@ -1418,7 +1419,7 @@ body{margin:0;background:#fff;color:#0E1116}
         <li>Name your fuel. LPG is the common one here, and natural gas needs different burner jets.</li>
         <li>Ask your LPG supplier how many cylinders you may keep, and the Bureau of Fire Protection (BFP) where they may stand.</li>
         </ul>
-        <p>Our <a href="/guides/lpg-gas-line-for-restaurants/">LPG gas line guide</a> covers the cylinder area, welded pipe, testing and the leak detector, and our <a href="/guides/commercial-gas-stove-guide/">gas stove guide</a> explains high pressure and low pressure.</p>
+        <p>The <a href="/guides/lpg-gas-line-for-restaurants/">LPG gas line guide</a> covers the cylinder area, welded pipe, testing and the leak detector, and the <a href="/guides/commercial-gas-stove-guide/">gas stove guide</a> explains high pressure and low pressure.</p>
       </section>
 
       <section id="hood" aria-labelledby="hood-h">
@@ -1430,7 +1431,7 @@ body{margin:0;background:#fff;color:#0E1116}
         <li><strong>Fresh air.</strong> Strong extraction pulls air out, and a <a href="/guides/kitchen-fresh-air-system-guide/">fresh air system</a> must replace it, or the flames lean and smoke spills (Health and Safety Executive, 2017b).</li>
         <li><strong>Fire suppression.</strong> A line that stir-fries with oil under a hood is the usual place for a wet chemical system integrated with the hood (Hart, 2021).</li>
         </ul>
-        <p>See our <a href="/guides/commercial-kitchen-exhaust-hood-guide/">exhaust hood guide</a> and <a href="/services/kitchen-fire-suppression/">kitchen fire suppression</a>.</p>
+        <p>See the <a href="/guides/commercial-kitchen-exhaust-hood-guide/">exhaust hood guide</a>, and ask the Bureau of Fire Protection (BFP) what it expects for fire suppression.</p>
         <figure class="art-fig">
         <img src="/site/img/projects/ispsc/01.webp" srcset="/site/img/projects/ispsc/01-thumb.webp 600w, /site/img/projects/ispsc/01.webp 1600w" sizes="(min-width:1024px) 704px, 100vw" width="1600" height="1200" alt="ISPSC 2026 — wide view of the cooking stations with range ovens, sinks and overhead hoods" loading="lazy" decoding="async">
         <figcaption>Overhead hoods above the cooking stations at ISPSC (March 2026).</figcaption>
@@ -1442,18 +1443,12 @@ body{margin:0;background:#fff;color:#0E1116}
         <p>Measure the room before you choose, and plan the space around the cook:</p>
         <ul class="art-check">
         <li>The length you can give the line, and the width you can give the range.</li>
-        <li>The working height. Ours is a standard 850&nbsp;mm.</li>
+        <li>The working height. As a planning figure, use about 850&nbsp;mm.</li>
         <li>Room in front for tossing the pan and for a tray or trolley of ingredients.</li>
-        <li>A <a href="/products/stainless-steel-work-tables/">work table</a> within reach, and a sink close by.</li>
-        <li>The size of the pan you use. Tell us when you send your brief.</li>
+        <li>A work table within reach, and a sink close by.</li>
+        <li>The size of the pan you use. Give it to whoever builds the range.</li>
         </ul>
-        <p>After service, once the range has cooled, wipe the top along the grain with warm water and mild detergent, and clear food from the burners (British Stainless Steel Association, 2001). If a flame burns yellow or leaves soot, call a technician. Our <a href="/guides/how-to-clean-and-care-for-stainless-steel/">cleaning guide</a> has the full routine.</p>
-      </section>
-
-      <section id="help" aria-labelledby="help-h">
-        <h2 id="help-h">How Barro Kitchens can help</h2>
-        <p>We design, fabricate, deliver and install <a href="/products/commercial-wok-ranges/">wok ranges</a> with one to three holes, each made to order and built to your exact dimensions, in food-grade SS304 stainless steel as standard or laboratory-grade SS316 on request. The top plate is 1.5&nbsp;mm (16 gauge), the body and panels are 1.2&nbsp;mm, and seams are welded and ground smooth. We start with a consultation and a site visit, and plan the gas line, hood and fire suppression with the range as part of a <a href="/services/commercial-kitchen-fit-out/">kitchen fit-out</a>.</p>
-        <p>The quickest way to start is the <a href="/sales/clientinformationrequest/">project brief</a>. Or configure a range in the <a href="/catalogue/#cat-cooking">catalogue</a> and request a quote online: an estimated range appears, then our team sends the final quotation. We give a 12-month warranty on workmanship, and full-kitchen projects can add 12 months of preventive maintenance service (PMS) with KitchenShield™.</p>
+        <p>After service, once the range has cooled, wipe the top along the grain with warm water and mild detergent, and clear food from the burners (British Stainless Steel Association, 2001). If a flame burns yellow or leaves soot, call a technician. The <a href="/guides/how-to-clean-and-care-for-stainless-steel/">cleaning guide</a> has the full routine.</p>
       </section>
 
 <section id="faq" aria-labelledby="faq-h">
@@ -1461,26 +1456,29 @@ body{margin:0;background:#fff;color:#0E1116}
     <div class="faq-list">
       <div class="faq-item">
         <h3>How many holes should a commercial wok stove have?</h3>
-        <p>One hole suits a single station, a small menu or a canteen. Two suit a restaurant with a steady stir-fry menu, and three suit hotel, commissary and catering kitchens. Each hole takes 600 mm of length on our ranges, so a two-hole range starts at 1200 mm.</p>
+        <p>One hole suits a single station, a small menu or a canteen. Two suit a restaurant with a steady stir-fry menu, and three suit hotel, commissary and catering kitchens. As a planning figure, each hole takes about 600 mm of length, so a two-hole range starts at about 1200 mm.</p>
       </div>
       <div class="faq-item">
         <h3>Does a Chinese range need high-pressure gas?</h3>
-        <p>Yes. Our ranges have high-pressure burners in recessed rings, so the regulator and gas pipe must be sized for high pressure and for every burner running at once. Tell us how many holes will run together and which fuel you use.</p>
+        <p>Yes. A Chinese range has high-pressure burners in recessed rings, so the regulator and gas pipe must be sized for high pressure and for every burner running at once. Tell your designer how many holes will run together and which fuel you use.</p>
       </div>
       <div class="faq-item">
         <h3>Can a Chinese range have a rear stock burner and a faucet?</h3>
-        <p>Yes, both are optional on ours. A rear stock burner is a low burner at the back for stock pots, and it needs a width of at least 800 mm. A swan-neck faucet over the range is for topping up and rinsing.</p>
+        <p>Yes, both are options, so ask whether the range you choose can take them. A rear stock burner is a low burner at the back for stock pots, and as a planning figure it needs a width of at least 800 mm. A swan-neck faucet over the range is for topping up and rinsing.</p>
       </div>
       <div class="faq-item">
         <h3>What hood does a stir-fry range need?</h3>
         <p>A canopy longer and deeper than the range, with baffle filters, strong extraction and fresh air to replace what it removes, because stir-frying makes heavy smoke and flying grease. Add fire suppression integrated with the hood.</p>
       </div>
       <div class="faq-item">
-        <h3>Do you make and install a commercial wok stove?</h3>
-        <p>Yes. We design, fabricate, deliver and install ranges with one to three holes, made to your length and width in food-grade SS304 stainless steel as standard, or laboratory-grade SS316 on request. Send a project brief, or request a quote in the catalogue.</p>
+        <h3>What should I ask a maker of a commercial wok stove?</h3>
+        <p>Ask what type of high-pressure burner it uses, how each one is lit and what happens if the flame goes out. Ask how the flame is controlled, whether the burner parts lift out for cleaning, and whether replacement burners and valves are easy to get in the Philippines.</p>
       </div>
     </div>
   </section>
+      <aside class="art-endnote" aria-label="About The Kitchen Guide">
+        <p>The Kitchen Guide is written by Barro Kitchens, a stainless-steel kitchen fabricator in Quezon City that makes <a href="/products/commercial-wok-ranges/">wok ranges</a>, <a href="/services/commercial-kitchen-fit-out/">complete kitchens</a>, <a href="/products/commercial-gas-stoves/">gas stoves</a> and <a href="/services/kitchen-fire-suppression/">fire suppression</a>. Planning a kitchen? <a href="/sales/clientinformationrequest/">Send us a brief</a>.</p>
+      </aside>
       <p class="art-copy">© 2026 Barro Industries OPC. All rights reserved. The text and designs on this page are our own work and may not be copied or reused without written permission. Photographs are credited where they appear.</p>
     </article>
   </div>
@@ -1536,21 +1534,6 @@ body{margin:0;background:#fff;color:#0E1116}
   </div>
 </section>
 
-<section class="pg-cta" id="get-a-quote" aria-labelledby="cta-h">
-  <div class="site-wrap pg-cta-in">
-    <div>
-      <p class="eyebrow">Get started</p>
-      <h2 id="cta-h">Tell us about your project</h2>
-      <p class="site-lead">Tell us what you need and we will come back with a quotation. No account needed.</p>
-    </div>
-    <div class="pg-cta-actions">
-      <a class="site-btn site-btn-primary" href="/sales/clientinformationrequest/">Send a project brief</a>
-      <a class="site-btn site-btn-outline" href="/catalogue/?quote=1">Get a quote</a>
-      <a class="site-btn site-btn-outline" href="https://m.me/barrokitchens" rel="noopener" target="_blank" data-brand><svg class="msg-ic" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>Message us</a>
-      <p class="pg-cta-or">Sales inquiries: <a href="tel:+639208018475">0920 801 8475</a><br>or call <a href="tel:+639276836300">0927 683 6300</a><br>or email <a href="mailto:hello@barroindustries.com">hello@barroindustries.com</a></p>
-    </div>
-  </div>
-</section>
 </main>
 
 <footer id="site-footer">

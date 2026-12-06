@@ -10,7 +10,7 @@
      from the JSON-LD data block below) and no style attribute. The scripts are the shared /js/site.js (phone menu) and /js/late-fonts.js. Not in the service
      worker's PRECACHE. Edit the text in the page, then keep the title, description, canonical, Open Graph, JSON-LD (the FAQ and the breadcrumb) and the visible
      text in step: tests/content-assets.test.mjs pins all of them. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com https://connect.facebook.net; style-src 'self' 'sha256-wr4//gmTYh2Xq32nyG30EUxCihpAEfGjaYMYaBClDr4=' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://www.google.com https://googleads.g.doubleclick.net https://www.googleadservices.com https://www.facebook.com; connect-src 'self' https://www.google.com https://googleads.g.doubleclick.net https://www.googleadservices.com https://*.google.com https://www.facebook.com https://connect.facebook.net; frame-src https://td.doubleclick.net https://www.googletagmanager.com; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com https://connect.facebook.net; style-src 'self' 'sha256-1UuzAD+DAYYJsgjZ9N6LTBkkjCLPvVuSpsx0/SUmKfY=' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://www.google.com https://googleads.g.doubleclick.net https://www.googleadservices.com https://www.facebook.com; connect-src 'self' https://www.google.com https://googleads.g.doubleclick.net https://www.googleadservices.com https://*.google.com https://www.facebook.com https://connect.facebook.net; frame-src https://td.doubleclick.net https://www.googletagmanager.com; object-src 'none'; base-uri 'self'; form-action 'self'">
 <title>Baffle Filter vs Mesh Filter for Kitchen Hoods | Barro Kitchens</title>
 <meta name="description" content="Baffle filter or mesh filter for your kitchen hood? How each catches grease and what it means for fire risk and cleaning. By Barro Kitchens (Barro Industries).">
 <link rel="canonical" href="https://barroindustries.com/guides/baffle-filter-vs-mesh-filter/">
@@ -212,7 +212,7 @@
           "name": "Can I replace mesh filters with baffle filters?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Often, if the canopy has a grease trough and a frame that holds the new filters tight. Ask for the airflow to be checked afterwards. We make baffles as well, so send your hood’s measurements and photographs and request a quote."
+            "text": "Often, if the canopy has a grease trough and a frame that holds the new filters tight. Ask for the airflow to be checked afterwards, and have your hood’s measurements and photographs ready when you ask a fabricator about a swap."
           }
         },
         {
@@ -1042,7 +1042,7 @@ body{margin:0;background:#fff;color:#0E1116}
 #site .art p,#site .art li{color:var(--site-ink);font-size:1.0625rem;line-height:1.72}
 #site .art h2{margin-top:clamp(44px,5.4vw,64px);margin-bottom:0;font-size:clamp(1.75rem,1.5vw + 1.25rem,2.35rem);scroll-margin-top:calc(var(--site-head) + 12px)}
 #site .art h2+*{margin-top:16px}
-#site .art h3{margin-top:34px;margin-bottom:0;font-size:clamp(1.25rem,.6vw + 1.1rem,1.5rem);line-height:1.25}
+#site .art h3{margin-top:34px;margin-bottom:0;font-size:clamp(1.25rem,.6vw + 1.1rem,1.5rem);line-height:1.25}#site .art .pg-card h3{margin:0 0 8px}
 #site .art h3+*{margin-top:10px}
 #site .art a{color:var(--site-navy);text-decoration-color:var(--site-gold);text-underline-offset:3px}
 #site .art a:hover{text-decoration-thickness:2px}
@@ -1063,6 +1063,8 @@ body{margin:0;background:#fff;color:#0E1116}
 #site .art-keys li{font-size:1.0625rem}
 #site .art-note{padding:16px 20px;border-left:3px solid var(--site-gold);background:var(--site-paper);color:var(--site-muted)}
 #site .art-note p{color:var(--site-muted);font-size:1rem;line-height:1.65}
+/* the one quiet note about Barro Kitchens at the end of every guide (owner 2026-12-06: the guide informs; scripts/guide-endnote.js) */
+#site .art-endnote{margin-top:32px}#site .art-endnote p{margin:0;color:var(--site-muted);font-size:.875rem;line-height:1.6}#site .art-endnote a{color:inherit;text-decoration-color:var(--site-line-gold);text-underline-offset:2px}
 
 /* ── a table inside the article: the same stacked-card table as the service pages, set a little tighter ── */
 #site .art .pg-table-wrap{margin-top:22px}
@@ -1303,7 +1305,7 @@ body{margin:0;background:#fff;color:#0E1116}
       <p class="site-lead">Every kitchen hood has filters that catch grease before it reaches the duct. This guide compares the two kinds, baffle and mesh, and shows how to choose, fit and clean them.</p>
       <p class="art-meta"><span>By Barro Kitchens</span><span aria-hidden="true">·</span><time datetime="2026-11-19">November 2026</time><span aria-hidden="true">·</span><span>6 min read</span></p>
       <p class="art-meta-note"><a href="/guides/editorial-standards/">How we research and cite</a></p>
-      <p class="pg-hero-cta"><a class="site-btn site-btn-primary" href="/catalogue/?quote=1">Get a quote</a><a class="site-btn site-btn-outline" href="#compare">See the comparison</a></p>
+      <p class="pg-hero-cta"><a class="site-btn site-btn-primary" href="#compare">See the comparison</a></p>
     </div>
     <figure class="pg-hero-media">
       <img src="/site/img/guides/baffle-filter-vs-mesh-filter.webp" srcset="/site/img/guides/baffle-filter-vs-mesh-filter-thumb.webp 600w, /site/img/guides/baffle-filter-vs-mesh-filter-1000.webp 1000w, /site/img/guides/baffle-filter-vs-mesh-filter.webp 1600w" sizes="(min-width:900px) 520px, 70vw" width="1600" height="1200" alt="Close-up of a stainless-steel kitchen exhaust hood canopy with two banks of angled baffle grease filters under a perforated front panel" fetchpriority="high" decoding="async">
@@ -1326,7 +1328,6 @@ body{margin:0;background:#fff;color:#0E1116}
           <li><a href="#fire-airflow">Fire risk and airflow</a></li>
           <li><a href="#fit">Fit, size and swapping filters</a></li>
           <li><a href="#cleaning">Cleaning and care</a></li>
-          <li><a href="#help">How Barro Kitchens can help</a></li>
           <li><a href="#faq">Questions and answers</a></li>
       </ol>
     </nav>
@@ -1348,7 +1349,7 @@ body{margin:0;background:#fff;color:#0E1116}
         <p>A baffle filter is a frame of overlapping stainless-steel channels (Northamptonshire Fire and Rescue Service [NFRS], 2022). The air has to turn several times to get through. Grease droplets cannot follow the turns, so they strike the steel, run down and drain into the grease trough and oil cup.</p>
         <h3>Mesh: the air goes through</h3>
         <p>A mesh filter is a frame of layered wire screen. The air passes straight through and the grease sticks to the wire. It can catch finer droplets, but it keeps everything it catches.</p>
-        <p>That one difference, drain away or hold on, explains most of what follows. Our <a href="/guides/commercial-kitchen-exhaust-hood-guide/">exhaust hood guide</a> covers the rest of the path.</p>
+        <p>That one difference, drain away or hold on, explains most of what follows. The <a href="/guides/commercial-kitchen-exhaust-hood-guide/">exhaust hood guide</a> covers the rest of the path.</p>
       </section>
 
       <section id="compare" aria-labelledby="compare-h">
@@ -1376,11 +1377,11 @@ body{margin:0;background:#fff;color:#0E1116}
       <section id="fire-airflow" aria-labelledby="fire-airflow-h">
         <h2 id="fire-airflow-h">Fire risk and airflow</h2>
         <p>Grease is fuel. A flare-up on the cooking line can ignite grease held in a mesh filter, and the fire then has a way into the duct (NFRS, 2022). A baffle filter keeps less grease on the filter, because it drains, and its channels give a flame a winding path. That lowers the risk. It does not remove it.</p>
-        <p>Airflow follows the same logic. As mesh clogs, the hood pulls less, and the first sign is smoke spilling over the canopy edge. Our <a href="/guides/kitchen-exhaust-problems/">kitchen exhaust problems</a> guide lists the other causes.</p>
+        <p>Airflow follows the same logic. As mesh clogs, the hood pulls less, and the first sign is smoke spilling over the canopy edge. The <a href="/guides/kitchen-exhaust-problems/">kitchen exhaust problems</a> guide lists the other causes.</p>
         <div class="art-note">
         <p>Never run a hood without its filters. Greasy air then goes straight into the duct, the part you cannot see or reach (NFRS, 2022).</p>
         </div>
-        <p>A filter is one layer of protection. Some grease vapour passes any kitchen exhaust filter and settles in the duct, so the duct needs its own cleaning (LFB, 2022). A wet chemical <a href="/services/kitchen-fire-suppression/">fire suppression system</a> integrated with the hood protects the cooking surface and the exhaust path (City of Lafayette, Indiana, n.d.). Ask the Bureau of Fire Protection (BFP) what it expects.</p>
+        <p>A filter is one layer of protection. Some grease vapour passes any kitchen exhaust filter and settles in the duct, so the duct needs its own cleaning (LFB, 2022). A wet chemical fire suppression system integrated with the hood protects the cooking surface and the exhaust path (City of Lafayette, Indiana, n.d.). Ask the Bureau of Fire Protection (BFP) what it expects.</p>
       </section>
 
       <section id="fit" aria-labelledby="fit-h">
@@ -1398,7 +1399,7 @@ body{margin:0;background:#fff;color:#0E1116}
         <li>The frame holds each filter tight, and one person can lift it out for washing.</li>
         <li>The blower still moves enough air. Ask for the airflow to be checked after the change.</li>
         </ul>
-        <p>We make baffle filters. Send your hood’s measurements and photographs, <a href="/catalogue/?quote=1">request a quote</a> and ask what is possible.</p>
+        <p>To ask a fabricator about a swap, have your hood’s measurements and photographs ready.</p>
       </section>
 
       <section id="cleaning" aria-labelledby="cleaning-h">
@@ -1422,13 +1423,7 @@ body{margin:0;background:#fff;color:#0E1116}
         <li><strong>Scrub along the channels</strong> with a soft brush or nylon pad. Never use steel wool, and keep chlorine bleach away from stainless steel (Australian Stainless Steel Development Association, n.d.).</li>
         <li><strong>Rinse, dry and refit</strong> them the way they were made to sit. Empty the grease trough and oil cup while they are out.</li>
         </ul>
-        <p>A busy line can keep a spare set, so the hood never runs bare while one is washed. See our guide to <a href="/guides/how-to-clean-and-care-for-stainless-steel/">cleaning stainless steel</a>.</p>
-      </section>
-
-      <section id="help" aria-labelledby="help-h">
-        <h2 id="help-h">How Barro Kitchens can help</h2>
-        <p>Our <a href="/products/stainless-steel-range-hoods/">range hoods</a> come with stainless baffle grease filters as standard, in a welded canopy with a grease trough and oil cup, and our rear-pitch hood has baffle filters, a lamp and an oil cup too. You can also choose an open canopy with no filters, where the filters are fitted elsewhere in the duct so the air is still filtered. We plan the hood with its ducting, blower and fresh-air supply: see our <a href="/services/exhaust-and-fresh-air-systems/">exhaust and fresh-air systems</a>.</p>
-        <p>The quickest way to start is the <a href="/sales/clientinformationrequest/">project brief</a>, or configure a range hood in the <a href="/catalogue/#cat-ventilation">catalogue</a> and request a quote online. For filters or a rear-pitch hood, <a href="/catalogue/?quote=1">request a quote</a>. We give a 12-month warranty on workmanship, and full-kitchen projects can add 12 months of preventive maintenance service (PMS) with KitchenShield™.</p>
+        <p>A busy line can keep a spare set, so the hood never runs bare while one is washed. See the guide to <a href="/guides/how-to-clean-and-care-for-stainless-steel/">cleaning stainless steel</a>.</p>
       </section>
 
 <section id="faq" aria-labelledby="faq-h">
@@ -1448,7 +1443,7 @@ body{margin:0;background:#fff;color:#0E1116}
       </div>
       <div class="faq-item">
         <h3>Can I replace mesh filters with baffle filters?</h3>
-        <p>Often, if the canopy has a grease trough and a frame that holds the new filters tight. Ask for the airflow to be checked afterwards. We make baffles as well, so send your hood’s measurements and photographs and request a quote.</p>
+        <p>Often, if the canopy has a grease trough and a frame that holds the new filters tight. Ask for the airflow to be checked afterwards, and have your hood’s measurements and photographs ready when you ask a fabricator about a swap.</p>
       </div>
       <div class="faq-item">
         <h3>Does a hood filter replace duct cleaning?</h3>
@@ -1456,6 +1451,9 @@ body{margin:0;background:#fff;color:#0E1116}
       </div>
     </div>
   </section>
+      <aside class="art-endnote" aria-label="About The Kitchen Guide">
+        <p>The Kitchen Guide is written by Barro Kitchens, a stainless-steel kitchen fabricator in Quezon City that makes <a href="/products/stainless-steel-range-hoods/">range hoods</a>, <a href="/services/exhaust-and-fresh-air-systems/">exhaust systems</a> and <a href="/services/kitchen-fire-suppression/">fire suppression</a>. Planning a kitchen? <a href="/sales/clientinformationrequest/">Send us a brief</a>.</p>
+      </aside>
       <p class="art-copy">© 2026 Barro Industries OPC. All rights reserved. The text and designs on this page are our own work and may not be copied or reused without written permission. Photographs are credited where they appear.</p>
     </article>
   </div>
@@ -1506,21 +1504,6 @@ body{margin:0;background:#fff;color:#0E1116}
   </div>
 </section>
 
-<section class="pg-cta" id="get-a-quote" aria-labelledby="cta-h">
-  <div class="site-wrap pg-cta-in">
-    <div>
-      <p class="eyebrow">Get started</p>
-      <h2 id="cta-h">Tell us about your project</h2>
-      <p class="site-lead">Tell us what you need and we will come back with a quotation. No account needed.</p>
-    </div>
-    <div class="pg-cta-actions">
-      <a class="site-btn site-btn-primary" href="/sales/clientinformationrequest/">Send a project brief</a>
-      <a class="site-btn site-btn-outline" href="/catalogue/?quote=1">Get a quote</a>
-      <a class="site-btn site-btn-outline" href="https://m.me/barrokitchens" rel="noopener" target="_blank" data-brand><svg class="msg-ic" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>Message us</a>
-      <p class="pg-cta-or">Sales inquiries: <a href="tel:+639208018475">0920 801 8475</a><br>or call <a href="tel:+639276836300">0927 683 6300</a><br>or email <a href="mailto:hello@barroindustries.com">hello@barroindustries.com</a></p>
-    </div>
-  </div>
-</section>
 </main>
 
 <footer id="site-footer">

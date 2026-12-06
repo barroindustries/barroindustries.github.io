@@ -10,7 +10,7 @@
      from the JSON-LD data block below) and no style attribute. The scripts are the shared /js/site.js (phone menu) and /js/late-fonts.js. Not in the service
      worker's PRECACHE. Edit the text in the page, then keep the title, description, canonical, Open Graph, JSON-LD (the FAQ and the breadcrumb) and the visible
      text in step: tests/content-assets.test.mjs pins all of them. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com https://connect.facebook.net; style-src 'self' 'sha256-wr4//gmTYh2Xq32nyG30EUxCihpAEfGjaYMYaBClDr4=' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://www.google.com https://googleads.g.doubleclick.net https://www.googleadservices.com https://www.facebook.com; connect-src 'self' https://www.google.com https://googleads.g.doubleclick.net https://www.googleadservices.com https://*.google.com https://www.facebook.com https://connect.facebook.net; frame-src https://td.doubleclick.net https://www.googletagmanager.com; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com https://connect.facebook.net; style-src 'self' 'sha256-1UuzAD+DAYYJsgjZ9N6LTBkkjCLPvVuSpsx0/SUmKfY=' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://www.google.com https://googleads.g.doubleclick.net https://www.googleadservices.com https://www.facebook.com; connect-src 'self' https://www.google.com https://googleads.g.doubleclick.net https://www.googleadservices.com https://*.google.com https://www.facebook.com https://connect.facebook.net; frame-src https://td.doubleclick.net https://www.googletagmanager.com; object-src 'none'; base-uri 'self'; form-action 'self'">
 <title>Separating Raw and Cooked Food in a Kitchen | Barro Kitchens</title>
 <meta name="description" content="How to keep raw and cooked food apart in a commercial kitchen: zones, tables, sinks, shelf order, tools and cleaning. By Barro Kitchens (Barro Industries).">
 <link rel="canonical" href="https://barroindustries.com/guides/raw-and-cooked-food-separation/">
@@ -222,10 +222,10 @@
         },
         {
           "@type": "Question",
-          "name": "Can you make separate stainless-steel tables and sinks for my kitchen?",
+          "name": "Can separate stainless-steel tables and sinks be made for my kitchen?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Yes. We design, fabricate, deliver and install work tables, sinks, racks and shelving made to your sizes, in food-grade SS304 as standard. Send a project brief with your menu and room measurements, or request a quote online."
+            "text": "Yes. A fabricator can make work tables, sinks, racks and shelving to your sizes. Give the fabricator your menu and your room measurements."
           }
         }
       ]
@@ -1047,7 +1047,7 @@ body{margin:0;background:#fff;color:#0E1116}
 #site .art p,#site .art li{color:var(--site-ink);font-size:1.0625rem;line-height:1.72}
 #site .art h2{margin-top:clamp(44px,5.4vw,64px);margin-bottom:0;font-size:clamp(1.75rem,1.5vw + 1.25rem,2.35rem);scroll-margin-top:calc(var(--site-head) + 12px)}
 #site .art h2+*{margin-top:16px}
-#site .art h3{margin-top:34px;margin-bottom:0;font-size:clamp(1.25rem,.6vw + 1.1rem,1.5rem);line-height:1.25}
+#site .art h3{margin-top:34px;margin-bottom:0;font-size:clamp(1.25rem,.6vw + 1.1rem,1.5rem);line-height:1.25}#site .art .pg-card h3{margin:0 0 8px}
 #site .art h3+*{margin-top:10px}
 #site .art a{color:var(--site-navy);text-decoration-color:var(--site-gold);text-underline-offset:3px}
 #site .art a:hover{text-decoration-thickness:2px}
@@ -1068,6 +1068,8 @@ body{margin:0;background:#fff;color:#0E1116}
 #site .art-keys li{font-size:1.0625rem}
 #site .art-note{padding:16px 20px;border-left:3px solid var(--site-gold);background:var(--site-paper);color:var(--site-muted)}
 #site .art-note p{color:var(--site-muted);font-size:1rem;line-height:1.65}
+/* the one quiet note about Barro Kitchens at the end of every guide (owner 2026-12-06: the guide informs; scripts/guide-endnote.js) */
+#site .art-endnote{margin-top:32px}#site .art-endnote p{margin:0;color:var(--site-muted);font-size:.875rem;line-height:1.6}#site .art-endnote a{color:inherit;text-decoration-color:var(--site-line-gold);text-underline-offset:2px}
 
 /* ── a table inside the article: the same stacked-card table as the service pages, set a little tighter ── */
 #site .art .pg-table-wrap{margin-top:22px}
@@ -1308,7 +1310,7 @@ body{margin:0;background:#fff;color:#0E1116}
       <p class="site-lead">Germs on raw food can reach food that will not be cooked again. Your tables, sinks and shelves decide how easily that happens, so plan them to stop it.</p>
       <p class="art-meta"><span>By Barro Kitchens</span><span aria-hidden="true">·</span><time datetime="2026-11-19">November 2026</time><span aria-hidden="true">·</span><span>6 min read</span></p>
       <p class="art-meta-note"><a href="/guides/editorial-standards/">How we research and cite</a></p>
-      <p class="pg-hero-cta"><a class="site-btn site-btn-primary" href="/catalogue/?quote=1">Get a quote</a><a class="site-btn site-btn-outline" href="#zones">See how to set up zones</a></p>
+      <p class="pg-hero-cta"><a class="site-btn site-btn-primary" href="#zones">See how to set up zones</a></p>
     </div>
     <figure class="pg-hero-media">
       <img src="/site/img/guides/raw-and-cooked-food-separation.webp" srcset="/site/img/guides/raw-and-cooked-food-separation-thumb.webp 600w, /site/img/guides/raw-and-cooked-food-separation-1000.webp 1000w, /site/img/guides/raw-and-cooked-food-separation.webp 1600w" sizes="(min-width:900px) 520px, 70vw" width="1600" height="1067" alt="Gloved hands slicing raw meat on a yellow cutting board beside a container of sliced meat" fetchpriority="high" decoding="async">
@@ -1332,7 +1334,7 @@ body{margin:0;background:#fff;color:#0E1116}
           <li><a href="#storage">Storage: what goes where</a></li>
           <li><a href="#flow">One-way flow</a></li>
           <li><a href="#tools">Colour coding and cleaning</a></li>
-          <li><a href="#help">How we can help</a></li>
+          <li><a href="#before-you-buy">Before you buy</a></li>
           <li><a href="#faq">Questions and answers</a></li>
       </ol>
     </nav>
@@ -1366,7 +1368,7 @@ body{margin:0;background:#fff;color:#0E1116}
 
       <section id="zones" aria-labelledby="zones-h">
         <h2 id="zones-h">Set up separate zones</h2>
-        <p>A food safety layout cannot change how people work, but it can make the safe way the easy way. Give each kind of food its own place, with its own table (FDA, 2026). Our <a href="/products/stainless-steel-work-tables/">work tables</a> are made to order, built to your exact dimensions, with one to three layers and up to two upper shelves.</p>
+        <p>A food safety layout cannot change how people work, but it can make the safe way the easy way. Give each kind of food its own place, with its own table (FDA, 2026).</p>
         <div class="art-pick">
         <div>
         <h3>Raw meat, poultry and seafood</h3>
@@ -1392,7 +1394,7 @@ body{margin:0;background:#fff;color:#0E1116}
         <li><strong>A sink for vegetables.</strong> Keep it apart from the raw meat sink, and keep pots out of it.</li>
         <li><strong>A hand-wash sink at the entrance and in each zone.</strong> Washing after raw food should take seconds, not a walk across the kitchen (FDA, 2026). A sink that is far away is a sink nobody uses.</li>
         </ul>
-        <p>Our <a href="/products/stainless-steel-sinks/">sink tables</a> have one to four sinks and a gooseneck or pre-rinse spray faucet. Ask your plumber or a specialist supplier for hand-wash basins. See our <a href="/guides/commercial-kitchen-sink-guide/">kitchen sink guide</a> and <a href="/guides/hand-sink-guide-food-business/">hand sink guide</a>.</p>
+        <p>Ask your plumber or a specialist supplier for hand-wash basins. See the <a href="/guides/commercial-kitchen-sink-guide/">kitchen sink guide</a> and <a href="/guides/hand-sink-guide-food-business/">hand sink guide</a>.</p>
       </section>
 
       <section id="storage" aria-labelledby="storage-h">
@@ -1412,9 +1414,9 @@ body{margin:0;background:#fff;color:#0E1116}
         <ul>
         <li>Cover every container, and label it with its contents and the date.</li>
         <li>Keep crates off the floor, and thaw raw food on the lowest shelf, in a tray (FDA, 2026).</li>
-        <li>Give raw food its own chiller or section where you can. The catalogue lists <a href="/catalogue/#cat-refrigeration">chillers and freezers</a>.</li>
+        <li>Give raw food its own chiller or section where you can.</li>
         </ul>
-        <p>Our <a href="/products/stainless-steel-shelving/">wall shelving</a> is solid or slotted. A slotted shelf is open, so water can drain through, which suits washed items. Raw food belongs on a solid shelf or in a container with a lip. Our <a href="/products/stainless-steel-racks/">racks</a> have three to six tiers, with or without wheels.</p>
+        <p>Shelving is either solid or slotted. A slotted shelf is open, so water can drain through, which suits washed items. Raw food belongs on a solid shelf or in a container with a lip.</p>
         <figure class="art-fig">
         <img src="/site/img/projects/dmmmsu/03.webp" srcset="/site/img/projects/dmmmsu/03-thumb.webp 600w, /site/img/projects/dmmmsu/03.webp 1600w" sizes="(min-width:1024px) 704px, 100vw" width="1600" height="1200" alt="DMMMSU — stainless-steel tables and racks installed in the room" loading="lazy" decoding="async">
         <figcaption>Stainless-steel tables and racks installed in the room at DMMMSU.</figcaption>
@@ -1423,32 +1425,29 @@ body{margin:0;background:#fff;color:#0E1116}
 
       <section id="flow" aria-labelledby="flow-h">
         <h2 id="flow-h">One-way flow, from delivery to serving</h2>
-        <p>Food should travel one way: receiving, storage, raw preparation, cooking, then the pass or packing table (see our <a href="/guides/how-to-plan-a-commercial-kitchen-layout/">layout guide</a>). Test yours like this.</p>
+        <p>Food should travel one way: receiving, storage, raw preparation, cooking, then the pass or packing table (see the <a href="/guides/how-to-plan-a-commercial-kitchen-layout/">layout guide</a>). Test yours like this.</p>
         <ul>
         <li><strong>Draw the path of a raw chicken</strong> on your plan, from the delivery door to the plate. Draw a cooked dish too. Wherever the two lines cross, move a table, a door or a route.</li>
         <li><strong>Put the cooking line between them.</strong> Raw food goes on from one side and cooked food comes off the other. Plate from the cooked side only.</li>
         <li><strong>Keep other routes clear.</strong> Dirty dishes and waste should not cross the cooked-food path, and a cook moving from raw work to plating should pass a hand-wash sink.</li>
         </ul>
-        <p>Seafood and meat rooms add their own needs: see our <a href="/guides/seafood-prep-area-equipment/">seafood prep area</a> and <a href="/guides/butchery-meat-prep-room-equipment/">meat prep room</a> guides.</p>
+        <p>Seafood and meat rooms add their own needs: see the <a href="/guides/seafood-prep-area-equipment/">seafood prep area</a> and <a href="/guides/butchery-meat-prep-room-equipment/">meat prep room</a> guides.</p>
       </section>
 
       <section id="tools" aria-labelledby="tools-h">
         <h2 id="tools-h">Colour coding, tools and cleaning</h2>
         <p>Give each kind of food its own colour for boards, knives, containers and cloths, and keep each colour in its own zone (FDA, 2026). One scheme that works: red for raw meat, blue for raw seafood, yellow for raw poultry, green for vegetables and fruit, and white for cooked and ready-to-eat food.</p>
         <p>Between tasks, scrape, wash, rinse, sanitise as the label says and let the surface air-dry (FDA, 2026).</p>
-        <p>Stainless steel suits the job: it has no coating to chip, and seams welded and ground smooth leave no joint for food to collect in (Schmidt et al., 2012; FDA, 2026). If your sanitiser contains chlorine, rinse well and dry the steel straight away (Australian Stainless Steel Development Association, n.d.; Schmidt et al., 2012), as our <a href="/guides/how-to-clean-and-care-for-stainless-steel/">care guide</a> explains.</p>
+        <p>Stainless steel suits the job: it has no coating to chip, and seams welded and ground smooth leave no joint for food to collect in (Schmidt et al., 2012; FDA, 2026). If your sanitiser contains chlorine, rinse well and dry the steel straight away (Australian Stainless Steel Development Association, n.d.; Schmidt et al., 2012), as the <a href="/guides/how-to-clean-and-care-for-stainless-steel/">care guide</a> explains.</p>
       </section>
-
-      <section id="help" aria-labelledby="help-h">
-        <h2 id="help-h">How Barro Kitchens can help</h2>
-        <p>We design, fabricate, deliver and install the steel that makes separation easy: work tables, sinks, racks, shelving and <a href="/products/stainless-steel-cabinets/">cabinets</a>, in food-grade SS304 as standard, with seams welded and ground smooth. Every project starts with a consultation and a site visit: see our <a href="/services/commercial-kitchen-fit-out/">kitchen fit-outs</a>. Before you send a brief, settle:</p>
+      <section id="before-you-buy" aria-labelledby="before-you-buy-h">
+        <h2 id="before-you-buy-h">What to settle before you buy</h2>
         <ul class="art-check">
         <li>Which raw foods you handle: meat, poultry, seafood, vegetables.</li>
         <li>How many tables and sinks you need, and where each stands.</li>
         <li>Where the hand-wash sinks go, and where raw deliveries enter.</li>
         <li>What your city or municipal health office expects.</li>
         </ul>
-        <p>The quickest way to start is the <a href="/sales/clientinformationrequest/">project brief</a>: send your menu, a sketch and your room measurements. Or configure a table in the <a href="/catalogue/#cat-preparation">catalogue</a> and request a quote online: an estimated range appears, then our team sends the final quotation. We give a 12-month warranty on workmanship, and full-kitchen projects can add 12 months of preventive maintenance service (PMS) with KitchenShield™.</p>
       </section>
 
 <section id="faq" aria-labelledby="faq-h">
@@ -1471,11 +1470,14 @@ body{margin:0;background:#fff;color:#0E1116}
         <p>It is good practice, because raw meat leaves juices that should not reach washed vegetables. Give the raw zone its own sink if the room allows, and add a hand-wash sink in each zone.</p>
       </div>
       <div class="faq-item">
-        <h3>Can you make separate stainless-steel tables and sinks for my kitchen?</h3>
-        <p>Yes. We design, fabricate, deliver and install work tables, sinks, racks and shelving made to your sizes, in food-grade SS304 as standard. Send a project brief with your menu and room measurements, or request a quote online.</p>
+        <h3>Can separate stainless-steel tables and sinks be made for my kitchen?</h3>
+        <p>Yes. A fabricator can make work tables, sinks, racks and shelving to your sizes. Give the fabricator your menu and your room measurements.</p>
       </div>
     </div>
   </section>
+      <aside class="art-endnote" aria-label="About The Kitchen Guide">
+        <p>The Kitchen Guide is written by Barro Kitchens, a stainless-steel kitchen fabricator in Quezon City that makes <a href="/products/stainless-steel-cabinets/">cabinets</a>, <a href="/services/commercial-kitchen-fit-out/">complete kitchens</a>, <a href="/products/stainless-steel-work-tables/">work tables</a> and <a href="/products/stainless-steel-sinks/">sinks</a>. Planning a kitchen? <a href="/sales/clientinformationrequest/">Send us a brief</a>.</p>
+      </aside>
       <p class="art-copy">© 2026 Barro Industries OPC. All rights reserved. The text and designs on this page are our own work and may not be copied or reused without written permission. Photographs are credited where they appear.</p>
     </article>
   </div>
@@ -1528,21 +1530,6 @@ body{margin:0;background:#fff;color:#0E1116}
   </div>
 </section>
 
-<section class="pg-cta" id="get-a-quote" aria-labelledby="cta-h">
-  <div class="site-wrap pg-cta-in">
-    <div>
-      <p class="eyebrow">Get started</p>
-      <h2 id="cta-h">Tell us about your project</h2>
-      <p class="site-lead">Tell us what you need and we will come back with a quotation. No account needed.</p>
-    </div>
-    <div class="pg-cta-actions">
-      <a class="site-btn site-btn-primary" href="/sales/clientinformationrequest/">Send a project brief</a>
-      <a class="site-btn site-btn-outline" href="/catalogue/?quote=1">Get a quote</a>
-      <a class="site-btn site-btn-outline" href="https://m.me/barrokitchens" rel="noopener" target="_blank" data-brand><svg class="msg-ic" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>Message us</a>
-      <p class="pg-cta-or">Sales inquiries: <a href="tel:+639208018475">0920 801 8475</a><br>or call <a href="tel:+639276836300">0927 683 6300</a><br>or email <a href="mailto:hello@barroindustries.com">hello@barroindustries.com</a></p>
-    </div>
-  </div>
-</section>
 </main>
 
 <footer id="site-footer">

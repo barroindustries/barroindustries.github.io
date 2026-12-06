@@ -10,7 +10,7 @@
      from the JSON-LD data block below) and no style attribute. The scripts are the shared /js/site.js (phone menu) and /js/late-fonts.js. Not in the service
      worker's PRECACHE. Edit the text in the page, then keep the title, description, canonical, Open Graph, JSON-LD (the FAQ and the breadcrumb) and the visible
      text in step: tests/content-assets.test.mjs pins all of them. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com https://connect.facebook.net; style-src 'self' 'sha256-wr4//gmTYh2Xq32nyG30EUxCihpAEfGjaYMYaBClDr4=' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://www.google.com https://googleads.g.doubleclick.net https://www.googleadservices.com https://www.facebook.com; connect-src 'self' https://www.google.com https://googleads.g.doubleclick.net https://www.googleadservices.com https://*.google.com https://www.facebook.com https://connect.facebook.net; frame-src https://td.doubleclick.net https://www.googletagmanager.com; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com https://connect.facebook.net; style-src 'self' 'sha256-1UuzAD+DAYYJsgjZ9N6LTBkkjCLPvVuSpsx0/SUmKfY=' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://www.google.com https://googleads.g.doubleclick.net https://www.googleadservices.com https://www.facebook.com; connect-src 'self' https://www.google.com https://googleads.g.doubleclick.net https://www.googleadservices.com https://*.google.com https://www.facebook.com https://connect.facebook.net; frame-src https://td.doubleclick.net https://www.googletagmanager.com; object-src 'none'; base-uri 'self'; form-action 'self'">
 <title>Kitchen Ventilation Requirements, Philippines | Barro Kitchens</title>
 <meta name="description" content="Kitchen ventilation requirements in the Philippines: what the Sanitation Code, Fire Code and building office expect of exhaust. By Barro Kitchens (Barro Industries).">
 <link rel="canonical" href="https://barroindustries.com/guides/kitchen-ventilation-requirements-philippines/">
@@ -239,10 +239,10 @@
         },
         {
           "@type": "Question",
-          "name": "Can Barro Kitchens design a kitchen exhaust for inspection?",
+          "name": "How should a kitchen exhaust be planned for inspection?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Yes. We design, fabricate, deliver, install and commission the hood, ducting, blowers, fresh-air supply and fire suppression as one system, planned around what the health office, the BFP and the building office ask for. The approval itself is theirs to give."
+            "text": "Plan the hood, ducting, blowers, fresh-air supply and fire suppression as one system, built around what the health office, the BFP and the building office ask for, and ask each office before the layout is fixed. The approval itself is theirs to give."
           }
         }
       ]
@@ -1064,7 +1064,7 @@ body{margin:0;background:#fff;color:#0E1116}
 #site .art p,#site .art li{color:var(--site-ink);font-size:1.0625rem;line-height:1.72}
 #site .art h2{margin-top:clamp(44px,5.4vw,64px);margin-bottom:0;font-size:clamp(1.75rem,1.5vw + 1.25rem,2.35rem);scroll-margin-top:calc(var(--site-head) + 12px)}
 #site .art h2+*{margin-top:16px}
-#site .art h3{margin-top:34px;margin-bottom:0;font-size:clamp(1.25rem,.6vw + 1.1rem,1.5rem);line-height:1.25}
+#site .art h3{margin-top:34px;margin-bottom:0;font-size:clamp(1.25rem,.6vw + 1.1rem,1.5rem);line-height:1.25}#site .art .pg-card h3{margin:0 0 8px}
 #site .art h3+*{margin-top:10px}
 #site .art a{color:var(--site-navy);text-decoration-color:var(--site-gold);text-underline-offset:3px}
 #site .art a:hover{text-decoration-thickness:2px}
@@ -1085,6 +1085,8 @@ body{margin:0;background:#fff;color:#0E1116}
 #site .art-keys li{font-size:1.0625rem}
 #site .art-note{padding:16px 20px;border-left:3px solid var(--site-gold);background:var(--site-paper);color:var(--site-muted)}
 #site .art-note p{color:var(--site-muted);font-size:1rem;line-height:1.65}
+/* the one quiet note about Barro Kitchens at the end of every guide (owner 2026-12-06: the guide informs; scripts/guide-endnote.js) */
+#site .art-endnote{margin-top:32px}#site .art-endnote p{margin:0;color:var(--site-muted);font-size:.875rem;line-height:1.6}#site .art-endnote a{color:inherit;text-decoration-color:var(--site-line-gold);text-underline-offset:2px}
 
 /* ── a table inside the article: the same stacked-card table as the service pages, set a little tighter ── */
 #site .art .pg-table-wrap{margin-top:22px}
@@ -1325,7 +1327,7 @@ body{margin:0;background:#fff;color:#0E1116}
       <p class="site-lead">What the Sanitation Code, the Fire Code and your building office expect of a kitchen's exhaust and fresh air, in plain words.</p>
       <p class="art-meta"><span>By Barro Kitchens</span><span aria-hidden="true">·</span><time datetime="2026-11-19">November 2026</time><span aria-hidden="true">·</span><span>6 min read</span></p>
       <p class="art-meta-note"><a href="/guides/editorial-standards/">How we research and cite</a></p>
-      <p class="pg-hero-cta"><a class="site-btn site-btn-primary" href="/catalogue/?quote=1">Get a quote</a><a class="site-btn site-btn-outline" href="#checklist">Inspection checklist</a></p>
+      <p class="pg-hero-cta"><a class="site-btn site-btn-primary" href="#checklist">Inspection checklist</a></p>
     </div>
     <figure class="pg-hero-media">
       <img src="/site/img/guides/kitchen-ventilation-requirements-philippines.webp" srcset="/site/img/guides/kitchen-ventilation-requirements-philippines-thumb.webp 600w, /site/img/guides/kitchen-ventilation-requirements-philippines-1000.webp 1000w, /site/img/guides/kitchen-ventilation-requirements-philippines.webp 1600w" sizes="(min-width:900px) 520px, 70vw" width="1600" height="999" alt="A slim black range hood fixed to a wall of wood paneling" fetchpriority="high" decoding="async">
@@ -1349,7 +1351,6 @@ body{margin:0;background:#fff;color:#0E1116}
           <li><a href="#building">Building and mechanical plans</a></li>
           <li><a href="#in-practice">How a kitchen meets them</a></li>
           <li><a href="#checklist">Before the inspection</a></li>
-          <li><a href="#help">How we can help</a></li>
           <li><a href="#faq">Questions and answers</a></li>
       </ol>
     </nav>
@@ -1378,7 +1379,7 @@ body{margin:0;background:#fff;color:#0E1116}
           </table>
         </div>
         <p>Your city may add its own ordinances, and a mall or building administrator usually has rules for ducts, roof openings and where exhaust may discharge.</p>
-        <div class="art-note"><p>This guide is planning advice, not legal advice. Rules are amended, so we describe what they cover and leave exact figures and clauses to the offices that apply them.</p></div>
+        <div class="art-note"><p>This guide is planning advice, not legal advice. It describes what the rules cover and leaves exact figures and clauses to the offices that apply them, because rules are amended.</p></div>
       </section>
 
       <section id="sanitation" aria-labelledby="sanitation-h">
@@ -1408,7 +1409,7 @@ body{margin:0;background:#fff;color:#0E1116}
           <li>an automatic fire suppression system protecting the cooking surfaces, the hood and the duct, with a manual release;</li>
           <li>a kitchen kept clean of grease build-up, with the filters and duct cleaned regularly.</li>
         </ul>
-        <p>The BFP inspects before a business permit is issued or renewed (Republic Act No. 9514, 2008). Ask it early what it expects for your cooking line. Our <a href="/services/kitchen-fire-suppression/">kitchen fire suppression</a> page describes the wet chemical system we integrate with the range hood.</p>
+        <p>The BFP inspects before a business permit is issued or renewed (Republic Act No. 9514, 2008). Ask it early what it expects for your cooking line. See the <a href="/guides/fire-code-kitchen-exhaust-and-suppression/">kitchen exhaust and fire suppression guide</a>.</p>
       </section>
 
       <section id="building" aria-labelledby="building-h">
@@ -1425,16 +1426,16 @@ body{margin:0;background:#fff;color:#0E1116}
             <caption>What the rules ask for, and the part of the system that answers it</caption>
             <thead><tr><th scope="col">What the rules ask for</th><th scope="col">The part that answers it</th></tr></thead>
             <tbody>
-              <tr><th scope="row">Capture heat, smoke and grease at the source</th><td data-label="The part that answers it">A <a href="/products/stainless-steel-range-hoods/">stainless steel range hood</a> over every cooking line, larger than the equipment under it.</td></tr>
+              <tr><th scope="row">Capture heat, smoke and grease at the source</th><td data-label="The part that answers it">A stainless steel range hood over every cooking line, larger than the equipment under it.</td></tr>
               <tr><th scope="row">Keep grease out of the duct and off food</th><td data-label="The part that answers it">Stainless baffle filters, removable for washing, with a grease trough and oil cup.</td></tr>
               <tr><th scope="row">Carry the exhaust outside</th><td data-label="The part that answers it">Fully welded ducting with an access door, and an exhaust blower sized for the hood and duct.</td></tr>
               <tr><th scope="row">Discharge where it cannot come back in</th><td data-label="The part that answers it">An outlet placed away from windows, fresh-air intakes and neighbours.</td></tr>
-              <tr><th scope="row">Replace the air that leaves</th><td data-label="The part that answers it">A <a href="/services/fresh-air-systems/">fresh-air system</a> with its own blower and diffusers.</td></tr>
+              <tr><th scope="row">Replace the air that leaves</th><td data-label="The part that answers it">A fresh-air system with its own blower and diffusers.</td></tr>
               <tr><th scope="row">Protect the hood and duct from fire</th><td data-label="The part that answers it">Wet chemical fire suppression integrated with the hood, with a manual pull.</td></tr>
             </tbody>
           </table>
         </div>
-        <p>Our <a href="/guides/commercial-kitchen-exhaust-hood-guide/">exhaust hood guide</a> covers sizing the canopy, choosing filters and planning the duct in more detail.</p>
+        <p>The <a href="/guides/commercial-kitchen-exhaust-hood-guide/">exhaust hood guide</a> covers sizing the canopy, choosing filters and planning the duct in more detail.</p>
       </section>
 
       <section id="checklist" aria-labelledby="checklist-h">
@@ -1449,12 +1450,6 @@ body{margin:0;background:#fff;color:#0E1116}
           <li>Integrate fire suppression with the hood, with a manual pull people can reach.</li>
           <li>Book the inspections into your schedule, so opening is not delayed.</li>
         </ul>
-      </section>
-
-      <section id="help" aria-labelledby="help-h">
-        <h2 id="help-h">How Barro Kitchens can help</h2>
-        <p>Our <a href="/services/exhaust-and-fresh-air-systems/">exhaust and fresh-air systems</a> service starts with a consultation and a site visit. We design, fabricate, deliver, install and commission the hood, ducting, blowers and fresh-air supply, with fire suppression integrated, for kitchens across Metro Manila and Luzon from Quezon City.</p>
-        <p>The quickest way to start is the <a href="/sales/clientinformationrequest/">project brief</a>. Tell us what the offices have asked of you and list your cooking line. For a whole kitchen, see <a href="/services/commercial-kitchen-fit-out/">commercial kitchen design and build</a>.</p>
       </section>
 
 <section id="faq" aria-labelledby="faq-h">
@@ -1477,11 +1472,14 @@ body{margin:0;background:#fff;color:#0E1116}
         <p>Often, yes. Exhaust and fresh-air systems are mechanical work, and many building offices ask for a mechanical permit with plans signed and sealed by a professional mechanical engineer. Ask your city or municipal building office what it needs for your site.</p>
       </div>
       <div class="faq-item">
-        <h3>Can Barro Kitchens design a kitchen exhaust for inspection?</h3>
-        <p>Yes. We design, fabricate, deliver, install and commission the hood, ducting, blowers, fresh-air supply and fire suppression as one system, planned around what the health office, the BFP and the building office ask for. The approval itself is theirs to give.</p>
+        <h3>How should a kitchen exhaust be planned for inspection?</h3>
+        <p>Plan the hood, ducting, blowers, fresh-air supply and fire suppression as one system, built around what the health office, the BFP and the building office ask for, and ask each office before the layout is fixed. The approval itself is theirs to give.</p>
       </div>
     </div>
   </section>
+      <aside class="art-endnote" aria-label="About The Kitchen Guide">
+        <p>The Kitchen Guide is written by Barro Kitchens, a stainless-steel kitchen fabricator in Quezon City that makes <a href="/services/exhaust-and-fresh-air-systems/">exhaust systems</a>, <a href="/services/commercial-kitchen-fit-out/">complete kitchens</a>, <a href="/services/kitchen-fire-suppression/">fire suppression</a> and <a href="/products/stainless-steel-range-hoods/">range hoods</a>. Planning a kitchen? <a href="/sales/clientinformationrequest/">Send us a brief</a>.</p>
+      </aside>
       <p class="art-copy">© 2026 Barro Industries OPC. All rights reserved. The text and designs on this page are our own work and may not be copied or reused without written permission. Photographs are credited where they appear.</p>
     </article>
   </div>
@@ -1534,21 +1532,6 @@ body{margin:0;background:#fff;color:#0E1116}
   </div>
 </section>
 
-<section class="pg-cta" id="get-a-quote" aria-labelledby="cta-h">
-  <div class="site-wrap pg-cta-in">
-    <div>
-      <p class="eyebrow">Get started</p>
-      <h2 id="cta-h">Tell us about your project</h2>
-      <p class="site-lead">Tell us what you need and we will come back with a quotation. No account needed.</p>
-    </div>
-    <div class="pg-cta-actions">
-      <a class="site-btn site-btn-primary" href="/sales/clientinformationrequest/">Send a project brief</a>
-      <a class="site-btn site-btn-outline" href="/catalogue/?quote=1">Get a quote</a>
-      <a class="site-btn site-btn-outline" href="https://m.me/barrokitchens" rel="noopener" target="_blank" data-brand><svg class="msg-ic" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>Message us</a>
-      <p class="pg-cta-or">Sales inquiries: <a href="tel:+639208018475">0920 801 8475</a><br>or call <a href="tel:+639276836300">0927 683 6300</a><br>or email <a href="mailto:hello@barroindustries.com">hello@barroindustries.com</a></p>
-    </div>
-  </div>
-</section>
 </main>
 
 <footer id="site-footer">

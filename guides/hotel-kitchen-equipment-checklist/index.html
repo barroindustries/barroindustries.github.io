@@ -10,7 +10,7 @@
      from the JSON-LD data block below) and no style attribute. The scripts are the shared /js/site.js (phone menu) and /js/late-fonts.js. Not in the service
      worker's PRECACHE. Edit the text in the page, then keep the title, description, canonical, Open Graph, JSON-LD (the FAQ and the breadcrumb) and the visible
      text in step: tests/content-assets.test.mjs pins all of them. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com https://connect.facebook.net; style-src 'self' 'sha256-wr4//gmTYh2Xq32nyG30EUxCihpAEfGjaYMYaBClDr4=' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://www.google.com https://googleads.g.doubleclick.net https://www.googleadservices.com https://www.facebook.com; connect-src 'self' https://www.google.com https://googleads.g.doubleclick.net https://www.googleadservices.com https://*.google.com https://www.facebook.com https://connect.facebook.net; frame-src https://td.doubleclick.net https://www.googletagmanager.com; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com https://connect.facebook.net; style-src 'self' 'sha256-1UuzAD+DAYYJsgjZ9N6LTBkkjCLPvVuSpsx0/SUmKfY=' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://www.google.com https://googleads.g.doubleclick.net https://www.googleadservices.com https://www.facebook.com; connect-src 'self' https://www.google.com https://googleads.g.doubleclick.net https://www.googleadservices.com https://*.google.com https://www.facebook.com https://connect.facebook.net; frame-src https://td.doubleclick.net https://www.googletagmanager.com; object-src 'none'; base-uri 'self'; form-action 'self'">
 <title>A hotel kitchen equipment checklist, by zone | Barro Kitchens</title>
 <meta name="description" content="A hotel kitchen equipment checklist for the Philippines from Barro Kitchens (Barro Industries): cooking line, banquets, room service, bakery, stores, dishwashing.">
 <link rel="canonical" href="https://barroindustries.com/guides/hotel-kitchen-equipment-checklist/">
@@ -196,7 +196,7 @@
           "name": "How big should the exhaust hood be for a hotel cooking line?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Size the hood and exhaust for the full line you could run, not just today’s menu. The canopy should be longer and deeper than the equipment under it, and fresh air must replace what it removes. Send us your equipment list and room measurements, and we will size it with you."
+            "text": "Size the hood and exhaust for the full line you could run, not just today’s menu. The canopy should be longer and deeper than the equipment under it, and fresh air must replace what it removes. Give the hood maker your equipment list and room measurements."
           }
         },
         {
@@ -204,15 +204,15 @@
           "name": "Which hotel kitchen equipment can be made to my size?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Our work tables, sinks, dish tables, gas stoves, wok ranges, griddles, grillers, fryers, hoods, cabinets, shelving and racks are made to order, built to your exact dimensions, in food-grade SS304 as standard. The standard finish is hairline, with brushed, mirror or satin on request. Dishwashers, trolleys and bain maries are bought separately."
+            "text": "A fabricator can make work tables, sinks, dish tables, gas stoves, wok ranges, griddles, grillers, fryers, hoods, cabinets, shelving and racks to your exact dimensions. Dishwashers, trolleys and bain maries are bought separately."
           }
         },
         {
           "@type": "Question",
-          "name": "Do you design and install kitchens for hotels in Metro Manila and Luzon?",
+          "name": "Who designs and installs a hotel kitchen?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Yes. We fit out restaurant and hotel kitchens: we design, fabricate, deliver and install, then commission everything on site, including the exhaust, fresh-air, gas and fire suppression systems. We work across Metro Manila and Luzon. For a hotel or resort project, send us a full project brief."
+            "text": "A kitchen fabricator or contractor can design, build and install it, then commission everything on site, including the exhaust, fresh-air, gas and fire suppression systems. Ask the BFP what it expects of the hood and the fire suppression."
           }
         }
       ]
@@ -1034,7 +1034,7 @@ body{margin:0;background:#fff;color:#0E1116}
 #site .art p,#site .art li{color:var(--site-ink);font-size:1.0625rem;line-height:1.72}
 #site .art h2{margin-top:clamp(44px,5.4vw,64px);margin-bottom:0;font-size:clamp(1.75rem,1.5vw + 1.25rem,2.35rem);scroll-margin-top:calc(var(--site-head) + 12px)}
 #site .art h2+*{margin-top:16px}
-#site .art h3{margin-top:34px;margin-bottom:0;font-size:clamp(1.25rem,.6vw + 1.1rem,1.5rem);line-height:1.25}
+#site .art h3{margin-top:34px;margin-bottom:0;font-size:clamp(1.25rem,.6vw + 1.1rem,1.5rem);line-height:1.25}#site .art .pg-card h3{margin:0 0 8px}
 #site .art h3+*{margin-top:10px}
 #site .art a{color:var(--site-navy);text-decoration-color:var(--site-gold);text-underline-offset:3px}
 #site .art a:hover{text-decoration-thickness:2px}
@@ -1055,6 +1055,8 @@ body{margin:0;background:#fff;color:#0E1116}
 #site .art-keys li{font-size:1.0625rem}
 #site .art-note{padding:16px 20px;border-left:3px solid var(--site-gold);background:var(--site-paper);color:var(--site-muted)}
 #site .art-note p{color:var(--site-muted);font-size:1rem;line-height:1.65}
+/* the one quiet note about Barro Kitchens at the end of every guide (owner 2026-12-06: the guide informs; scripts/guide-endnote.js) */
+#site .art-endnote{margin-top:32px}#site .art-endnote p{margin:0;color:var(--site-muted);font-size:.875rem;line-height:1.6}#site .art-endnote a{color:inherit;text-decoration-color:var(--site-line-gold);text-underline-offset:2px}
 
 /* ── a table inside the article: the same stacked-card table as the service pages, set a little tighter ── */
 #site .art .pg-table-wrap{margin-top:22px}
@@ -1295,7 +1297,7 @@ body{margin:0;background:#fff;color:#0E1116}
       <p class="site-lead">A hotel or resort kitchen runs breakfast, à la carte, room service and banquets at once. This checklist goes zone by zone, so each service gets the equipment it leans on.</p>
       <p class="art-meta"><span>By Barro Kitchens</span><span aria-hidden="true">·</span><time datetime="2026-11-19">November 2026</time><span aria-hidden="true">·</span><span>6 min read</span></p>
       <p class="art-meta-note"><a href="/guides/editorial-standards/">How we research and cite</a></p>
-      <p class="pg-hero-cta"><a class="site-btn site-btn-primary" href="/catalogue/?quote=1">Get a quote</a><a class="site-btn site-btn-outline" href="#cooking-line">Start with the cooking line</a></p>
+      <p class="pg-hero-cta"><a class="site-btn site-btn-primary" href="#cooking-line">Start with the cooking line</a></p>
     </div>
     <figure class="pg-hero-media">
       <img src="/site/img/guides/hotel-kitchen-equipment-checklist.webp" srcset="/site/img/guides/hotel-kitchen-equipment-checklist-thumb.webp 600w, /site/img/guides/hotel-kitchen-equipment-checklist-1000.webp 1000w, /site/img/guides/hotel-kitchen-equipment-checklist.webp 1600w" sizes="(min-width:900px) 520px, 70vw" width="1600" height="1067" alt="Cooks in white jackets and toques working at the pass of a busy professional kitchen under heat lamps" fetchpriority="high" decoding="async">
@@ -1319,8 +1321,7 @@ body{margin:0;background:#fff;color:#0E1116}
           <li><a href="#bakery-stores">Bakery, pastry and stores</a></li>
           <li><a href="#dishwashing">Dishwashing and the back of house</a></li>
           <li><a href="#planning">Planning tips for the whole kitchen</a></li>
-          <li><a href="#checklist">A checklist before you brief us</a></li>
-          <li><a href="#help">How Barro Kitchens can help</a></li>
+          <li><a href="#checklist">A checklist before you order</a></li>
           <li><a href="#faq">Questions and answers</a></li>
       </ol>
     </nav>
@@ -1356,13 +1357,13 @@ body{margin:0;background:#fff;color:#0E1116}
         <h2 id="cooking-line-h">The main cooking line</h2>
         <p>Put the heat-producing equipment in one line under one hood, so smoke, grease and gas are handled together (American Society of Heating, Refrigerating and Air-Conditioning Engineers [ASHRAE], 2019; Health and Safety Executive [HSE], 2017). A hotel line usually combines:</p>
         <ul>
-        <li><a href="/products/commercial-gas-stoves/"><strong>Gas stoves</strong></a>: one to six burner positions, each chosen one by one (wok, high-pressure, low-pressure or soup), with a griller, griddle, oven or fryer where the menu needs one.</li>
-        <li><a href="/products/commercial-wok-ranges/"><strong>Wok ranges</strong></a>: one to three wok holes, with an optional rear stock burner.</li>
-        <li><a href="/products/commercial-griddles-grillers-and-fryers/"><strong>Griddles, grillers and fryers</strong></a>: a griddle for the breakfast line, a lava-rock griller for the grill station and a fryer beside them.</li>
-        <li><strong>A salamander</strong> to finish dishes. The <a href="/catalogue/#cat-cooking">catalogue</a> lists a salamander oven (broiler).</li>
-        <li><a href="/products/stainless-steel-work-tables/"><strong>Work tables</strong></a> along the line, with an undershelf for pans and an upper shelf for condiments.</li>
+        <li><strong>Gas stoves</strong>: burner positions chosen by type (wok, high-pressure, low-pressure or soup), with a griller, griddle, oven or fryer where the menu needs one.</li>
+        <li><strong>Wok ranges</strong>: as many wok holes as the menu needs, with a stock burner at the rear if you want one.</li>
+        <li><strong>Griddles, grillers and fryers</strong>: a griddle for the breakfast line, a lava-rock griller for the grill station and a fryer beside them.</li>
+        <li><strong>A salamander</strong> to finish dishes. See the <a href="/guides/salamander-broiler-guide/">salamander broiler guide</a>.</li>
+        <li><strong>Work tables</strong> along the line, with an undershelf for pans and an upper shelf for condiments.</li>
         </ul>
-        <p>The hood, exhaust, fresh air, LPG line and fire suppression go over and behind the line. Our <a href="/guides/commercial-kitchen-exhaust-hood-guide/">exhaust hood guide</a> covers sizing.</p>
+        <p>The hood, exhaust, fresh air, LPG line and fire suppression go over and behind the line. The <a href="/guides/commercial-kitchen-exhaust-hood-guide/">exhaust hood guide</a> covers sizing.</p>
       </section>
 
       <section id="banquet" aria-labelledby="banquet-h">
@@ -1370,7 +1371,7 @@ body{margin:0;background:#fff;color:#0E1116}
         <div class="art-pick">
         <div>
         <h3>Banquets</h3>
-        <p>One large peak. Plan a long cooking line with a soup burner for stock pots, a steamer, hot holding and rows of plating tables. The catalogue lists a six-tray gas rice steamer and a three-shelf display warmer.</p>
+        <p>One large peak. Plan a long cooking line with a soup burner for stock pots, a steamer, hot holding and rows of plating tables. See the <a href="/guides/commercial-rice-steamer-guide/">rice steamer guide</a> and the <a href="/guides/hot-holding-cabinet-guide/">hot holding cabinet guide</a>.</p>
         </div>
         <div>
         <h3>Buffets</h3>
@@ -1381,13 +1382,13 @@ body{margin:0;background:#fff;color:#0E1116}
         <p>Small orders travel far. Put a plating counter and hot holding near the service lift, and keep the route short, because food cools on the way.</p>
         </div>
         </div>
-        <p>Bain maries, chafing dishes and trolleys come from specialist suppliers, so tell us their sizes. Our <a href="/guides/kitchen-trolley-guide/">kitchen trolley guide</a> covers trolleys.</p>
+        <p>Bain maries, chafing dishes and trolleys come from specialist suppliers, so give the fabricator their sizes. The <a href="/guides/kitchen-trolley-guide/">kitchen trolley guide</a> covers trolleys.</p>
       </section>
 
       <section id="bakery-stores" aria-labelledby="bakery-stores-h">
         <h2 id="bakery-stores-h">Bakery, pastry and stores</h2>
-        <p>The bakery or pastry section needs an oven, and our <a href="/catalogue/#cat-cooking">Pugon pandesal oven</a> suits everyday bread. The catalogue lists an insulated dough proofing cabinet and a cake chiller. Pastry cooks often prefer lower tables, and ours are made to the height you set. Our <a href="/guides/commercial-bakery-equipment-guide/">bakery equipment guide</a> follows the whole line.</p>
-        <p>For stores, our <a href="/products/stainless-steel-racks/">racks</a> have three to six tiers, with or without wheels. <a href="/products/stainless-steel-shelving/">Wall shelving</a> can be slotted, so water drains through, and floor-standing <a href="/products/stainless-steel-cabinets/">cabinets</a> hold pans and dry goods. Put a receiving table and a scale by the delivery door, and the chillers and freezers, listed under <a href="/catalogue/#cat-refrigeration">Refrigeration</a>, near receiving and preparation.</p>
+        <p>The bakery or pastry section needs an oven, and a <a href="/guides/pandesal-oven-pugon-guide/">pugon pandesal oven</a> suits everyday bread. Add an insulated dough proofing cabinet and a cake chiller if the menu needs them. Pastry cooks often prefer lower tables, so set the table height to the cook. The <a href="/guides/commercial-bakery-equipment-guide/">bakery equipment guide</a> follows the whole line.</p>
+        <p>For stores, racks can be fixed or on wheels. Wall shelving can be slotted, so water drains through, and floor-standing cabinets hold pans and dry goods. Put a receiving table and a scale by the delivery door, and the chillers and freezers near receiving and preparation.</p>
         <figure class="art-fig">
         <img src="/site/img/projects/dmmmsu/03.webp" srcset="/site/img/projects/dmmmsu/03-thumb.webp 600w, /site/img/projects/dmmmsu/03.webp 1600w" sizes="(min-width:1024px) 704px, 100vw" width="1600" height="1200" alt="DMMMSU — stainless-steel tables and racks installed in the room" loading="lazy" decoding="async">
         <figcaption>Stainless-steel tables and racks installed in the room at DMMMSU.</figcaption>
@@ -1398,10 +1399,10 @@ body{margin:0;background:#fff;color:#0E1116}
         <h2 id="dishwashing-h">Dishwashing and the back of house</h2>
         <p>A banquet sends a wave of dirty plates at once. Keep washing apart from food, with one route in for dirty dishes and one out for clean ones.</p>
         <ul>
-        <li><strong>Sinks.</strong> A <a href="/products/stainless-steel-sinks/">sink table</a> with a pre-rinse spray faucet for the first wash, and a three-bowl sink to wash, rinse and sanitise, with racks beside it to drain.</li>
-        <li><strong>Dish tables.</strong> A <a href="/products/stainless-steel-dish-tables/">soiled table</a> for loading and a clean table where washed dishes land, with the dishwasher on the left or the right. The machine is separate, so give us its size.</li>
+        <li><strong>Sinks.</strong> A sink table with a pre-rinse spray faucet for the first wash, and a three-bowl sink to wash, rinse and sanitise, with racks beside it to drain.</li>
+        <li><strong>Dish tables.</strong> A soiled table for loading and a clean table where washed dishes land, with the dishwasher on the left or the right. The machine is separate, so give the fabricator its size.</li>
         </ul>
-        <p>If the room allows, give banquets their own wash area. A team canteen is a small kitchen of its own: see our <a href="/guides/small-restaurant-kitchen-setup/">small restaurant kitchen guide</a>.</p>
+        <p>If the room allows, give banquets their own wash area. A team canteen is a small kitchen of its own: see the <a href="/guides/small-restaurant-kitchen-setup/">small restaurant kitchen guide</a>.</p>
       </section>
 
       <section id="planning" aria-labelledby="planning-h">
@@ -1409,15 +1410,15 @@ body{margin:0;background:#fff;color:#0E1116}
         <ul>
         <li><strong>Separate the lines if you can.</strong> Banquets and à la carte peak at different times. If they share a line, size the hood, exhaust and gas pipe for everything at once (HSE, 2017).</li>
         <li><strong>Size for the full line, not today’s menu.</strong> The hood and duct are hard to change later.</li>
-        <li><strong>Draw the corridors.</strong> Trolleys need clear routes between the line, the hall and the wash area; our <a href="/guides/how-to-plan-a-commercial-kitchen-layout/">layout guide</a> gives rules of thumb.</li>
-        <li><strong>Measure the way in.</strong> Check the service lift, doors and corridors at their narrowest point. Our equipment is built to the dimensions you give.</li>
-        <li><strong>Plan gas and fire together.</strong> List every gas appliance for the <a href="/guides/lpg-gas-line-for-restaurants/">LPG line</a>, and ask the Bureau of Fire Protection (BFP) what it expects of the hood and the <a href="/services/kitchen-fire-suppression/">fire suppression</a>.</li>
+        <li><strong>Draw the corridors.</strong> Trolleys need clear routes between the line, the hall and the wash area; the <a href="/guides/how-to-plan-a-commercial-kitchen-layout/">layout guide</a> gives rules of thumb.</li>
+        <li><strong>Measure the way in.</strong> Check the service lift, doors and corridors at their narrowest point. Equipment made to size is built to the dimensions you give.</li>
+        <li><strong>Plan gas and fire together.</strong> List every gas appliance for the <a href="/guides/lpg-gas-line-for-restaurants/">LPG line</a>, and ask the Bureau of Fire Protection (BFP) what it expects of the hood and the fire suppression.</li>
         </ul>
       </section>
 
       <section id="checklist" aria-labelledby="checklist-h">
-        <h2 id="checklist-h">A checklist before you brief us</h2>
-        <p>For the basics, see our <a href="/guides/commercial-kitchen-equipment-checklist/">commercial kitchen equipment list</a>. Then add:</p>
+        <h2 id="checklist-h">A checklist before you order</h2>
+        <p>For the basics, see the <a href="/guides/commercial-kitchen-equipment-checklist/">commercial kitchen equipment list</a>. Then add:</p>
         <ul class="art-check">
         <li>Every service you run, with its busiest time.</li>
         <li>The cooking line, with the length of each piece.</li>
@@ -1428,12 +1429,6 @@ body{margin:0;background:#fff;color:#0E1116}
         <li>Door, lift and corridor widths at the narrowest point.</li>
         <li>What is made to order, and what you buy separately.</li>
         </ul>
-      </section>
-
-      <section id="help" aria-labelledby="help-h">
-        <h2 id="help-h">How Barro Kitchens can help</h2>
-        <p>We have 23 years in business, and our <a href="/services/commercial-kitchen-fit-out/">kitchen fit-outs</a> serve restaurants and hotels. We design, fabricate, deliver and install, and commission everything on site. For stainless-steel pieces that are not on our product pages we can <a href="/services/stainless-steel-fabrication/">fabricate to your drawing</a>.</p>
-        <p>Start with the <a href="/sales/clientinformationrequest/">project brief</a>: add your services, floor plan and equipment list. Or configure items in the <a href="/catalogue/">catalogue</a> and request a quote online. An estimated range appears as your list grows, then our team sends the final quotation. No account is needed. We give a 12-month warranty on workmanship, and full-kitchen projects can add 12 months of preventive maintenance service (PMS) with KitchenShield™.</p>
       </section>
 
 <section id="faq" aria-labelledby="faq-h">
@@ -1449,18 +1444,21 @@ body{margin:0;background:#fff;color:#0E1116}
       </div>
       <div class="faq-item">
         <h3>How big should the exhaust hood be for a hotel cooking line?</h3>
-        <p>Size the hood and exhaust for the full line you could run, not just today’s menu. The canopy should be longer and deeper than the equipment under it, and fresh air must replace what it removes. Send us your equipment list and room measurements, and we will size it with you.</p>
+        <p>Size the hood and exhaust for the full line you could run, not just today’s menu. The canopy should be longer and deeper than the equipment under it, and fresh air must replace what it removes. Give the hood maker your equipment list and room measurements.</p>
       </div>
       <div class="faq-item">
         <h3>Which hotel kitchen equipment can be made to my size?</h3>
-        <p>Our work tables, sinks, dish tables, gas stoves, wok ranges, griddles, grillers, fryers, hoods, cabinets, shelving and racks are made to order, built to your exact dimensions, in food-grade SS304 as standard. The standard finish is hairline, with brushed, mirror or satin on request. Dishwashers, trolleys and bain maries are bought separately.</p>
+        <p>A fabricator can make work tables, sinks, dish tables, gas stoves, wok ranges, griddles, grillers, fryers, hoods, cabinets, shelving and racks to your exact dimensions. Dishwashers, trolleys and bain maries are bought separately.</p>
       </div>
       <div class="faq-item">
-        <h3>Do you design and install kitchens for hotels in Metro Manila and Luzon?</h3>
-        <p>Yes. We fit out restaurant and hotel kitchens: we design, fabricate, deliver and install, then commission everything on site, including the exhaust, fresh-air, gas and fire suppression systems. We work across Metro Manila and Luzon. For a hotel or resort project, send us a full project brief.</p>
+        <h3>Who designs and installs a hotel kitchen?</h3>
+        <p>A kitchen fabricator or contractor can design, build and install it, then commission everything on site, including the exhaust, fresh-air, gas and fire suppression systems. Ask the BFP what it expects of the hood and the fire suppression.</p>
       </div>
     </div>
   </section>
+      <aside class="art-endnote" aria-label="About The Kitchen Guide">
+        <p>The Kitchen Guide is written by Barro Kitchens, a stainless-steel kitchen fabricator in Quezon City that makes <a href="/services/commercial-kitchen-fit-out/">complete kitchens</a>, <a href="/services/stainless-steel-fabrication/">custom stainless work</a>, <a href="/products/commercial-gas-stoves/">gas stoves</a> and <a href="/products/commercial-wok-ranges/">wok ranges</a>. Planning a kitchen? <a href="/sales/clientinformationrequest/">Send us a brief</a>.</p>
+      </aside>
       <p class="art-copy">© 2026 Barro Industries OPC. All rights reserved. The text and designs on this page are our own work and may not be copied or reused without written permission. Photographs are credited where they appear.</p>
     </article>
   </div>
@@ -1513,21 +1511,6 @@ body{margin:0;background:#fff;color:#0E1116}
   </div>
 </section>
 
-<section class="pg-cta" id="get-a-quote" aria-labelledby="cta-h">
-  <div class="site-wrap pg-cta-in">
-    <div>
-      <p class="eyebrow">Get started</p>
-      <h2 id="cta-h">Tell us about your project</h2>
-      <p class="site-lead">Tell us what you need and we will come back with a quotation. No account needed.</p>
-    </div>
-    <div class="pg-cta-actions">
-      <a class="site-btn site-btn-primary" href="/sales/clientinformationrequest/">Send a project brief</a>
-      <a class="site-btn site-btn-outline" href="/catalogue/?quote=1">Get a quote</a>
-      <a class="site-btn site-btn-outline" href="https://m.me/barrokitchens" rel="noopener" target="_blank" data-brand><svg class="msg-ic" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>Message us</a>
-      <p class="pg-cta-or">Sales inquiries: <a href="tel:+639208018475">0920 801 8475</a><br>or call <a href="tel:+639276836300">0927 683 6300</a><br>or email <a href="mailto:hello@barroindustries.com">hello@barroindustries.com</a></p>
-    </div>
-  </div>
-</section>
 </main>
 
 <footer id="site-footer">

@@ -10,7 +10,7 @@
      from the JSON-LD data block below) and no style attribute. The scripts are the shared /js/site.js (phone menu) and /js/late-fonts.js. Not in the service
      worker's PRECACHE. Edit the text in the page, then keep the title, description, canonical, Open Graph, JSON-LD (the FAQ and the breadcrumb) and the visible
      text in step: tests/content-assets.test.mjs pins all of them. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com https://connect.facebook.net; style-src 'self' 'sha256-wr4//gmTYh2Xq32nyG30EUxCihpAEfGjaYMYaBClDr4=' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://www.google.com https://googleads.g.doubleclick.net https://www.googleadservices.com https://www.facebook.com; connect-src 'self' https://www.google.com https://googleads.g.doubleclick.net https://www.googleadservices.com https://*.google.com https://www.facebook.com https://connect.facebook.net; frame-src https://td.doubleclick.net https://www.googletagmanager.com; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com https://connect.facebook.net; style-src 'self' 'sha256-1UuzAD+DAYYJsgjZ9N6LTBkkjCLPvVuSpsx0/SUmKfY=' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://www.google.com https://googleads.g.doubleclick.net https://www.googleadservices.com https://www.facebook.com; connect-src 'self' https://www.google.com https://googleads.g.doubleclick.net https://www.googleadservices.com https://*.google.com https://www.facebook.com https://connect.facebook.net; frame-src https://td.doubleclick.net https://www.googletagmanager.com; object-src 'none'; base-uri 'self'; form-action 'self'">
 <title>Locally Made vs Imported Kitchen Equipment | Barro Kitchens</title>
 <meta name="description" content="Locally made or imported kitchen equipment? Barro Kitchens (Barro Industries) explains what suits each: fit, parts, service and the questions to ask a supplier.">
 <link rel="canonical" href="https://barroindustries.com/guides/local-vs-imported-kitchen-equipment-philippines/">
@@ -186,15 +186,15 @@
           "name": "Is locally fabricated stainless steel the same grade as imported?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "The grade comes from the steel, not from where the piece is made. SS304 and SS316 look the same, so ask for the grade, thickness and finish to be written on the quotation. Our made-to-order pieces are food-grade SS304 as standard, with laboratory-grade SS316 on request."
+            "text": "The grade comes from the steel, not from where the piece is made. SS304 and SS316 look the same, so ask for the grade, thickness and finish to be written on the quotation."
           }
         },
         {
           "@type": "Question",
-          "name": "Can you build around the imported equipment I have chosen?",
+          "name": "Can a fabricator build around the imported equipment I have chosen?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Yes. Send the model, its size, its door swing and where its water, drain, power or gas connect, and we plan the layout around it. Our dish tables, for example, are made with the dishwasher on the left or on the right."
+            "text": "Yes, when the fabricator has the model, its size, its door swing and where its water, drain, power or gas connect. A dish table, for example, can be made with the dishwasher on the left or on the right."
           }
         },
         {
@@ -202,15 +202,15 @@
           "name": "Which kitchen equipment is usually bought in rather than made to order?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Machines built around a compressor, a motor or an electronic controller are usually bought in. Examples are refrigeration, dishwashers, ice machines and mixers. Our catalogue lists chillers and freezers under Refrigeration, and bought-in items keep the specification shown in their catalogue notes. Dishwashers are not in our catalogue."
+            "text": "Machines built around a compressor, a motor or an electronic controller are usually bought in. Examples are refrigeration, dishwashers, ice machines and mixers. Ask for the maker’s data sheet before you choose one."
           }
         },
         {
           "@type": "Question",
-          "name": "Do you make stainless-steel kitchen equipment in the Philippines?",
+          "name": "Can stainless-steel kitchen equipment be made in the Philippines?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Yes. Our work tables, sinks, dish tables, gas stoves, wok ranges, griddles, grillers and fryers, range hoods, cabinets, shelving and racks are all made to order, built to your exact dimensions, in food-grade SS304 as standard. We make them in Quezon City, then deliver and install."
+            "text": "Yes. Work tables, sinks, dish tables, gas stoves, wok ranges, griddles, grillers and fryers, range hoods, cabinets, shelving and racks can all be made to order in the Philippines, built to exact dimensions. Ask each fabricator what it makes, and whether it also delivers and installs."
           }
         }
       ]
@@ -1032,7 +1032,7 @@ body{margin:0;background:#fff;color:#0E1116}
 #site .art p,#site .art li{color:var(--site-ink);font-size:1.0625rem;line-height:1.72}
 #site .art h2{margin-top:clamp(44px,5.4vw,64px);margin-bottom:0;font-size:clamp(1.75rem,1.5vw + 1.25rem,2.35rem);scroll-margin-top:calc(var(--site-head) + 12px)}
 #site .art h2+*{margin-top:16px}
-#site .art h3{margin-top:34px;margin-bottom:0;font-size:clamp(1.25rem,.6vw + 1.1rem,1.5rem);line-height:1.25}
+#site .art h3{margin-top:34px;margin-bottom:0;font-size:clamp(1.25rem,.6vw + 1.1rem,1.5rem);line-height:1.25}#site .art .pg-card h3{margin:0 0 8px}
 #site .art h3+*{margin-top:10px}
 #site .art a{color:var(--site-navy);text-decoration-color:var(--site-gold);text-underline-offset:3px}
 #site .art a:hover{text-decoration-thickness:2px}
@@ -1053,6 +1053,8 @@ body{margin:0;background:#fff;color:#0E1116}
 #site .art-keys li{font-size:1.0625rem}
 #site .art-note{padding:16px 20px;border-left:3px solid var(--site-gold);background:var(--site-paper);color:var(--site-muted)}
 #site .art-note p{color:var(--site-muted);font-size:1rem;line-height:1.65}
+/* the one quiet note about Barro Kitchens at the end of every guide (owner 2026-12-06: the guide informs; scripts/guide-endnote.js) */
+#site .art-endnote{margin-top:32px}#site .art-endnote p{margin:0;color:var(--site-muted);font-size:.875rem;line-height:1.6}#site .art-endnote a{color:inherit;text-decoration-color:var(--site-line-gold);text-underline-offset:2px}
 
 /* ── a table inside the article: the same stacked-card table as the service pages, set a little tighter ── */
 #site .art .pg-table-wrap{margin-top:22px}
@@ -1293,7 +1295,7 @@ body{margin:0;background:#fff;color:#0E1116}
       <p class="site-lead">Most commercial kitchens use both: stainless-steel pieces made to size, and machines bought in from specialist makers. This guide shows where each suits, and what to ask before you order.</p>
       <p class="art-meta"><span>By Barro Kitchens</span><span aria-hidden="true">·</span><time datetime="2026-11-19">November 2026</time><span aria-hidden="true">·</span><span>6 min read</span></p>
       <p class="art-meta-note"><a href="/guides/editorial-standards/">How we research and cite</a></p>
-      <p class="pg-hero-cta"><a class="site-btn site-btn-primary" href="/catalogue/?quote=1">Get a quote</a><a class="site-btn site-btn-outline" href="#questions">Questions to ask a supplier</a></p>
+      <p class="pg-hero-cta"><a class="site-btn site-btn-primary" href="#questions">Questions to ask a supplier</a></p>
     </div>
     <figure class="pg-hero-media">
       <img src="/site/img/guides/local-vs-imported-kitchen-equipment-philippines.webp" srcset="/site/img/guides/local-vs-imported-kitchen-equipment-philippines-thumb.webp 600w, /site/img/guides/local-vs-imported-kitchen-equipment-philippines-1000.webp 1000w, /site/img/guides/local-vs-imported-kitchen-equipment-philippines.webp 1600w" sizes="(min-width:900px) 520px, 70vw" width="1600" height="1067" alt="A hand placing a coloured pin on a world map" fetchpriority="high" decoding="async">
@@ -1316,7 +1318,6 @@ body{margin:0;background:#fff;color:#0E1116}
           <li><a href="#imported">Where bought-in machines suit</a></li>
           <li><a href="#questions">Questions to ask any supplier</a></li>
           <li><a href="#mix">Planning a kitchen that uses both</a></li>
-          <li><a href="#help">How Barro Kitchens can help</a></li>
           <li><a href="#faq">Questions and answers</a></li>
       </ol>
     </nav>
@@ -1354,21 +1355,20 @@ body{margin:0;background:#fff;color:#0E1116}
         <h2 id="local-h">Where locally made equipment suits</h2>
         <ul>
         <li><strong>Fit.</strong> A fabricator builds to your measurements, so a table can be made to the exact length your wall allows. A fixed-size unit makes you fit the room to the piece.</li>
-        <li><strong>Changes.</strong> A different faucet, an extra shelf or a backsplash on the wall side are small changes on a made-to-order table or sink. Our configurator lets you choose the faucet and the shelves, and a backsplash goes in as a note on your request.</li>
+        <li><strong>Changes.</strong> A different faucet, an extra shelf or a backsplash on the wall side are small changes on a made-to-order table or sink.</li>
         <li><strong>Repair and parts.</strong> The shop that made a piece knows how it was built, and a welded seam can be repaired. Burners, valves and wheels are common parts, which a local shop can usually replace.</li>
-        <li><strong>One team.</strong> The team that makes the equipment also delivers it, installs it and commissions it on site.</li>
+        <li><strong>One team.</strong> Ask whether the team that makes the equipment also delivers it, installs it and commissions it on site.</li>
         </ul>
         <figure class="art-fig">
         <img src="/site/img/projects/dmmmsu/02.webp" srcset="/site/img/projects/dmmmsu/02-thumb.webp 600w, /site/img/projects/dmmmsu/02.webp 1600w" sizes="(min-width:1024px) 704px, 100vw" width="1600" height="1200" alt="DMMMSU — room installed with stainless-steel tables, racks and shelving" loading="lazy" decoding="async">
         <figcaption>Stainless-steel tables, racks and shelving installed at DMMMSU.</figcaption>
         </figure>
-        <p>Our made-to-order tables, sinks and stoves have a 1.5&nbsp;mm (16 gauge) top plate, and bodies and shelving are 1.2&nbsp;mm. We use food-grade SS304 as standard and laboratory-grade SS316 on request, with seams welded and ground smooth. Our <a href="/guides/custom-stainless-steel-fabrication-guide/">fabrication guide</a> explains how to order work to your drawing.</p>
+        <p>Ask for seams welded and ground smooth, and for the grade and thickness in writing. The <a href="/guides/custom-stainless-steel-fabrication-guide/">fabrication guide</a> explains how to order work to your drawing.</p>
       </section>
 
       <section id="imported" aria-labelledby="imported-h">
         <h2 id="imported-h">Where bought-in machines suit</h2>
-        <p>Refrigeration, dishwashers, ice machines, mixers and slicers rely on compressors, motors and controllers. Specialist makers produce these in volume, so a fabricator is not the natural source, and many are imported. Our catalogue lists chillers and freezers under <a href="/catalogue/#cat-refrigeration">Refrigeration</a>, and a fit-out can include them. Dishwashers are not in our catalogue.</p>
-        <p>Some catalogue items are bought-in equipment, such as refrigeration. They keep the specification shown in their catalogue notes, so read the notes before you request a quote.</p>
+        <p>Refrigeration, dishwashers, ice machines, mixers and slicers rely on compressors, motors and controllers. Specialist makers produce these in volume, so a fabricator is not the natural source, and many are imported.</p>
         <p>Before you choose any machine, ask for the maker’s data sheet. It gives the size, the door swing, the space the machine needs around it for air and for service, and where its water, drain, power or gas connect.</p>
       </section>
 
@@ -1383,7 +1383,7 @@ body{margin:0;background:#fff;color:#0E1116}
         <tr><th scope="row">What grade and thickness is the steel?</th><td data-label="Why it matters">The grades look the same (Australian Stainless Steel Development Association, n.d.). Have SS304 or SS316, the thickness and the finish written on the quotation. See <a href="/guides/ss304-vs-ss316-stainless-steel/">SS304 vs SS316</a>.</td></tr>
         <tr><th scope="row">Can it be made to my exact size?</th><td data-label="Why it matters">A made-to-order piece fits the room. A fixed size means the room must fit the piece.</td></tr>
         <tr><th scope="row">Where do spare parts come from, and how soon?</th><td data-label="Why it matters">A burner, valve or controller that waits for shipping can stop a kitchen.</td></tr>
-        <tr><th scope="row">Who services it, and what does the warranty cover?</th><td data-label="Why it matters">Find out who answers a service call, and whether the warranty applies in the Philippines.</td></tr>
+        <tr><th scope="row">Who services it, and what does the after-sales cover include?</th><td data-label="Why it matters">Find out who answers a service call, and whether the after-sales cover applies in the Philippines.</td></tr>
         <tr><th scope="row">What is included?</th><td data-label="Why it matters">Delivery, installation, gas and water connections and commissioning are separate jobs. Ask who does each.</td></tr>
         <tr><th scope="row">Is it set up for my gas and my power?</th><td data-label="Why it matters">LPG is the common fuel here, and natural gas needs different burner jets (Propane 101, n.d.; see the <a href="/guides/lpg-gas-line-for-restaurants/">LPG gas line guide</a>). Check the voltage and frequency of electrical machines too.</td></tr>
         </tbody>
@@ -1397,16 +1397,10 @@ body{margin:0;background:#fff;color:#0E1116}
         <ul class="art-check">
         <li>Give the model, the size and the door swing of each machine you have chosen or already own.</li>
         <li>Mark where its water, drain, power or gas connect, and leave room to reach the back and the sides for service (U.S. Food and Drug Administration, 2026).</li>
-        <li>Build the steel around it. Our <a href="/products/stainless-steel-dish-tables/">dish tables</a> are made with your dishwasher on the left or on the right, to the length your wall allows.</li>
+        <li>Build the steel around it. A dish table can be made with the dishwasher on the left or on the right, to the length your wall allows.</li>
         <li>Agree in writing who supplies, connects and commissions each item.</li>
         </ul>
-        <p>Our <a href="/guides/commercial-kitchen-equipment-checklist/">equipment list</a> shows what each zone needs, and our <a href="/guides/how-to-plan-a-commercial-kitchen-layout/">layout guide</a> shows how to measure.</p>
-      </section>
-
-      <section id="help" aria-labelledby="help-h">
-        <h2 id="help-h">How Barro Kitchens can help</h2>
-        <p>Our own team builds stainless-steel tables, sinks, dish tables, cabinets, shelving, racks, stoves and hoods to order, and we design, deliver and install. Everything is built to your exact dimensions. See our <a href="/services/stainless-steel-fabrication/">stainless-steel fabrication</a> service.</p>
-        <p>The quickest way to start is the <a href="/sales/clientinformationrequest/">project brief</a>. Add the models of the machines you have chosen, and we plan the layout around them. Or <a href="/catalogue/">browse the catalogue</a> and request a quote online. No account is needed. We give a 12-month warranty on workmanship, and full-kitchen projects can add 12 months of preventive maintenance service (PMS) with KitchenShield™.</p>
+        <p>The <a href="/guides/commercial-kitchen-equipment-checklist/">equipment list</a> shows what each zone needs, and the <a href="/guides/how-to-plan-a-commercial-kitchen-layout/">layout guide</a> shows how to measure.</p>
       </section>
 
 <section id="faq" aria-labelledby="faq-h">
@@ -1418,22 +1412,25 @@ body{margin:0;background:#fff;color:#0E1116}
       </div>
       <div class="faq-item">
         <h3>Is locally fabricated stainless steel the same grade as imported?</h3>
-        <p>The grade comes from the steel, not from where the piece is made. SS304 and SS316 look the same, so ask for the grade, thickness and finish to be written on the quotation. Our made-to-order pieces are food-grade SS304 as standard, with laboratory-grade SS316 on request.</p>
+        <p>The grade comes from the steel, not from where the piece is made. SS304 and SS316 look the same, so ask for the grade, thickness and finish to be written on the quotation.</p>
       </div>
       <div class="faq-item">
-        <h3>Can you build around the imported equipment I have chosen?</h3>
-        <p>Yes. Send the model, its size, its door swing and where its water, drain, power or gas connect, and we plan the layout around it. Our dish tables, for example, are made with the dishwasher on the left or on the right.</p>
+        <h3>Can a fabricator build around the imported equipment I have chosen?</h3>
+        <p>Yes, when the fabricator has the model, its size, its door swing and where its water, drain, power or gas connect. A dish table, for example, can be made with the dishwasher on the left or on the right.</p>
       </div>
       <div class="faq-item">
         <h3>Which kitchen equipment is usually bought in rather than made to order?</h3>
-        <p>Machines built around a compressor, a motor or an electronic controller are usually bought in. Examples are refrigeration, dishwashers, ice machines and mixers. Our catalogue lists chillers and freezers under Refrigeration, and bought-in items keep the specification shown in their catalogue notes. Dishwashers are not in our catalogue.</p>
+        <p>Machines built around a compressor, a motor or an electronic controller are usually bought in. Examples are refrigeration, dishwashers, ice machines and mixers. Ask for the maker’s data sheet before you choose one.</p>
       </div>
       <div class="faq-item">
-        <h3>Do you make stainless-steel kitchen equipment in the Philippines?</h3>
-        <p>Yes. Our work tables, sinks, dish tables, gas stoves, wok ranges, griddles, grillers and fryers, range hoods, cabinets, shelving and racks are all made to order, built to your exact dimensions, in food-grade SS304 as standard. We make them in Quezon City, then deliver and install.</p>
+        <h3>Can stainless-steel kitchen equipment be made in the Philippines?</h3>
+        <p>Yes. Work tables, sinks, dish tables, gas stoves, wok ranges, griddles, grillers and fryers, range hoods, cabinets, shelving and racks can all be made to order in the Philippines, built to exact dimensions. Ask each fabricator what it makes, and whether it also delivers and installs.</p>
       </div>
     </div>
   </section>
+      <aside class="art-endnote" aria-label="About The Kitchen Guide">
+        <p>The Kitchen Guide is written by Barro Kitchens, a stainless-steel kitchen fabricator in Quezon City that makes <a href="/services/stainless-steel-fabrication/">custom stainless work</a> and <a href="/products/stainless-steel-dish-tables/">dish tables</a>. Planning a kitchen? <a href="/sales/clientinformationrequest/">Send us a brief</a>.</p>
+      </aside>
       <p class="art-copy">© 2026 Barro Industries OPC. All rights reserved. The text and designs on this page are our own work and may not be copied or reused without written permission. Photographs are credited where they appear.</p>
     </article>
   </div>
@@ -1486,21 +1483,6 @@ body{margin:0;background:#fff;color:#0E1116}
   </div>
 </section>
 
-<section class="pg-cta" id="get-a-quote" aria-labelledby="cta-h">
-  <div class="site-wrap pg-cta-in">
-    <div>
-      <p class="eyebrow">Get started</p>
-      <h2 id="cta-h">Tell us about your project</h2>
-      <p class="site-lead">Tell us what you need and we will come back with a quotation. No account needed.</p>
-    </div>
-    <div class="pg-cta-actions">
-      <a class="site-btn site-btn-primary" href="/sales/clientinformationrequest/">Send a project brief</a>
-      <a class="site-btn site-btn-outline" href="/catalogue/?quote=1">Get a quote</a>
-      <a class="site-btn site-btn-outline" href="https://m.me/barrokitchens" rel="noopener" target="_blank" data-brand><svg class="msg-ic" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>Message us</a>
-      <p class="pg-cta-or">Sales inquiries: <a href="tel:+639208018475">0920 801 8475</a><br>or call <a href="tel:+639276836300">0927 683 6300</a><br>or email <a href="mailto:hello@barroindustries.com">hello@barroindustries.com</a></p>
-    </div>
-  </div>
-</section>
 </main>
 
 <footer id="site-footer">

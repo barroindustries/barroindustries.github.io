@@ -10,7 +10,7 @@
      from the JSON-LD data block below) and no style attribute. The scripts are the shared /js/site.js (phone menu) and /js/late-fonts.js. Not in the service
      worker's PRECACHE. Edit the text in the page, then keep the title, description, canonical, Open Graph, JSON-LD (the FAQ and the breadcrumb) and the visible
      text in step: tests/content-assets.test.mjs pins all of them. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com https://connect.facebook.net; style-src 'self' 'sha256-wr4//gmTYh2Xq32nyG30EUxCihpAEfGjaYMYaBClDr4=' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://www.google.com https://googleads.g.doubleclick.net https://www.googleadservices.com https://www.facebook.com; connect-src 'self' https://www.google.com https://googleads.g.doubleclick.net https://www.googleadservices.com https://*.google.com https://www.facebook.com https://connect.facebook.net; frame-src https://td.doubleclick.net https://www.googletagmanager.com; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com https://connect.facebook.net; style-src 'self' 'sha256-1UuzAD+DAYYJsgjZ9N6LTBkkjCLPvVuSpsx0/SUmKfY=' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://www.google.com https://googleads.g.doubleclick.net https://www.googleadservices.com https://www.facebook.com; connect-src 'self' https://www.google.com https://googleads.g.doubleclick.net https://www.googleadservices.com https://*.google.com https://www.facebook.com https://connect.facebook.net; frame-src https://td.doubleclick.net https://www.googletagmanager.com; object-src 'none'; base-uri 'self'; form-action 'self'">
 <title>Dimsum Steamer Guide: Boilers and Baskets | Barro Kitchens</title>
 <meta name="description" content="How a commercial dimsum steamer works: boilers, baskets, sizing, water refill and drain, and where to place it. A guide from Barro Kitchens (Barro Industries).">
 <link rel="canonical" href="https://barroindustries.com/guides/dimsum-steamer-guide/">
@@ -227,10 +227,10 @@
         },
         {
           "@type": "Question",
-          "name": "Can you make a steamer for my kitchen?",
+          "name": "Can a steamer be fabricated to fit a kitchen?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "A steamer is not one of our catalogue items, but we can fabricate stainless-steel items to your drawing. Send a drawing or sketch with a project brief and ask for a quotation built to it. We also design, fabricate, deliver and install the hood and fresh-air supply over the line."
+            "text": "A steamer can be fabricated in stainless steel to your drawing. Give the fabricator a drawing or sketch and ask for a quotation built to it, and ask who supplies the hood and fresh-air supply over the line."
           }
         }
       ]
@@ -1052,7 +1052,7 @@ body{margin:0;background:#fff;color:#0E1116}
 #site .art p,#site .art li{color:var(--site-ink);font-size:1.0625rem;line-height:1.72}
 #site .art h2{margin-top:clamp(44px,5.4vw,64px);margin-bottom:0;font-size:clamp(1.75rem,1.5vw + 1.25rem,2.35rem);scroll-margin-top:calc(var(--site-head) + 12px)}
 #site .art h2+*{margin-top:16px}
-#site .art h3{margin-top:34px;margin-bottom:0;font-size:clamp(1.25rem,.6vw + 1.1rem,1.5rem);line-height:1.25}
+#site .art h3{margin-top:34px;margin-bottom:0;font-size:clamp(1.25rem,.6vw + 1.1rem,1.5rem);line-height:1.25}#site .art .pg-card h3{margin:0 0 8px}
 #site .art h3+*{margin-top:10px}
 #site .art a{color:var(--site-navy);text-decoration-color:var(--site-gold);text-underline-offset:3px}
 #site .art a:hover{text-decoration-thickness:2px}
@@ -1073,6 +1073,8 @@ body{margin:0;background:#fff;color:#0E1116}
 #site .art-keys li{font-size:1.0625rem}
 #site .art-note{padding:16px 20px;border-left:3px solid var(--site-gold);background:var(--site-paper);color:var(--site-muted)}
 #site .art-note p{color:var(--site-muted);font-size:1rem;line-height:1.65}
+/* the one quiet note about Barro Kitchens at the end of every guide (owner 2026-12-06: the guide informs; scripts/guide-endnote.js) */
+#site .art-endnote{margin-top:32px}#site .art-endnote p{margin:0;color:var(--site-muted);font-size:.875rem;line-height:1.6}#site .art-endnote a{color:inherit;text-decoration-color:var(--site-line-gold);text-underline-offset:2px}
 
 /* ── a table inside the article: the same stacked-card table as the service pages, set a little tighter ── */
 #site .art .pg-table-wrap{margin-top:22px}
@@ -1313,7 +1315,7 @@ body{margin:0;background:#fff;color:#0E1116}
       <p class="site-lead">Siomai, siopao, hakaw and other steamed dishes need strong, steady steam. Here is how a commercial dimsum steamer is built, how to size it and where it belongs.</p>
       <p class="art-meta"><span>By Barro Kitchens</span><span aria-hidden="true">·</span><time datetime="2026-11-19">November 2026</time><span aria-hidden="true">·</span><span>6 min read</span></p>
       <p class="art-meta-note"><a href="/guides/editorial-standards/">How we research and cite</a></p>
-      <p class="pg-hero-cta"><a class="site-btn site-btn-primary" href="/catalogue/?quote=1">Get a quote</a><a class="site-btn site-btn-outline" href="#sizing">Size the boilers</a></p>
+      <p class="pg-hero-cta"><a class="site-btn site-btn-primary" href="#sizing">Size the boilers</a></p>
     </div>
     <figure class="pg-hero-media">
       <img src="/site/img/guides/dimsum-steamer-guide.webp" srcset="/site/img/guides/dimsum-steamer-guide-thumb.webp 600w, /site/img/guides/dimsum-steamer-guide-1000.webp 1000w, /site/img/guides/dimsum-steamer-guide.webp 1600w" sizes="(min-width:900px) 520px, 70vw" width="1600" height="1200" alt="Stacked bamboo steamer baskets of dumplings and buns on a market stall, with a vendor in a yellow shirt behind them" fetchpriority="high" decoding="async">
@@ -1337,7 +1339,6 @@ body{margin:0;background:#fff;color:#0E1116}
           <li><a href="#placement">Placement under the hood</a></li>
           <li><a href="#baskets">Bamboo or stainless baskets</a></li>
           <li><a href="#water">Water, scale and daily care</a></li>
-          <li><a href="#help">How we can help</a></li>
           <li><a href="#faq">Questions and answers</a></li>
       </ol>
     </nav>
@@ -1354,7 +1355,7 @@ body{margin:0;background:#fff;color:#0E1116}
       <section id="how" aria-labelledby="how-h">
         <h2 id="how-h">How a commercial dimsum steamer works</h2>
         <p>A dimsum steamer is a source of steam with baskets stacked above it. Gas burners heat water in a boiler, and the steam rises through the baskets and cooks siomai, siopao, hakaw and other steamed dishes. A lid on the top basket holds the steam in. Shops call it a siomai steamer or a siopao steamer, but the build is the same: only the baskets and the timing change with the food.</p>
-        <p>Steam is the only heat, so the boiler must keep making it for the whole service. That makes the water supply and the burner more important than any other part. A steamer with a closed door and trays is a different machine: see our <a href="/guides/commercial-rice-steamer-guide/">rice steamer guide</a>. Our catalogue lists an SS Commercial Gas Rice Steamer (6-Tray), noted as “Gas type, 6-tray capacity”.</p>
+        <p>Steam is the only heat, so the boiler must keep making it for the whole service. That makes the water supply and the burner more important than any other part. A steamer with a closed door and trays is a different machine: see the <a href="/guides/commercial-rice-steamer-guide/">rice steamer guide</a>.</p>
       </section>
 
       <section id="sizing" aria-labelledby="sizing-h">
@@ -1388,8 +1389,8 @@ body{margin:0;background:#fff;color:#0E1116}
 
       <section id="placement" aria-labelledby="placement-h">
         <h2 id="placement-h">Placement: under the hood, with room to lift</h2>
-        <p>Steam carries heat and moisture. Stand the steamer under the exhaust hood, so the damp air goes outside and not onto your ceiling and your cooks (Frontier Energy, Inc., 2019). A steamer gives off far less grease than a wok range or a fryer (Frontier Energy, Inc., 2019; London Fire Brigade, 2022), but tell your designer what else stands on the line. Our <a href="/guides/commercial-kitchen-exhaust-hood-guide/">exhaust hood guide</a> explains the parts.</p>
-        <p>Leave room on each side so your cooks can lift hot baskets safely, and keep a water point and a floor drain close by. If the steamer joins a cooking line, draw it to the depth and height of the equipment beside it. Our made-to-order griddles, grillers and fryers use a standard working height of 850&nbsp;mm.</p>
+        <p>Steam carries heat and moisture. Stand the steamer under the exhaust hood, so the damp air goes outside and not onto your ceiling and your cooks (Frontier Energy, Inc., 2019). A steamer gives off far less grease than a wok range or a fryer (Frontier Energy, Inc., 2019; London Fire Brigade, 2022), but tell your designer what else stands on the line. The <a href="/guides/commercial-kitchen-exhaust-hood-guide/">exhaust hood guide</a> explains the parts.</p>
+        <p>Leave room on each side so your cooks can lift hot baskets safely, and keep a water point and a floor drain close by. If the steamer joins a cooking line, draw it to the depth and height of the equipment beside it. As a planning figure, allow about 850&nbsp;mm for the working height of griddles, grillers and fryers, then confirm the height with whoever builds them.</p>
         <p>A food-court stall has little space to spare. See <a href="/guides/food-court-stall-equipment/">food court and food park stall equipment</a> for compact layouts.</p>
         <figure class="art-fig">
         <img src="/site/img/projects/dmmmsu/01.webp" srcset="/site/img/projects/dmmmsu/01-thumb.webp 600w, /site/img/projects/dmmmsu/01.webp 1600w" sizes="(min-width:1024px) 704px, 100vw" width="1600" height="1200" alt="DMMMSU — finished commercial kitchen with range, hood and work tables" loading="lazy" decoding="async">
@@ -1419,15 +1420,8 @@ body{margin:0;background:#fff;color:#0E1116}
       <section id="water" aria-labelledby="water-h">
         <h2 id="water-h">Water, scale and daily care</h2>
         <p>Never let the boiler run dry. A dry boiler can be damaged, and the steam stops. Top it up before it runs low, and drain it at the end of the day.</p>
-        <p>Hard water leaves scale, a pale mineral crust, inside a boiler, and scale slows the heating (U.S. Department of Energy, n.d.; U.S. Geological Survey, n.d.). Ask your maker how to descale it, and never use steel wool on the stainless (British Stainless Steel Association, 2001). Wipe the top along the grain, as in our <a href="/guides/how-to-clean-and-care-for-stainless-steel/">cleaning guide</a>.</p>
+        <p>Hard water leaves scale, a pale mineral crust, inside a boiler, and scale slows the heating (U.S. Department of Energy, n.d.; U.S. Geological Survey, n.d.). Ask your maker how to descale it, and never use steel wool on the stainless (British Stainless Steel Association, 2001). Wipe the top along the grain, as in the <a href="/guides/how-to-clean-and-care-for-stainless-steel/">cleaning guide</a>.</p>
         <p>Steam burns quickly. Lift a lid by its far edge, so the steam goes away from you, and use a dry cloth or gloves. A wet cloth passes the heat straight to your hand.</p>
-      </section>
-
-      <section id="help" aria-labelledby="help-h">
-        <h2 id="help-h">How Barro Kitchens can help</h2>
-        <p>A dimsum steamer is not one of our catalogue items. We can fabricate stainless-steel items to your drawing, so send a drawing or sketch with the number of boilers, the basket size and the height of your line: see <a href="/services/stainless-steel-fabrication/">stainless-steel fabrication</a> and our <a href="/guides/custom-stainless-steel-fabrication-guide/">guide to ordering work to your drawing</a>. Everything we make is made to order, in food-grade SS304 stainless steel as standard, with seams welded and ground smooth.</p>
-        <p>We also design, fabricate, deliver and install the hood, ducting and fresh-air supply over a cooking line: see <a href="/services/exhaust-and-fresh-air-systems/">exhaust and fresh-air systems</a>. As part of installation and commissioning on our <a href="/services/lpg-gas-line-installation/">LPG gas line</a>, we connect your cooking equipment to the line and test the installation for leaks.</p>
-        <p>The quickest way to start is the <a href="/sales/clientinformationrequest/">project brief</a>. Tell us what you steam and how much, and measure your line. You can also browse the <a href="/catalogue/">catalogue</a> and request a quote online for the rest of your kitchen, or ask about a full <a href="/services/commercial-kitchen-fit-out/">kitchen fit-out</a>: an estimated range appears, then our team sends the final quotation. We give a 12-month warranty on workmanship, and full-kitchen projects can add 12 months of preventive maintenance service (PMS) with KitchenShield™.</p>
       </section>
 
 <section id="faq" aria-labelledby="faq-h">
@@ -1450,11 +1444,14 @@ body{margin:0;background:#fff;color:#0E1116}
         <p>Under the exhaust hood, because steam carries heat and moisture into the room. Leave space on each side for your cooks to lift hot baskets safely, and keep a water point and a floor drain close by.</p>
       </div>
       <div class="faq-item">
-        <h3>Can you make a steamer for my kitchen?</h3>
-        <p>A steamer is not one of our catalogue items, but we can fabricate stainless-steel items to your drawing. Send a drawing or sketch with a project brief and ask for a quotation built to it. We also design, fabricate, deliver and install the hood and fresh-air supply over the line.</p>
+        <h3>Can a steamer be fabricated to fit a kitchen?</h3>
+        <p>A steamer can be fabricated in stainless steel to your drawing. Give the fabricator a drawing or sketch and ask for a quotation built to it, and ask who supplies the hood and fresh-air supply over the line.</p>
       </div>
     </div>
   </section>
+      <aside class="art-endnote" aria-label="About The Kitchen Guide">
+        <p>The Kitchen Guide is written by Barro Kitchens, a stainless-steel kitchen fabricator in Quezon City that makes <a href="/services/stainless-steel-fabrication/">custom stainless work</a>, <a href="/services/exhaust-and-fresh-air-systems/">exhaust systems</a>, <a href="/services/lpg-gas-line-installation/">LPG gas lines</a> and <a href="/services/commercial-kitchen-fit-out/">complete kitchens</a>. Planning a kitchen? <a href="/sales/clientinformationrequest/">Send us a brief</a>.</p>
+      </aside>
       <p class="art-copy">© 2026 Barro Industries OPC. All rights reserved. The text and designs on this page are our own work and may not be copied or reused without written permission. Photographs are credited where they appear.</p>
     </article>
   </div>
@@ -1509,21 +1506,6 @@ body{margin:0;background:#fff;color:#0E1116}
   </div>
 </section>
 
-<section class="pg-cta" id="get-a-quote" aria-labelledby="cta-h">
-  <div class="site-wrap pg-cta-in">
-    <div>
-      <p class="eyebrow">Get started</p>
-      <h2 id="cta-h">Tell us about your project</h2>
-      <p class="site-lead">Tell us what you need and we will come back with a quotation. No account needed.</p>
-    </div>
-    <div class="pg-cta-actions">
-      <a class="site-btn site-btn-primary" href="/sales/clientinformationrequest/">Send a project brief</a>
-      <a class="site-btn site-btn-outline" href="/catalogue/?quote=1">Get a quote</a>
-      <a class="site-btn site-btn-outline" href="https://m.me/barrokitchens" rel="noopener" target="_blank" data-brand><svg class="msg-ic" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>Message us</a>
-      <p class="pg-cta-or">Sales inquiries: <a href="tel:+639208018475">0920 801 8475</a><br>or call <a href="tel:+639276836300">0927 683 6300</a><br>or email <a href="mailto:hello@barroindustries.com">hello@barroindustries.com</a></p>
-    </div>
-  </div>
-</section>
 </main>
 
 <footer id="site-footer">

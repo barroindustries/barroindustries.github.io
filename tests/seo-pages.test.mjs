@@ -50,6 +50,8 @@ import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
 import { fileURLToPath } from 'node:url';
+import { createRequire as yibRequire } from 'node:module';
+const YEARS = yibRequire(import.meta.url)('../scripts/years-in-business.js').years();   // years in business: rises each year on the anniversary (scripts/years-in-business.js, 2026-12-06)
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const BRIEF_LED = ['/services/commercial-kitchen-fit-out/', '/services/exhaust-and-fresh-air-systems/', '/services/stainless-steel-fabrication/'];
@@ -592,7 +594,7 @@ describe('the FAQ: the owner\'s questions, answered only with confirmed facts, a
       assert.ok(!/\b\d+\s*(?:%|percent)/.test(text), q);
       const durations = [...text.matchAll(/\b(\d+)[ -]?(minutes?|hours?|days?|weeks?|months?|years?)\b/gi)].map((m) => `${m[1]} ${m[2].replace(/s$/, '')}`);
       if (q === WARRANTY) assert.deepEqual(durations, ['12 month', '12 month'], q);
-      else if (q === 'How long has Barro Kitchens been in business?') assert.deepEqual(durations, ['23 year'], q);
+      else if (q === 'How long has Barro Kitchens been in business?') assert.deepEqual(durations, [`${YEARS} year`], q);
       else assert.deepEqual(durations, [], `a duration in "${q}"`);
     }
   });
@@ -728,12 +730,12 @@ describe('the owner\'s content rules (every page: text, alt text, meta, JSON-LD,
 
   it('keeps the tone: 23 years on the services hub and every service page (proof bar), 23 years on the work hub and the FAQ, and no hype word ("premium", "high-quality") on any page (owner 2026-11-19)', () => {
     for (const p of PAGES.filter((x) => ['hub-services', 'service'].includes(x.kind))) {
-      assert.ok(p.html.includes('<span class="proof-num">23</span> years'), `${p.path}: the 23 years proof item`);
+      assert.ok(p.html.includes(`<span class="proof-num">${YEARS}</span> years`), `${p.path}: the 23 years proof item`);
     }
-    assert.ok(byPath('/work/').body.includes('23 years'));
+    assert.ok(byPath('/work/').body.includes(`${YEARS} years`));
     const hype = PAGES.filter((p) => /\b(premium|high[- ]quality|world[- ]class|finest|best-in-class|top-quality)\b/i.test(`${p.meta('description')} ${p.body}`)).map((p) => p.path).filter((x) => !x.startsWith('/guides/'));   // /guides/ is owned by another session
     assert.deepEqual(hype, [], `a hype word is on ${hype}`);
-    assert.ok(byPath('/faq/').body.includes('23 years'));
+    assert.ok(byPath('/faq/').body.includes(`${YEARS} years`));
   });
 
   it('writes the verbs of a sentence in step (the owner caught "We design, fabricate, delivers and installs")', () => {
@@ -811,7 +813,7 @@ describe('materials and finishes (owner, 2026-10-21; hairline made the standard 
     const bars = PAGES.filter((p) => p.html.includes('<ul class="proof-bar"')).map((p) => ({ p: p.path, bar: p.html.match(/<ul class="proof-bar"[\s\S]*?<\/ul>/)[0] }));
     assert.equal(bars.length, 7);
     assert.equal(new Set(bars.map((b) => b.bar)).size, 1, 'the proof bars differ');
-    assert.equal(visibleText(bars[0].bar), '23 years in business SS304 / SS316 Food-grade and laboratory-grade Made to order Built to your exact dimensions End-to-end Design · fabricate · deliver · install');
+    assert.equal(visibleText(bars[0].bar), `${YEARS} years in business SS304 / SS316 Food-grade and laboratory-grade Made to order Built to your exact dimensions End-to-end Design · fabricate · deliver · install`);
     assert.ok(!bars.some((b) => b.p.startsWith('/work/')));
   });
 });

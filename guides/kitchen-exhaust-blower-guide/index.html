@@ -10,7 +10,7 @@
      from the JSON-LD data block below) and no style attribute. The scripts are the shared /js/site.js (phone menu) and /js/late-fonts.js. Not in the service
      worker's PRECACHE. Edit the text in the page, then keep the title, description, canonical, Open Graph, JSON-LD (the FAQ and the breadcrumb) and the visible
      text in step: tests/content-assets.test.mjs pins all of them. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com https://connect.facebook.net; style-src 'self' 'sha256-wr4//gmTYh2Xq32nyG30EUxCihpAEfGjaYMYaBClDr4=' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://www.google.com https://googleads.g.doubleclick.net https://www.googleadservices.com https://www.facebook.com; connect-src 'self' https://www.google.com https://googleads.g.doubleclick.net https://www.googleadservices.com https://*.google.com https://www.facebook.com https://connect.facebook.net; frame-src https://td.doubleclick.net https://www.googletagmanager.com; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com https://connect.facebook.net; style-src 'self' 'sha256-1UuzAD+DAYYJsgjZ9N6LTBkkjCLPvVuSpsx0/SUmKfY=' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://www.google.com https://googleads.g.doubleclick.net https://www.googleadservices.com https://www.facebook.com; connect-src 'self' https://www.google.com https://googleads.g.doubleclick.net https://www.googleadservices.com https://*.google.com https://www.facebook.com https://connect.facebook.net; frame-src https://td.doubleclick.net https://www.googletagmanager.com; object-src 'none'; base-uri 'self'; form-action 'self'">
 <title>Kitchen Exhaust Blowers: Types and Sizing | Barro Kitchens</title>
 <meta name="description" content="How a kitchen exhaust blower works, centrifugal or axial, how it is sized for the hood and duct, and where it goes. By Barro Kitchens (Barro Industries).">
 <link rel="canonical" href="https://barroindustries.com/guides/kitchen-exhaust-blower-guide/">
@@ -180,7 +180,7 @@
           "name": "What size kitchen exhaust blower does a restaurant need?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "It depends on the airflow your hood needs and the resistance of your duct, not on motor power alone. Send us your hood length, cooking line and duct route, and we work the size out with you rather than guessing it."
+            "text": "It depends on the airflow your hood needs and the resistance of your duct, not on motor power alone. Give your designer the hood length, cooking line and duct route, so the size is worked out rather than guessed."
           }
         },
         {
@@ -188,7 +188,7 @@
           "name": "Should a restaurant kitchen exhaust fan be centrifugal or axial?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "A centrifugal blower suits a hood with filters and a long or bent duct, because it copes with resistance. An axial fan suits short, simple runs and general ventilation. Our exhaust ducting is powered by a centrifugal blower."
+            "text": "A centrifugal blower suits a hood with filters and a long or bent duct, because it copes with resistance. An axial fan suits short, simple runs and general ventilation."
           }
         },
         {
@@ -1034,7 +1034,7 @@ body{margin:0;background:#fff;color:#0E1116}
 #site .art p,#site .art li{color:var(--site-ink);font-size:1.0625rem;line-height:1.72}
 #site .art h2{margin-top:clamp(44px,5.4vw,64px);margin-bottom:0;font-size:clamp(1.75rem,1.5vw + 1.25rem,2.35rem);scroll-margin-top:calc(var(--site-head) + 12px)}
 #site .art h2+*{margin-top:16px}
-#site .art h3{margin-top:34px;margin-bottom:0;font-size:clamp(1.25rem,.6vw + 1.1rem,1.5rem);line-height:1.25}
+#site .art h3{margin-top:34px;margin-bottom:0;font-size:clamp(1.25rem,.6vw + 1.1rem,1.5rem);line-height:1.25}#site .art .pg-card h3{margin:0 0 8px}
 #site .art h3+*{margin-top:10px}
 #site .art a{color:var(--site-navy);text-decoration-color:var(--site-gold);text-underline-offset:3px}
 #site .art a:hover{text-decoration-thickness:2px}
@@ -1055,6 +1055,8 @@ body{margin:0;background:#fff;color:#0E1116}
 #site .art-keys li{font-size:1.0625rem}
 #site .art-note{padding:16px 20px;border-left:3px solid var(--site-gold);background:var(--site-paper);color:var(--site-muted)}
 #site .art-note p{color:var(--site-muted);font-size:1rem;line-height:1.65}
+/* the one quiet note about Barro Kitchens at the end of every guide (owner 2026-12-06: the guide informs; scripts/guide-endnote.js) */
+#site .art-endnote{margin-top:32px}#site .art-endnote p{margin:0;color:var(--site-muted);font-size:.875rem;line-height:1.6}#site .art-endnote a{color:inherit;text-decoration-color:var(--site-line-gold);text-underline-offset:2px}
 
 /* ── a table inside the article: the same stacked-card table as the service pages, set a little tighter ── */
 #site .art .pg-table-wrap{margin-top:22px}
@@ -1295,7 +1297,7 @@ body{margin:0;background:#fff;color:#0E1116}
       <p class="site-lead">The hood catches the smoke, but the blower is what pulls it out. A weak or badly placed blower leaves a smoky kitchen, however good the hood.</p>
       <p class="art-meta"><span>By Barro Kitchens</span><span aria-hidden="true">·</span><time datetime="2026-11-19">November 2026</time><span aria-hidden="true">·</span><span>6 min read</span></p>
       <p class="art-meta-note"><a href="/guides/editorial-standards/">How we research and cite</a></p>
-      <p class="pg-hero-cta"><a class="site-btn site-btn-primary" href="/catalogue/?quote=1">Get a quote</a><a class="site-btn site-btn-outline" href="#types">Centrifugal or axial</a></p>
+      <p class="pg-hero-cta"><a class="site-btn site-btn-primary" href="#types">Centrifugal or axial</a></p>
     </div>
     <figure class="pg-hero-media">
       <img src="/site/img/guides/kitchen-exhaust-blower-guide.webp" srcset="/site/img/guides/kitchen-exhaust-blower-guide-thumb.webp 600w, /site/img/guides/kitchen-exhaust-blower-guide-1000.webp 1000w, /site/img/guides/kitchen-exhaust-blower-guide.webp 1600w" sizes="(min-width:900px) 520px, 70vw" width="1600" height="1063" alt="Two large industrial exhaust fans, one red and one blue, mounted on a weathered wall" fetchpriority="high" decoding="async">
@@ -1320,7 +1322,6 @@ body{margin:0;background:#fff;color:#0E1116}
           <li><a href="#noise">Noise and vibration</a></li>
           <li><a href="#balance">Balance and switches</a></li>
           <li><a href="#upkeep">Upkeep</a></li>
-          <li><a href="#help">How we can help</a></li>
           <li><a href="#faq">Questions and answers</a></li>
       </ol>
     </nav>
@@ -1337,7 +1338,7 @@ body{margin:0;background:#fff;color:#0E1116}
 
       <section id="what" aria-labelledby="what-h">
         <h2 id="what-h">What the exhaust blower does</h2>
-        <p>A commercial kitchen exhaust system is a path: canopy, baffle filters, duct, blower and outlet. The canopy captures heat, smoke and grease. The blower, also called the hood blower or exhaust fan, is the fan at the end of the duct that pulls air along that path and pushes it outside. Our <a href="/guides/commercial-kitchen-exhaust-hood-guide/">exhaust hood guide</a> covers the hood, and our <a href="/guides/kitchen-exhaust-ducting-guide/">ducting guide</a> covers the duct.</p>
+        <p>A commercial kitchen exhaust system is a path: canopy, baffle filters, duct, blower and outlet. The canopy captures heat, smoke and grease. The blower, also called the hood blower or exhaust fan, is the fan at the end of the duct that pulls air along that path and pushes it outside. The <a href="/guides/commercial-kitchen-exhaust-hood-guide/">exhaust hood guide</a> covers the hood, and the <a href="/guides/kitchen-exhaust-ducting-guide/">ducting guide</a> covers the duct.</p>
         <p>The blower has three jobs: move enough air to catch the plume, overcome the resistance of the filters and the duct, and do both without too much noise. It runs for hours at a time, so it must be built for the work and be reachable.</p>
       </section>
 
@@ -1355,14 +1356,14 @@ body{margin:0;background:#fff;color:#0E1116}
         </tbody>
         </table>
         </div>
-        <p>Our exhaust ducting is powered by a centrifugal blower. Whichever type you choose, ask whether it is made for greasy air, and where its motor sits in relation to the airstream.</p>
+        <p>Whichever type you choose, ask whether it is made for greasy air, and where its motor sits in relation to the airstream.</p>
       </section>
 
       <section id="sizing" aria-labelledby="sizing-h">
         <h2 id="sizing-h">How a blower is sized: airflow against resistance</h2>
         <p>Two figures decide the blower: the airflow the hood needs, and the resistance the air meets on the way out. Resistance comes from the filters, every bend, the length and size of the duct and the outlet (DOE, 2003). A long, bent, small duct needs a stronger blower than a short, straight one under the same hood.</p>
         <p>Blowers are often sold by motor power, but that alone does not tell you the airflow. Two blowers with the same motor can move different amounts of air against the same duct. Ask for the airflow and the resistance to be worked out for your hood and duct, and shown on the drawing.</p>
-        <p>One of our standard examples pairs a 10-metre fully welded rectangular exhaust duct with a 3HP centrifugal blower. It is an example, not a sizing rule: every system is custom-fabricated for the site. To size yours, your designer needs:</p>
+        <p>There is no one pairing of duct length and blower power that fits every site, so each system has to be sized for its own. To size yours, your designer needs:</p>
         <ul class="art-check">
         <li>The hood type, length and depth, and what stands under it.</li>
         <li>What you cook: grilling, frying and wok cooking give off far more than steaming or baking.</li>
@@ -1399,9 +1400,9 @@ body{margin:0;background:#fff;color:#0E1116}
 
       <section id="balance" aria-labelledby="balance-h">
         <h2 id="balance-h">Balance with fresh air, and how it is switched</h2>
-        <p>Air removed has to come back in (ASHRAE, 2019; Health and Safety Executive [HSE], 2017). If it cannot, the hood loses grip and doors fight you. A much bigger fan makes this worse: it drags more air through gaps and doors, can pull smoke from other rooms and still leaves the hood weak. Check the filters, the draughts and the supply first: see our <a href="/guides/kitchen-exhaust-problems/">exhaust problems guide</a> and <a href="/guides/kitchen-fresh-air-system-guide/">fresh air guide</a>.</p>
+        <p>Air removed has to come back in (ASHRAE, 2019; Health and Safety Executive [HSE], 2017). If it cannot, the hood loses grip and doors fight you. A much bigger fan makes this worse: it drags more air through gaps and doors, can pull smoke from other rooms and still leaves the hood weak. Check the filters, the draughts and the supply first: see the <a href="/guides/kitchen-exhaust-problems/">exhaust problems guide</a> and <a href="/guides/kitchen-fresh-air-system-guide/">fresh air guide</a>.</p>
         <ul>
-        <li><strong>Switching.</strong> Ask how the two blowers are switched, so the exhaust cannot run alone. Our standard example has switch controls integrated into the hood.</li>
+        <li><strong>Switching.</strong> Ask how the two blowers are switched, so the exhaust cannot run alone.</li>
         <li><strong>Speed.</strong> Ask whether it can be adjusted at commissioning, to balance the airflow with the supply.</li>
         </ul>
       </section>
@@ -1421,13 +1422,7 @@ body{margin:0;background:#fff;color:#0E1116}
         </tbody>
         </table>
         </div>
-        <p>How often depends on your menu: see our <a href="/guides/kitchen-exhaust-cleaning-schedule/">exhaust cleaning schedule guide</a>.</p>
-      </section>
-
-      <section id="help" aria-labelledby="help-h">
-        <h2 id="help-h">How Barro Kitchens can help</h2>
-        <p>Our <a href="/services/exhaust-and-fresh-air-systems/">exhaust and fresh-air systems</a> service starts with a consultation and a site visit. We design, fabricate, deliver, install and commission the hood, the fully welded ducting, the centrifugal exhaust blower and the fresh-air supply, planned as one system with fire suppression integrated. We work from Quezon City across Metro Manila and Luzon.</p>
-        <p>The quickest way to start is the <a href="/sales/clientinformationrequest/">project brief</a>. List your cooking line, measure the room and the ceiling height, and note where the duct can leave the building. Or request a quote online from the <a href="/catalogue/">catalogue</a>. We give a 12-month warranty on workmanship, and full-kitchen projects can add 12 months of preventive maintenance service (PMS) with KitchenShield™.</p>
+        <p>How often depends on your menu: see the <a href="/guides/kitchen-exhaust-cleaning-schedule/">exhaust cleaning schedule guide</a>.</p>
       </section>
 
 <section id="faq" aria-labelledby="faq-h">
@@ -1435,11 +1430,11 @@ body{margin:0;background:#fff;color:#0E1116}
     <div class="faq-list">
       <div class="faq-item">
         <h3>What size kitchen exhaust blower does a restaurant need?</h3>
-        <p>It depends on the airflow your hood needs and the resistance of your duct, not on motor power alone. Send us your hood length, cooking line and duct route, and we work the size out with you rather than guessing it.</p>
+        <p>It depends on the airflow your hood needs and the resistance of your duct, not on motor power alone. Give your designer the hood length, cooking line and duct route, so the size is worked out rather than guessed.</p>
       </div>
       <div class="faq-item">
         <h3>Should a restaurant kitchen exhaust fan be centrifugal or axial?</h3>
-        <p>A centrifugal blower suits a hood with filters and a long or bent duct, because it copes with resistance. An axial fan suits short, simple runs and general ventilation. Our exhaust ducting is powered by a centrifugal blower.</p>
+        <p>A centrifugal blower suits a hood with filters and a long or bent duct, because it copes with resistance. An axial fan suits short, simple runs and general ventilation.</p>
       </div>
       <div class="faq-item">
         <h3>Where should the exhaust blower go?</h3>
@@ -1455,6 +1450,9 @@ body{margin:0;background:#fff;color:#0E1116}
       </div>
     </div>
   </section>
+      <aside class="art-endnote" aria-label="About The Kitchen Guide">
+        <p>The Kitchen Guide is written by Barro Kitchens, a stainless-steel kitchen fabricator in Quezon City that makes <a href="/services/exhaust-and-fresh-air-systems/">exhaust systems</a>. Planning a kitchen? <a href="/sales/clientinformationrequest/">Send us a brief</a>.</p>
+      </aside>
       <p class="art-copy">© 2026 Barro Industries OPC. All rights reserved. The text and designs on this page are our own work and may not be copied or reused without written permission. Photographs are credited where they appear.</p>
     </article>
   </div>
@@ -1507,21 +1505,6 @@ body{margin:0;background:#fff;color:#0E1116}
   </div>
 </section>
 
-<section class="pg-cta" id="get-a-quote" aria-labelledby="cta-h">
-  <div class="site-wrap pg-cta-in">
-    <div>
-      <p class="eyebrow">Get started</p>
-      <h2 id="cta-h">Tell us about your project</h2>
-      <p class="site-lead">Tell us what you need and we will come back with a quotation. No account needed.</p>
-    </div>
-    <div class="pg-cta-actions">
-      <a class="site-btn site-btn-primary" href="/sales/clientinformationrequest/">Send a project brief</a>
-      <a class="site-btn site-btn-outline" href="/catalogue/?quote=1">Get a quote</a>
-      <a class="site-btn site-btn-outline" href="https://m.me/barrokitchens" rel="noopener" target="_blank" data-brand><svg class="msg-ic" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>Message us</a>
-      <p class="pg-cta-or">Sales inquiries: <a href="tel:+639208018475">0920 801 8475</a><br>or call <a href="tel:+639276836300">0927 683 6300</a><br>or email <a href="mailto:hello@barroindustries.com">hello@barroindustries.com</a></p>
-    </div>
-  </div>
-</section>
 </main>
 
 <footer id="site-footer">

@@ -10,7 +10,7 @@
      from the JSON-LD data block below) and no style attribute. The scripts are the shared /js/site.js (phone menu) and /js/late-fonts.js. Not in the service
      worker's PRECACHE. Edit the text in the page, then keep the title, description, canonical, Open Graph, JSON-LD (the FAQ and the breadcrumb) and the visible
      text in step: tests/content-assets.test.mjs pins all of them. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com https://connect.facebook.net; style-src 'self' 'sha256-wr4//gmTYh2Xq32nyG30EUxCihpAEfGjaYMYaBClDr4=' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://www.google.com https://googleads.g.doubleclick.net https://www.googleadservices.com https://www.facebook.com; connect-src 'self' https://www.google.com https://googleads.g.doubleclick.net https://www.googleadservices.com https://*.google.com https://www.facebook.com https://connect.facebook.net; frame-src https://td.doubleclick.net https://www.googletagmanager.com; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com https://connect.facebook.net; style-src 'self' 'sha256-1UuzAD+DAYYJsgjZ9N6LTBkkjCLPvVuSpsx0/SUmKfY=' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://www.google.com https://googleads.g.doubleclick.net https://www.googleadservices.com https://www.facebook.com; connect-src 'self' https://www.google.com https://googleads.g.doubleclick.net https://www.googleadservices.com https://*.google.com https://www.facebook.com https://connect.facebook.net; frame-src https://td.doubleclick.net https://www.googletagmanager.com; object-src 'none'; base-uri 'self'; form-action 'self'">
 <title>Lechon Business Equipment: Roasting to Display | Barro Kitchens</title>
 <meta name="description" content="Lechon business equipment for roasting whole pigs and chickens: prep tables, sinks, a chopping counter and display. A guide from Barro Kitchens (Barro Industries).">
 <link rel="canonical" href="https://barroindustries.com/guides/lechon-business-equipment/">
@@ -205,10 +205,10 @@
         },
         {
           "@type": "Question",
-          "name": "Do you make lechon roasters?",
+          "name": "How do I get a lechon roaster made?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Yes. We make lechon roasters, made to order, so request a quote and give the size you need. For a charcoal pit or another item that is not on our list, we can fabricate stainless-steel items to your drawing and confirm in the quotation what we can build."
+            "text": "Give the maker the size you need, based on the biggest pig or chicken you roast. For a charcoal pit or another special item, send a sketch and ask the quotation to confirm what will be built."
           }
         },
         {
@@ -224,15 +224,15 @@
           "name": "What size prep table does a whole lechon need?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Longer than the biggest pig you will roast, with room to work on both sides. Our tables are made to your exact length, width and height, so measure first."
+            "text": "Longer than the biggest pig you will roast, with room to work on both sides. Have the tables made to your exact length, width and height, so measure first."
           }
         },
         {
           "@type": "Question",
-          "name": "Do you install the equipment for a lechon shop?",
+          "name": "What should I settle before the equipment for a lechon shop is installed?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Yes. We design, fabricate, deliver and install lechon roasters and stainless-steel tables, sinks, racks, shelving and cabinets, with the hood and exhaust if you need them, and commission everything on site."
+            "text": "Settle the roaster and its fuel, the size of the prep tables, a floor drain with a trap, cold storage, and the hood, duct and fresh air if you roast indoors. Ask the Bureau of Fire Protection (BFP) and the city or municipal building office what applies before the drawings are fixed."
           }
         }
       ]
@@ -1054,7 +1054,7 @@ body{margin:0;background:#fff;color:#0E1116}
 #site .art p,#site .art li{color:var(--site-ink);font-size:1.0625rem;line-height:1.72}
 #site .art h2{margin-top:clamp(44px,5.4vw,64px);margin-bottom:0;font-size:clamp(1.75rem,1.5vw + 1.25rem,2.35rem);scroll-margin-top:calc(var(--site-head) + 12px)}
 #site .art h2+*{margin-top:16px}
-#site .art h3{margin-top:34px;margin-bottom:0;font-size:clamp(1.25rem,.6vw + 1.1rem,1.5rem);line-height:1.25}
+#site .art h3{margin-top:34px;margin-bottom:0;font-size:clamp(1.25rem,.6vw + 1.1rem,1.5rem);line-height:1.25}#site .art .pg-card h3{margin:0 0 8px}
 #site .art h3+*{margin-top:10px}
 #site .art a{color:var(--site-navy);text-decoration-color:var(--site-gold);text-underline-offset:3px}
 #site .art a:hover{text-decoration-thickness:2px}
@@ -1075,6 +1075,8 @@ body{margin:0;background:#fff;color:#0E1116}
 #site .art-keys li{font-size:1.0625rem}
 #site .art-note{padding:16px 20px;border-left:3px solid var(--site-gold);background:var(--site-paper);color:var(--site-muted)}
 #site .art-note p{color:var(--site-muted);font-size:1rem;line-height:1.65}
+/* the one quiet note about Barro Kitchens at the end of every guide (owner 2026-12-06: the guide informs; scripts/guide-endnote.js) */
+#site .art-endnote{margin-top:32px}#site .art-endnote p{margin:0;color:var(--site-muted);font-size:.875rem;line-height:1.6}#site .art-endnote a{color:inherit;text-decoration-color:var(--site-line-gold);text-underline-offset:2px}
 
 /* ── a table inside the article: the same stacked-card table as the service pages, set a little tighter ── */
 #site .art .pg-table-wrap{margin-top:22px}
@@ -1315,7 +1317,7 @@ body{margin:0;background:#fff;color:#0E1116}
       <p class="site-lead">Whether you roast whole pigs, chickens or both, a lechon shop does the same five things: clean and season, roast, rest and chop, display, sell. Here is what each step needs.</p>
       <p class="art-meta"><span>By Barro Kitchens</span><span aria-hidden="true">·</span><time datetime="2026-11-19">November 2026</time><span aria-hidden="true">·</span><span>6 min read</span></p>
       <p class="art-meta-note"><a href="/guides/editorial-standards/">How we research and cite</a></p>
-      <p class="pg-hero-cta"><a class="site-btn site-btn-primary" href="/catalogue/?quote=1">Get a quote</a><a class="site-btn site-btn-outline" href="#steps">See the five steps</a></p>
+      <p class="pg-hero-cta"><a class="site-btn site-btn-primary" href="#steps">See the five steps</a></p>
     </div>
     <figure class="pg-hero-media">
       <img src="/site/img/guides/lechon-business-equipment.webp" srcset="/site/img/guides/lechon-business-equipment-thumb.webp 600w, /site/img/guides/lechon-business-equipment-1000.webp 1000w, /site/img/guides/lechon-business-equipment.webp 1600w" sizes="(min-width:900px) 520px, 70vw" width="1600" height="1067" alt="Roast pork with crackling skin and sausages on a tray, with a carving fork and a meat thermometer" fetchpriority="high" decoding="async">
@@ -1339,7 +1341,6 @@ body{margin:0;background:#fff;color:#0E1116}
           <li><a href="#counter">The chopping and serving counter</a></li>
           <li><a href="#display">Display and keeping food hot</a></li>
           <li><a href="#smoke">Smoke, heat and fire safety</a></li>
-          <li><a href="#help">How we can help</a></li>
           <li><a href="#faq">Questions and answers</a></li>
       </ol>
     </nav>
@@ -1348,14 +1349,14 @@ body{margin:0;background:#fff;color:#0E1116}
         <p class="art-keys-title">In short</p>
         <ul>
           <li>A lechon shop runs in five steps: clean and season, roast, rest and chop, display, sell. Keep the raw end of the line apart from the cooked end.</li>
-          <li>We make lechon roasters, made to order, so give the size you need in your request. Our tables, sinks, racks and shelving are made to your size in stainless steel.</li>
+          <li>Size the roaster to the biggest pig or chicken you roast, and have the tables, sinks, racks and shelving made to your size in stainless steel.</li>
           <li>Charcoal means smoke, sparks and ash. Plan where the smoke goes, and ask the Bureau of Fire Protection (BFP) what it expects.</li>
         </ul>
       </div>
 
       <section id="steps" aria-labelledby="steps-h">
         <h2 id="steps-h">A lechon shop in five steps</h2>
-        <p>A lechon shop is a small production line. The pig or chicken comes in raw and goes out cooked, chopped and wrapped. Plan your lechon business equipment one step at a time, and keep the raw end well apart from the cooked end (U.S. Food and Drug Administration, 2026). Draw the five steps first; our <a href="/guides/how-to-plan-a-commercial-kitchen-layout/">layout guide</a> shows how to check the aisles.</p>
+        <p>A lechon shop is a small production line. The pig or chicken comes in raw and goes out cooked, chopped and wrapped. Plan your lechon business equipment one step at a time, and keep the raw end well apart from the cooked end (U.S. Food and Drug Administration, 2026). Draw the five steps first; the <a href="/guides/how-to-plan-a-commercial-kitchen-layout/">layout guide</a> shows how to check the aisles.</p>
         <div class="pg-table-wrap">
         <table class="pg-table">
         <caption>The five steps and what each one needs</caption>
@@ -1373,20 +1374,20 @@ body{margin:0;background:#fff;color:#0E1116}
 
       <section id="roasting" aria-labelledby="roasting-h">
         <h2 id="roasting-h">Roasting: pig, chicken and fuel</h2>
-        <p>Lechon, also spelled litson, is roasted two ways. For lechon baboy, a whole pig is skewered on a long spit over a charcoal pit or in a roasting stand, often motor-turned. For lechon manok, chickens sit on motor-turned skewers in a roaster: see our <a href="/guides/chicken-lechon-roaster-guide/">chicken lechon roaster guide</a>. Charcoal gives the classic taste; gas gives steadier heat and less smoke, as our <a href="/guides/lava-rock-vs-charcoal-grill/">lava rock vs charcoal guide</a> explains. Whatever the fuel, check three things:</p>
+        <p>Lechon, also spelled litson, is roasted two ways. For lechon baboy, a whole pig is skewered on a long spit over a charcoal pit or in a roasting stand, often motor-turned. For lechon manok, chickens sit on motor-turned skewers in a roaster: see the <a href="/guides/chicken-lechon-roaster-guide/">chicken lechon roaster guide</a>. Charcoal gives the classic taste; gas gives steadier heat and less smoke, as the <a href="/guides/lava-rock-vs-charcoal-grill/">lava rock vs charcoal guide</a> explains. Whatever the fuel, check three things:</p>
         <ul class="art-check">
         <li>The frame carries the full weight of the pig, and the spit turns without a wobble.</li>
         <li>The motor and gears are easy to reach, and spare parts are available.</li>
         <li>Ash leaves through a tray or a door, and the steel is thick near the fire.</li>
         </ul>
-        <div class="art-note"><p>We make lechon roasters as part of our grilling line, made to order. <a href="/catalogue/?quote=1">Request a quote</a> and give the size you need, based on the biggest pig or chicken you roast. For a charcoal pit or another item that is not on our list, send a sketch and we confirm in the quotation what we can build.</p></div>
+        <div class="art-note"><p>Give the maker the size you need, based on the biggest pig or chicken you roast. For a charcoal pit or another special item, send a sketch and ask the quotation to confirm what will be built.</p></div>
       </section>
 
       <section id="prep" aria-labelledby="prep-h">
         <h2 id="prep-h">Prep tables, sinks and cold storage</h2>
-        <p>A whole pig is long, so measure the biggest one you will roast and add room to work on both sides. Our <a href="/products/stainless-steel-work-tables/">stainless steel work tables</a> are made to your length, width and height, with one to three layers and up to two upper shelves. Made-to-order tables, sinks and stoves have a 1.5&nbsp;mm (16 gauge) top plate; bodies and shelving are 1.2&nbsp;mm.</p>
-        <p>Washing a pig needs a drain more than a bowl, so plan the floor drain with your plumber. A <a href="/products/stainless-steel-sinks/">stainless steel sink</a> with a pre-rinse spray faucet suits tools and trays, and fat in the wash water needs a trap (U.S. Environmental Protection Agency, 2012). We make grease traps, sized for your workflow and plumbing: see our <a href="/guides/grease-trap-guide-restaurants/">grease trap guide</a>.</p>
-        <p>The catalogue lists undercounter chillers and an undercounter freezer under <a href="/catalogue/#cat-refrigeration">Refrigeration</a>. A whole pig needs more room, so ask a refrigeration specialist about a cold room. Keep raw and cooked food apart: see <a href="/guides/raw-and-cooked-food-separation/">raw and cooked food separation</a>.</p>
+        <p>A whole pig is long, so measure the biggest one you will roast and add room to work on both sides. Ask for stainless steel work tables made to your length, width and height.</p>
+        <p>Washing a pig needs a drain more than a bowl, so plan the floor drain with your plumber. A stainless steel sink with a pre-rinse spray faucet suits tools and trays, and fat in the wash water needs a trap (U.S. Environmental Protection Agency, 2012). Size the trap for your workflow and plumbing: see the <a href="/guides/grease-trap-guide-restaurants/">grease trap guide</a>.</p>
+        <p>A whole pig needs more room than an undercounter chiller or freezer, so ask a refrigeration specialist about a cold room. Keep raw and cooked food apart: see <a href="/guides/raw-and-cooked-food-separation/">raw and cooked food separation</a>.</p>
         <figure class="art-fig">
         <img src="/site/img/projects/dmmmsu/03.webp" srcset="/site/img/projects/dmmmsu/03-thumb.webp 600w, /site/img/projects/dmmmsu/03.webp 1600w" sizes="(min-width:1024px) 704px, 100vw" width="1600" height="1200" alt="DMMMSU — stainless-steel tables and racks installed in the room" loading="lazy" decoding="async">
         <figcaption>Stainless-steel tables and racks installed in the room at DMMMSU.</figcaption>
@@ -1395,35 +1396,29 @@ body{margin:0;background:#fff;color:#0E1116}
 
       <section id="counter" aria-labelledby="counter-h">
         <h2 id="counter-h">The chopping and serving counter</h2>
-        <p>Chopping is hard on a counter. Put a thick board on the steel so the cleaver never lands on it, and choose a board that lifts out to be washed. Stainless steel then wipes clean after a day of fat and sauce: see our <a href="/guides/how-to-clean-and-care-for-stainless-steel/">cleaning guide</a>. Plan the counter around what sits on it:</p>
+        <p>Chopping is hard on a counter. Put a thick board on the steel so the cleaver never lands on it, and choose a board that lifts out to be washed. Stainless steel then wipes clean after a day of fat and sauce: see the <a href="/guides/how-to-clean-and-care-for-stainless-steel/">cleaning guide</a>. Plan the counter around what sits on it:</p>
         <ul>
         <li>Trays for chopped meat, and a spot for sauce containers.</li>
         <li>A scale, if you sell by weight, and a packing shelf.</li>
-        <li>A hand-wash sink within reach: see our <a href="/guides/hand-sink-guide-food-business/">hand sink guide</a>.</li>
+        <li>A hand-wash sink within reach: see the <a href="/guides/hand-sink-guide-food-business/">hand sink guide</a>.</li>
         </ul>
-        <p>For a heavier counter than our options cover, or a backsplash, add a note to your request and we confirm it in the quotation.</p>
+        <p>For a heavier counter or a backsplash, say so when you order, and ask the quotation to confirm it.</p>
       </section>
 
       <section id="display" aria-labelledby="display-h">
         <h2 id="display-h">Display and keeping food hot</h2>
-        <p>The roaster and the display are your shop window. Put them where people walking past can see them, with the cooked side at the front and the raw side at the back. Chopped lechon must stay hot (U.S. Food and Drug Administration, 2026): the catalogue lists a three-shelf display warmer under <a href="/catalogue/#cat-cooking">Cooking</a>, so check its size against your trays. A display counter to your own design is fabrication work, so send a sketch. Ask your city or municipal health office what it expects for hot food on display.</p>
+        <p>The roaster and the display are your shop window. Put them where people walking past can see them, with the cooked side at the front and the raw side at the back. Chopped lechon must stay hot (U.S. Food and Drug Administration, 2026), so check the size of any display warmer against your trays. A display counter to your own design is fabrication work, so send the fabricator a sketch. Ask your city or municipal health office what it expects for hot food on display.</p>
       </section>
 
       <section id="smoke" aria-labelledby="smoke-h">
         <h2 id="smoke-h">Smoke, heat and fire safety</h2>
         <p>Charcoal gives off smoke, heat and sparks, and a roasting pig drips fat onto the coals, which can flare. Roast outdoors or under an open canopy where the smoke can escape, well clear of walls, roofs and anything that burns, and think about the wind and your neighbours (Health and Safety Executive, 2016).</p>
-        <p>Indoors, the roaster belongs under a hood with a duct to the outside and fresh air (Health and Safety Executive, 2016, 2017). Our <a href="/guides/commercial-kitchen-exhaust-hood-guide/">exhaust hood guide</a> explains the parts. Ask the Bureau of Fire Protection (BFP) and the city or municipal building office what applies to charcoal at your site before the drawings are fixed.</p>
+        <p>Indoors, the roaster belongs under a hood with a duct to the outside and fresh air (Health and Safety Executive, 2016, 2017). The <a href="/guides/commercial-kitchen-exhaust-hood-guide/">exhaust hood guide</a> explains the parts. Ask the Bureau of Fire Protection (BFP) and the city or municipal building office what applies to charcoal at your site before the drawings are fixed.</p>
         <ul class="art-check">
         <li>Let the ash cool completely, then empty it into a lidded metal container (Clallam County Fire District 3, 2017).</li>
         <li>Keep a fire extinguisher close, and keep oil, paper and plastic away.</li>
-        <li>On gas, plan a sound <a href="/services/lpg-gas-line-installation/">LPG gas line</a> with a shut-off at the roaster.</li>
+        <li>On gas, plan a sound LPG gas line with a shut-off at the roaster.</li>
         </ul>
-      </section>
-
-      <section id="help" aria-labelledby="help-h">
-        <h2 id="help-h">How Barro Kitchens can help</h2>
-        <p>We are based in Quezon City and work across Metro Manila and Luzon. We make lechon roasters, made to order, and the steel around them: work tables, sinks, <a href="/products/stainless-steel-racks/">racks</a>, <a href="/products/stainless-steel-shelving/">shelving</a> and <a href="/products/stainless-steel-cabinets/">cabinets</a>, built to your exact dimensions in food-grade SS304 as standard. For litson equipment in the Philippines that is not on our list, such as a charcoal pit, we can fabricate stainless-steel items to your drawing: see <a href="/services/stainless-steel-fabrication/">stainless-steel fabrication</a> and our <a href="/guides/custom-stainless-steel-fabrication-guide/">guide to ordering work to your drawing</a>. We also design, fabricate, deliver and install hoods, ducting and fresh air: see <a href="/services/exhaust-and-fresh-air-systems/">exhaust and fresh-air systems</a>, and tell us in your brief if the roaster will be indoors.</p>
-        <p>Settle the biggest pig or chicken you roast, charcoal or gas, and where the smoke will go, then send the <a href="/sales/clientinformationrequest/">project brief</a>. Or configure tables and sinks in the <a href="/catalogue/">catalogue</a> and request a quote online: an estimated range appears, then our team sends the final quotation. We give a 12-month warranty on workmanship, and full-kitchen projects can add 12 months of preventive maintenance service (PMS) with KitchenShield™.</p>
       </section>
 
 <section id="faq" aria-labelledby="faq-h">
@@ -1434,8 +1429,8 @@ body{margin:0;background:#fff;color:#0E1116}
         <p>A roaster or charcoal pit, stainless-steel prep tables, a sink with a drain, cold storage, a chopping counter with a scale, and a display. Add a hood and fresh air if you roast indoors.</p>
       </div>
       <div class="faq-item">
-        <h3>Do you make lechon roasters?</h3>
-        <p>Yes. We make lechon roasters, made to order, so request a quote and give the size you need. For a charcoal pit or another item that is not on our list, we can fabricate stainless-steel items to your drawing and confirm in the quotation what we can build.</p>
+        <h3>How do I get a lechon roaster made?</h3>
+        <p>Give the maker the size you need, based on the biggest pig or chicken you roast. For a charcoal pit or another special item, send a sketch and ask the quotation to confirm what will be built.</p>
       </div>
       <div class="faq-item">
         <h3>Can I roast lechon indoors?</h3>
@@ -1443,14 +1438,17 @@ body{margin:0;background:#fff;color:#0E1116}
       </div>
       <div class="faq-item">
         <h3>What size prep table does a whole lechon need?</h3>
-        <p>Longer than the biggest pig you will roast, with room to work on both sides. Our tables are made to your exact length, width and height, so measure first.</p>
+        <p>Longer than the biggest pig you will roast, with room to work on both sides. Have the tables made to your exact length, width and height, so measure first.</p>
       </div>
       <div class="faq-item">
-        <h3>Do you install the equipment for a lechon shop?</h3>
-        <p>Yes. We design, fabricate, deliver and install lechon roasters and stainless-steel tables, sinks, racks, shelving and cabinets, with the hood and exhaust if you need them, and commission everything on site.</p>
+        <h3>What should I settle before the equipment for a lechon shop is installed?</h3>
+        <p>Settle the roaster and its fuel, the size of the prep tables, a floor drain with a trap, cold storage, and the hood, duct and fresh air if you roast indoors. Ask the Bureau of Fire Protection (BFP) and the city or municipal building office what applies before the drawings are fixed.</p>
       </div>
     </div>
   </section>
+      <aside class="art-endnote" aria-label="About The Kitchen Guide">
+        <p>The Kitchen Guide is written by Barro Kitchens, a stainless-steel kitchen fabricator in Quezon City that makes <a href="/products/stainless-steel-racks/">racks</a>, <a href="/products/stainless-steel-shelving/">shelving</a>, <a href="/products/stainless-steel-cabinets/">cabinets</a> and <a href="/services/stainless-steel-fabrication/">custom stainless work</a>. Planning a kitchen? <a href="/sales/clientinformationrequest/">Send us a brief</a>.</p>
+      </aside>
       <p class="art-copy">© 2026 Barro Industries OPC. All rights reserved. The text and designs on this page are our own work and may not be copied or reused without written permission. Photographs are credited where they appear.</p>
     </article>
   </div>
@@ -1502,21 +1500,6 @@ body{margin:0;background:#fff;color:#0E1116}
   </div>
 </section>
 
-<section class="pg-cta" id="get-a-quote" aria-labelledby="cta-h">
-  <div class="site-wrap pg-cta-in">
-    <div>
-      <p class="eyebrow">Get started</p>
-      <h2 id="cta-h">Tell us about your project</h2>
-      <p class="site-lead">Tell us what you need and we will come back with a quotation. No account needed.</p>
-    </div>
-    <div class="pg-cta-actions">
-      <a class="site-btn site-btn-primary" href="/sales/clientinformationrequest/">Send a project brief</a>
-      <a class="site-btn site-btn-outline" href="/catalogue/?quote=1">Get a quote</a>
-      <a class="site-btn site-btn-outline" href="https://m.me/barrokitchens" rel="noopener" target="_blank" data-brand><svg class="msg-ic" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>Message us</a>
-      <p class="pg-cta-or">Sales inquiries: <a href="tel:+639208018475">0920 801 8475</a><br>or call <a href="tel:+639276836300">0927 683 6300</a><br>or email <a href="mailto:hello@barroindustries.com">hello@barroindustries.com</a></p>
-    </div>
-  </div>
-</section>
 </main>
 
 <footer id="site-footer">

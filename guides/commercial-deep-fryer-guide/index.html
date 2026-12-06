@@ -10,7 +10,7 @@
      from the JSON-LD data block below) and no style attribute. The scripts are the shared /js/site.js (phone menu) and /js/late-fonts.js. Not in the service
      worker's PRECACHE. Edit the text in the page, then keep the title, description, canonical, Open Graph, JSON-LD (the FAQ and the breadcrumb) and the visible
      text in step: tests/content-assets.test.mjs pins all of them. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com https://connect.facebook.net; style-src 'self' 'sha256-wr4//gmTYh2Xq32nyG30EUxCihpAEfGjaYMYaBClDr4=' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://www.google.com https://googleads.g.doubleclick.net https://www.googleadservices.com https://www.facebook.com; connect-src 'self' https://www.google.com https://googleads.g.doubleclick.net https://www.googleadservices.com https://*.google.com https://www.facebook.com https://connect.facebook.net; frame-src https://td.doubleclick.net https://www.googletagmanager.com; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com https://connect.facebook.net; style-src 'self' 'sha256-1UuzAD+DAYYJsgjZ9N6LTBkkjCLPvVuSpsx0/SUmKfY=' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://www.google.com https://googleads.g.doubleclick.net https://www.googleadservices.com https://www.facebook.com; connect-src 'self' https://www.google.com https://googleads.g.doubleclick.net https://www.googleadservices.com https://*.google.com https://www.facebook.com https://connect.facebook.net; frame-src https://td.doubleclick.net https://www.googletagmanager.com; object-src 'none'; base-uri 'self'; form-action 'self'">
 <title>Commercial Deep Fryer: Vats, Drains and Safety | Barro Kitchens</title>
 <meta name="description" content="How to choose a commercial deep fryer: one to three tanks, oil recovery, drain valves, baskets and safe placement. A guide from Barro Kitchens (Barro Industries).">
 <link rel="canonical" href="https://barroindustries.com/guides/commercial-deep-fryer-guide/">
@@ -197,7 +197,7 @@
           "name": "Should I choose a one-tank or a two-tank fryer?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Choose by your menu. One tank suits a small menu, and two tanks let you fry two products at once or keep separate oil for fish and for chicken. A busy kitchen may need three tanks or several fryers. Our fryers come with one, two or three fry baskets."
+            "text": "Choose by your menu. One tank suits a small menu, and two tanks let you fry two products at once or keep separate oil for fish and for chicken. A busy kitchen may need three tanks or several fryers."
           }
         },
         {
@@ -205,7 +205,7 @@
           "name": "How big should a commercial deep fryer be?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Big enough for your largest batch. A bigger tank holds more oil, loses less heat when cold food goes in and recovers faster at peak hours. Send your largest batch and busiest hour with your project brief, and we will plan the size with you."
+            "text": "Big enough for your largest batch. A bigger tank holds more oil, loses less heat when cold food goes in and recovers faster at peak hours. Give the fryer maker your largest batch and busiest hour, so the size can be planned with you."
           }
         },
         {
@@ -213,7 +213,7 @@
           "name": "Where should a commercial fryer go in the kitchen?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Under a hood with baffle filters, in line with the stove at the same working height. Keep it away from open-flame burners, or put a splash guard between them, and away from sinks. Our fryers stand at a working height of 850 mm."
+            "text": "Under a hood with baffle filters, in line with the stove at the same working height. Keep it away from open-flame burners, or put a splash guard between them, and away from sinks. As a planning figure, allow a working height of about 850 mm."
           }
         },
         {
@@ -226,10 +226,10 @@
         },
         {
           "@type": "Question",
-          "name": "Do you make and install commercial deep fryers?",
+          "name": "What should I settle before ordering a fryer?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Yes. We design, fabricate, deliver and install gas fryers with one, two or three fry baskets, built to your length and width on a stainless-steel stand. We plan them with the hood, the gas line and fire suppression. Configure one in the catalogue or send a project brief."
+            "text": "Settle how many products you fry at once, your largest batch, the number of tanks, the length and width, a drain valve and where used oil goes. Plan the fryer together with the hood, the gas line and fire suppression."
           }
         }
       ]
@@ -1051,7 +1051,7 @@ body{margin:0;background:#fff;color:#0E1116}
 #site .art p,#site .art li{color:var(--site-ink);font-size:1.0625rem;line-height:1.72}
 #site .art h2{margin-top:clamp(44px,5.4vw,64px);margin-bottom:0;font-size:clamp(1.75rem,1.5vw + 1.25rem,2.35rem);scroll-margin-top:calc(var(--site-head) + 12px)}
 #site .art h2+*{margin-top:16px}
-#site .art h3{margin-top:34px;margin-bottom:0;font-size:clamp(1.25rem,.6vw + 1.1rem,1.5rem);line-height:1.25}
+#site .art h3{margin-top:34px;margin-bottom:0;font-size:clamp(1.25rem,.6vw + 1.1rem,1.5rem);line-height:1.25}#site .art .pg-card h3{margin:0 0 8px}
 #site .art h3+*{margin-top:10px}
 #site .art a{color:var(--site-navy);text-decoration-color:var(--site-gold);text-underline-offset:3px}
 #site .art a:hover{text-decoration-thickness:2px}
@@ -1072,6 +1072,8 @@ body{margin:0;background:#fff;color:#0E1116}
 #site .art-keys li{font-size:1.0625rem}
 #site .art-note{padding:16px 20px;border-left:3px solid var(--site-gold);background:var(--site-paper);color:var(--site-muted)}
 #site .art-note p{color:var(--site-muted);font-size:1rem;line-height:1.65}
+/* the one quiet note about Barro Kitchens at the end of every guide (owner 2026-12-06: the guide informs; scripts/guide-endnote.js) */
+#site .art-endnote{margin-top:32px}#site .art-endnote p{margin:0;color:var(--site-muted);font-size:.875rem;line-height:1.6}#site .art-endnote a{color:inherit;text-decoration-color:var(--site-line-gold);text-underline-offset:2px}
 
 /* ── a table inside the article: the same stacked-card table as the service pages, set a little tighter ── */
 #site .art .pg-table-wrap{margin-top:22px}
@@ -1312,7 +1314,7 @@ body{margin:0;background:#fff;color:#0E1116}
       <p class="site-lead">Fried chicken, fries, lumpia and chicharon make the fryer one of the busiest stations in a Filipino kitchen. Here is how to choose the tanks, drain and baskets, and where to stand it safely.</p>
       <p class="art-meta"><span>By Barro Kitchens</span><span aria-hidden="true">·</span><time datetime="2026-11-19">November 2026</time><span aria-hidden="true">·</span><span>6 min read</span></p>
       <p class="art-meta-note"><a href="/guides/editorial-standards/">How we research and cite</a></p>
-      <p class="pg-hero-cta"><a class="site-btn site-btn-primary" href="/catalogue/?quote=1">Get a quote</a><a class="site-btn site-btn-outline" href="#tanks">Start with the tanks</a></p>
+      <p class="pg-hero-cta"><a class="site-btn site-btn-primary" href="#tanks">Start with the tanks</a></p>
     </div>
     <figure class="pg-hero-media">
       <img src="/site/img/guides/commercial-deep-fryer-guide.webp" srcset="/site/img/guides/commercial-deep-fryer-guide-thumb.webp 600w, /site/img/guides/commercial-deep-fryer-guide-1000.webp 1000w, /site/img/guides/commercial-deep-fryer-guide.webp 1600w" sizes="(min-width:900px) 520px, 70vw" width="1600" height="1200" alt="French fries frying in bubbling oil inside a wire basket in a stainless-steel fryer" fetchpriority="high" decoding="async">
@@ -1336,7 +1338,7 @@ body{margin:0;background:#fff;color:#0E1116}
           <li><a href="#place">Where the fryer stands</a></li>
           <li><a href="#safety">Fire safety at the fryer</a></li>
           <li><a href="#oil">Oil care and a daily routine</a></li>
-          <li><a href="#help">How we can help</a></li>
+          <li><a href="#before-you-buy">Before you buy</a></li>
           <li><a href="#faq">Questions and answers</a></li>
       </ol>
     </nav>
@@ -1352,7 +1354,7 @@ body{margin:0;background:#fff;color:#0E1116}
 
       <section id="tanks" aria-labelledby="tanks-h">
         <h2 id="tanks-h">One, two or three tanks</h2>
-        <p>A fryer tank, also called a vat, holds the oil and the baskets. Our <a href="/products/commercial-griddles-grillers-and-fryers/">fryers</a> have one, two or three fry baskets: a single tank, two tanks or three tanks. Choose by what you fry, not by the space you have.</p>
+        <p>A fryer tank, also called a vat, holds the oil and the baskets. A fryer can have one, two or three fry baskets: a single tank, two tanks or three tanks. Choose by what you fry, not by the space you have.</p>
         <div class="art-pick">
         <div>
         <h3>One tank</h3>
@@ -1378,13 +1380,13 @@ body{margin:0;background:#fff;color:#0E1116}
         <li><strong>Ask about recovery.</strong> How fast does the oil return to temperature after cold food goes in? A slow fryer gives oily food.</li>
         <li><strong>Do not overload the basket.</strong> Too much food cools the oil, however big the tank.</li>
         </ul>
-        <p>On our fryers you set the length and width, and the configurator keeps the length long enough for the baskets you choose.</p>
+        <p>Make sure the length is long enough for the baskets you choose.</p>
       </section>
 
       <section id="drain" aria-labelledby="drain-h">
         <h2 id="drain-h">Drain valve, baskets and filtering</h2>
         <p>A drain valve at the bottom of the tank lets you empty the oil into a container instead of lifting a tank of hot oil. Check that it is easy to reach, wide enough for oil to flow easily, and opens over a container that cannot tip. Let the oil cool before you drain it, and follow the maker’s instructions.</p>
-        <p>A drain valve is not one of the options on our product page. If you need one, add it as a note on your request and we will confirm it in the quotation.</p>
+        <p>A drain valve may not be a standard option. If you need one, ask for it by name and have it confirmed on the quotation.</p>
         <ul>
         <li><strong>Baskets and a rail.</strong> Baskets should fit the tank well, with heat-resistant handles, and a hook or rail should hold one over the tank while it drains.</li>
         </ul>
@@ -1392,9 +1394,9 @@ body{margin:0;background:#fff;color:#0E1116}
 
       <section id="place" aria-labelledby="place-h">
         <h2 id="place-h">Where the fryer stands, and what is above it</h2>
-        <p>Our fryers stand on a square-tube stainless-steel stand with adjustable bullet feet, open or with a bottom shelf. Our working height is 850&nbsp;mm, so the fryer lines up with the stove and the rest of your line. A floor-standing fryer is steadier and suits a full line; a tabletop one needs a strong counter.</p>
+        <p>As a planning figure, allow a working height of about 850&nbsp;mm, so the fryer lines up with the stove and the rest of the line. A floor-standing fryer is steadier and suits a full line; a tabletop one needs a strong counter.</p>
         <p>Keep the fryer away from open-flame burners, or separate them with a splash guard, and away from sinks: water on hot oil spits. Leave clear floor around it and a clear way to the exit.</p>
-        <p>Fryers produce grease-laden vapour, so stand them under a hood with baffle filters (London Fire Brigade, 2022): see our <a href="/guides/commercial-kitchen-exhaust-hood-guide/">exhaust hood guide</a> and <a href="/guides/baffle-filter-vs-mesh-filter/">baffle filter guide</a>. Our fryers are gas-fired, so plan the <a href="/guides/lpg-gas-line-for-restaurants/">LPG gas line</a> and its shut-off with them.</p>
+        <p>Fryers produce grease-laden vapour, so stand them under a hood with baffle filters (London Fire Brigade, 2022): see the <a href="/guides/commercial-kitchen-exhaust-hood-guide/">exhaust hood guide</a> and <a href="/guides/baffle-filter-vs-mesh-filter/">baffle filter guide</a>. A gas-fired fryer needs a gas supply, so plan the <a href="/guides/lpg-gas-line-for-restaurants/">LPG gas line</a> and its shut-off with it.</p>
         <figure class="art-fig">
         <img src="/site/img/projects/ispsc/07.webp" srcset="/site/img/projects/ispsc/07-thumb.webp 450w, /site/img/projects/ispsc/07.webp 1200w" sizes="(min-width:1024px) 704px, 100vw" width="1200" height="1600" alt="ISPSC 2026 — range with an overhead shelf" loading="lazy" decoding="async">
         <figcaption>A gas range with an overhead shelf, supplied and installed at ISPSC (March 2026).</figcaption>
@@ -1410,13 +1412,13 @@ body{margin:0;background:#fff;color:#0E1116}
         <li>Ask how the oil temperature is controlled, and what stops it overheating.</li>
         <li>Keep a portable wet chemical extinguisher near the line (Occupational Safety and Health Administration [OSHA], n.d.).</li>
         </ul>
-        <p>Never throw water on burning oil. The water sinks, boils at once and throws the burning oil out, spreading the fire (Bedfordshire Fire and Rescue Service, n.d.; OSHA, n.d.). A wet chemical <a href="/services/kitchen-fire-suppression/">fire suppression system</a> integrated with the hood protects the cooking surface and the exhaust path (City of Lafayette, Indiana, n.d.), and a line that fries under a hood is the usual place for one.</p>
+        <p>Never throw water on burning oil. The water sinks, boils at once and throws the burning oil out, spreading the fire (Bedfordshire Fire and Rescue Service, n.d.; OSHA, n.d.). A wet chemical fire suppression system integrated with the hood protects the cooking surface and the exhaust path (City of Lafayette, Indiana, n.d.), and a line that fries under a hood is the usual place for one.</p>
         <div class="art-note"><p>Ask the Bureau of Fire Protection (BFP) what it expects for your cooking line before the drawings are fixed.</p></div>
       </section>
 
       <section id="oil" aria-labelledby="oil-h">
         <h2 id="oil-h">Oil care and a daily routine</h2>
-        <p>Oil does the work in a fryer, and it wears out. Replace it when it turns dark, foams, smells sharp or smokes at normal heat (Ma, 2019). Never pour used oil down a sink, where it hardens in the pipes: keep it in a closed container, and see our <a href="/guides/grease-trap-guide-restaurants/">grease trap guide</a>.</p>
+        <p>Oil does the work in a fryer, and it wears out. Replace it when it turns dark, foams, smells sharp or smokes at normal heat (Ma, 2019). Never pour used oil down a sink, where it hardens in the pipes: keep it in a closed container, and see the <a href="/guides/grease-trap-guide-restaurants/">grease trap guide</a>.</p>
         <div class="pg-table-wrap">
         <table class="pg-table">
         <caption>A typical routine, not codes. Heavy frying shortens every interval</caption>
@@ -1429,17 +1431,13 @@ body{margin:0;background:#fff;color:#0E1116}
         </table>
         </div>
       </section>
-
-      <section id="help" aria-labelledby="help-h">
-        <h2 id="help-h">How Barro Kitchens can help</h2>
-        <p>Our <a href="/products/commercial-griddles-grillers-and-fryers/">griddles, grillers and fryers</a> page lists the gas fryer: stainless fry tanks with baskets, one, two or three of them, on an open stand or a stand with a bottom shelf. It is built to your length and width in food-grade SS304 stainless steel as standard, or laboratory-grade SS316 on request.</p>
-        <p>We are based in Quezon City, work across Metro Manila and Luzon, and design, fabricate, deliver and install. We plan the fryer with the gas line, hood and fire suppression in one <a href="/services/commercial-kitchen-fit-out/">kitchen layout</a>. Before you send a brief, settle:</p>
+      <section id="before-you-buy" aria-labelledby="before-you-buy-h">
+        <h2 id="before-you-buy-h">What to settle before you buy</h2>
         <ul class="art-check">
         <li>How many products you fry at once, and your largest batch.</li>
         <li>One, two or three tanks, and separate oil for fish and chicken.</li>
         <li>Length, width, a drain valve and where used oil goes.</li>
         </ul>
-        <p>The quickest way to start is the <a href="/sales/clientinformationrequest/">project brief</a>. Or configure a fryer in the <a href="/catalogue/?configure=cooking_line#cat-cooking">catalogue</a> and request a quote online: an estimated range appears, then our team sends the final quotation. We give a 12-month warranty on workmanship, and full-kitchen projects can add 12 months of preventive maintenance service (PMS) with KitchenShield™.</p>
       </section>
 
 <section id="faq" aria-labelledby="faq-h">
@@ -1447,26 +1445,29 @@ body{margin:0;background:#fff;color:#0E1116}
     <div class="faq-list">
       <div class="faq-item">
         <h3>Should I choose a one-tank or a two-tank fryer?</h3>
-        <p>Choose by your menu. One tank suits a small menu, and two tanks let you fry two products at once or keep separate oil for fish and for chicken. A busy kitchen may need three tanks or several fryers. Our fryers come with one, two or three fry baskets.</p>
+        <p>Choose by your menu. One tank suits a small menu, and two tanks let you fry two products at once or keep separate oil for fish and for chicken. A busy kitchen may need three tanks or several fryers.</p>
       </div>
       <div class="faq-item">
         <h3>How big should a commercial deep fryer be?</h3>
-        <p>Big enough for your largest batch. A bigger tank holds more oil, loses less heat when cold food goes in and recovers faster at peak hours. Send your largest batch and busiest hour with your project brief, and we will plan the size with you.</p>
+        <p>Big enough for your largest batch. A bigger tank holds more oil, loses less heat when cold food goes in and recovers faster at peak hours. Give the fryer maker your largest batch and busiest hour, so the size can be planned with you.</p>
       </div>
       <div class="faq-item">
         <h3>Where should a commercial fryer go in the kitchen?</h3>
-        <p>Under a hood with baffle filters, in line with the stove at the same working height. Keep it away from open-flame burners, or put a splash guard between them, and away from sinks. Our fryers stand at a working height of 850 mm.</p>
+        <p>Under a hood with baffle filters, in line with the stove at the same working height. Keep it away from open-flame burners, or put a splash guard between them, and away from sinks. As a planning figure, allow a working height of about 850 mm.</p>
       </div>
       <div class="faq-item">
         <h3>How often should fryer oil be filtered and changed?</h3>
         <p>Skim crumbs between batches and filter the oil each day. Change it when it turns dark, foams, smells sharp or smokes at normal heat, since the right interval depends on what you fry. Keep used oil in a closed container, never down a sink.</p>
       </div>
       <div class="faq-item">
-        <h3>Do you make and install commercial deep fryers?</h3>
-        <p>Yes. We design, fabricate, deliver and install gas fryers with one, two or three fry baskets, built to your length and width on a stainless-steel stand. We plan them with the hood, the gas line and fire suppression. Configure one in the catalogue or send a project brief.</p>
+        <h3>What should I settle before ordering a fryer?</h3>
+        <p>Settle how many products you fry at once, your largest batch, the number of tanks, the length and width, a drain valve and where used oil goes. Plan the fryer together with the hood, the gas line and fire suppression.</p>
       </div>
     </div>
   </section>
+      <aside class="art-endnote" aria-label="About The Kitchen Guide">
+        <p>The Kitchen Guide is written by Barro Kitchens, a stainless-steel kitchen fabricator in Quezon City that makes <a href="/products/commercial-griddles-grillers-and-fryers/">griddles, grillers and fryers</a>, <a href="/services/commercial-kitchen-fit-out/">complete kitchens</a> and <a href="/services/kitchen-fire-suppression/">fire suppression</a>. Planning a kitchen? <a href="/sales/clientinformationrequest/">Send us a brief</a>.</p>
+      </aside>
       <p class="art-copy">© 2026 Barro Industries OPC. All rights reserved. The text and designs on this page are our own work and may not be copied or reused without written permission. Photographs are credited where they appear.</p>
     </article>
   </div>
@@ -1518,21 +1519,6 @@ body{margin:0;background:#fff;color:#0E1116}
   </div>
 </section>
 
-<section class="pg-cta" id="get-a-quote" aria-labelledby="cta-h">
-  <div class="site-wrap pg-cta-in">
-    <div>
-      <p class="eyebrow">Get started</p>
-      <h2 id="cta-h">Tell us about your project</h2>
-      <p class="site-lead">Tell us what you need and we will come back with a quotation. No account needed.</p>
-    </div>
-    <div class="pg-cta-actions">
-      <a class="site-btn site-btn-primary" href="/sales/clientinformationrequest/">Send a project brief</a>
-      <a class="site-btn site-btn-outline" href="/catalogue/?quote=1">Get a quote</a>
-      <a class="site-btn site-btn-outline" href="https://m.me/barrokitchens" rel="noopener" target="_blank" data-brand><svg class="msg-ic" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>Message us</a>
-      <p class="pg-cta-or">Sales inquiries: <a href="tel:+639208018475">0920 801 8475</a><br>or call <a href="tel:+639276836300">0927 683 6300</a><br>or email <a href="mailto:hello@barroindustries.com">hello@barroindustries.com</a></p>
-    </div>
-  </div>
-</section>
 </main>
 
 <footer id="site-footer">

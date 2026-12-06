@@ -10,7 +10,7 @@
      from the JSON-LD data block below) and no style attribute. The scripts are the shared /js/site.js (phone menu) and /js/late-fonts.js. Not in the service
      worker's PRECACHE. Edit the text in the page, then keep the title, description, canonical, Open Graph, JSON-LD (the FAQ and the breadcrumb) and the visible
      text in step: tests/content-assets.test.mjs pins all of them. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com https://connect.facebook.net; style-src 'self' 'sha256-wr4//gmTYh2Xq32nyG30EUxCihpAEfGjaYMYaBClDr4=' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://www.google.com https://googleads.g.doubleclick.net https://www.googleadservices.com https://www.facebook.com; connect-src 'self' https://www.google.com https://googleads.g.doubleclick.net https://www.googleadservices.com https://*.google.com https://www.facebook.com https://connect.facebook.net; frame-src https://td.doubleclick.net https://www.googletagmanager.com; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com https://connect.facebook.net; style-src 'self' 'sha256-1UuzAD+DAYYJsgjZ9N6LTBkkjCLPvVuSpsx0/SUmKfY=' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://www.google.com https://googleads.g.doubleclick.net https://www.googleadservices.com https://www.facebook.com; connect-src 'self' https://www.google.com https://googleads.g.doubleclick.net https://www.googleadservices.com https://*.google.com https://www.facebook.com https://connect.facebook.net; frame-src https://td.doubleclick.net https://www.googletagmanager.com; object-src 'none'; base-uri 'self'; form-action 'self'">
 <title>Stainless Steel Work Table Guide, Philippines | Barro Kitchens</title>
 <meta name="description" content="A stainless steel work table guide for the Philippines: layers, shelves, size, SS304 or SS316 and finish. By Barro Kitchens (Barro Industries).">
 <link rel="canonical" href="https://barroindustries.com/guides/stainless-steel-work-table-guide/">
@@ -188,15 +188,15 @@
           "name": "What size should a stainless steel work table be?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Measure your room, aisles and doors first. As a rule of thumb, a table is about 850 to 900 mm high, deep enough for your largest tray, with an aisle of about 1 metre beside it. These are planning guides, not codes. We build to the size you give us."
+            "text": "Measure your room, aisles and doors first. As a rule of thumb, a table is about 850 to 900 mm high, deep enough for your largest tray, with an aisle of about 1 metre beside it. These are planning guides, not codes. A table can be built to the size you set."
           }
         },
         {
           "@type": "Question",
-          "name": "Can I order a wall-type work table with a backsplash?",
+          "name": "Can a wall-type work table have a backsplash?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "A backsplash is not one of the listed options. Add it as a note on your request, tell us which sides touch a wall, and we will confirm it in the quotation."
+            "text": "A backsplash may not be a standard option, so ask for it by name, say which sides touch a wall, and have it confirmed on the quotation."
           }
         },
         {
@@ -204,15 +204,15 @@
           "name": "Is SS304 good enough for a work table, or do I need SS316?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Food-grade SS304 is our standard and suits most kitchens. Laboratory-grade SS316 is available on request for laboratories, coastal sites and chemical exposure. The two look the same, so ask for the grade on your quotation."
+            "text": "Food-grade SS304 suits most kitchens. Laboratory-grade SS316 suits laboratories, coastal sites and chemical exposure. The two look the same, so ask for the grade on your quotation."
           }
         },
         {
           "@type": "Question",
-          "name": "Do you supply and install stainless steel tables in the Philippines?",
+          "name": "What should I ask a stainless steel table supplier?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Yes. We design, fabricate, deliver and install from Quezon City, across Metro Manila and Luzon. Request a quote online, or send a project brief for a larger job."
+            "text": "Ask for the grade, the finish and the thickness of the top plate on the quotation, and check that the seams are welded and ground smooth. Say which sides touch a wall, and ask who delivers and installs the table."
           }
         }
       ]
@@ -1034,7 +1034,7 @@ body{margin:0;background:#fff;color:#0E1116}
 #site .art p,#site .art li{color:var(--site-ink);font-size:1.0625rem;line-height:1.72}
 #site .art h2{margin-top:clamp(44px,5.4vw,64px);margin-bottom:0;font-size:clamp(1.75rem,1.5vw + 1.25rem,2.35rem);scroll-margin-top:calc(var(--site-head) + 12px)}
 #site .art h2+*{margin-top:16px}
-#site .art h3{margin-top:34px;margin-bottom:0;font-size:clamp(1.25rem,.6vw + 1.1rem,1.5rem);line-height:1.25}
+#site .art h3{margin-top:34px;margin-bottom:0;font-size:clamp(1.25rem,.6vw + 1.1rem,1.5rem);line-height:1.25}#site .art .pg-card h3{margin:0 0 8px}
 #site .art h3+*{margin-top:10px}
 #site .art a{color:var(--site-navy);text-decoration-color:var(--site-gold);text-underline-offset:3px}
 #site .art a:hover{text-decoration-thickness:2px}
@@ -1055,6 +1055,8 @@ body{margin:0;background:#fff;color:#0E1116}
 #site .art-keys li{font-size:1.0625rem}
 #site .art-note{padding:16px 20px;border-left:3px solid var(--site-gold);background:var(--site-paper);color:var(--site-muted)}
 #site .art-note p{color:var(--site-muted);font-size:1rem;line-height:1.65}
+/* the one quiet note about Barro Kitchens at the end of every guide (owner 2026-12-06: the guide informs; scripts/guide-endnote.js) */
+#site .art-endnote{margin-top:32px}#site .art-endnote p{margin:0;color:var(--site-muted);font-size:.875rem;line-height:1.6}#site .art-endnote a{color:inherit;text-decoration-color:var(--site-line-gold);text-underline-offset:2px}
 
 /* ── a table inside the article: the same stacked-card table as the service pages, set a little tighter ── */
 #site .art .pg-table-wrap{margin-top:22px}
@@ -1295,7 +1297,7 @@ body{margin:0;background:#fff;color:#0E1116}
       <p class="site-lead">A work table looks simple until you have to choose one. This guide covers layers, shelves, size, grade, finish and what to check before you order.</p>
       <p class="art-meta"><span>By Barro Kitchens</span><span aria-hidden="true">·</span><time datetime="2026-11-19">November 2026</time><span aria-hidden="true">·</span><span>6 min read</span></p>
       <p class="art-meta-note"><a href="/guides/editorial-standards/">How we research and cite</a></p>
-      <p class="pg-hero-cta"><a class="site-btn site-btn-primary" href="/catalogue/?quote=1">Get a quote</a><a class="site-btn site-btn-outline" href="#layers">Start with layers and shelves</a></p>
+      <p class="pg-hero-cta"><a class="site-btn site-btn-primary" href="#layers">Start with layers and shelves</a></p>
     </div>
     <figure class="pg-hero-media">
       <img src="/site/img/guides/stainless-steel-work-table-guide.webp" srcset="/site/img/guides/stainless-steel-work-table-guide-thumb.webp 600w, /site/img/guides/stainless-steel-work-table-guide-1000.webp 1000w, /site/img/guides/stainless-steel-work-table-guide.webp 1600w" sizes="(min-width:900px) 520px, 70vw" width="1600" height="985" alt="A stainless steel work table with an undershelf and overshelf holding steel pans, with cooks working behind it" fetchpriority="high" decoding="async">
@@ -1320,7 +1322,6 @@ body{margin:0;background:#fff;color:#0E1116}
           <li><a href="#steel">Construction, grade and finish</a></li>
           <li><a href="#care">Care and mistakes</a></li>
           <li><a href="#checklist">Ordering checklist</a></li>
-          <li><a href="#help">How we can help</a></li>
           <li><a href="#faq">Questions and answers</a></li>
       </ol>
     </nav>
@@ -1330,7 +1331,7 @@ body{margin:0;background:#fff;color:#0E1116}
         <ul>
           <li>A work table, prep table and kitchen table are the same thing. Choose one to three layers and up to two upper shelves.</li>
           <li>Measure the room, the doors and the aisles, then set the length, width and height. Choose a wall-type or centre table.</li>
-          <li>Ask for the grade and finish on the quotation. SS304 and hairline are standard; SS316 and other finishes are on request.</li>
+          <li>Ask for the grade and finish on the quotation. SS304 suits most kitchens; SS316 suits laboratories, coastal sites and chemical exposure.</li>
         </ul>
       </div>
 
@@ -1338,7 +1339,7 @@ body{margin:0;background:#fff;color:#0E1116}
       <section id="what" aria-labelledby="what-h">
         <h2 id="what-h">What a stainless steel work table is</h2>
         <p>A work table is a stainless steel table to work on. Work table, prep table, preparation table, working table and kitchen table all mean the same thing. It is a flat, washable surface for cutting, portioning and packing, with optional shelves above or below.</p>
-        <p>Stainless steel tables in the Philippines serve restaurant, hotel and school kitchens, bakeries, commissaries and laboratories. Ours are built to order, to your exact dimensions.</p>
+        <p>Stainless steel tables in the Philippines serve restaurant, hotel and school kitchens, bakeries, commissaries and laboratories. They can be built to order, to exact dimensions.</p>
       </section>
 
       <section id="layers" aria-labelledby="layers-h">
@@ -1355,16 +1356,16 @@ body{margin:0;background:#fff;color:#0E1116}
         </tbody>
         </table>
         </div>
-        <p>An upper shelf keeps condiments and small containers off the work surface. Skip it on a table two people work across, so they can see each other. For more room, add <a href="/products/stainless-steel-shelving/">wall shelving</a> above a wall-type table.</p>
+        <p>An upper shelf keeps condiments and small containers off the work surface. Skip it on a table two people work across, so they can see each other. For more room, add wall shelving above a wall-type table.</p>
       </section>
 
       <section id="size" aria-labelledby="size-h">
         <h2 id="size-h">Length, width and height</h2>
-        <p>You give us the length, width and height, so measure first. Our <a href="/guides/how-to-plan-a-commercial-kitchen-layout/">kitchen layout guide</a> shows how to check aisles.</p>
+        <p>The length, width and height are yours to set, so measure first. The <a href="/guides/how-to-plan-a-commercial-kitchen-layout/">kitchen layout guide</a> shows how to check aisles.</p>
         <ul>
         <li><strong>The room.</strong> Measure length, width and ceiling height at more than one point, because walls are rarely square. Note drains, water and gas points and outlets.</li>
         <li><strong>The way in.</strong> Measure the doors, corridors and stairs the table must pass through, at the narrowest point.</li>
-        <li><strong>What stands on it.</strong> List the boards, containers and machines, and give the size and weight of any machine in your request.</li>
+        <li><strong>What stands on it.</strong> List the boards, containers and machines, and note the size and weight of any machine.</li>
         </ul>
         <div class="pg-table-wrap">
         <table class="pg-table">
@@ -1373,7 +1374,7 @@ body{margin:0;background:#fff;color:#0E1116}
         <tbody>
         <tr><th scope="row">Length</th><td data-label="Rule of thumb">The wall run or floor space you have, less an aisle at each end.</td></tr>
         <tr><th scope="row">Width (depth)</th><td data-label="Rule of thumb">Deep enough for your largest tray or board with room to work, and no deeper than you can reach across. A centre table worked from both sides can be wider.</td></tr>
-        <tr><th scope="row">Height</th><td data-label="Rule of thumb">About 850 to 900&nbsp;mm. Our <a href="/products/stainless-steel-dish-tables/">dish tables</a>, wok ranges, griddles, grillers and fryers use a standard 850&nbsp;mm, so match a table beside one.</td></tr>
+        <tr><th scope="row">Height</th><td data-label="Rule of thumb">About 850 to 900&nbsp;mm. As a planning figure, allow about 850&nbsp;mm beside a dish table, wok range, griddle, griller or fryer, so the surfaces line up, and confirm it with whoever builds them.</td></tr>
         <tr><th scope="row">Aisle beside the table</th><td data-label="Rule of thumb">About 1&nbsp;metre for one cook, and about 1.2 to 1.5&nbsp;metres where two people pass or a trolley rolls.</td></tr>
         </tbody>
         </table>
@@ -1396,7 +1397,7 @@ body{margin:0;background:#fff;color:#0E1116}
         <p>Suits a school room or laboratory, as in the photo below. Plan the aisle between rows first, then fit the length.</p>
         </div>
         </div>
-        <p>A backsplash is not one of the listed options. Add it as a note on your request, say which sides touch a wall, and we will confirm it in the quotation.</p>
+        <p>A backsplash may not be a standard option, so ask for it by name, say which sides touch a wall, and have it confirmed on the quotation.</p>
         <figure class="art-fig">
         <img src="/site/img/projects/ispsc/03.webp" srcset="/site/img/projects/ispsc/03-thumb.webp 600w, /site/img/projects/ispsc/03.webp 1600w" sizes="(min-width:1024px) 704px, 100vw" width="1600" height="1200" alt="ISPSC 2026 — rows of stainless-steel work tables, wide view" loading="lazy" decoding="async">
         <figcaption>Rows of stainless-steel work tables at ISPSC (March 2026).</figcaption>
@@ -1405,19 +1406,19 @@ body{margin:0;background:#fff;color:#0E1116}
 
       <section id="steel" aria-labelledby="steel-h">
         <h2 id="steel-h">Construction, grade and finish</h2>
-        <p>Check these points in any stainless steel table supplier’s quotation. Ours are made like this:</p>
+        <p>Check these points in any stainless steel table supplier’s quotation:</p>
         <ul>
-        <li><strong>Top plate.</strong> 1.5&nbsp;mm (16 gauge). Undershelves and upper shelves are 1.2&nbsp;mm.</li>
-        <li><strong>Seams.</strong> Welded and ground smooth, so there is no joint for food and moisture to collect in.</li>
-        <li><strong>Posts and feet.</strong> Square-tube posts with adjustable bullet feet, which help the table sit level, even on a floor that slopes to a drain.</li>
+        <li><strong>Top plate.</strong> Ask the thickness of the top plate and of the shelves, in millimetres or gauge.</li>
+        <li><strong>Seams.</strong> Ask for seams welded and ground smooth, so there is no joint for food and moisture to collect in.</li>
+        <li><strong>Posts and feet.</strong> Adjustable feet help the table sit level, even on a floor that slopes to a drain.</li>
         </ul>
-        <p>Food-grade SS304 is our standard, and laboratory-grade SS316 is available on request. SS316 contains molybdenum, which resists salt and some cleaning chemicals better, so it suits laboratories, coastal sites and chemical exposure (Euro Inox, 2006). The two look the same, so ask for the grade on the quotation. See our <a href="/guides/ss304-vs-ss316-stainless-steel/">SS304 vs SS316 guide</a>.</p>
-        <p>Hairline is our standard finish, with a fine, uniform straight-line grain. Brushed, mirror or satin are on request. Brushed hides everyday scratches. Mirror shows fingerprints and fine scratches, so it suits a busy table less well (Euro Inox, 2011).</p>
+        <p>Food-grade SS304 suits most kitchens. Laboratory-grade SS316 contains molybdenum, which resists salt and some cleaning chemicals better, so it suits laboratories, coastal sites and chemical exposure (Euro Inox, 2006). The two look the same, so ask for the grade on the quotation. See the <a href="/guides/ss304-vs-ss316-stainless-steel/">SS304 vs SS316 guide</a>.</p>
+        <p>Hairline has a fine, uniform straight-line grain. Brushed, mirror and satin are other finishes. Brushed hides everyday scratches. Mirror shows fingerprints and fine scratches, so it suits a busy table less well (Euro Inox, 2011).</p>
       </section>
 
       <section id="care" aria-labelledby="care-h">
         <h2 id="care-h">Care, and mistakes to avoid</h2>
-        <p>Peel off the protective film, as in the photo at the top, once the table is installed and before it is used near heat. Wipe daily with mild detergent and a soft cloth along the grain, then rinse and dry (Euro Inox, 2011). Cut on a board, not on the steel. See our <a href="/guides/how-to-clean-and-care-for-stainless-steel/">cleaning and care guide</a>.</p>
+        <p>Peel off the protective film, as in the photo at the top, once the table is installed and before it is used near heat. Wipe daily with mild detergent and a soft cloth along the grain, then rinse and dry (Euro Inox, 2011). Cut on a board, not on the steel. See the <a href="/guides/how-to-clean-and-care-for-stainless-steel/">cleaning and care guide</a>.</p>
         <p>Avoid these three mistakes:</p>
         <ul>
         <li>Measuring the room but not the door the table must pass through.</li>
@@ -1435,15 +1436,9 @@ body{margin:0;background:#fff;color:#0E1116}
         <li>Length, width and height, matched to the equipment beside it.</li>
         <li>Layers (one to three) and upper shelves (none, one or two).</li>
         <li>Grade (SS304 or SS316) and finish (hairline, brushed, mirror or satin), written on the quotation.</li>
-        <li>Anything the options do not cover, such as a backsplash or the weight of a machine, as a note on your request.</li>
+        <li>Anything a standard layout does not cover, such as a backsplash or the weight of a machine, written as a note for the maker.</li>
         <li>A photo of the room and a rough sketch.</li>
         </ul>
-      </section>
-
-      <section id="help" aria-labelledby="help-h">
-        <h2 id="help-h">How Barro Kitchens can help</h2>
-        <p>We design, fabricate, deliver and install, from consultation and site visit to after-sales support. Read about our <a href="/services/stainless-steel-fabrication/">stainless-steel fabrication</a> and <a href="/services/commercial-kitchen-fit-out/">kitchen fit-outs</a>. We have been in business for 23 years, from Quezon City, across Metro Manila and Luzon.</p>
-        <p>See our <a href="/products/stainless-steel-work-tables/">stainless steel work tables</a>, <a href="/products/stainless-steel-sinks/">sinks</a> and <a href="/products/stainless-steel-shelving/">shelving</a>, then configure a table in the <a href="/catalogue/?configure=prep_table#cat-preparation">catalogue</a> and request a quote online. An estimated range appears, then our team sends the final quotation. For a larger job, send a <a href="/sales/clientinformationrequest/">project brief</a>. We give a 12-month warranty on workmanship, and full-kitchen projects can add 12 months of preventive maintenance service (PMS) with KitchenShield™.</p>
       </section>
 
 <section id="faq" aria-labelledby="faq-h">
@@ -1455,22 +1450,25 @@ body{margin:0;background:#fff;color:#0E1116}
       </div>
       <div class="faq-item">
         <h3>What size should a stainless steel work table be?</h3>
-        <p>Measure your room, aisles and doors first. As a rule of thumb, a table is about 850 to 900 mm high, deep enough for your largest tray, with an aisle of about 1 metre beside it. These are planning guides, not codes. We build to the size you give us.</p>
+        <p>Measure your room, aisles and doors first. As a rule of thumb, a table is about 850 to 900 mm high, deep enough for your largest tray, with an aisle of about 1 metre beside it. These are planning guides, not codes. A table can be built to the size you set.</p>
       </div>
       <div class="faq-item">
-        <h3>Can I order a wall-type work table with a backsplash?</h3>
-        <p>A backsplash is not one of the listed options. Add it as a note on your request, tell us which sides touch a wall, and we will confirm it in the quotation.</p>
+        <h3>Can a wall-type work table have a backsplash?</h3>
+        <p>A backsplash may not be a standard option, so ask for it by name, say which sides touch a wall, and have it confirmed on the quotation.</p>
       </div>
       <div class="faq-item">
         <h3>Is SS304 good enough for a work table, or do I need SS316?</h3>
-        <p>Food-grade SS304 is our standard and suits most kitchens. Laboratory-grade SS316 is available on request for laboratories, coastal sites and chemical exposure. The two look the same, so ask for the grade on your quotation.</p>
+        <p>Food-grade SS304 suits most kitchens. Laboratory-grade SS316 suits laboratories, coastal sites and chemical exposure. The two look the same, so ask for the grade on your quotation.</p>
       </div>
       <div class="faq-item">
-        <h3>Do you supply and install stainless steel tables in the Philippines?</h3>
-        <p>Yes. We design, fabricate, deliver and install from Quezon City, across Metro Manila and Luzon. Request a quote online, or send a project brief for a larger job.</p>
+        <h3>What should I ask a stainless steel table supplier?</h3>
+        <p>Ask for the grade, the finish and the thickness of the top plate on the quotation, and check that the seams are welded and ground smooth. Say which sides touch a wall, and ask who delivers and installs the table.</p>
       </div>
     </div>
   </section>
+      <aside class="art-endnote" aria-label="About The Kitchen Guide">
+        <p>The Kitchen Guide is written by Barro Kitchens, a stainless-steel kitchen fabricator in Quezon City that makes <a href="/services/stainless-steel-fabrication/">custom stainless work</a>, <a href="/services/commercial-kitchen-fit-out/">complete kitchens</a>, <a href="/products/stainless-steel-work-tables/">work tables</a> and <a href="/products/stainless-steel-sinks/">sinks</a>. Planning a kitchen? <a href="/sales/clientinformationrequest/">Send us a brief</a>.</p>
+      </aside>
       <p class="art-copy">© 2026 Barro Industries OPC. All rights reserved. The text and designs on this page are our own work and may not be copied or reused without written permission. Photographs are credited where they appear.</p>
     </article>
   </div>
@@ -1520,21 +1518,6 @@ body{margin:0;background:#fff;color:#0E1116}
   </div>
 </section>
 
-<section class="pg-cta" id="get-a-quote" aria-labelledby="cta-h">
-  <div class="site-wrap pg-cta-in">
-    <div>
-      <p class="eyebrow">Get started</p>
-      <h2 id="cta-h">Tell us about your project</h2>
-      <p class="site-lead">Tell us what you need and we will come back with a quotation. No account needed.</p>
-    </div>
-    <div class="pg-cta-actions">
-      <a class="site-btn site-btn-primary" href="/sales/clientinformationrequest/">Send a project brief</a>
-      <a class="site-btn site-btn-outline" href="/catalogue/?quote=1">Get a quote</a>
-      <a class="site-btn site-btn-outline" href="https://m.me/barrokitchens" rel="noopener" target="_blank" data-brand><svg class="msg-ic" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>Message us</a>
-      <p class="pg-cta-or">Sales inquiries: <a href="tel:+639208018475">0920 801 8475</a><br>or call <a href="tel:+639276836300">0927 683 6300</a><br>or email <a href="mailto:hello@barroindustries.com">hello@barroindustries.com</a></p>
-    </div>
-  </div>
-</section>
 </main>
 
 <footer id="site-footer">

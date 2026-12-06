@@ -10,7 +10,7 @@
      from the JSON-LD data block below) and no style attribute. The scripts are the shared /js/site.js (phone menu) and /js/late-fonts.js. Not in the service
      worker's PRECACHE. Edit the text in the page, then keep the title, description, canonical, Open Graph, JSON-LD (the FAQ and the breadcrumb) and the visible
      text in step: tests/content-assets.test.mjs pins all of them. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com https://connect.facebook.net; style-src 'self' 'sha256-wr4//gmTYh2Xq32nyG30EUxCihpAEfGjaYMYaBClDr4=' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://www.google.com https://googleads.g.doubleclick.net https://www.googleadservices.com https://www.facebook.com; connect-src 'self' https://www.google.com https://googleads.g.doubleclick.net https://www.googleadservices.com https://*.google.com https://www.facebook.com https://connect.facebook.net; frame-src https://td.doubleclick.net https://www.googletagmanager.com; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com https://connect.facebook.net; style-src 'self' 'sha256-1UuzAD+DAYYJsgjZ9N6LTBkkjCLPvVuSpsx0/SUmKfY=' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://www.google.com https://googleads.g.doubleclick.net https://www.googleadservices.com https://www.facebook.com; connect-src 'self' https://www.google.com https://googleads.g.doubleclick.net https://www.googleadservices.com https://*.google.com https://www.facebook.com https://connect.facebook.net; frame-src https://td.doubleclick.net https://www.googletagmanager.com; object-src 'none'; base-uri 'self'; form-action 'self'">
 <title>Preventive Maintenance for Commercial Kitchens | Barro Kitchens</title>
 <meta name="description" content="A preventive maintenance plan for commercial kitchen equipment: daily, weekly and monthly checks, and jobs for specialists. By Barro Kitchens (Barro Industries).">
 <link rel="canonical" href="https://barroindustries.com/guides/preventive-maintenance-commercial-kitchen/">
@@ -238,10 +238,10 @@
         },
         {
           "@type": "Question",
-          "name": "Does Barro Kitchens provide preventive maintenance?",
+          "name": "Who can provide preventive maintenance for a kitchen?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Full-kitchen projects can add 12 months of preventive maintenance service (PMS) with KitchenShield™, and we give a 12-month warranty on workmanship. For a kitchen we did not build, send a project brief or message us and we will tell you what we can do."
+            "text": "Ask the company that built the kitchen or supplied the equipment whether it has a maintenance plan. Ask what the plan covers, how often it visits and who responds when something breaks. Specialists handle the duct, the gas line and the fire suppression."
           }
         }
       ]
@@ -1063,7 +1063,7 @@ body{margin:0;background:#fff;color:#0E1116}
 #site .art p,#site .art li{color:var(--site-ink);font-size:1.0625rem;line-height:1.72}
 #site .art h2{margin-top:clamp(44px,5.4vw,64px);margin-bottom:0;font-size:clamp(1.75rem,1.5vw + 1.25rem,2.35rem);scroll-margin-top:calc(var(--site-head) + 12px)}
 #site .art h2+*{margin-top:16px}
-#site .art h3{margin-top:34px;margin-bottom:0;font-size:clamp(1.25rem,.6vw + 1.1rem,1.5rem);line-height:1.25}
+#site .art h3{margin-top:34px;margin-bottom:0;font-size:clamp(1.25rem,.6vw + 1.1rem,1.5rem);line-height:1.25}#site .art .pg-card h3{margin:0 0 8px}
 #site .art h3+*{margin-top:10px}
 #site .art a{color:var(--site-navy);text-decoration-color:var(--site-gold);text-underline-offset:3px}
 #site .art a:hover{text-decoration-thickness:2px}
@@ -1084,6 +1084,8 @@ body{margin:0;background:#fff;color:#0E1116}
 #site .art-keys li{font-size:1.0625rem}
 #site .art-note{padding:16px 20px;border-left:3px solid var(--site-gold);background:var(--site-paper);color:var(--site-muted)}
 #site .art-note p{color:var(--site-muted);font-size:1rem;line-height:1.65}
+/* the one quiet note about Barro Kitchens at the end of every guide (owner 2026-12-06: the guide informs; scripts/guide-endnote.js) */
+#site .art-endnote{margin-top:32px}#site .art-endnote p{margin:0;color:var(--site-muted);font-size:.875rem;line-height:1.6}#site .art-endnote a{color:inherit;text-decoration-color:var(--site-line-gold);text-underline-offset:2px}
 
 /* ── a table inside the article: the same stacked-card table as the service pages, set a little tighter ── */
 #site .art .pg-table-wrap{margin-top:22px}
@@ -1324,7 +1326,7 @@ body{margin:0;background:#fff;color:#0E1116}
       <p class="site-lead">Most breakdowns arrive in the middle of a rush. A simple routine of restaurant equipment maintenance, with an owner for each task and a written log, prevents many of them.</p>
       <p class="art-meta"><span>By Barro Kitchens</span><span aria-hidden="true">·</span><time datetime="2026-11-19">November 2026</time><span aria-hidden="true">·</span><span>6 min read</span></p>
       <p class="art-meta-note"><a href="/guides/editorial-standards/">How we research and cite</a></p>
-      <p class="pg-hero-cta"><a class="site-btn site-btn-primary" href="/catalogue/?quote=1">Get a quote</a><a class="site-btn site-btn-outline" href="#daily">Start with the daily checks</a></p>
+      <p class="pg-hero-cta"><a class="site-btn site-btn-primary" href="#daily">Start with the daily checks</a></p>
     </div>
     <figure class="pg-hero-media">
       <img src="/site/img/guides/preventive-maintenance-commercial-kitchen.webp" srcset="/site/img/guides/preventive-maintenance-commercial-kitchen-thumb.webp 600w, /site/img/guides/preventive-maintenance-commercial-kitchen-1000.webp 1000w, /site/img/guides/preventive-maintenance-commercial-kitchen.webp 1600w" sizes="(min-width:900px) 520px, 70vw" width="1600" height="1067" alt="Two technicians in work clothes adjusting a blue industrial valve" fetchpriority="high" decoding="async">
@@ -1348,7 +1350,6 @@ body{margin:0;background:#fff;color:#0E1116}
           <li><a href="#specialist">Jobs for specialists</a></li>
           <li><a href="#log">Keep a log</a></li>
           <li><a href="#stop">When to stop and call</a></li>
-          <li><a href="#help">How we can help</a></li>
           <li><a href="#faq">Questions and answers</a></li>
       </ol>
     </nav>
@@ -1394,7 +1395,7 @@ body{margin:0;background:#fff;color:#0E1116}
         <li>Deep-clean griddles, fryers and grills, and degrease table edges, shelving and the hood.</li>
         <li>Wash the baffle filters, more often if you fry or wok all day (HSE, 2017b).</li>
         <li>Check casters, feet and shelves, so tables and racks stand level and do not wobble.</li>
-        <li>Check gas hoses for cracks, and soap test the joints at the cylinders and appliances. See our <a href="/guides/lpg-gas-line-for-restaurants/">LPG gas line guide</a>.</li>
+        <li>Check gas hoses for cracks, and soap test the joints at the cylinders and appliances. See the <a href="/guides/lpg-gas-line-for-restaurants/">LPG gas line guide</a>.</li>
         <li>Wipe chiller door seals, and clear dust from around the cooling unit.</li>
         </ul>
         <h3>Monthly</h3>
@@ -1427,7 +1428,7 @@ body{margin:0;background:#fff;color:#0E1116}
         </tbody>
         </table>
         </div>
-        <p>Ask the Bureau of Fire Protection (BFP) what it expects for the hood, duct and suppression. See our <a href="/guides/kitchen-exhaust-cleaning-schedule/">exhaust cleaning schedule</a> and <a href="/guides/grease-trap-guide-restaurants/">grease trap guide</a>.</p>
+        <p>Ask the Bureau of Fire Protection (BFP) what it expects for the hood, duct and suppression. See the <a href="/guides/kitchen-exhaust-cleaning-schedule/">exhaust cleaning schedule</a> and <a href="/guides/grease-trap-guide-restaurants/">grease trap guide</a>.</p>
       </section>
 
       <section id="log" aria-labelledby="log-h">
@@ -1441,20 +1442,13 @@ body{margin:0;background:#fff;color:#0E1116}
       <section id="stop" aria-labelledby="stop-h">
         <h2 id="stop-h">When to stop and call a technician</h2>
         <ul>
-        <li>Any gas smell. Follow your LPG supplier’s emergency steps, and see our <a href="/guides/gas-leak-safety-commercial-kitchen/">gas leak safety guide</a>.</li>
+        <li>Any gas smell. Follow your LPG supplier’s emergency steps, and see the <a href="/guides/gas-leak-safety-commercial-kitchen/">gas leak safety guide</a>.</li>
         <li>Flames that stay yellow, leave soot, lift off the burner or keep going out.</li>
         <li>Grease dripping from the hood, or a blower that squeals, rumbles or shakes.</li>
         <li>A tripping breaker, a burning smell or a hot plug.</li>
         <li>A chiller that does not return to temperature.</li>
         </ul>
-        <p>Stop using the equipment, tag it out of order and call. Our <a href="/guides/common-kitchen-equipment-problems/">equipment problems guide</a> lists the usual causes.</p>
-      </section>
-
-      <section id="help" aria-labelledby="help-h">
-        <h2 id="help-h">How Barro Kitchens can help</h2>
-        <p>Full-kitchen projects can add 12 months of preventive maintenance service (PMS) with KitchenShield™, and we give a 12-month warranty on workmanship. Service and support continue after handover.</p>
-        <p>A few details of our equipment help with upkeep. Seams are welded and ground smooth, floor-standing pieces stand on adjustable bullet feet, hoods have a grease trough and oil cup, and exhaust ducting has an access door for maintenance. See our <a href="/services/exhaust-and-fresh-air-systems/">exhaust and fresh-air systems</a> and <a href="/services/commercial-kitchen-fit-out/">kitchen fit-outs</a>.</p>
-        <p>The quickest way to start is the <a href="/sales/clientinformationrequest/">project brief</a>: list your equipment, when it was installed and any faults, with photos. Or request a quote online from the <a href="/catalogue/">catalogue</a>: an estimated range appears, then our team sends the final quotation.</p>
+        <p>Stop using the equipment, tag it out of order and call. The <a href="/guides/common-kitchen-equipment-problems/">equipment problems guide</a> lists the usual causes.</p>
       </section>
 
 <section id="faq" aria-labelledby="faq-h">
@@ -1477,11 +1471,14 @@ body{margin:0;background:#fff;color:#0E1116}
         <p>The date, the equipment, what you found, what you did, who did it and when it is next due. Add photos of anything odd. The log shows repeat faults early and tells a technician what changed.</p>
       </div>
       <div class="faq-item">
-        <h3>Does Barro Kitchens provide preventive maintenance?</h3>
-        <p>Full-kitchen projects can add 12 months of preventive maintenance service (PMS) with KitchenShield™, and we give a 12-month warranty on workmanship. For a kitchen we did not build, send a project brief or message us and we will tell you what we can do.</p>
+        <h3>Who can provide preventive maintenance for a kitchen?</h3>
+        <p>Ask the company that built the kitchen or supplied the equipment whether it has a maintenance plan. Ask what the plan covers, how often it visits and who responds when something breaks. Specialists handle the duct, the gas line and the fire suppression.</p>
       </div>
     </div>
   </section>
+      <aside class="art-endnote" aria-label="About The Kitchen Guide">
+        <p>The Kitchen Guide is written by Barro Kitchens, a stainless-steel kitchen fabricator in Quezon City that makes <a href="/services/exhaust-and-fresh-air-systems/">exhaust systems</a> and <a href="/services/commercial-kitchen-fit-out/">complete kitchens</a>. Planning a kitchen? <a href="/sales/clientinformationrequest/">Send us a brief</a>.</p>
+      </aside>
       <p class="art-copy">© 2026 Barro Industries OPC. All rights reserved. The text and designs on this page are our own work and may not be copied or reused without written permission. Photographs are credited where they appear.</p>
     </article>
   </div>
@@ -1537,21 +1534,6 @@ body{margin:0;background:#fff;color:#0E1116}
   </div>
 </section>
 
-<section class="pg-cta" id="get-a-quote" aria-labelledby="cta-h">
-  <div class="site-wrap pg-cta-in">
-    <div>
-      <p class="eyebrow">Get started</p>
-      <h2 id="cta-h">Tell us about your project</h2>
-      <p class="site-lead">Tell us what you need and we will come back with a quotation. No account needed.</p>
-    </div>
-    <div class="pg-cta-actions">
-      <a class="site-btn site-btn-primary" href="/sales/clientinformationrequest/">Send a project brief</a>
-      <a class="site-btn site-btn-outline" href="/catalogue/?quote=1">Get a quote</a>
-      <a class="site-btn site-btn-outline" href="https://m.me/barrokitchens" rel="noopener" target="_blank" data-brand><svg class="msg-ic" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>Message us</a>
-      <p class="pg-cta-or">Sales inquiries: <a href="tel:+639208018475">0920 801 8475</a><br>or call <a href="tel:+639276836300">0927 683 6300</a><br>or email <a href="mailto:hello@barroindustries.com">hello@barroindustries.com</a></p>
-    </div>
-  </div>
-</section>
 </main>
 
 <footer id="site-footer">

@@ -10,7 +10,7 @@
      from the JSON-LD data block below) and no style attribute. The scripts are the shared /js/site.js (phone menu) and /js/late-fonts.js. Not in the service
      worker's PRECACHE. Edit the text in the page, then keep the title, description, canonical, Open Graph, JSON-LD (the FAQ and the breadcrumb) and the visible
      text in step: tests/content-assets.test.mjs pins all of them. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com https://connect.facebook.net; style-src 'self' 'sha256-wr4//gmTYh2Xq32nyG30EUxCihpAEfGjaYMYaBClDr4=' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://www.google.com https://googleads.g.doubleclick.net https://www.googleadservices.com https://www.facebook.com; connect-src 'self' https://www.google.com https://googleads.g.doubleclick.net https://www.googleadservices.com https://*.google.com https://www.facebook.com https://connect.facebook.net; frame-src https://td.doubleclick.net https://www.googletagmanager.com; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com https://connect.facebook.net; style-src 'self' 'sha256-1UuzAD+DAYYJsgjZ9N6LTBkkjCLPvVuSpsx0/SUmKfY=' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://www.google.com https://googleads.g.doubleclick.net https://www.googleadservices.com https://www.facebook.com; connect-src 'self' https://www.google.com https://googleads.g.doubleclick.net https://www.googleadservices.com https://*.google.com https://www.facebook.com https://connect.facebook.net; frame-src https://td.doubleclick.net https://www.googletagmanager.com; object-src 'none'; base-uri 'self'; form-action 'self'">
 <title>Kitchen Organisation and Storage Ideas | Barro Kitchens</title>
 <meta name="description" content="Kitchen organisation and storage ideas for Filipino homes: shelves, racks, hooks, cabinets and safe food storage. By Barro Kitchens (Barro Industries).">
 <link rel="canonical" href="https://barroindustries.com/guides/kitchen-organisation-and-storage-ideas/">
@@ -217,10 +217,10 @@
         },
         {
           "@type": "Question",
-          "name": "Can you make stainless steel shelves and racks for a home kitchen?",
+          "name": "Can stainless steel shelves and racks be made for a home kitchen?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Yes. We make wall shelving, racks, cabinets and tables to your exact size, for homes as well as commercial kitchens. Send photos and measurements, and we confirm what we can build in the quotation."
+            "text": "Yes. Wall shelving, racks, cabinets and tables can be made to your exact size, for homes as well as commercial kitchens. Give the fabricator photos and measurements, and ask it to confirm in the quotation what it can build."
           }
         }
       ]
@@ -1042,7 +1042,7 @@ body{margin:0;background:#fff;color:#0E1116}
 #site .art p,#site .art li{color:var(--site-ink);font-size:1.0625rem;line-height:1.72}
 #site .art h2{margin-top:clamp(44px,5.4vw,64px);margin-bottom:0;font-size:clamp(1.75rem,1.5vw + 1.25rem,2.35rem);scroll-margin-top:calc(var(--site-head) + 12px)}
 #site .art h2+*{margin-top:16px}
-#site .art h3{margin-top:34px;margin-bottom:0;font-size:clamp(1.25rem,.6vw + 1.1rem,1.5rem);line-height:1.25}
+#site .art h3{margin-top:34px;margin-bottom:0;font-size:clamp(1.25rem,.6vw + 1.1rem,1.5rem);line-height:1.25}#site .art .pg-card h3{margin:0 0 8px}
 #site .art h3+*{margin-top:10px}
 #site .art a{color:var(--site-navy);text-decoration-color:var(--site-gold);text-underline-offset:3px}
 #site .art a:hover{text-decoration-thickness:2px}
@@ -1063,6 +1063,8 @@ body{margin:0;background:#fff;color:#0E1116}
 #site .art-keys li{font-size:1.0625rem}
 #site .art-note{padding:16px 20px;border-left:3px solid var(--site-gold);background:var(--site-paper);color:var(--site-muted)}
 #site .art-note p{color:var(--site-muted);font-size:1rem;line-height:1.65}
+/* the one quiet note about Barro Kitchens at the end of every guide (owner 2026-12-06: the guide informs; scripts/guide-endnote.js) */
+#site .art-endnote{margin-top:32px}#site .art-endnote p{margin:0;color:var(--site-muted);font-size:.875rem;line-height:1.6}#site .art-endnote a{color:inherit;text-decoration-color:var(--site-line-gold);text-underline-offset:2px}
 
 /* ── a table inside the article: the same stacked-card table as the service pages, set a little tighter ── */
 #site .art .pg-table-wrap{margin-top:22px}
@@ -1303,7 +1305,7 @@ body{margin:0;background:#fff;color:#0E1116}
       <p class="site-lead">An organised kitchen saves time, space and food. These ideas cover zones, wall shelves, racks, hooks, cabinets, safe food storage and keeping things off the floor.</p>
       <p class="art-meta"><span>By Barro Kitchens</span><span aria-hidden="true">·</span><time datetime="2026-11-23">November 2026</time><span aria-hidden="true">·</span><span>6 min read</span></p>
       <p class="art-meta-note"><a href="/guides/editorial-standards/">How we research and cite</a></p>
-      <p class="pg-hero-cta"><a class="site-btn site-btn-primary" href="/catalogue/?quote=1">Get a quote</a><a class="site-btn site-btn-outline" href="#walls">See the storage ideas</a></p>
+      <p class="pg-hero-cta"><a class="site-btn site-btn-primary" href="#walls">See the storage ideas</a></p>
     </div>
     <figure class="pg-hero-media">
       <img src="/site/img/guides/kitchen-organisation-and-storage-ideas.webp" srcset="/site/img/guides/kitchen-organisation-and-storage-ideas-thumb.webp 600w, /site/img/guides/kitchen-organisation-and-storage-ideas-1000.webp 1000w, /site/img/guides/kitchen-organisation-and-storage-ideas.webp 1600w" sizes="(min-width:900px) 520px, 70vw" width="1600" height="1200" alt="Open wooden shelves on a white subway-tile wall holding stacked plates and bowls, glass jars, wine glasses, a turquoise casserole pot and trailing plants, with pans hanging above" fetchpriority="high" decoding="async">
@@ -1327,7 +1329,6 @@ body{margin:0;background:#fff;color:#0E1116}
           <li><a href="#food">Store food safely: first in, first out</a></li>
           <li><a href="#floor">Keep things off the floor</a></li>
           <li><a href="#stainless">Stainless steel shelves and racks at home</a></li>
-          <li><a href="#help">How Barro Kitchens can help</a></li>
           <li><a href="#faq">Questions and answers</a></li>
       </ol>
     </nav>
@@ -1362,12 +1363,12 @@ body{margin:0;background:#fff;color:#0E1116}
       <section id="walls" aria-labelledby="walls-h">
         <h2 id="walls-h">Use the walls: shelves, racks and hooks</h2>
         <ul>
-        <li><strong>Wall shelves.</strong> One to three tiers (levels), solid or slotted. A slotted shelf is open, so water drains and air moves, which suits washed dishes. A solid shelf suits jars and containers. See our <a href="/products/stainless-steel-shelving/">stainless steel shelving</a>.</li>
-        <li><strong>Racks.</strong> A rack stands on the floor, with three to six tiers, with or without wheels. A rack on wheels rolls out to where you need it. See our <a href="/products/stainless-steel-racks/">stainless steel racks</a>.</li>
-        <li><strong>Wall-hung cabinets.</strong> Closed storage with swing or sliding doors, and one to three shelves inside. See our <a href="/products/stainless-steel-cabinets/">stainless steel cabinets</a>.</li>
+        <li><strong>Wall shelves.</strong> One to three tiers (levels), solid or slotted. A slotted shelf is open, so water drains and air moves, which suits washed dishes. A solid shelf suits jars and containers.</li>
+        <li><strong>Racks.</strong> A rack stands on the floor, with three to six tiers, with or without wheels. A rack on wheels rolls out to where you need it.</li>
+        <li><strong>Wall-hung cabinets.</strong> Closed storage with swing or sliding doors, and one to three shelves inside.</li>
         <li><strong>Rails and hooks.</strong> Ladles, pans and cloths hang within reach and leave more room in the drawers.</li>
         </ul>
-        <p>Fix wall shelves to a wall that can carry the load, and tell the installer what the shelf must hold. Keep shelves clear of the flame: see our <a href="/guides/small-kitchen-ideas-philippine-homes/">small kitchen ideas</a> guide.</p>
+        <p>Fix wall shelves to a wall that can carry the load, and tell the installer what the shelf must hold. Keep shelves clear of the flame: see the <a href="/guides/small-kitchen-ideas-philippine-homes/">small kitchen ideas</a> guide.</p>
         <figure class="art-fig">
         <img src="/site/img/projects/dmmmsu/04.webp" srcset="/site/img/projects/dmmmsu/04-thumb.webp 600w, /site/img/projects/dmmmsu/04.webp 1600w" sizes="(min-width:1024px) 704px, 100vw" width="1600" height="739" alt="DMMMSU — stainless-steel shelving and work tables after installation" loading="lazy" decoding="async">
         <figcaption>Stainless-steel shelving and work tables after installation at DMMMSU.</figcaption>
@@ -1386,7 +1387,7 @@ body{margin:0;background:#fff;color:#0E1116}
         <ul class="art-check">
         <li>Keep the storage area dry (Illinois Extension, n.d.).</li>
         <li>Keep refrigerated food in covered containers or sealed bags, and keep leftovers in tight containers (U.S. Food and Drug Administration [FDA], 2023).</li>
-        <li>Keep raw meat, poultry and seafood in containers so they cannot touch other food (World Health Organization [WHO], 2001). See our <a href="/guides/raw-and-cooked-food-separation/">raw and cooked food separation guide</a>.</li>
+        <li>Keep raw meat, poultry and seafood in containers so they cannot touch other food (World Health Organization [WHO], 2001). See the <a href="/guides/raw-and-cooked-food-separation/">raw and cooked food separation guide</a>.</li>
         <li>Keep the fridge at 4°C or below and the freezer at −18°C, and check them with an appliance thermometer (FDA, 2023).</li>
         <li>Keep food away from cleaning products and chemicals (Illinois Extension, n.d.; FDA, 2023).</li>
         <li>Throw away swollen or leaking cans (Illinois Extension, n.d.; FDA, 2023).</li>
@@ -1395,19 +1396,13 @@ body{margin:0;background:#fff;color:#0E1116}
 
       <section id="floor" aria-labelledby="floor-h">
         <h2 id="floor-h">Keep things off the floor</h2>
-        <p>The floor is where mopping water, dust and pests meet. Illinois Extension (n.d.) says to keep food off the ground, and WHO (2001) says to protect kitchen areas and food from insects, pests and other animals. A rack lifts rice sacks, drink cases and spare pots clear of the floor. Leave a gap underneath, so you can sweep and mop. Our tables stand on square-tube posts with adjustable bullet feet, which help them sit level on a sloping floor. If your home floods in the rainy season, keep rice, canned goods and papers on the upper shelves.</p>
+        <p>The floor is where mopping water, dust and pests meet. Illinois Extension (n.d.) says to keep food off the ground, and WHO (2001) says to protect kitchen areas and food from insects, pests and other animals. A rack lifts rice sacks, drink cases and spare pots clear of the floor. Leave a gap underneath, so you can sweep and mop. Adjustable feet help a table sit level on a sloping floor. If your home floods in the rainy season, keep rice, canned goods and papers on the upper shelves.</p>
       </section>
 
       <section id="stainless" aria-labelledby="stainless-h">
         <h2 id="stainless-h">Stainless steel shelves and racks at home</h2>
-        <p>Stainless steel wipes clean and does not chip or peel, which helps in a hot, humid kitchen. We make shelves, racks and cabinets to your length, width and height, in food-grade SS304 as standard or SS316 on request. Hairline is our standard finish. For care, read our guide to <a href="/guides/how-to-clean-and-care-for-stainless-steel/">cleaning stainless steel</a>.</p>
-        <p>Running a restaurant or a carinderia? See our <a href="/guides/commercial-storage-rack-guide/">commercial storage rack guide</a> and our <a href="/guides/pot-rack-and-overshelf-guide/">pot rack and overshelf guide</a>.</p>
-      </section>
-
-      <section id="help" aria-labelledby="help-h">
-        <h2 id="help-h">How Barro Kitchens can help</h2>
-        <p>We design, fabricate, deliver and install, with 23 years in business, from Quezon City across Metro Manila and Luzon. Our shelving, racks, cabinets and tables are built to your exact dimensions by our own team, for homes as well as commercial kitchens.</p>
-        <p>Send photos and measurements, and we confirm what we can build in the quotation. Start with the <a href="/sales/clientinformationrequest/">project brief</a>, or <a href="/catalogue/?quote=1">request a quote online</a>. We give a 12-month warranty on workmanship, and full-kitchen projects can add 12 months of preventive maintenance service (PMS) with KitchenShield™.</p>
+        <p>Stainless steel wipes clean and does not chip or peel, which helps in a hot, humid kitchen. Shelves, racks and cabinets can be made to your length, width and height. For care, read the guide to <a href="/guides/how-to-clean-and-care-for-stainless-steel/">cleaning stainless steel</a>.</p>
+        <p>Running a restaurant or a carinderia? See the <a href="/guides/commercial-storage-rack-guide/">commercial storage rack guide</a> and the <a href="/guides/pot-rack-and-overshelf-guide/">pot rack and overshelf guide</a>.</p>
       </section>
 
 <section id="faq" aria-labelledby="faq-h">
@@ -1430,11 +1425,14 @@ body{margin:0;background:#fff;color:#0E1116}
         <p>Keep the fridge at 4°C or below, with food in covered containers or sealed bags. Keep raw meat in a container so it cannot touch other food, and use an appliance thermometer to check the temperature.</p>
       </div>
       <div class="faq-item">
-        <h3>Can you make stainless steel shelves and racks for a home kitchen?</h3>
-        <p>Yes. We make wall shelving, racks, cabinets and tables to your exact size, for homes as well as commercial kitchens. Send photos and measurements, and we confirm what we can build in the quotation.</p>
+        <h3>Can stainless steel shelves and racks be made for a home kitchen?</h3>
+        <p>Yes. Wall shelving, racks, cabinets and tables can be made to your exact size, for homes as well as commercial kitchens. Give the fabricator photos and measurements, and ask it to confirm in the quotation what it can build.</p>
       </div>
     </div>
   </section>
+      <aside class="art-endnote" aria-label="About The Kitchen Guide">
+        <p>The Kitchen Guide is written by Barro Kitchens, a stainless-steel kitchen fabricator in Quezon City that makes <a href="/products/stainless-steel-shelving/">shelving</a>, <a href="/products/stainless-steel-racks/">racks</a> and <a href="/products/stainless-steel-cabinets/">cabinets</a>. Planning a kitchen? <a href="/sales/clientinformationrequest/">Send us a brief</a>.</p>
+      </aside>
       <p class="art-copy">© 2026 Barro Industries OPC. All rights reserved. The text and designs on this page are our own work and may not be copied or reused without written permission. Photographs are credited where they appear.</p>
     </article>
   </div>
@@ -1488,21 +1486,6 @@ body{margin:0;background:#fff;color:#0E1116}
   </div>
 </section>
 
-<section class="pg-cta" id="get-a-quote" aria-labelledby="cta-h">
-  <div class="site-wrap pg-cta-in">
-    <div>
-      <p class="eyebrow">Get started</p>
-      <h2 id="cta-h">Tell us about your project</h2>
-      <p class="site-lead">Tell us what you need and we will come back with a quotation. No account needed.</p>
-    </div>
-    <div class="pg-cta-actions">
-      <a class="site-btn site-btn-primary" href="/sales/clientinformationrequest/">Send a project brief</a>
-      <a class="site-btn site-btn-outline" href="/catalogue/?quote=1">Get a quote</a>
-      <a class="site-btn site-btn-outline" href="https://m.me/barrokitchens" rel="noopener" target="_blank" data-brand><svg class="msg-ic" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>Message us</a>
-      <p class="pg-cta-or">Sales inquiries: <a href="tel:+639208018475">0920 801 8475</a><br>or call <a href="tel:+639276836300">0927 683 6300</a><br>or email <a href="mailto:hello@barroindustries.com">hello@barroindustries.com</a></p>
-    </div>
-  </div>
-</section>
 </main>
 
 <footer id="site-footer">

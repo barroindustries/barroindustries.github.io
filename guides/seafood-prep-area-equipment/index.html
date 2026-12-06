@@ -10,7 +10,7 @@
      from the JSON-LD data block below) and no style attribute. The scripts are the shared /js/site.js (phone menu) and /js/late-fonts.js. Not in the service
      worker's PRECACHE. Edit the text in the page, then keep the title, description, canonical, Open Graph, JSON-LD (the FAQ and the breadcrumb) and the visible
      text in step: tests/content-assets.test.mjs pins all of them. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com https://connect.facebook.net; style-src 'self' 'sha256-wr4//gmTYh2Xq32nyG30EUxCihpAEfGjaYMYaBClDr4=' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://www.google.com https://googleads.g.doubleclick.net https://www.googleadservices.com https://www.facebook.com; connect-src 'self' https://www.google.com https://googleads.g.doubleclick.net https://www.googleadservices.com https://*.google.com https://www.facebook.com https://connect.facebook.net; frame-src https://td.doubleclick.net https://www.googletagmanager.com; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com https://connect.facebook.net; style-src 'self' 'sha256-1UuzAD+DAYYJsgjZ9N6LTBkkjCLPvVuSpsx0/SUmKfY=' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://www.google.com https://googleads.g.doubleclick.net https://www.googleadservices.com https://www.facebook.com; connect-src 'self' https://www.google.com https://googleads.g.doubleclick.net https://www.googleadservices.com https://*.google.com https://www.facebook.com https://connect.facebook.net; frame-src https://td.doubleclick.net https://www.googletagmanager.com; object-src 'none'; base-uri 'self'; form-action 'self'">
 <title>Setting Up a Seafood Prep Area | Barro Kitchens</title>
 <meta name="description" content="How to set up a seafood prep area: stainless tables, deep sinks, drainage, ice and steel for salt. A guide from Barro Kitchens (Barro Industries).">
 <link rel="canonical" href="https://barroindustries.com/guides/seafood-prep-area-equipment/">
@@ -198,15 +198,15 @@
           "name": "Should a seafood kitchen use SS304 or SS316 stainless steel?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "SS304 suits most seafood prep when it is rinsed and dried every day. SS316 resists salt better, so ask about it near the sea or where brine or seawater touches the steel daily. Laboratory-grade SS316 is available from us on request."
+            "text": "SS304 suits most seafood prep when it is rinsed and dried every day. SS316 resists salt better, so ask about it near the sea or where brine or seawater touches the steel daily."
           }
         },
         {
           "@type": "Question",
-          "name": "Can you make a fish cleaning table with a built-in drain?",
+          "name": "Can a fish cleaning table be made with a built-in drain?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "A table with a built-in drain is not one of our listed options, but we can fabricate stainless-steel items to your drawing. Send a drawing that shows the slope and the outlet, and ask us to confirm it in the quotation. Your plumber connects the outlet to the floor drain."
+            "text": "A fabricator can make stainless-steel items to your drawing, so give it a drawing that shows the slope and the outlet, and have it confirmed in the quotation. Your plumber connects the outlet to the floor drain."
           }
         },
         {
@@ -214,15 +214,15 @@
           "name": "How do I stop stainless steel rusting in a seafood kitchen?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Rinse the salt off every surface at the end of the day and dry it. Avoid chlorine bleach and steel wool, and clean brown staining early with a non-abrasive cleaner, wiping along the grain. If spots keep returning, send us a photo and ask about SS316."
+            "text": "Rinse the salt off every surface at the end of the day and dry it. Avoid chlorine bleach and steel wool, and clean brown staining early with a non-abrasive cleaner, wiping along the grain. If spots keep returning, ask the fabricator about SS316."
           }
         },
         {
           "@type": "Question",
-          "name": "Do you make stainless-steel sinks and tables for seafood restaurants?",
+          "name": "Can stainless-steel sinks and tables be made for a seafood restaurant?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Yes. We design, fabricate, deliver and install sink tables with one to four bowls, work tables and racks, made to your exact dimensions. Send a project brief, or configure items in the catalogue and request a quote online."
+            "text": "Sink tables with one to four bowls, work tables and racks can be made to your exact dimensions, then delivered and installed. Give the fabricator your sizes and the largest fish or tray you wash, and ask each fabricator where it works."
           }
         }
       ]
@@ -1044,7 +1044,7 @@ body{margin:0;background:#fff;color:#0E1116}
 #site .art p,#site .art li{color:var(--site-ink);font-size:1.0625rem;line-height:1.72}
 #site .art h2{margin-top:clamp(44px,5.4vw,64px);margin-bottom:0;font-size:clamp(1.75rem,1.5vw + 1.25rem,2.35rem);scroll-margin-top:calc(var(--site-head) + 12px)}
 #site .art h2+*{margin-top:16px}
-#site .art h3{margin-top:34px;margin-bottom:0;font-size:clamp(1.25rem,.6vw + 1.1rem,1.5rem);line-height:1.25}
+#site .art h3{margin-top:34px;margin-bottom:0;font-size:clamp(1.25rem,.6vw + 1.1rem,1.5rem);line-height:1.25}#site .art .pg-card h3{margin:0 0 8px}
 #site .art h3+*{margin-top:10px}
 #site .art a{color:var(--site-navy);text-decoration-color:var(--site-gold);text-underline-offset:3px}
 #site .art a:hover{text-decoration-thickness:2px}
@@ -1065,6 +1065,8 @@ body{margin:0;background:#fff;color:#0E1116}
 #site .art-keys li{font-size:1.0625rem}
 #site .art-note{padding:16px 20px;border-left:3px solid var(--site-gold);background:var(--site-paper);color:var(--site-muted)}
 #site .art-note p{color:var(--site-muted);font-size:1rem;line-height:1.65}
+/* the one quiet note about Barro Kitchens at the end of every guide (owner 2026-12-06: the guide informs; scripts/guide-endnote.js) */
+#site .art-endnote{margin-top:32px}#site .art-endnote p{margin:0;color:var(--site-muted);font-size:.875rem;line-height:1.6}#site .art-endnote a{color:inherit;text-decoration-color:var(--site-line-gold);text-underline-offset:2px}
 
 /* ── a table inside the article: the same stacked-card table as the service pages, set a little tighter ── */
 #site .art .pg-table-wrap{margin-top:22px}
@@ -1305,7 +1307,7 @@ body{margin:0;background:#fff;color:#0E1116}
       <p class="site-lead">Seafood is delicate, wet and salty, and it leaves water, ice and fish scales behind. Here is how to set up a seafood prep area in a restaurant or processing room so that it drains well and the steel lasts.</p>
       <p class="art-meta"><span>By Barro Kitchens</span><span aria-hidden="true">·</span><time datetime="2026-11-19">November 2026</time><span aria-hidden="true">·</span><span>6 min read</span></p>
       <p class="art-meta-note"><a href="/guides/editorial-standards/">How we research and cite</a></p>
-      <p class="pg-hero-cta"><a class="site-btn site-btn-primary" href="/catalogue/?quote=1">Get a quote</a><a class="site-btn site-btn-outline" href="#stations">See the stations</a></p>
+      <p class="pg-hero-cta"><a class="site-btn site-btn-primary" href="#stations">See the stations</a></p>
     </div>
     <figure class="pg-hero-media">
       <img src="/site/img/guides/seafood-prep-area-equipment.webp" srcset="/site/img/guides/seafood-prep-area-equipment-thumb.webp 600w, /site/img/guides/seafood-prep-area-equipment-1000.webp 1000w, /site/img/guides/seafood-prep-area-equipment.webp 1600w" sizes="(min-width:900px) 520px, 70vw" width="1600" height="1067" alt="Two fresh fish fillets lying on crushed ice in a steel tray" fetchpriority="high" decoding="async">
@@ -1329,7 +1331,7 @@ body{margin:0;background:#fff;color:#0E1116}
           <li><a href="#steel">Steel for salt</a></li>
           <li><a href="#apart">Keeping seafood apart</a></li>
           <li><a href="#routine">The end-of-day routine</a></li>
-          <li><a href="#help">How Barro Kitchens can help</a></li>
+          <li><a href="#before-you-buy">Before you buy</a></li>
           <li><a href="#faq">Questions and answers</a></li>
       </ol>
     </nav>
@@ -1359,14 +1361,14 @@ body{margin:0;background:#fff;color:#0E1116}
         <tbody>
         <tr><th scope="row">Receiving and ice</th><td data-label="What happens">Seafood is checked and kept cold.</td><td data-label="Equipment">An ice bin or insulated tub, and a chiller or freezer.</td></tr>
         <tr><th scope="row">Cleaning</th><td data-label="What happens">Scaling, gutting and rinsing.</td><td data-label="Equipment">A sturdy table with a raised edge, beside a deep sink.</td></tr>
-        <tr><th scope="row">Washing and thawing</th><td data-label="What happens">Rinsing and thawing.</td><td data-label="Equipment">A <a href="/products/stainless-steel-sinks/">sink table</a> with one to four bowls and a gooseneck or pre-rinse spray faucet.</td></tr>
-        <tr><th scope="row">Cutting</th><td data-label="What happens">Filleting, portioning and packing.</td><td data-label="Equipment">A <a href="/products/stainless-steel-work-tables/">work table</a>, boards and an undershelf for trays.</td></tr>
-        <tr><th scope="row">Draining</th><td data-label="What happens">Washed seafood drains before cooking.</td><td data-label="Equipment">Slotted <a href="/products/stainless-steel-shelving/">wall shelving</a> or a <a href="/products/stainless-steel-racks/">rack</a>, so water drains through.</td></tr>
+        <tr><th scope="row">Washing and thawing</th><td data-label="What happens">Rinsing and thawing.</td><td data-label="Equipment">A sink table with one to four bowls and a gooseneck or pre-rinse spray faucet.</td></tr>
+        <tr><th scope="row">Cutting</th><td data-label="What happens">Filleting, portioning and packing.</td><td data-label="Equipment">A work table, boards and an undershelf for trays.</td></tr>
+        <tr><th scope="row">Draining</th><td data-label="What happens">Washed seafood drains before cooking.</td><td data-label="Equipment">Slotted wall shelving or a rack, so water drains through.</td></tr>
         <tr><th scope="row">Hand washing</th><td data-label="What happens">Hands washed before and after handling.</td><td data-label="Equipment">A hand-wash basin at the entrance.</td></tr>
         </tbody>
         </table>
         </div>
-        <p>The catalogue lists <a href="/catalogue/#cat-refrigeration">chillers and freezers</a>. An ice bin and a raised table edge are not listed options, so add them as a note on your request or send a drawing, and we will confirm them in the quotation.</p>
+        <p>Show an ice bin and a raised table edge on a drawing, and have them written into the quotation.</p>
         <figure class="art-fig">
         <img src="/site/img/projects/dmmmsu/03.webp" srcset="/site/img/projects/dmmmsu/03-thumb.webp 600w, /site/img/projects/dmmmsu/03.webp 1600w" sizes="(min-width:1024px) 704px, 100vw" width="1600" height="1200" alt="DMMMSU — stainless-steel tables and racks installed in the room" loading="lazy" decoding="async">
         <figcaption>Stainless-steel tables and racks installed in the room at DMMMSU.</figcaption>
@@ -1376,32 +1378,32 @@ body{margin:0;background:#fff;color:#0E1116}
       <section id="water" aria-labelledby="water-h">
         <h2 id="water-h">Water, ice and the floor</h2>
         <ul>
-        <li><strong>Slope and drain.</strong> The floor should slope to a drain with a grate that lifts out, so wash water leaves the room instead of pooling under the tables. Our floor-standing tables, sinks and cabinets stand on adjustable bullet feet, which help them sit level on a floor that slopes to a drain.</li>
-        <li><strong>A table with a drain outlet.</strong> A sloped top with an outlet sends water straight to the drain. It is not a listed option. We can fabricate stainless-steel items to your drawing, so send one that shows the slope and the outlet. Your plumber connects the outlet.</li>
+        <li><strong>Slope and drain.</strong> The floor should slope to a drain with a grate that lifts out, so wash water leaves the room instead of pooling under the tables. Floor-standing tables, sinks and cabinets on adjustable bullet feet sit level more easily on a floor that slopes to a drain.</li>
+        <li><strong>A table with a drain outlet.</strong> A sloped top with an outlet sends water straight to the drain. Give the fabricator a drawing that shows the slope and the outlet. Your plumber connects the outlet.</li>
         <li><strong>Ice.</strong> Melting ice is a steady flow of water. An ice bin needs a drain, like a sink does.</li>
         <li><strong>Fish scales and scraps.</strong> Strain them out before they reach the waste line, and ask your plumber and the city or municipal building office about a grease trap.</li>
         </ul>
-        <p>See our <a href="/guides/kitchen-flooring-and-drainage/">floors and drainage guide</a> and <a href="/guides/grease-trap-guide-restaurants/">grease trap guide</a>.</p>
+        <p>See the <a href="/guides/kitchen-flooring-and-drainage/">floors and drainage guide</a> and <a href="/guides/grease-trap-guide-restaurants/">grease trap guide</a>.</p>
       </section>
 
       <section id="steel" aria-labelledby="steel-h">
         <h2 id="steel-h">Steel for salt: SS304 or SS316</h2>
-        <p>Salt is the main risk to steel. SS316 contains molybdenum, which resists chlorides such as salt better than SS304 does (Euro Inox, 2006). Our <a href="/guides/ss304-vs-ss316-stainless-steel/">SS304 vs SS316 guide</a> explains the difference.</p>
+        <p>Salt is the main risk to steel. SS316 contains molybdenum, which resists chlorides such as salt better than SS304 does (Euro Inox, 2006). The <a href="/guides/ss304-vs-ss316-stainless-steel/">SS304 vs SS316 guide</a> explains the difference.</p>
         <div class="art-pick">
         <div>
         <h3>SS304</h3>
-        <p>Our standard. It suits most seafood prep when it is rinsed and dried every day.</p>
+        <p>It suits most seafood prep when it is rinsed and dried every day.</p>
         </div>
         <div>
         <h3>SS316</h3>
-        <p>Available on request. Consider it near the sea, or where brine or seawater touches the steel daily (Australian Stainless Steel Development Association, 2018).</p>
+        <p>Consider it near the sea, or where brine or seawater touches the steel daily (Australian Stainless Steel Development Association, 2018).</p>
         </div>
         <div>
         <h3>Either grade</h3>
         <p>SS316 does not replace cleaning. The grades look the same, so get the grade written on the quotation.</p>
         </div>
         </div>
-        <p>In a humid or coastal kitchen the usual complaint is brown tea staining, not deep rust (Australian Stainless Steel Development Association, 2018). Wipe it off early, along the grain: see our <a href="/guides/how-to-clean-and-care-for-stainless-steel/">cleaning guide</a>.</p>
+        <p>In a humid or coastal kitchen the usual complaint is brown tea staining, not deep rust (Australian Stainless Steel Development Association, 2018). Wipe it off early, along the grain: see the <a href="/guides/how-to-clean-and-care-for-stainless-steel/">cleaning guide</a>.</p>
       </section>
 
       <section id="apart" aria-labelledby="apart-h">
@@ -1426,10 +1428,8 @@ body{margin:0;background:#fff;color:#0E1116}
         <li>Check seams and feet for rust-coloured marks or pooled water, and clean any mark at once.</li>
         </ul>
       </section>
-
-      <section id="help" aria-labelledby="help-h">
-        <h2 id="help-h">How Barro Kitchens can help</h2>
-        <p>We design, fabricate, deliver and install stainless-steel seafood prep equipment, with tables, sinks, racks and shelving, from Quezon City across Metro Manila and Luzon. Everything is made to order, built to your exact dimensions, in food-grade SS304 as standard and laboratory-grade SS316 on request. See our <a href="/services/commercial-kitchen-fit-out/">kitchen fit-outs</a> and <a href="/services/stainless-steel-fabrication/">stainless-steel fabrication</a>. Before you send a brief, settle:</p>
+      <section id="before-you-buy" aria-labelledby="before-you-buy-h">
+        <h2 id="before-you-buy-h">What to settle before you buy</h2>
         <ul class="art-check">
         <li>What seafood you prepare, and how much a day.</li>
         <li>The largest fish or tray you wash.</li>
@@ -1437,7 +1437,6 @@ body{margin:0;background:#fff;color:#0E1116}
         <li>How much ice you use, and where it drains.</li>
         <li>SS304 or SS316, and how close the site is to the sea.</li>
         </ul>
-        <p>The quickest way to start is the <a href="/sales/clientinformationrequest/">project brief</a>. Or configure a sink or table in the <a href="/catalogue/">catalogue</a> and request a quote online: an estimated range appears, then our team sends the final quotation. We give a 12-month warranty on workmanship, and full-kitchen projects can add 12 months of preventive maintenance service (PMS) with KitchenShield™.</p>
       </section>
 
 <section id="faq" aria-labelledby="faq-h">
@@ -1449,22 +1448,25 @@ body{margin:0;background:#fff;color:#0E1116}
       </div>
       <div class="faq-item">
         <h3>Should a seafood kitchen use SS304 or SS316 stainless steel?</h3>
-        <p>SS304 suits most seafood prep when it is rinsed and dried every day. SS316 resists salt better, so ask about it near the sea or where brine or seawater touches the steel daily. Laboratory-grade SS316 is available from us on request.</p>
+        <p>SS304 suits most seafood prep when it is rinsed and dried every day. SS316 resists salt better, so ask about it near the sea or where brine or seawater touches the steel daily.</p>
       </div>
       <div class="faq-item">
-        <h3>Can you make a fish cleaning table with a built-in drain?</h3>
-        <p>A table with a built-in drain is not one of our listed options, but we can fabricate stainless-steel items to your drawing. Send a drawing that shows the slope and the outlet, and ask us to confirm it in the quotation. Your plumber connects the outlet to the floor drain.</p>
+        <h3>Can a fish cleaning table be made with a built-in drain?</h3>
+        <p>A fabricator can make stainless-steel items to your drawing, so give it a drawing that shows the slope and the outlet, and have it confirmed in the quotation. Your plumber connects the outlet to the floor drain.</p>
       </div>
       <div class="faq-item">
         <h3>How do I stop stainless steel rusting in a seafood kitchen?</h3>
-        <p>Rinse the salt off every surface at the end of the day and dry it. Avoid chlorine bleach and steel wool, and clean brown staining early with a non-abrasive cleaner, wiping along the grain. If spots keep returning, send us a photo and ask about SS316.</p>
+        <p>Rinse the salt off every surface at the end of the day and dry it. Avoid chlorine bleach and steel wool, and clean brown staining early with a non-abrasive cleaner, wiping along the grain. If spots keep returning, ask the fabricator about SS316.</p>
       </div>
       <div class="faq-item">
-        <h3>Do you make stainless-steel sinks and tables for seafood restaurants?</h3>
-        <p>Yes. We design, fabricate, deliver and install sink tables with one to four bowls, work tables and racks, made to your exact dimensions. Send a project brief, or configure items in the catalogue and request a quote online.</p>
+        <h3>Can stainless-steel sinks and tables be made for a seafood restaurant?</h3>
+        <p>Sink tables with one to four bowls, work tables and racks can be made to your exact dimensions, then delivered and installed. Give the fabricator your sizes and the largest fish or tray you wash, and ask each fabricator where it works.</p>
       </div>
     </div>
   </section>
+      <aside class="art-endnote" aria-label="About The Kitchen Guide">
+        <p>The Kitchen Guide is written by Barro Kitchens, a stainless-steel kitchen fabricator in Quezon City that makes <a href="/services/commercial-kitchen-fit-out/">complete kitchens</a>, <a href="/services/stainless-steel-fabrication/">custom stainless work</a>, <a href="/products/stainless-steel-sinks/">sinks</a> and <a href="/products/stainless-steel-work-tables/">work tables</a>. Planning a kitchen? <a href="/sales/clientinformationrequest/">Send us a brief</a>.</p>
+      </aside>
       <p class="art-copy">© 2026 Barro Industries OPC. All rights reserved. The text and designs on this page are our own work and may not be copied or reused without written permission. Photographs are credited where they appear.</p>
     </article>
   </div>
@@ -1518,21 +1520,6 @@ body{margin:0;background:#fff;color:#0E1116}
   </div>
 </section>
 
-<section class="pg-cta" id="get-a-quote" aria-labelledby="cta-h">
-  <div class="site-wrap pg-cta-in">
-    <div>
-      <p class="eyebrow">Get started</p>
-      <h2 id="cta-h">Tell us about your project</h2>
-      <p class="site-lead">Tell us what you need and we will come back with a quotation. No account needed.</p>
-    </div>
-    <div class="pg-cta-actions">
-      <a class="site-btn site-btn-primary" href="/sales/clientinformationrequest/">Send a project brief</a>
-      <a class="site-btn site-btn-outline" href="/catalogue/?quote=1">Get a quote</a>
-      <a class="site-btn site-btn-outline" href="https://m.me/barrokitchens" rel="noopener" target="_blank" data-brand><svg class="msg-ic" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>Message us</a>
-      <p class="pg-cta-or">Sales inquiries: <a href="tel:+639208018475">0920 801 8475</a><br>or call <a href="tel:+639276836300">0927 683 6300</a><br>or email <a href="mailto:hello@barroindustries.com">hello@barroindustries.com</a></p>
-    </div>
-  </div>
-</section>
 </main>
 
 <footer id="site-footer">

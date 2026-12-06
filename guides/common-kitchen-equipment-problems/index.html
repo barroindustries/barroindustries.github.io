@@ -10,7 +10,7 @@
      from the JSON-LD data block below) and no style attribute. The scripts are the shared /js/site.js (phone menu) and /js/late-fonts.js. Not in the service
      worker's PRECACHE. Edit the text in the page, then keep the title, description, canonical, Open Graph, JSON-LD (the FAQ and the breadcrumb) and the visible
      text in step: tests/content-assets.test.mjs pins all of them. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com https://connect.facebook.net; style-src 'self' 'sha256-wr4//gmTYh2Xq32nyG30EUxCihpAEfGjaYMYaBClDr4=' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://www.google.com https://googleads.g.doubleclick.net https://www.googleadservices.com https://www.facebook.com; connect-src 'self' https://www.google.com https://googleads.g.doubleclick.net https://www.googleadservices.com https://*.google.com https://www.facebook.com https://connect.facebook.net; frame-src https://td.doubleclick.net https://www.googletagmanager.com; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com https://connect.facebook.net; style-src 'self' 'sha256-1UuzAD+DAYYJsgjZ9N6LTBkkjCLPvVuSpsx0/SUmKfY=' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://www.google.com https://googleads.g.doubleclick.net https://www.googleadservices.com https://www.facebook.com; connect-src 'self' https://www.google.com https://googleads.g.doubleclick.net https://www.googleadservices.com https://*.google.com https://www.facebook.com https://connect.facebook.net; frame-src https://td.doubleclick.net https://www.googletagmanager.com; object-src 'none'; base-uri 'self'; form-action 'self'">
 <title>Kitchen Equipment Problems and Fixes | Barro Kitchens</title>
 <meta name="description" content="Common kitchen equipment problems and fixes: weak gas flames, burners that go out, slow fryers, slow drains and rust. By Barro Kitchens (Barro Industries).">
 <link rel="canonical" href="https://barroindustries.com/guides/common-kitchen-equipment-problems/">
@@ -225,7 +225,7 @@
           "name": "Why is my kitchen sink draining slowly?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Grease in the pipe, a full grease trap or a blocked strainer. Clean the strainers and empty the trap, and never push grease through with hot water or chemicals. Our grease trap guide has a cleaning routine."
+            "text": "Grease in the pipe, a full grease trap or a blocked strainer. Clean the strainers and empty the trap, and never push grease through with hot water or chemicals. The grease trap guide has a cleaning routine."
           }
         },
         {
@@ -233,15 +233,15 @@
           "name": "How do I stop rust spots on stainless steel?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Avoid steel wool, chlorine bleach and salty food left standing, and wipe along the grain with a soft cloth, then rinse and dry. Clean any brown mark early with a non-abrasive stainless cleaner. If a spot will not wipe off, message us with a photo."
+            "text": "Avoid steel wool, chlorine bleach and salty food left standing, and wipe along the grain with a soft cloth, then rinse and dry. Clean any brown mark early with a non-abrasive stainless cleaner. If a spot will not wipe off, ask the fabricator or supplier for advice, with a photo."
           }
         },
         {
           "@type": "Question",
-          "name": "Do you repair restaurant kitchen equipment?",
+          "name": "Who repairs restaurant kitchen equipment?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "For equipment we made, our after-sales support and 12-month warranty on workmanship are the place to start. For anything else, send a project brief or message us with photos and we will tell you what we can do."
+            "text": "For equipment bought from a supplier, its after-sales support and written terms are the place to start. For anything else, find a technician for that type of equipment, and give them photos and a note of the make, the model and when the fault started."
           }
         }
       ]
@@ -1063,7 +1063,7 @@ body{margin:0;background:#fff;color:#0E1116}
 #site .art p,#site .art li{color:var(--site-ink);font-size:1.0625rem;line-height:1.72}
 #site .art h2{margin-top:clamp(44px,5.4vw,64px);margin-bottom:0;font-size:clamp(1.75rem,1.5vw + 1.25rem,2.35rem);scroll-margin-top:calc(var(--site-head) + 12px)}
 #site .art h2+*{margin-top:16px}
-#site .art h3{margin-top:34px;margin-bottom:0;font-size:clamp(1.25rem,.6vw + 1.1rem,1.5rem);line-height:1.25}
+#site .art h3{margin-top:34px;margin-bottom:0;font-size:clamp(1.25rem,.6vw + 1.1rem,1.5rem);line-height:1.25}#site .art .pg-card h3{margin:0 0 8px}
 #site .art h3+*{margin-top:10px}
 #site .art a{color:var(--site-navy);text-decoration-color:var(--site-gold);text-underline-offset:3px}
 #site .art a:hover{text-decoration-thickness:2px}
@@ -1084,6 +1084,8 @@ body{margin:0;background:#fff;color:#0E1116}
 #site .art-keys li{font-size:1.0625rem}
 #site .art-note{padding:16px 20px;border-left:3px solid var(--site-gold);background:var(--site-paper);color:var(--site-muted)}
 #site .art-note p{color:var(--site-muted);font-size:1rem;line-height:1.65}
+/* the one quiet note about Barro Kitchens at the end of every guide (owner 2026-12-06: the guide informs; scripts/guide-endnote.js) */
+#site .art-endnote{margin-top:32px}#site .art-endnote p{margin:0;color:var(--site-muted);font-size:.875rem;line-height:1.6}#site .art-endnote a{color:inherit;text-decoration-color:var(--site-line-gold);text-underline-offset:2px}
 
 /* ── a table inside the article: the same stacked-card table as the service pages, set a little tighter ── */
 #site .art .pg-table-wrap{margin-top:22px}
@@ -1324,7 +1326,7 @@ body{margin:0;background:#fff;color:#0E1116}
       <p class="site-lead">Most kitchen equipment problems have a usual cause you can check yourself. Here are the common ones, what to try first and when to stop and call a technician.</p>
       <p class="art-meta"><span>By Barro Kitchens</span><span aria-hidden="true">·</span><time datetime="2026-11-19">November 2026</time><span aria-hidden="true">·</span><span>6 min read</span></p>
       <p class="art-meta-note"><a href="/guides/editorial-standards/">How we research and cite</a></p>
-      <p class="pg-hero-cta"><a class="site-btn site-btn-primary" href="/catalogue/?quote=1">Get a quote</a><a class="site-btn site-btn-outline" href="#triage">Stop, fix or call?</a></p>
+      <p class="pg-hero-cta"><a class="site-btn site-btn-primary" href="#triage">Stop, fix or call?</a></p>
     </div>
     <figure class="pg-hero-media">
       <img src="/site/img/guides/common-kitchen-equipment-problems.webp" srcset="/site/img/guides/common-kitchen-equipment-problems-thumb.webp 600w, /site/img/guides/common-kitchen-equipment-problems-1000.webp 1000w, /site/img/guides/common-kitchen-equipment-problems.webp 1600w" sizes="(min-width:900px) 520px, 70vw" width="1600" height="1200" alt="Close-up of a gas stove burner lit with a blue ring of flame and a taller orange flame" fetchpriority="high" decoding="async">
@@ -1348,7 +1350,6 @@ body{margin:0;background:#fff;color:#0E1116}
           <li><a href="#air-water">Hoods, drains and chillers</a></li>
           <li><a href="#steel">Stainless steel and tables</a></li>
           <li><a href="#before-call">Before you call</a></li>
-          <li><a href="#help">How we can help</a></li>
           <li><a href="#faq">Questions and answers</a></li>
       </ol>
     </nav>
@@ -1398,25 +1399,25 @@ body{margin:0;background:#fff;color:#0E1116}
         </tbody>
         </table>
         </div>
-        <p>A burner works properly only on the pressure it is built for. High-pressure burners, such as those on a wok range, need a regulator and pipe made for them: see our <a href="/guides/lpg-regulator-high-vs-low-pressure/">LPG regulator guide</a>.</p>
+        <p>A burner works properly only on the pressure it is built for. High-pressure burners, such as those on a wok range, need a regulator and pipe made for them: see the <a href="/guides/lpg-regulator-high-vs-low-pressure/">LPG regulator guide</a>.</p>
       </section>
 
       <section id="frying" aria-labelledby="frying-h">
         <h2 id="frying-h">Fryers, griddles and grills</h2>
         <ul>
-        <li><strong>Fryer oil heats slowly.</strong> Dirty burners, overloaded baskets or very cold food. Clean the burners, fry smaller batches and let the oil recover between baskets. See our <a href="/guides/commercial-deep-fryer-guide/">deep fryer guide</a>.</li>
+        <li><strong>Fryer oil heats slowly.</strong> Dirty burners, overloaded baskets or very cold food. Clean the burners, fry smaller batches and let the oil recover between baskets. See the <a href="/guides/commercial-deep-fryer-guide/">deep fryer guide</a>.</li>
         <li><strong>Oil darkens fast, foams or smokes.</strong> Old oil, crumbs, water or salt, or heat set too high. Filter or change the oil, and keep water away from it.</li>
         <li><strong>A griddle heats unevenly.</strong> Usually a clogged burner under the cold spot. Clean the ports and check that the flames are even.</li>
-        <li><strong>A grill flares up and smokes.</strong> Fat has built up on the grates or the rock. Clean them, trim excess fat and keep the hood filters clean. See our <a href="/guides/lava-rock-vs-charcoal-grill/">lava-rock griller guide</a>.</li>
+        <li><strong>A grill flares up and smokes.</strong> Fat has built up on the grates or the rock. Clean them, trim excess fat and keep the hood filters clean. See the <a href="/guides/lava-rock-vs-charcoal-grill/">lava-rock griller guide</a>.</li>
         </ul>
       </section>
 
       <section id="air-water" aria-labelledby="air-water-h">
         <h2 id="air-water-h">Hoods, drains and chillers</h2>
         <ul>
-        <li><strong>Smoke spills from the hood.</strong> Dirty filters, a weak blower, a draught or no fresh air (Health and Safety Executive, 2017b). Wash the filters and close any door that blows across the canopy. See our <a href="/guides/kitchen-exhaust-problems/">exhaust problems guide</a>.</li>
+        <li><strong>Smoke spills from the hood.</strong> Dirty filters, a weak blower, a draught or no fresh air (Health and Safety Executive, 2017b). Wash the filters and close any door that blows across the canopy. See the <a href="/guides/kitchen-exhaust-problems/">exhaust problems guide</a>.</li>
         <li><strong>Grease drips from the hood.</strong> Missing or full filters, a full trough or a leaking joint. Stop cooking under it until you know why.</li>
-        <li><strong>A sink drains slowly.</strong> Grease in the pipe, a full grease trap or a blocked strainer. Clean the strainers and empty the trap. Hot water and chemicals only move grease down the pipe (FOGwise, 2023). See our <a href="/guides/grease-trap-guide-restaurants/">grease trap guide</a>.</li>
+        <li><strong>A sink drains slowly.</strong> Grease in the pipe, a full grease trap or a blocked strainer. Clean the strainers and empty the trap. Hot water and chemicals only move grease down the pipe (FOGwise, 2023). See the <a href="/guides/grease-trap-guide-restaurants/">grease trap guide</a>.</li>
         <li><strong>A chiller or freezer is not cold enough.</strong> A door seal that does not close, blocked airflow, an overloaded shelf or a dusty cooling unit. Check the seal and the airflow, and call a refrigeration technician if it does not recover.</li>
         </ul>
       </section>
@@ -1424,9 +1425,9 @@ body{margin:0;background:#fff;color:#0E1116}
       <section id="steel" aria-labelledby="steel-h">
         <h2 id="steel-h">Stainless steel, tables and shelves</h2>
         <ul>
-        <li><strong>Rust spots or brown stains.</strong> Steel wool, chlorine, salt, or ordinary steel left on wet stainless. Wipe along the grain with a non-abrasive stainless cleaner, then rinse and dry (British Stainless Steel Association, 2001). If a spot will not wipe off, message us with a photo. See our <a href="/guides/how-to-clean-and-care-for-stainless-steel/">care guide</a>.</li>
+        <li><strong>Rust spots or brown stains.</strong> Steel wool, chlorine, salt, or ordinary steel left on wet stainless. Wipe along the grain with a non-abrasive stainless cleaner, then rinse and dry (British Stainless Steel Association, 2001). If a spot will not wipe off, ask the fabricator or supplier for advice, with a photo. See the <a href="/guides/how-to-clean-and-care-for-stainless-steel/">care guide</a>.</li>
         <li><strong>Scratches and dull patches.</strong> Scouring across the grain. Always wipe along the grain, with a soft cloth or a nylon pad.</li>
-        <li><strong>A wobbly table.</strong> An uneven floor or a loose foot. Our floor-standing tables, sinks, stoves and cabinets stand on adjustable bullet feet, so turn the feet until the piece sits level.</li>
+        <li><strong>A wobbly table.</strong> An uneven floor or a loose foot. If the piece stands on adjustable feet, turn them until it sits level.</li>
         <li><strong>Film baked on beside a burner.</strong> New steel arrives with a protective film (British Stainless Steel Association, n.d.). Peel it once the piece is installed and before it is used near heat, and wipe off any glue with warm soapy water.</li>
         </ul>
         <figure class="art-fig">
@@ -1446,12 +1447,6 @@ body{margin:0;background:#fff;color:#0E1116}
         </ul>
       </section>
 
-      <section id="help" aria-labelledby="help-h">
-        <h2 id="help-h">How Barro Kitchens can help</h2>
-        <p>We design, fabricate, deliver and install stainless-steel kitchens, and service and support continue after handover. We give a 12-month warranty on workmanship, and full-kitchen projects can add 12 months of preventive maintenance service (PMS) with KitchenShield™.</p>
-        <p>Some kitchen equipment problems are design faults: a hood too small for the line, no fresh air, a table that blocks the aisle. A repair will not fix those. Send a <a href="/sales/clientinformationrequest/">project brief</a> that describes the fault, with photos and your cooking line, and we can plan a new hood, fresh-air supply, gas line or table made to your size. See our <a href="/services/commercial-kitchen-fit-out/">kitchen fit-outs</a>, or request a quote online from the <a href="/catalogue/">catalogue</a>.</p>
-      </section>
-
 <section id="faq" aria-labelledby="faq-h">
     <h2 id="faq-h">Frequently asked questions</h2>
     <div class="faq-list">
@@ -1465,18 +1460,21 @@ body{margin:0;background:#fff;color:#0E1116}
       </div>
       <div class="faq-item">
         <h3>Why is my kitchen sink draining slowly?</h3>
-        <p>Grease in the pipe, a full grease trap or a blocked strainer. Clean the strainers and empty the trap, and never push grease through with hot water or chemicals. Our grease trap guide has a cleaning routine.</p>
+        <p>Grease in the pipe, a full grease trap or a blocked strainer. Clean the strainers and empty the trap, and never push grease through with hot water or chemicals. The grease trap guide has a cleaning routine.</p>
       </div>
       <div class="faq-item">
         <h3>How do I stop rust spots on stainless steel?</h3>
-        <p>Avoid steel wool, chlorine bleach and salty food left standing, and wipe along the grain with a soft cloth, then rinse and dry. Clean any brown mark early with a non-abrasive stainless cleaner. If a spot will not wipe off, message us with a photo.</p>
+        <p>Avoid steel wool, chlorine bleach and salty food left standing, and wipe along the grain with a soft cloth, then rinse and dry. Clean any brown mark early with a non-abrasive stainless cleaner. If a spot will not wipe off, ask the fabricator or supplier for advice, with a photo.</p>
       </div>
       <div class="faq-item">
-        <h3>Do you repair restaurant kitchen equipment?</h3>
-        <p>For equipment we made, our after-sales support and 12-month warranty on workmanship are the place to start. For anything else, send a project brief or message us with photos and we will tell you what we can do.</p>
+        <h3>Who repairs restaurant kitchen equipment?</h3>
+        <p>For equipment bought from a supplier, its after-sales support and written terms are the place to start. For anything else, find a technician for that type of equipment, and give them photos and a note of the make, the model and when the fault started.</p>
       </div>
     </div>
   </section>
+      <aside class="art-endnote" aria-label="About The Kitchen Guide">
+        <p>The Kitchen Guide is written by Barro Kitchens, a stainless-steel kitchen fabricator in Quezon City that makes <a href="/services/commercial-kitchen-fit-out/">complete kitchens</a>. Planning a kitchen? <a href="/sales/clientinformationrequest/">Send us a brief</a>.</p>
+      </aside>
       <p class="art-copy">© 2026 Barro Industries OPC. All rights reserved. The text and designs on this page are our own work and may not be copied or reused without written permission. Photographs are credited where they appear.</p>
     </article>
   </div>
@@ -1532,21 +1530,6 @@ body{margin:0;background:#fff;color:#0E1116}
   </div>
 </section>
 
-<section class="pg-cta" id="get-a-quote" aria-labelledby="cta-h">
-  <div class="site-wrap pg-cta-in">
-    <div>
-      <p class="eyebrow">Get started</p>
-      <h2 id="cta-h">Tell us about your project</h2>
-      <p class="site-lead">Tell us what you need and we will come back with a quotation. No account needed.</p>
-    </div>
-    <div class="pg-cta-actions">
-      <a class="site-btn site-btn-primary" href="/sales/clientinformationrequest/">Send a project brief</a>
-      <a class="site-btn site-btn-outline" href="/catalogue/?quote=1">Get a quote</a>
-      <a class="site-btn site-btn-outline" href="https://m.me/barrokitchens" rel="noopener" target="_blank" data-brand><svg class="msg-ic" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>Message us</a>
-      <p class="pg-cta-or">Sales inquiries: <a href="tel:+639208018475">0920 801 8475</a><br>or call <a href="tel:+639276836300">0927 683 6300</a><br>or email <a href="mailto:hello@barroindustries.com">hello@barroindustries.com</a></p>
-    </div>
-  </div>
-</section>
 </main>
 
 <footer id="site-footer">

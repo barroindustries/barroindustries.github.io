@@ -10,7 +10,7 @@
      from the JSON-LD data block below) and no style attribute. The scripts are the shared /js/site.js (phone menu) and /js/late-fonts.js. Not in the service
      worker's PRECACHE. Edit the text in the page, then keep the title, description, canonical, Open Graph, JSON-LD (the FAQ and the breadcrumb) and the visible
      text in step: tests/content-assets.test.mjs pins all of them. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com https://connect.facebook.net; style-src 'self' 'sha256-wr4//gmTYh2Xq32nyG30EUxCihpAEfGjaYMYaBClDr4=' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://www.google.com https://googleads.g.doubleclick.net https://www.googleadservices.com https://www.facebook.com; connect-src 'self' https://www.google.com https://googleads.g.doubleclick.net https://www.googleadservices.com https://*.google.com https://www.facebook.com https://connect.facebook.net; frame-src https://td.doubleclick.net https://www.googletagmanager.com; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com https://connect.facebook.net; style-src 'self' 'sha256-1UuzAD+DAYYJsgjZ9N6LTBkkjCLPvVuSpsx0/SUmKfY=' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://www.google.com https://googleads.g.doubleclick.net https://www.googleadservices.com https://www.facebook.com; connect-src 'self' https://www.google.com https://googleads.g.doubleclick.net https://www.googleadservices.com https://*.google.com https://www.facebook.com https://connect.facebook.net; frame-src https://td.doubleclick.net https://www.googletagmanager.com; object-src 'none'; base-uri 'self'; form-action 'self'">
 <title>Fried Chicken Kitchen Setup: Fryers to Holding | Barro Kitchens</title>
 <meta name="description" content="A fried chicken kitchen setup for a shop: chiller, breading table, fryers, holding, oil and the hood above. A guide from Barro Kitchens (Barro Industries).">
 <link rel="canonical" href="https://barroindustries.com/guides/fried-chicken-shop-setup/">
@@ -209,7 +209,7 @@
           "name": "How many fryers does a fried chicken shop need?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Count the pieces you sell in your busiest hour, divide by what one basket holds, and compare the batches with what one tank can finish in an hour. Allow a second tank for sides. Our fryers have one, two or three fry baskets, and a busy shop may need a row of them."
+            "text": "Count the pieces you sell in your busiest hour, divide by what one basket holds, and compare the batches with what one tank can finish in an hour. Allow a second tank for sides. A busy shop may need a row of fryers."
           }
         },
         {
@@ -238,10 +238,10 @@
         },
         {
           "@type": "Question",
-          "name": "Can you make and install fryers and a breading table?",
+          "name": "What should I settle before buying fryers and a breading table?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Yes. Our gas fryers come with one, two or three fry baskets, and our work tables are built to your size. We design, fabricate, deliver and install them, with the hood and gas line planned alongside. Send a project brief."
+            "text": "Settle the pieces you sell in your busiest hour and the pieces one basket holds, how many fryers and tanks you need and whether sides get their own oil, the length of the breading table and the model of the chiller, and how you will hold the chicken and where used oil goes."
           }
         }
       ]
@@ -1063,7 +1063,7 @@ body{margin:0;background:#fff;color:#0E1116}
 #site .art p,#site .art li{color:var(--site-ink);font-size:1.0625rem;line-height:1.72}
 #site .art h2{margin-top:clamp(44px,5.4vw,64px);margin-bottom:0;font-size:clamp(1.75rem,1.5vw + 1.25rem,2.35rem);scroll-margin-top:calc(var(--site-head) + 12px)}
 #site .art h2+*{margin-top:16px}
-#site .art h3{margin-top:34px;margin-bottom:0;font-size:clamp(1.25rem,.6vw + 1.1rem,1.5rem);line-height:1.25}
+#site .art h3{margin-top:34px;margin-bottom:0;font-size:clamp(1.25rem,.6vw + 1.1rem,1.5rem);line-height:1.25}#site .art .pg-card h3{margin:0 0 8px}
 #site .art h3+*{margin-top:10px}
 #site .art a{color:var(--site-navy);text-decoration-color:var(--site-gold);text-underline-offset:3px}
 #site .art a:hover{text-decoration-thickness:2px}
@@ -1084,6 +1084,8 @@ body{margin:0;background:#fff;color:#0E1116}
 #site .art-keys li{font-size:1.0625rem}
 #site .art-note{padding:16px 20px;border-left:3px solid var(--site-gold);background:var(--site-paper);color:var(--site-muted)}
 #site .art-note p{color:var(--site-muted);font-size:1rem;line-height:1.65}
+/* the one quiet note about Barro Kitchens at the end of every guide (owner 2026-12-06: the guide informs; scripts/guide-endnote.js) */
+#site .art-endnote{margin-top:32px}#site .art-endnote p{margin:0;color:var(--site-muted);font-size:.875rem;line-height:1.6}#site .art-endnote a{color:inherit;text-decoration-color:var(--site-line-gold);text-underline-offset:2px}
 
 /* ── a table inside the article: the same stacked-card table as the service pages, set a little tighter ── */
 #site .art .pg-table-wrap{margin-top:22px}
@@ -1324,7 +1326,7 @@ body{margin:0;background:#fff;color:#0E1116}
       <p class="site-lead">A fried chicken shop revolves around frying and holding. Here is how to line up the chiller, breading table, fryers, holding and hood so the busiest hour runs smoothly.</p>
       <p class="art-meta"><span>By Barro Kitchens</span><span aria-hidden="true">·</span><time datetime="2026-11-19">November 2026</time><span aria-hidden="true">·</span><span>6 min read</span></p>
       <p class="art-meta-note"><a href="/guides/editorial-standards/">How we research and cite</a></p>
-      <p class="pg-hero-cta"><a class="site-btn site-btn-primary" href="/catalogue/?quote=1">Get a quote</a><a class="site-btn site-btn-outline" href="#line">Start with the chicken line</a></p>
+      <p class="pg-hero-cta"><a class="site-btn site-btn-primary" href="#line">Start with the chicken line</a></p>
     </div>
     <figure class="pg-hero-media">
       <img src="/site/img/guides/fried-chicken-shop-setup.webp" srcset="/site/img/guides/fried-chicken-shop-setup-thumb.webp 600w, /site/img/guides/fried-chicken-shop-setup-1000.webp 1000w, /site/img/guides/fried-chicken-shop-setup.webp 1600w" sizes="(min-width:900px) 520px, 70vw" width="1600" height="1200" alt="Golden fried chicken pieces and wings in paper-lined trays, being lifted with tongs" fetchpriority="high" decoding="async">
@@ -1348,7 +1350,7 @@ body{margin:0;background:#fff;color:#0E1116}
           <li><a href="#holding">Holding and the counter</a></li>
           <li><a href="#oil">Oil handling and the floor</a></li>
           <li><a href="#hood">Hood, fire suppression and gas</a></li>
-          <li><a href="#help">How we can help</a></li>
+          <li><a href="#before-you-buy">Before you buy</a></li>
           <li><a href="#faq">Questions and answers</a></li>
       </ol>
     </nav>
@@ -1364,7 +1366,7 @@ body{margin:0;background:#fff;color:#0E1116}
 
       <section id="line" aria-labelledby="line-h">
         <h2 id="line-h">The chicken line, from chiller to counter</h2>
-        <p>A fried chicken kitchen setup is a one-way line. Raw chicken leaves the chiller, is breaded, fried and held, and cooked chicken never returns to the raw side (U.S. Food and Drug Administration, 2024). Our <a href="/guides/raw-and-cooked-food-separation/">raw and cooked food guide</a> explains how to keep the two apart.</p>
+        <p>A fried chicken kitchen setup is a one-way line. Raw chicken leaves the chiller, is breaded, fried and held, and cooked chicken never returns to the raw side (U.S. Food and Drug Administration, 2024). The <a href="/guides/raw-and-cooked-food-separation/">raw and cooked food guide</a> explains how to keep the two apart.</p>
         <div class="pg-table-wrap">
         <table class="pg-table">
         <caption>The chicken line, station by station</caption>
@@ -1382,8 +1384,8 @@ body{margin:0;background:#fff;color:#0E1116}
 
       <section id="breading" aria-labelledby="breading-h">
         <h2 id="breading-h">Chiller and breading table</h2>
-        <p>Marinated chicken needs cold space within a step of the breading table. Keep it in covered, labelled containers on the lowest shelves, below anything ready to eat (U.S. Food and Drug Administration, 2023). The <a href="/catalogue/#cat-refrigeration">catalogue</a> lists chillers and an undercounter freezer under Refrigeration, so send the model and size of the one you buy.</p>
-        <p>The breading station is a stainless-steel table set between the chiller and the fryers. Line the bins up in recipe order, chiller side to fryer side, and keep one hand for the wet bin and the other for the dry. Our <a href="/products/stainless-steel-work-tables/">work tables</a> have one to three layers and up to two upper shelves, built to your size, with seams welded and ground smooth, so flour and batter have no joints to collect in. Add a hand-wash sink at the station (see our <a href="/guides/hand-sink-guide-food-business/">hand sink guide</a>), and keep loose flour away from the burners.</p>
+        <p>Marinated chicken needs cold space within a step of the breading table. Keep it in covered, labelled containers on the lowest shelves, below anything ready to eat (U.S. Food and Drug Administration, 2023). Plan the space around the model and size of the chiller you buy.</p>
+        <p>The breading station is a stainless-steel table set between the chiller and the fryers. Line the bins up in recipe order, chiller side to fryer side, and keep one hand for the wet bin and the other for the dry. Ask for seams welded and ground smooth, so flour and batter have no joints to collect in. Add a hand-wash sink at the station (see the <a href="/guides/hand-sink-guide-food-business/">hand sink guide</a>), and keep loose flour away from the burners.</p>
       </section>
 
       <section id="fryers" aria-labelledby="fryers-h">
@@ -1394,7 +1396,7 @@ body{margin:0;background:#fff;color:#0E1116}
         <li>Divide by the pieces one basket holds, to get the batches you need.</li>
         <li>Ask the maker how many batches one tank can finish in an hour, allowing for the oil to recover its heat after each load.</li>
         </ul>
-        <p>Two tanks let you fry chicken in one and sides in the other, so the flavours stay apart. A busy shop may need a row of fryers, so size the hood and gas line for the whole row. Our <a href="/products/commercial-griddles-grillers-and-fryers/">fryers</a> are gas-fired, with one, two or three fry baskets, on an open stand or a stand with a bottom shelf, built to your length and width at a standard working height of 850&nbsp;mm. Our <a href="/guides/commercial-deep-fryer-guide/">deep fryer guide</a> covers the tanks, drain and baskets.</p>
+        <p>Two tanks let you fry chicken in one and sides in the other, so the flavours stay apart. A busy shop may need a row of fryers, so size the hood and gas line for the whole row. The <a href="/guides/commercial-deep-fryer-guide/">deep fryer guide</a> covers the tanks, drain and baskets.</p>
         <figure class="art-fig">
         <img src="/site/img/projects/ispsc/07.webp" srcset="/site/img/projects/ispsc/07-thumb.webp 450w, /site/img/projects/ispsc/07.webp 1200w" sizes="(min-width:1024px) 704px, 100vw" width="1200" height="1600" alt="ISPSC 2026 — range with an overhead shelf" loading="lazy" decoding="async">
         <figcaption>A gas range with an overhead shelf, supplied and installed at ISPSC (March 2026).</figcaption>
@@ -1404,37 +1406,34 @@ body{margin:0;background:#fff;color:#0E1116}
       <section id="holding" aria-labelledby="holding-h">
         <h2 id="holding-h">Holding and the counter</h2>
         <p>Fried chicken stays crisp for a short time. A heated cabinet, a display warmer or a heat lamp keeps it hot, but none of them restores a soggy crust. Fry to the pace of sales, and never stack hot chicken in a closed box, where steam softens the coating. Ask the city or municipal health office how long cooked food may be held.</p>
-        <p>The catalogue lists a display warmer with three shelves, 610 × 406 × 1219&nbsp;mm, with an optional horizontal layout. For cabinets, see our <a href="/guides/hot-holding-cabinet-guide/">hot holding cabinet guide</a>. If you sell rice meals, the catalogue also lists a gas rice steamer with six trays. Above the counter, <a href="/products/stainless-steel-shelving/">wall shelving</a> in one to three tiers holds boxes and bags.</p>
+        <p>For cabinets, see the <a href="/guides/hot-holding-cabinet-guide/">hot holding cabinet guide</a>. If you sell rice meals, see the <a href="/guides/commercial-rice-steamer-guide/">rice steamer guide</a>. Above the counter, wall shelving holds boxes and bags.</p>
       </section>
 
       <section id="oil" aria-labelledby="oil-h">
         <h2 id="oil-h">Oil handling and the floor</h2>
         <p>Plan the route for fresh and used oil before you buy the fryers.</p>
         <ul>
-        <li><strong>Draining.</strong> Let the oil cool, then drain it into a container that cannot tip. Our fryer page lists no drain valve, so add one as a note on your request.</li>
+        <li><strong>Draining.</strong> Let the oil cool, then drain it into a container that cannot tip. Ask for a drain valve on the fryer.</li>
         <li><strong>Filtering.</strong> Filter the oil each day. A filter machine or cart is a separate item from a specialist supplier.</li>
         <li><strong>Storing.</strong> Keep used oil in a closed container near the back door, on a tray that catches drips and away from the burners.</li>
-        <li><strong>Never in a drain.</strong> Oil hardens in the pipes (FOGwise, 2023). See our <a href="/guides/grease-trap-guide-restaurants/">grease trap guide</a>.</li>
+        <li><strong>Never in a drain.</strong> Oil hardens in the pipes (FOGwise, 2023). See the <a href="/guides/grease-trap-guide-restaurants/">grease trap guide</a>.</li>
         </ul>
-        <p>Oil on the floor is a slip risk, so plan a non-slip floor that falls to a drain by the fryers. See our <a href="/guides/kitchen-flooring-and-drainage/">flooring and drainage guide</a>.</p>
+        <p>Oil on the floor is a slip risk, so plan a non-slip floor that falls to a drain by the fryers. See the <a href="/guides/kitchen-flooring-and-drainage/">flooring and drainage guide</a>.</p>
       </section>
 
       <section id="hood" aria-labelledby="hood-h">
         <h2 id="hood-h">Hood, fire suppression and gas</h2>
-        <p>Frying gives off grease-laden vapour, so stand the fryers under a <a href="/products/stainless-steel-range-hoods/">hood</a> with baffle filters, longer and deeper than the line beneath it. See our <a href="/guides/commercial-kitchen-exhaust-hood-guide/">exhaust hood guide</a>. Grease that reaches the duct is fuel, so wash the filters and empty the grease trough on a schedule (London Fire Brigade, 2022): see our <a href="/guides/kitchen-exhaust-cleaning-schedule/">exhaust cleaning schedule</a>.</p>
-        <p>A wet chemical <a href="/services/kitchen-fire-suppression/">fire suppression system</a> integrated with the hood protects the cooking surface and the exhaust path (Hart, 2021). Never throw water on burning oil (National Fire Protection Association, n.d.). Ask the Bureau of Fire Protection (BFP) what it expects for your line before the drawings are fixed, and plan the <a href="/services/lpg-gas-line-installation/">LPG gas line</a> with its shut-off alongside.</p>
+        <p>Frying gives off grease-laden vapour, so stand the fryers under a hood with baffle filters, longer and deeper than the line beneath it. See the <a href="/guides/commercial-kitchen-exhaust-hood-guide/">exhaust hood guide</a>. Grease that reaches the duct is fuel, so wash the filters and empty the grease trough on a schedule (London Fire Brigade, 2022): see the <a href="/guides/kitchen-exhaust-cleaning-schedule/">exhaust cleaning schedule</a>.</p>
+        <p>A wet chemical fire suppression system integrated with the hood protects the cooking surface and the exhaust path (Hart, 2021). Never throw water on burning oil (National Fire Protection Association, n.d.). Ask the Bureau of Fire Protection (BFP) what it expects for your line before the drawings are fixed, and plan the LPG gas line with its shut-off alongside.</p>
       </section>
-
-      <section id="help" aria-labelledby="help-h">
-        <h2 id="help-h">How Barro Kitchens can help</h2>
-        <p>We design, fabricate, deliver and install. Our fryers, stainless-steel work tables, shelving and hoods are built to order, to your exact dimensions, in food-grade SS304 stainless steel as standard, and we plan them with the gas line and fire suppression in one <a href="/services/commercial-kitchen-fit-out/">kitchen fit-out</a>. Before you send a brief, settle:</p>
+      <section id="before-you-buy" aria-labelledby="before-you-buy-h">
+        <h2 id="before-you-buy-h">What to settle before you buy</h2>
         <ul class="art-check">
         <li>The pieces you sell in your busiest hour, and the pieces one basket holds.</li>
         <li>How many fryers and tanks, and whether sides get their own oil.</li>
         <li>The length of the breading table and the model of the chiller.</li>
         <li>How you will hold the chicken, and where used oil goes.</li>
         </ul>
-        <p>The quickest way to start is the <a href="/sales/clientinformationrequest/">project brief</a>. Or configure a fryer in the <a href="/catalogue/?configure=cooking_line#cat-cooking">catalogue</a> and request a quote online: an estimated range appears, then our team sends the final quotation. We give a 12-month warranty on workmanship, and full-kitchen projects can add 12 months of preventive maintenance service (PMS) with KitchenShield™.</p>
       </section>
 
 <section id="faq" aria-labelledby="faq-h">
@@ -1442,7 +1441,7 @@ body{margin:0;background:#fff;color:#0E1116}
     <div class="faq-list">
       <div class="faq-item">
         <h3>How many fryers does a fried chicken shop need?</h3>
-        <p>Count the pieces you sell in your busiest hour, divide by what one basket holds, and compare the batches with what one tank can finish in an hour. Allow a second tank for sides. Our fryers have one, two or three fry baskets, and a busy shop may need a row of them.</p>
+        <p>Count the pieces you sell in your busiest hour, divide by what one basket holds, and compare the batches with what one tank can finish in an hour. Allow a second tank for sides. A busy shop may need a row of fryers.</p>
       </div>
       <div class="faq-item">
         <h3>What equipment does a fried chicken business need?</h3>
@@ -1457,11 +1456,14 @@ body{margin:0;background:#fff;color:#0E1116}
         <p>Fryers give off grease-laden vapour, so they stand under a hood with baffle filters. A line that fries with oil is the usual place for a wet chemical fire suppression system integrated with the hood. Ask the Bureau of Fire Protection (BFP) what it expects for your line.</p>
       </div>
       <div class="faq-item">
-        <h3>Can you make and install fryers and a breading table?</h3>
-        <p>Yes. Our gas fryers come with one, two or three fry baskets, and our work tables are built to your size. We design, fabricate, deliver and install them, with the hood and gas line planned alongside. Send a project brief.</p>
+        <h3>What should I settle before buying fryers and a breading table?</h3>
+        <p>Settle the pieces you sell in your busiest hour and the pieces one basket holds, how many fryers and tanks you need and whether sides get their own oil, the length of the breading table and the model of the chiller, and how you will hold the chicken and where used oil goes.</p>
       </div>
     </div>
   </section>
+      <aside class="art-endnote" aria-label="About The Kitchen Guide">
+        <p>The Kitchen Guide is written by Barro Kitchens, a stainless-steel kitchen fabricator in Quezon City that makes <a href="/services/commercial-kitchen-fit-out/">complete kitchens</a>, <a href="/products/stainless-steel-work-tables/">work tables</a>, <a href="/products/commercial-griddles-grillers-and-fryers/">griddles, grillers and fryers</a> and <a href="/products/stainless-steel-shelving/">shelving</a>. Planning a kitchen? <a href="/sales/clientinformationrequest/">Send us a brief</a>.</p>
+      </aside>
       <p class="art-copy">© 2026 Barro Industries OPC. All rights reserved. The text and designs on this page are our own work and may not be copied or reused without written permission. Photographs are credited where they appear.</p>
     </article>
   </div>
@@ -1514,21 +1516,6 @@ body{margin:0;background:#fff;color:#0E1116}
   </div>
 </section>
 
-<section class="pg-cta" id="get-a-quote" aria-labelledby="cta-h">
-  <div class="site-wrap pg-cta-in">
-    <div>
-      <p class="eyebrow">Get started</p>
-      <h2 id="cta-h">Tell us about your project</h2>
-      <p class="site-lead">Tell us what you need and we will come back with a quotation. No account needed.</p>
-    </div>
-    <div class="pg-cta-actions">
-      <a class="site-btn site-btn-primary" href="/sales/clientinformationrequest/">Send a project brief</a>
-      <a class="site-btn site-btn-outline" href="/catalogue/?quote=1">Get a quote</a>
-      <a class="site-btn site-btn-outline" href="https://m.me/barrokitchens" rel="noopener" target="_blank" data-brand><svg class="msg-ic" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>Message us</a>
-      <p class="pg-cta-or">Sales inquiries: <a href="tel:+639208018475">0920 801 8475</a><br>or call <a href="tel:+639276836300">0927 683 6300</a><br>or email <a href="mailto:hello@barroindustries.com">hello@barroindustries.com</a></p>
-    </div>
-  </div>
-</section>
 </main>
 
 <footer id="site-footer">

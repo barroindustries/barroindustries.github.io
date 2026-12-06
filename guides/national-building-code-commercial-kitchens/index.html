@@ -10,7 +10,7 @@
      from the JSON-LD data block below) and no style attribute. The scripts are the shared /js/site.js (phone menu) and /js/late-fonts.js. Not in the service
      worker's PRECACHE. Edit the text in the page, then keep the title, description, canonical, Open Graph, JSON-LD (the FAQ and the breadcrumb) and the visible
      text in step: tests/content-assets.test.mjs pins all of them. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com https://connect.facebook.net; style-src 'self' 'sha256-wr4//gmTYh2Xq32nyG30EUxCihpAEfGjaYMYaBClDr4=' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://www.google.com https://googleads.g.doubleclick.net https://www.googleadservices.com https://www.facebook.com; connect-src 'self' https://www.google.com https://googleads.g.doubleclick.net https://www.googleadservices.com https://*.google.com https://www.facebook.com https://connect.facebook.net; frame-src https://td.doubleclick.net https://www.googletagmanager.com; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com https://connect.facebook.net; style-src 'self' 'sha256-1UuzAD+DAYYJsgjZ9N6LTBkkjCLPvVuSpsx0/SUmKfY=' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://www.google.com https://googleads.g.doubleclick.net https://www.googleadservices.com https://www.facebook.com; connect-src 'self' https://www.google.com https://googleads.g.doubleclick.net https://www.googleadservices.com https://*.google.com https://www.facebook.com https://connect.facebook.net; frame-src https://td.doubleclick.net https://www.googletagmanager.com; object-src 'none'; base-uri 'self'; form-action 'self'">
 <title>National Building Code and Your Kitchen | Barro Kitchens</title>
 <meta name="description" content="The National Building Code (PD 1096) and your kitchen: occupancy, ceilings, windows, air changes and permits. A guide by Barro Kitchens (Barro Industries).">
 <link rel="canonical" href="https://barroindustries.com/guides/national-building-code-commercial-kitchens/">
@@ -216,7 +216,7 @@
           "name": "Does the Building Code say how a kitchen hood must be built?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Not in the text we searched. Its hood rules are for fireplaces and barbecues, and it sends other spaces to the Philippine Mechanical Engineering Code. Ask your Building Official and the BFP."
+            "text": "Not in the text searched. Its hood rules are for fireplaces and barbecues, and it sends other spaces to the Philippine Mechanical Engineering Code. Ask your Building Official and the BFP."
           }
         },
         {
@@ -232,7 +232,7 @@
           "name": "Is the Building Code being replaced?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "A bill to replace it, Senate Bill 2158, was filed in May 2026. As far as we found, it is not law, and PD 1096 and its 2004 Revised IRR still apply. Ask your Building Official which edition they use."
+            "text": "A bill to replace it, Senate Bill 2158, was filed in May 2026. As far as the sources show, it is not law, and PD 1096 and its 2004 Revised IRR still apply. Ask your Building Official which edition they use."
           }
         }
       ]
@@ -1054,7 +1054,7 @@ body{margin:0;background:#fff;color:#0E1116}
 #site .art p,#site .art li{color:var(--site-ink);font-size:1.0625rem;line-height:1.72}
 #site .art h2{margin-top:clamp(44px,5.4vw,64px);margin-bottom:0;font-size:clamp(1.75rem,1.5vw + 1.25rem,2.35rem);scroll-margin-top:calc(var(--site-head) + 12px)}
 #site .art h2+*{margin-top:16px}
-#site .art h3{margin-top:34px;margin-bottom:0;font-size:clamp(1.25rem,.6vw + 1.1rem,1.5rem);line-height:1.25}
+#site .art h3{margin-top:34px;margin-bottom:0;font-size:clamp(1.25rem,.6vw + 1.1rem,1.5rem);line-height:1.25}#site .art .pg-card h3{margin:0 0 8px}
 #site .art h3+*{margin-top:10px}
 #site .art a{color:var(--site-navy);text-decoration-color:var(--site-gold);text-underline-offset:3px}
 #site .art a:hover{text-decoration-thickness:2px}
@@ -1075,6 +1075,8 @@ body{margin:0;background:#fff;color:#0E1116}
 #site .art-keys li{font-size:1.0625rem}
 #site .art-note{padding:16px 20px;border-left:3px solid var(--site-gold);background:var(--site-paper);color:var(--site-muted)}
 #site .art-note p{color:var(--site-muted);font-size:1rem;line-height:1.65}
+/* the one quiet note about Barro Kitchens at the end of every guide (owner 2026-12-06: the guide informs; scripts/guide-endnote.js) */
+#site .art-endnote{margin-top:32px}#site .art-endnote p{margin:0;color:var(--site-muted);font-size:.875rem;line-height:1.6}#site .art-endnote a{color:inherit;text-decoration-color:var(--site-line-gold);text-underline-offset:2px}
 
 /* ── a table inside the article: the same stacked-card table as the service pages, set a little tighter ── */
 #site .art .pg-table-wrap{margin-top:22px}
@@ -1315,7 +1317,7 @@ body{margin:0;background:#fff;color:#0E1116}
       <p class="site-lead">The National Building Code is the national rulebook for how buildings are built and used. This guide explains in plain words what it says about restaurant and food-business kitchens, and where it says nothing.</p>
       <p class="art-meta"><span>By Barro Kitchens</span><span aria-hidden="true">·</span><time datetime="2026-11-23">November 2026</time><span aria-hidden="true">·</span><span>6 min read</span></p>
       <p class="art-meta-note"><a href="/guides/editorial-standards/">How we research and cite</a></p>
-      <p class="pg-hero-cta"><a class="site-btn site-btn-primary" href="/catalogue/?quote=1">Get a quote</a><a class="site-btn site-btn-outline" href="#what">See what it says</a></p>
+      <p class="pg-hero-cta"><a class="site-btn site-btn-primary" href="#what">See what it says</a></p>
     </div>
     <figure class="pg-hero-media">
       <img src="/site/img/guides/national-building-code-commercial-kitchens.webp" srcset="/site/img/guides/national-building-code-commercial-kitchens-thumb.webp 600w, /site/img/guides/national-building-code-commercial-kitchens-1000.webp 1000w, /site/img/guides/national-building-code-commercial-kitchens.webp 1600w" sizes="(min-width:900px) 520px, 70vw" width="1600" height="1060" alt="A close-up of a printed architectural floor plan with room measurements" fetchpriority="high" decoding="async">
@@ -1339,7 +1341,6 @@ body{margin:0;background:#fff;color:#0E1116}
           <li><a href="#air">Windows and air: ten changes or five?</a></li>
           <li><a href="#hoods">Chimneys, hoods and ducts</a></li>
           <li><a href="#approvals">The approvals chain</a></li>
-          <li><a href="#help">How Barro Kitchens can help</a></li>
           <li><a href="#faq">Questions and answers</a></li>
       </ol>
     </nav>
@@ -1357,25 +1358,25 @@ body{margin:0;background:#fff;color:#0E1116}
 
       <section id="what" aria-labelledby="what-h">
         <h2 id="what-h">What the code is and which edition</h2>
-<p>The National Building Code is Presidential Decree (PD) No. 1096 (1977), a law issued by the President. Its detailed rulebook is the Implementing Rules and Regulations (IRR). We read the 2005 edition of the 2004 Revised IRR published by the Department of Public Works and Highways [DPWH] (2005), beside the code’s own text (Presidential Decree No. 1096, 1977).</p>
-        <p>A bill to replace the code, Senate Bill 2158, was filed in May 2026 (Philstar.com, 2026). As far as we found, it is a bill, not law.</p>
+<p>The National Building Code is Presidential Decree (PD) No. 1096 (1977), a law issued by the President. Its detailed rulebook is the Implementing Rules and Regulations (IRR). This guide reads the 2005 edition of the 2004 Revised IRR published by the Department of Public Works and Highways [DPWH] (2005), beside the code’s own text (Presidential Decree No. 1096, 1977).</p>
+        <p>A bill to replace the code, Senate Bill 2158, was filed in May 2026 (Philstar.com, 2026). As far as the sources show, it is a bill, not law.</p>
       </section>
 
       <section id="occupancy" aria-labelledby="occupancy-h">
         <h2 id="occupancy-h">Which group is a restaurant in?</h2>
 <p>The code sorts buildings into occupancy groups, labels for how a building is used. Dining and drinking establishments with an occupant load (the number of people the space is rated to hold) under 100 are Group E, Division 2 (DPWH, 2005, Rule VII, §&nbsp;701).</p>
-        <p>A restaurant of 100 or more is not named there. Anything “not mentioned specifically” goes in the group it “most nearly resembles” (Presidential Decree No. 1096, 1977, §&nbsp;701(b)), so your Building Official decides. The Fire Code draws its own line at a different head count (as we read its 2019 rules), so two offices can class one restaurant differently: see our <a href="/guides/fire-code-kitchen-exhaust-and-suppression/">Fire Code article</a>.</p>
+        <p>A restaurant of 100 or more is not named there. Anything “not mentioned specifically” goes in the group it “most nearly resembles” (Presidential Decree No. 1096, 1977, §&nbsp;701(b)), so your Building Official decides. The Fire Code draws its own line at a different head count (on a reading of its 2019 rules), so two offices can class one restaurant differently: see the <a href="/guides/fire-code-kitchen-exhaust-and-suppression/">Fire Code article</a>.</p>
       </section>
 
       <section id="size" aria-labelledby="size-h">
         <h2 id="size-h">Ceiling height and kitchen size</h2>
-<p><strong>Ceiling height.</strong> For “habitable rooms” the IRR sets at least 2.40&nbsp;m with mechanical (artificial) ventilation and 2.70&nbsp;m with natural ventilation, with further figures for the storeys of a multi-storey building (DPWH, 2005, Rule VIII, §&nbsp;805). The IRR text we read does not define “habitable room”, so whether a commercial kitchen is bound by it is for the Building Official to decide.</p>
-        <p><strong>Kitchen size.</strong> The IRR gives one kitchen figure: at least 3.00&nbsp;m², with a least dimension (the shorter side) of 1.50&nbsp;m (DPWH, 2005, Rule VIII, §&nbsp;806). It does not separate home from commercial kitchens, and we found no separate commercial minimum. The health rules ask for more in a food business: see our <a href="/guides/sanitation-code-food-establishments/">Sanitation Code article</a>.</p>
+<p><strong>Ceiling height.</strong> For “habitable rooms” the IRR sets at least 2.40&nbsp;m with mechanical (artificial) ventilation and 2.70&nbsp;m with natural ventilation, with further figures for the storeys of a multi-storey building (DPWH, 2005, Rule VIII, §&nbsp;805). The IRR text read for this guide does not define “habitable room”, so whether a commercial kitchen is bound by it is for the Building Official to decide.</p>
+        <p><strong>Kitchen size.</strong> The IRR gives one kitchen figure: at least 3.00&nbsp;m², with a least dimension (the shorter side) of 1.50&nbsp;m (DPWH, 2005, Rule VIII, §&nbsp;806). It does not separate home from commercial kitchens, and no separate commercial minimum was found. The health rules ask for more in a food business: see the <a href="/guides/sanitation-code-food-establishments/">Sanitation Code article</a>.</p>
       </section>
 
       <section id="air" aria-labelledby="air-h">
         <h2 id="air-h">Windows and air: ten changes or five?</h2>
-<p>A room without mechanical ventilation needs windows with a total opening of at least 10 per cent of its floor area, and not less than 1.00&nbsp;m², opening directly to a court, yard, public street or alley, or open watercourse (DPWH, 2005, Rule VIII, §&nbsp;808(1)). Rooms housing industrial or heating equipment need artificial ventilation “to prevent excessive accumulation of hot and/or polluted air” (DPWH, 2005, Rule VIII, §&nbsp;811(1)); we read a commercial kitchen as such a room.</p>
+<p>A room without mechanical ventilation needs windows with a total opening of at least 10 per cent of its floor area, and not less than 1.00&nbsp;m², opening directly to a court, yard, public street or alley, or open watercourse (DPWH, 2005, Rule VIII, §&nbsp;808(1)). Rooms housing industrial or heating equipment need artificial ventilation “to prevent excessive accumulation of hot and/or polluted air” (DPWH, 2005, Rule VIII, §&nbsp;811(1)); this guide reads a commercial kitchen as such a room.</p>
         <p>An air change is the room’s whole volume of air replaced once. For a restaurant kitchen the code and the IRR give different figures:</p>
         <div class="pg-table-wrap">
         <table class="pg-table">
@@ -1387,7 +1388,7 @@ body{margin:0;background:#fff;color:#0E1116}
         </tbody>
         </table>
         </div>
-        <p>The IRR says that where its lighting and ventilation provisions conflict with the code’s, “the more stringent restrictions must prevail” (DPWH, 2005, Rule VIII, note 11). In our reading, ten is stricter at a 2.40&nbsp;m ceiling, so it is the safer design basis. Your Building Official confirms which they apply.</p>
+        <p>The IRR says that where its lighting and ventilation provisions conflict with the code’s, “the more stringent restrictions must prevail” (DPWH, 2005, Rule VIII, note 11). On this reading, ten is stricter at a 2.40&nbsp;m ceiling, so it is the safer design basis. Your Building Official confirms which they apply.</p>
         <figure class="art-fig">
         <img src="/site/img/projects/dmmmsu/03.webp" srcset="/site/img/projects/dmmmsu/03-thumb.webp 600w, /site/img/projects/dmmmsu/03.webp 1600w" sizes="(min-width:1024px) 704px, 100vw" width="1600" height="1200" alt="DMMMSU — stainless-steel tables and racks installed in the room" loading="lazy" decoding="async">
         <figcaption>A room at DMMMSU with stainless-steel tables and racks installed, with windows along the far wall.</figcaption>
@@ -1397,7 +1398,7 @@ body{margin:0;background:#fff;color:#0E1116}
       <section id="hoods" aria-labelledby="hoods-h">
         <h2 id="hoods-h">Chimneys, hoods and ducts</h2>
 <p>The code’s chimney and hood rules are for masonry chimneys, fireplaces and barbecues (DPWH, 2005, Rule XII, §&nbsp;1211). They are not rules for a commercial kitchen exhaust hood.</p>
-        <p>In the code and IRR text we searched, we found no separate rule for kitchen exhaust hoods or grease ducts beyond the ventilation rules above. The code sends “other rooms or spaces” it does not cover to the Philippine Mechanical Engineering Code (PMEC) (Presidential Decree No. 1096, 1977, §&nbsp;811(b)(5)). We give no hood or duct figures here; your mechanical engineer and Building Official confirm them. See our <a href="/guides/commercial-kitchen-exhaust-hood-guide/">exhaust hood guide</a>, and our Fire Code article for fire suppression.</p>
+        <p>In the code and IRR text searched, no separate rule was found for kitchen exhaust hoods or grease ducts beyond the ventilation rules above. The code sends “other rooms or spaces” it does not cover to the Philippine Mechanical Engineering Code (PMEC) (Presidential Decree No. 1096, 1977, §&nbsp;811(b)(5)). No hood or duct figures are given here; your mechanical engineer and Building Official confirm them. See the <a href="/guides/commercial-kitchen-exhaust-hood-guide/">exhaust hood guide</a>, and the Fire Code article for fire suppression.</p>
       </section>
 
       <section id="approvals" aria-labelledby="approvals-h">
@@ -1414,13 +1415,7 @@ body{margin:0;background:#fff;color:#0E1116}
         </tbody>
         </table>
         </div>
-        <p>The accessibility law adds its own conditions: see our <a href="/guides/how-to-specify-commercial-kitchen-equipment/">equipment specification checklist</a>.</p>
-      </section>
-
-      <section id="help" aria-labelledby="help-h">
-        <h2 id="help-h">How Barro Kitchens can help</h2>
-<p>We design, fabricate, deliver and install stainless steel kitchens, built by our own team from Quezon City across Metro Manila and Luzon: see our <a href="/services/commercial-kitchen-fit-out/">commercial kitchen fit-out</a>. We do not issue or secure permits or confirm that a kitchen meets the code. We build to the approved plans and coordinate with your architect or engineer.</p>
-        <p>Start with a <a href="/sales/clientinformationrequest/">project brief</a> or <a href="/catalogue/?quote=1">request a quote online</a>. We give a 12-month warranty on workmanship, and full-kitchen projects can add 12 months of preventive maintenance service (PMS) with KitchenShield™.</p>
+        <p>The accessibility law adds its own conditions: see the <a href="/guides/how-to-specify-commercial-kitchen-equipment/">equipment specification checklist</a>.</p>
       </section>
 
 <section id="faq" aria-labelledby="faq-h">
@@ -1436,7 +1431,7 @@ body{margin:0;background:#fff;color:#0E1116}
       </div>
       <div class="faq-item">
         <h3>Does the Building Code say how a kitchen hood must be built?</h3>
-        <p>Not in the text we searched. Its hood rules are for fireplaces and barbecues, and it sends other spaces to the Philippine Mechanical Engineering Code. Ask your Building Official and the BFP.</p>
+        <p>Not in the text searched. Its hood rules are for fireplaces and barbecues, and it sends other spaces to the Philippine Mechanical Engineering Code. Ask your Building Official and the BFP.</p>
       </div>
       <div class="faq-item">
         <h3>Which approvals does a restaurant kitchen need?</h3>
@@ -1444,10 +1439,13 @@ body{margin:0;background:#fff;color:#0E1116}
       </div>
       <div class="faq-item">
         <h3>Is the Building Code being replaced?</h3>
-        <p>A bill to replace it, Senate Bill 2158, was filed in May 2026. As far as we found, it is not law, and PD 1096 and its 2004 Revised IRR still apply. Ask your Building Official which edition they use.</p>
+        <p>A bill to replace it, Senate Bill 2158, was filed in May 2026. As far as the sources show, it is not law, and PD 1096 and its 2004 Revised IRR still apply. Ask your Building Official which edition they use.</p>
       </div>
     </div>
   </section>
+      <aside class="art-endnote" aria-label="About The Kitchen Guide">
+        <p>The Kitchen Guide is written by Barro Kitchens, a stainless-steel kitchen fabricator in Quezon City that makes <a href="/services/commercial-kitchen-fit-out/">complete kitchens</a>. Planning a kitchen? <a href="/sales/clientinformationrequest/">Send us a brief</a>.</p>
+      </aside>
       <p class="art-copy">© 2026 Barro Industries OPC. All rights reserved. The text and designs on this page are our own work and may not be copied or reused without written permission. Photographs are credited where they appear.</p>
     </article>
   </div>
@@ -1502,21 +1500,6 @@ body{margin:0;background:#fff;color:#0E1116}
   </div>
 </section>
 
-<section class="pg-cta" id="get-a-quote" aria-labelledby="cta-h">
-  <div class="site-wrap pg-cta-in">
-    <div>
-      <p class="eyebrow">Get started</p>
-      <h2 id="cta-h">Tell us about your project</h2>
-      <p class="site-lead">Tell us what you need and we will come back with a quotation. No account needed.</p>
-    </div>
-    <div class="pg-cta-actions">
-      <a class="site-btn site-btn-primary" href="/sales/clientinformationrequest/">Send a project brief</a>
-      <a class="site-btn site-btn-outline" href="/catalogue/?quote=1">Get a quote</a>
-      <a class="site-btn site-btn-outline" href="https://m.me/barrokitchens" rel="noopener" target="_blank" data-brand><svg class="msg-ic" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>Message us</a>
-      <p class="pg-cta-or">Sales inquiries: <a href="tel:+639208018475">0920 801 8475</a><br>or call <a href="tel:+639276836300">0927 683 6300</a><br>or email <a href="mailto:hello@barroindustries.com">hello@barroindustries.com</a></p>
-    </div>
-  </div>
-</section>
 </main>
 
 <footer id="site-footer">

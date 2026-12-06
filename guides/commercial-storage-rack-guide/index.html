@@ -10,7 +10,7 @@
      from the JSON-LD data block below) and no style attribute. The scripts are the shared /js/site.js (phone menu) and /js/late-fonts.js. Not in the service
      worker's PRECACHE. Edit the text in the page, then keep the title, description, canonical, Open Graph, JSON-LD (the FAQ and the breadcrumb) and the visible
      text in step: tests/content-assets.test.mjs pins all of them. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com https://connect.facebook.net; style-src 'self' 'sha256-wr4//gmTYh2Xq32nyG30EUxCihpAEfGjaYMYaBClDr4=' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://www.google.com https://googleads.g.doubleclick.net https://www.googleadservices.com https://www.facebook.com; connect-src 'self' https://www.google.com https://googleads.g.doubleclick.net https://www.googleadservices.com https://*.google.com https://www.facebook.com https://connect.facebook.net; frame-src https://td.doubleclick.net https://www.googletagmanager.com; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com https://connect.facebook.net; style-src 'self' 'sha256-1UuzAD+DAYYJsgjZ9N6LTBkkjCLPvVuSpsx0/SUmKfY=' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://www.google.com https://googleads.g.doubleclick.net https://www.googleadservices.com https://www.facebook.com; connect-src 'self' https://www.google.com https://googleads.g.doubleclick.net https://www.googleadservices.com https://*.google.com https://www.facebook.com https://connect.facebook.net; frame-src https://td.doubleclick.net https://www.googletagmanager.com; object-src 'none'; base-uri 'self'; form-action 'self'">
 <title>Commercial Storage Rack Guide for Kitchens | Barro Kitchens</title>
 <meta name="description" content="A storage rack guide for kitchens and storerooms: floor racks, wall shelving, solid or slotted shelves, tiers and wheels. By Barro Kitchens (Barro Industries).">
 <link rel="canonical" href="https://barroindustries.com/guides/commercial-storage-rack-guide/">
@@ -188,7 +188,7 @@
           "name": "Should I choose solid or slotted shelves for a storage rack?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Solid shelves suit boxes, bags and small items that could fall through. Slotted shelves are open, so water drains and air moves, which suits washed pots and dishes, but drips fall to the shelf below. Our wall shelving comes solid or slotted."
+            "text": "Solid shelves suit boxes, bags and small items that could fall through. Slotted shelves are open, so water drains and air moves, which suits washed pots and dishes, but drips fall to the shelf below. Wall shelving can be solid or slotted."
           }
         },
         {
@@ -196,7 +196,7 @@
           "name": "How many tiers should a storage rack have?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Fewer tiers leave more height between shelves for tall items, and more tiers use the height of the room for small ones. Our floor racks have three, four, five or six tiers, and our wall shelving has one to three. Set the spacing from your tallest item and check the height against your ceiling."
+            "text": "Fewer tiers leave more height between shelves for tall items, and more tiers use the height of the room for small ones. Floor racks have three to six tiers and wall shelving one to three. Set the spacing from your tallest item and check the height against your ceiling."
           }
         },
         {
@@ -204,7 +204,7 @@
           "name": "How much weight can a stainless steel rack hold?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "It depends on the shelf, the frame and how the weight is spread, so there is no one figure for every rack. Put the weight of your heaviest items in a note on your request and we will confirm it in the quotation. Keep heavy stock on the lowest shelves of a floor rack."
+            "text": "It depends on the shelf, the frame and how the weight is spread, so there is no one figure for every rack. Give the supplier the weight of your heaviest items and ask for it to be confirmed in the quotation. Keep heavy stock on the lowest shelves of a floor rack."
           }
         },
         {
@@ -217,10 +217,10 @@
         },
         {
           "@type": "Question",
-          "name": "Do you make stainless steel racks in the Philippines?",
+          "name": "Can a stainless steel rack be made to my size in the Philippines?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Yes. Our own team makes stainless-steel racks and wall shelving to order, built to your length, width and height, and we deliver and install across Metro Manila and Luzon. Request a quote online, or send a project brief for a larger job."
+            "text": "Stainless-steel racks and wall shelving can be made to order, built to your length, width and height, then delivered and installed. Ask each supplier where it delivers and installs, and give it your measurements to base its quotation on."
           }
         }
       ]
@@ -1042,7 +1042,7 @@ body{margin:0;background:#fff;color:#0E1116}
 #site .art p,#site .art li{color:var(--site-ink);font-size:1.0625rem;line-height:1.72}
 #site .art h2{margin-top:clamp(44px,5.4vw,64px);margin-bottom:0;font-size:clamp(1.75rem,1.5vw + 1.25rem,2.35rem);scroll-margin-top:calc(var(--site-head) + 12px)}
 #site .art h2+*{margin-top:16px}
-#site .art h3{margin-top:34px;margin-bottom:0;font-size:clamp(1.25rem,.6vw + 1.1rem,1.5rem);line-height:1.25}
+#site .art h3{margin-top:34px;margin-bottom:0;font-size:clamp(1.25rem,.6vw + 1.1rem,1.5rem);line-height:1.25}#site .art .pg-card h3{margin:0 0 8px}
 #site .art h3+*{margin-top:10px}
 #site .art a{color:var(--site-navy);text-decoration-color:var(--site-gold);text-underline-offset:3px}
 #site .art a:hover{text-decoration-thickness:2px}
@@ -1063,6 +1063,8 @@ body{margin:0;background:#fff;color:#0E1116}
 #site .art-keys li{font-size:1.0625rem}
 #site .art-note{padding:16px 20px;border-left:3px solid var(--site-gold);background:var(--site-paper);color:var(--site-muted)}
 #site .art-note p{color:var(--site-muted);font-size:1rem;line-height:1.65}
+/* the one quiet note about Barro Kitchens at the end of every guide (owner 2026-12-06: the guide informs; scripts/guide-endnote.js) */
+#site .art-endnote{margin-top:32px}#site .art-endnote p{margin:0;color:var(--site-muted);font-size:.875rem;line-height:1.6}#site .art-endnote a{color:inherit;text-decoration-color:var(--site-line-gold);text-underline-offset:2px}
 
 /* ── a table inside the article: the same stacked-card table as the service pages, set a little tighter ── */
 #site .art .pg-table-wrap{margin-top:22px}
@@ -1303,7 +1305,7 @@ body{margin:0;background:#fff;color:#0E1116}
       <p class="site-lead">Good storage keeps food off the floor, makes stock easy to count and keeps first in, first out simple. This guide shows how to choose a storage rack or wall shelf, and how to plan the room around it.</p>
       <p class="art-meta"><span>By Barro Kitchens</span><span aria-hidden="true">·</span><time datetime="2026-11-19">November 2026</time><span aria-hidden="true">·</span><span>6 min read</span></p>
       <p class="art-meta-note"><a href="/guides/editorial-standards/">How we research and cite</a></p>
-      <p class="pg-hero-cta"><a class="site-btn site-btn-primary" href="/catalogue/?quote=1">Get a quote</a><a class="site-btn site-btn-outline" href="#types">Start with rack, shelf or cabinet</a></p>
+      <p class="pg-hero-cta"><a class="site-btn site-btn-primary" href="#types">Start with rack, shelf or cabinet</a></p>
     </div>
     <figure class="pg-hero-media">
       <img src="/site/img/guides/commercial-storage-rack-guide.webp" srcset="/site/img/guides/commercial-storage-rack-guide-thumb.webp 600w, /site/img/guides/commercial-storage-rack-guide-1000.webp 1000w, /site/img/guides/commercial-storage-rack-guide.webp 1600w" sizes="(min-width:900px) 520px, 70vw" width="1600" height="1200" alt="Tall stainless-steel rolling racks and a large stainless fridge in a bright, clean commercial kitchen" fetchpriority="high" decoding="async">
@@ -1328,7 +1330,6 @@ body{margin:0;background:#fff;color:#0E1116}
           <li><a href="#steel">Stainless steel, grade and finish</a></li>
           <li><a href="#layout">Storeroom layout rules</a></li>
           <li><a href="#checklist">A checklist before you order</a></li>
-          <li><a href="#help">How Barro Kitchens can help</a></li>
           <li><a href="#faq">Questions and answers</a></li>
       </ol>
     </nav>
@@ -1337,7 +1338,7 @@ body{margin:0;background:#fff;color:#0E1116}
         <p class="art-keys-title">In short</p>
         <ul>
           <li>Choose between a floor rack (three to six tiers, with or without wheels), wall shelving (one to three tiers, solid or slotted) and a closed cabinet.</li>
-          <li>Solid shelves suit small items, slotted shelves let water drain, and heavy stock belongs low. Plan the weight yourself and add it to your request.</li>
+          <li>Solid shelves suit small items, slotted shelves let water drain, and heavy stock belongs low. Plan the weight yourself and give it to the supplier.</li>
           <li>Measure the room, doors and aisles first, then set the length, width and height. Keep raw food below ready-to-eat food, and chemicals on their own rack.</li>
         </ul>
       </div>
@@ -1359,7 +1360,7 @@ body{margin:0;background:#fff;color:#0E1116}
         <p>Closed storage for utensils, containers and supplies, floor-standing or wall-hung, with swing or sliding doors.</p>
         </div>
         </div>
-        <p>Most storerooms use a mix. A storage rack on the floor carries stock that arrives by the box and the sack. Wall shelves, sometimes called wall racks, hold pots and containers along the wall and above work tables. A cabinet keeps small items covered. See our <a href="/products/stainless-steel-racks/">stainless steel racks</a>, <a href="/products/stainless-steel-shelving/">shelving</a> and <a href="/products/stainless-steel-cabinets/">cabinets</a>.</p>
+        <p>Most storerooms use a mix. A storage rack on the floor carries stock that arrives by the box and the sack. Wall shelves, sometimes called wall racks, hold pots and containers along the wall and above work tables. A cabinet keeps small items covered.</p>
         <figure class="art-fig">
         <img src="/site/img/projects/dmmmsu/05.webp" srcset="/site/img/projects/dmmmsu/05-thumb.webp 600w, /site/img/projects/dmmmsu/05.webp 1600w" sizes="(min-width:1024px) 704px, 100vw" width="1600" height="1200" alt="DMMMSU — installed stainless-steel tables and racks, wide view" loading="lazy" decoding="async">
         <figcaption>Installed stainless-steel tables and racks at DMMMSU.</figcaption>
@@ -1380,7 +1381,7 @@ body{margin:0;background:#fff;color:#0E1116}
         </tbody>
         </table>
         </div>
-        <p>Our wall shelving comes solid or slotted. Our racks page shows a four-tier slotted rack as its example, and the rack options are tiers and wheels. If you want solid shelves on a rack, add it as a note on your request and we will confirm it in the quotation.</p>
+        <p>Wall shelving can be solid or slotted. If you want solid shelves on a rack, say so and have it written into the quotation.</p>
       </section>
 
       <section id="tiers" aria-labelledby="tiers-h">
@@ -1388,25 +1389,25 @@ body{margin:0;background:#fff;color:#0E1116}
         <h3>Tiers</h3>
         <p>Floor racks have three to six tiers, and wall shelves one to three. Fewer tiers leave more height between shelves for tall pots and containers, and more tiers use the height of the room for small items. Set the spacing from your tallest item, and keep the bottom shelf high enough to sweep or mop beneath.</p>
         <h3>Wheels</h3>
-        <p>A rack with wheels moves to where it is needed, for cleaning or between the wash area and the store. A rack without wheels stays put and suits heavy stock that never moves. If you need locking wheels, add it as a note on your request and we will confirm it in the quotation.</p>
+        <p>A rack with wheels moves to where it is needed, for cleaning or between the wash area and the store. A rack without wheels stays put and suits heavy stock that never moves. If you need locking wheels, say so and have it written into the quotation.</p>
         <h3>Size</h3>
-        <p>Racks are made to your length, width and height, and wall shelves to your length and depth. Measure the wall run, your largest box or tray, the ceiling height, and the doors and corridors at their narrowest point. Our <a href="/guides/how-to-plan-a-commercial-kitchen-layout/">layout guide</a> shows how.</p>
+        <p>Racks are made to your length, width and height, and wall shelves to your length and depth. Measure the wall run, your largest box or tray, the ceiling height, and the doors and corridors at their narrowest point. The <a href="/guides/how-to-plan-a-commercial-kitchen-layout/">layout guide</a> shows how.</p>
       </section>
 
       <section id="weight" aria-labelledby="weight-h">
         <h2 id="weight-h">Planning the weight</h2>
-        <p>What a shelf can carry depends on the shelf, the frame and how the weight is spread, so there is no one figure for every rack. Plan the load yourself, then tell us.</p>
+        <p>What a shelf can carry depends on the shelf, the frame and how the weight is spread, so there is no one figure for every rack. Plan the load yourself, then tell the supplier.</p>
         <ul>
         <li>List what goes on each shelf. Rice sacks, canned goods, bottled drinks and tubs of liquid are heavy, so weigh a typical loaded box.</li>
         <li>Put the heaviest stock on the lowest shelves, so nothing heavy is lifted overhead (Occupational Safety and Health Administration, n.d.).</li>
         <li>Keep heavy stock on floor racks. A wall shelf carries only what the wall and its fixings can carry, and that depends on the wall.</li>
-        <li>Put the weight of your heaviest items in a note on your request, and we will confirm it in the quotation.</li>
+        <li>Give the supplier the weight of your heaviest items, and ask for it to be confirmed in the quotation.</li>
         </ul>
       </section>
 
       <section id="steel" aria-labelledby="steel-h">
         <h2 id="steel-h">Stainless steel, grade and finish</h2>
-        <p>Stainless steel wipes clean and has no paint to chip, which matters in a humid kitchen (International Stainless Steel Forum, n.d.). Our racks and shelving are made to order in food-grade SS304 as standard, with 1.2&nbsp;mm shelves and seams welded and ground smooth, and racks have a square-tube frame. Laboratory-grade SS316 is available on request. The finish is hairline as standard, or brushed, mirror or satin on request. See our <a href="/guides/ss304-vs-ss316-stainless-steel/">SS304 vs SS316 guide</a> and <a href="/guides/how-to-clean-and-care-for-stainless-steel/">care guide</a>.</p>
+        <p>Stainless steel wipes clean and has no paint to chip, which matters in a humid kitchen (International Stainless Steel Forum, n.d.). Look for food-grade SS304, shelves of a thickness given in writing, seams welded and ground smooth, and a square-tube frame on a rack. Ask for the grade and the finish (hairline, brushed, mirror or satin) in writing. See the <a href="/guides/ss304-vs-ss316-stainless-steel/">SS304 vs SS316 guide</a> and <a href="/guides/how-to-clean-and-care-for-stainless-steel/">care guide</a>.</p>
       </section>
 
       <section id="layout" aria-labelledby="layout-h">
@@ -1444,37 +1445,34 @@ body{margin:0;background:#fff;color:#0E1116}
         </ul>
       </section>
 
-      <section id="help" aria-labelledby="help-h">
-        <h2 id="help-h">How Barro Kitchens can help</h2>
-        <p>We design, fabricate, deliver and install stainless-steel kitchens, with 23 years in business. Racks and shelving for a restaurant kitchen or storeroom are made to your exact dimensions: see our <a href="/products/stainless-steel-racks/">racks</a>, <a href="/products/stainless-steel-shelving/">wall shelving</a> and <a href="/services/stainless-steel-fabrication/">stainless-steel fabrication</a>.</p>
-        <p>Start with the <a href="/sales/clientinformationrequest/">project brief</a>: your stock, room measurements and a photo of the room. Or configure a rack in the <a href="/catalogue/?configure=rack#cat-storage">catalogue</a> and request a quote online. An estimated range appears, then our team sends the final quotation. No account is needed. We give a 12-month warranty on workmanship, and full-kitchen projects can add 12 months of preventive maintenance service (PMS) with KitchenShield™.</p>
-      </section>
-
 <section id="faq" aria-labelledby="faq-h">
     <h2 id="faq-h">Frequently asked questions</h2>
     <div class="faq-list">
       <div class="faq-item">
         <h3>Should I choose solid or slotted shelves for a storage rack?</h3>
-        <p>Solid shelves suit boxes, bags and small items that could fall through. Slotted shelves are open, so water drains and air moves, which suits washed pots and dishes, but drips fall to the shelf below. Our wall shelving comes solid or slotted.</p>
+        <p>Solid shelves suit boxes, bags and small items that could fall through. Slotted shelves are open, so water drains and air moves, which suits washed pots and dishes, but drips fall to the shelf below. Wall shelving can be solid or slotted.</p>
       </div>
       <div class="faq-item">
         <h3>How many tiers should a storage rack have?</h3>
-        <p>Fewer tiers leave more height between shelves for tall items, and more tiers use the height of the room for small ones. Our floor racks have three, four, five or six tiers, and our wall shelving has one to three. Set the spacing from your tallest item and check the height against your ceiling.</p>
+        <p>Fewer tiers leave more height between shelves for tall items, and more tiers use the height of the room for small ones. Floor racks have three to six tiers and wall shelving one to three. Set the spacing from your tallest item and check the height against your ceiling.</p>
       </div>
       <div class="faq-item">
         <h3>How much weight can a stainless steel rack hold?</h3>
-        <p>It depends on the shelf, the frame and how the weight is spread, so there is no one figure for every rack. Put the weight of your heaviest items in a note on your request and we will confirm it in the quotation. Keep heavy stock on the lowest shelves of a floor rack.</p>
+        <p>It depends on the shelf, the frame and how the weight is spread, so there is no one figure for every rack. Give the supplier the weight of your heaviest items and ask for it to be confirmed in the quotation. Keep heavy stock on the lowest shelves of a floor rack.</p>
       </div>
       <div class="faq-item">
         <h3>Can a stainless steel rack have wheels?</h3>
         <p>Yes. Choose a rack with wheels so it can be moved to where it is needed, or without wheels for a rack that stays put. Wheels suit racks you move for cleaning or between the wash area and the store.</p>
       </div>
       <div class="faq-item">
-        <h3>Do you make stainless steel racks in the Philippines?</h3>
-        <p>Yes. Our own team makes stainless-steel racks and wall shelving to order, built to your length, width and height, and we deliver and install across Metro Manila and Luzon. Request a quote online, or send a project brief for a larger job.</p>
+        <h3>Can a stainless steel rack be made to my size in the Philippines?</h3>
+        <p>Stainless-steel racks and wall shelving can be made to order, built to your length, width and height, then delivered and installed. Ask each supplier where it delivers and installs, and give it your measurements to base its quotation on.</p>
       </div>
     </div>
   </section>
+      <aside class="art-endnote" aria-label="About The Kitchen Guide">
+        <p>The Kitchen Guide is written by Barro Kitchens, a stainless-steel kitchen fabricator in Quezon City that makes <a href="/products/stainless-steel-racks/">racks</a>, <a href="/products/stainless-steel-shelving/">shelving</a>, <a href="/services/stainless-steel-fabrication/">custom stainless work</a> and <a href="/products/stainless-steel-cabinets/">cabinets</a>. Planning a kitchen? <a href="/sales/clientinformationrequest/">Send us a brief</a>.</p>
+      </aside>
       <p class="art-copy">© 2026 Barro Industries OPC. All rights reserved. The text and designs on this page are our own work and may not be copied or reused without written permission. Photographs are credited where they appear.</p>
     </article>
   </div>
@@ -1525,21 +1523,6 @@ body{margin:0;background:#fff;color:#0E1116}
   </div>
 </section>
 
-<section class="pg-cta" id="get-a-quote" aria-labelledby="cta-h">
-  <div class="site-wrap pg-cta-in">
-    <div>
-      <p class="eyebrow">Get started</p>
-      <h2 id="cta-h">Tell us about your project</h2>
-      <p class="site-lead">Tell us what you need and we will come back with a quotation. No account needed.</p>
-    </div>
-    <div class="pg-cta-actions">
-      <a class="site-btn site-btn-primary" href="/sales/clientinformationrequest/">Send a project brief</a>
-      <a class="site-btn site-btn-outline" href="/catalogue/?quote=1">Get a quote</a>
-      <a class="site-btn site-btn-outline" href="https://m.me/barrokitchens" rel="noopener" target="_blank" data-brand><svg class="msg-ic" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>Message us</a>
-      <p class="pg-cta-or">Sales inquiries: <a href="tel:+639208018475">0920 801 8475</a><br>or call <a href="tel:+639276836300">0927 683 6300</a><br>or email <a href="mailto:hello@barroindustries.com">hello@barroindustries.com</a></p>
-    </div>
-  </div>
-</section>
 </main>
 
 <footer id="site-footer">

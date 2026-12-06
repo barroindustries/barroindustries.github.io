@@ -10,7 +10,7 @@
      from the JSON-LD data block below) and no style attribute. The scripts are the shared /js/site.js (phone menu) and /js/late-fonts.js. Not in the service
      worker's PRECACHE. Edit the text in the page, then keep the title, description, canonical, Open Graph, JSON-LD (the FAQ and the breadcrumb) and the visible
      text in step: tests/content-assets.test.mjs pins all of them. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com https://connect.facebook.net; style-src 'self' 'sha256-wr4//gmTYh2Xq32nyG30EUxCihpAEfGjaYMYaBClDr4=' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://www.google.com https://googleads.g.doubleclick.net https://www.googleadservices.com https://www.facebook.com; connect-src 'self' https://www.google.com https://googleads.g.doubleclick.net https://www.googleadservices.com https://*.google.com https://www.facebook.com https://connect.facebook.net; frame-src https://td.doubleclick.net https://www.googletagmanager.com; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com https://connect.facebook.net; style-src 'self' 'sha256-1UuzAD+DAYYJsgjZ9N6LTBkkjCLPvVuSpsx0/SUmKfY=' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://www.google.com https://googleads.g.doubleclick.net https://www.googleadservices.com https://www.facebook.com; connect-src 'self' https://www.google.com https://googleads.g.doubleclick.net https://www.googleadservices.com https://*.google.com https://www.facebook.com https://connect.facebook.net; frame-src https://td.doubleclick.net https://www.googletagmanager.com; object-src 'none'; base-uri 'self'; form-action 'self'">
 <title>Resort Kitchen Equipment: Peaks and Salt Air | Barro Kitchens</title>
 <meta name="description" content="Resort kitchen equipment from Barro Kitchens (Barro Industries): size for peak days, protect steel from salt air, and plan buffets, events and remote sites.">
 <link rel="canonical" href="https://barroindustries.com/guides/resort-kitchen-equipment/">
@@ -231,7 +231,7 @@
           "name": "Which stainless steel suits a beach resort kitchen?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "SS304 is our food-grade standard and suits most kitchens. SS316 resists salt better and is available from us on request. For a kitchen close to the sea, ask us to quote both grades, and rinse and dry the steel every week."
+            "text": "SS304 is a food-grade steel and suits most kitchens. SS316 resists salt better. For a kitchen close to the sea, ask each supplier to quote both grades, and rinse and dry the steel every week."
           }
         },
         {
@@ -239,15 +239,15 @@
           "name": "How do I plan resort kitchen equipment for buffets and events?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Plan the cooking and hot holding at the back first, then the counter and the route to the hall, for the largest event the resort can host. Add dishwashing and storage that can take an event wave. Our buffet restaurant equipment guide covers the counter."
+            "text": "Plan the cooking and hot holding at the back first, then the counter and the route to the hall, for the largest event the resort can host. Add dishwashing and storage that can take an event wave. The buffet restaurant equipment guide covers the counter."
           }
         },
         {
           "@type": "Question",
-          "name": "Do you install kitchens outside Metro Manila?",
+          "name": "How does a kitchen project outside Metro Manila work?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Yes. We are based in Quezon City and work across Metro Manila and Luzon. Every project starts with a consultation and a site visit, then drawings, fabrication, delivery, installation and commissioning on site. Send a project brief with photos and measurements of the site to begin."
+            "text": "A kitchen outside Metro Manila follows the same steps as one in the city: a consultation and a site visit, then drawings, fabrication, delivery, installation and commissioning on site. Ask any fabricator whether it works in your province, and give it photos and measurements of the site to begin."
           }
         },
         {
@@ -1077,7 +1077,7 @@ body{margin:0;background:#fff;color:#0E1116}
 #site .art p,#site .art li{color:var(--site-ink);font-size:1.0625rem;line-height:1.72}
 #site .art h2{margin-top:clamp(44px,5.4vw,64px);margin-bottom:0;font-size:clamp(1.75rem,1.5vw + 1.25rem,2.35rem);scroll-margin-top:calc(var(--site-head) + 12px)}
 #site .art h2+*{margin-top:16px}
-#site .art h3{margin-top:34px;margin-bottom:0;font-size:clamp(1.25rem,.6vw + 1.1rem,1.5rem);line-height:1.25}
+#site .art h3{margin-top:34px;margin-bottom:0;font-size:clamp(1.25rem,.6vw + 1.1rem,1.5rem);line-height:1.25}#site .art .pg-card h3{margin:0 0 8px}
 #site .art h3+*{margin-top:10px}
 #site .art a{color:var(--site-navy);text-decoration-color:var(--site-gold);text-underline-offset:3px}
 #site .art a:hover{text-decoration-thickness:2px}
@@ -1098,6 +1098,8 @@ body{margin:0;background:#fff;color:#0E1116}
 #site .art-keys li{font-size:1.0625rem}
 #site .art-note{padding:16px 20px;border-left:3px solid var(--site-gold);background:var(--site-paper);color:var(--site-muted)}
 #site .art-note p{color:var(--site-muted);font-size:1rem;line-height:1.65}
+/* the one quiet note about Barro Kitchens at the end of every guide (owner 2026-12-06: the guide informs; scripts/guide-endnote.js) */
+#site .art-endnote{margin-top:32px}#site .art-endnote p{margin:0;color:var(--site-muted);font-size:.875rem;line-height:1.6}#site .art-endnote a{color:inherit;text-decoration-color:var(--site-line-gold);text-underline-offset:2px}
 
 /* ── a table inside the article: the same stacked-card table as the service pages, set a little tighter ── */
 #site .art .pg-table-wrap{margin-top:22px}
@@ -1338,7 +1340,7 @@ body{margin:0;background:#fff;color:#0E1116}
       <p class="site-lead">A resort kitchen may serve a buffet, à la carte dining and an event from one room, far from suppliers and close to the sea. This guide covers peaks, salt air, events and remote sites.</p>
       <p class="art-meta"><span>By Barro Kitchens</span><span aria-hidden="true">·</span><time datetime="2026-11-19">November 2026</time><span aria-hidden="true">·</span><span>6 min read</span></p>
       <p class="art-meta-note"><a href="/guides/editorial-standards/">How we research and cite</a></p>
-      <p class="pg-hero-cta"><a class="site-btn site-btn-primary" href="/catalogue/?quote=1">Get a quote</a><a class="site-btn site-btn-outline" href="#peaks">Start with the busiest day</a></p>
+      <p class="pg-hero-cta"><a class="site-btn site-btn-primary" href="#peaks">Start with the busiest day</a></p>
     </div>
     <figure class="pg-hero-media">
       <img src="/site/img/guides/resort-kitchen-equipment.webp" srcset="/site/img/guides/resort-kitchen-equipment-thumb.webp 600w, /site/img/guides/resort-kitchen-equipment-1000.webp 1000w, /site/img/guides/resort-kitchen-equipment.webp 1600w" sizes="(min-width:900px) 520px, 70vw" width="1600" height="900" alt="Thatched-roof beachfront cottages among palm trees at a resort in Palawan" fetchpriority="high" decoding="async">
@@ -1362,7 +1364,6 @@ body{margin:0;background:#fff;color:#0E1116}
           <li><a href="#events">Buffets, events and outdoor stations</a></li>
           <li><a href="#storage">Storage, washing and waste at event scale</a></li>
           <li><a href="#remote">Remote sites: access, spares and upkeep</a></li>
-          <li><a href="#help">How Barro Kitchens can help</a></li>
           <li><a href="#faq">Questions and answers</a></li>
       </ol>
     </nav>
@@ -1371,7 +1372,7 @@ body{margin:0;background:#fff;color:#0E1116}
         <p class="art-keys-title">In short</p>
         <ul>
           <li>Size the cooking line, holding, storage and dishwashing for your busiest day, not for an average one.</li>
-          <li>Salt air and damp attack steel. SS304 is our standard. Near the sea, ask us to quote SS316 too, and rinse and dry the steel on a routine.</li>
+          <li>Salt air and damp attack steel. Near the sea, ask each supplier to quote SS316 as well as SS304, and rinse and dry the steel on a routine.</li>
           <li>Far from suppliers, plan the way in, keep spares of the small parts and book maintenance visits before you need them.</li>
         </ul>
       </div>
@@ -1379,15 +1380,15 @@ body{margin:0;background:#fff;color:#0E1116}
 
       <section id="peaks" aria-labelledby="peaks-h">
         <h2 id="peaks-h">Plan for the busiest day</h2>
-        <p>A resort kitchen works on a swing. A quiet weekday may need one cook on the line, and a holiday weekend with a wedding on top can multiply the meals. The buffet, à la carte dining, events and the resort’s own team meals share one kitchen.</p>
-        <p>Plan your resort kitchen equipment for the busiest day, then check that a quiet day still works. Ask what the largest event is while the dining room is full, how many services run in the same hour and where the food for each one waits. The answers set the length of the cooking line, the holding space, the storage and the dishwashing. Our <a href="/guides/hotel-kitchen-equipment-checklist/">hotel kitchen equipment checklist</a> goes zone by zone.</p>
+        <p>A resort kitchen works on a swing. A quiet weekday may need one cook on the line, and a holiday weekend with a wedding on top can multiply the meals. The buffet, à la carte dining, events and meals for the people who work at the resort share one kitchen.</p>
+        <p>Plan your resort kitchen equipment for the busiest day, then check that a quiet day still works. Ask what the largest event is while the dining room is full, how many services run in the same hour and where the food for each one waits. The answers set the length of the cooking line, the holding space, the storage and the dishwashing. The <a href="/guides/hotel-kitchen-equipment-checklist/">hotel kitchen equipment checklist</a> goes zone by zone.</p>
       </section>
 
       <section id="line" aria-labelledby="line-h">
         <h2 id="line-h">The cooking line, hood and gas</h2>
         <p>A resort menu mixes breakfast, grill, wok, fried and dessert stations. Put the heat in one line under one hood, and plan the gas, exhaust and fire suppression with it.</p>
-        <p>Our <a href="/products/commercial-gas-stoves/">gas stoves</a> are built burner by burner, with a griller, griddle, oven or fryer where the menu needs one, and a <a href="/products/commercial-wok-ranges/">wok range</a> has one to three wok holes. <a href="/products/commercial-griddles-grillers-and-fryers/">Griddles, grillers and fryers</a> come on their own stands, so a griddle for breakfast and a lava-rock griller for the grill station can sit side by side.</p>
-        <p>A resort far from town often cooks on LPG delivered by truck, so put the cylinder cage outside where the supplier’s vehicle can reach it (Energy Safe Victoria, 2025): see our <a href="/guides/lpg-gas-line-for-restaurants/">LPG gas line guide</a>. A hood pulls air out and a fresh-air supply puts it back, so plan both together (Health and Safety Executive, 2017), as in our <a href="/guides/commercial-kitchen-exhaust-hood-guide/">exhaust hood guide</a>.</p>
+        <p>Plan the line burner by burner, with a griller, griddle, oven or fryer where the menu needs one. As a planning figure, a wok range has one to three wok holes; confirm the count with whoever builds it. Griddles, grillers and fryers can sit on their own stands, so a griddle for breakfast and a lava-rock griller for the grill station can sit side by side.</p>
+        <p>A resort far from town often cooks on LPG delivered by truck, so put the cylinder cage outside where the supplier’s vehicle can reach it (Energy Safe Victoria, 2025): see the <a href="/guides/lpg-gas-line-for-restaurants/">LPG gas line guide</a>. A hood pulls air out and a fresh-air supply puts it back, so plan both together (Health and Safety Executive, 2017), as in the <a href="/guides/commercial-kitchen-exhaust-hood-guide/">exhaust hood guide</a>.</p>
       </section>
 
       <section id="salt" aria-labelledby="salt-h">
@@ -1396,7 +1397,7 @@ body{margin:0;background:#fff;color:#0E1116}
         <div class="art-pick">
         <div>
         <h3>Choose the grade</h3>
-        <p>SS304 is our food-grade standard. SS316, on request, resists salt better (ASSDA, 2018). Near the sea, ask us to quote both. See our <a href="/guides/ss304-vs-ss316-stainless-steel/">SS304 vs SS316 guide</a>.</p>
+        <p>SS316 resists salt better than SS304 (ASSDA, 2018). Near the sea, ask each supplier to quote both. See the <a href="/guides/ss304-vs-ss316-stainless-steel/">SS304 vs SS316 guide</a>.</p>
         </div>
         <div>
         <h3>Keep air moving</h3>
@@ -1407,39 +1408,33 @@ body{margin:0;background:#fff;color:#0E1116}
         <p>Rinse the steel with fresh water every week and dry it (ASSDA, n.d., 2018). Wipe off brine and sauces at once. See <a href="/guides/how-to-clean-and-care-for-stainless-steel/">how to clean stainless steel</a>.</p>
         </div>
         </div>
-        <p>Our made-to-order equipment has seams welded and ground smooth, so salt and moisture have fewer places to collect (ASSDA, 2018). Ask for the grade and the finish to be written on your quotation.</p>
+        <p>Seams welded and ground smooth give salt and moisture fewer places to collect (ASSDA, 2018). Ask for the grade and the finish to be written on the quotation.</p>
       </section>
 
       <section id="events" aria-labelledby="events-h">
         <h2 id="events-h">Buffets, events and outdoor stations</h2>
-        <p>For a buffet, plan the cooking and hot holding at the back first, then the counter and the path between them: see our <a href="/guides/buffet-restaurant-equipment/">buffet restaurant equipment</a> guide. For a wedding or a corporate lunch, the pass table needs space for trays and a short route to the hall.</p>
-        <p>Outdoor stations, such as a grill by the pool or a carving station on the beach, face sun, rain, wind and salt, so choose equipment that can be wiped down and covered. A gas appliance outdoors also needs shelter from wind and clear space around it: ask the Bureau of Fire Protection (BFP) what it expects. We do not list outdoor stations as products, but we can fabricate stainless-steel items to your drawing: see <a href="/services/stainless-steel-fabrication/">stainless-steel fabrication</a>. Send a sketch with the sizes and the gas source, and we confirm what can be made in the quotation.</p>
+        <p>For a buffet, plan the cooking and hot holding at the back first, then the counter and the path between them: see the <a href="/guides/buffet-restaurant-equipment/">buffet restaurant equipment</a> guide. For a wedding or a corporate lunch, the pass table needs space for trays and a short route to the hall.</p>
+        <p>Outdoor stations, such as a grill by the pool or a carving station on the beach, face sun, rain, wind and salt, so choose equipment that can be wiped down and covered. A gas appliance outdoors also needs shelter from wind and clear space around it: ask the Bureau of Fire Protection (BFP) what it expects. If a station has to be made to a drawing, give the fabricator a sketch with the sizes and the gas source.</p>
       </section>
 
       <section id="storage" aria-labelledby="storage-h">
         <h2 id="storage-h">Storage, washing and waste at event scale</h2>
-        <p>A resort buys in bulk because deliveries are slow or far. Floor <a href="/products/stainless-steel-racks/">racks</a> have three to six tiers, with or without wheels. <a href="/products/stainless-steel-shelving/">Wall shelving</a> can be slotted so that air moves and water drains, and <a href="/products/stainless-steel-cabinets/">cabinets</a> keep utensils covered. The catalogue lists chillers and freezers under Refrigeration: keep them close to receiving and preparation.</p>
+        <p>A resort buys in bulk because deliveries are slow or far. As a planning figure, allow three to six tiers on a floor rack, with or without wheels, then confirm with whoever builds it. Wall shelving can be slotted so that air moves and water drains, and cabinets keep utensils covered. Keep chillers and freezers close to receiving and preparation.</p>
         <figure class="art-fig">
         <img src="/site/img/projects/dmmmsu/02.webp" srcset="/site/img/projects/dmmmsu/02-thumb.webp 600w, /site/img/projects/dmmmsu/02.webp 1600w" sizes="(min-width:1024px) 704px, 100vw" width="1600" height="1200" alt="DMMMSU — room installed with stainless-steel tables, racks and shelving" loading="lazy" decoding="async">
         <figcaption>Stainless-steel tables, racks and shelving installed at DMMMSU.</figcaption>
         </figure>
-        <p>Dishwashing must absorb the event wave. Give it a soiled table with a pre-rinse sink, a wash line, a clean table and racks to dry: see our <a href="/guides/pre-rinse-dishwashing-station/">dishwashing station guide</a>. Keep waste somewhere covered and washable, away from the food path (U.S. Food and Drug Administration, 2026).</p>
+        <p>Dishwashing must absorb the event wave. Give it a soiled table with a pre-rinse sink, a wash line, a clean table and racks to dry: see the <a href="/guides/pre-rinse-dishwashing-station/">dishwashing station guide</a>. Keep waste somewhere covered and washable, away from the food path (U.S. Food and Drug Administration, 2026).</p>
       </section>
 
       <section id="remote" aria-labelledby="remote-h">
         <h2 id="remote-h">Remote sites: access, spares and upkeep</h2>
         <ul>
-        <li><strong>The way in.</strong> Check the road, any ferry, the gate and the narrowest door. Our equipment is made to order, built to your exact dimensions, so give us the measurements of the way in as well as of the room.</li>
+        <li><strong>The way in.</strong> Check the road, any ferry, the gate and the narrowest door. Equipment made to order is built to exact dimensions, so give the fabricator the measurements of the way in as well as of the room.</li>
         <li><strong>Spares.</strong> Keep spares of the small parts that wear or fail: burners, valves and casters.</li>
-        <li><strong>Visits.</strong> Ask what the warranty and after-sales support cover at a remote site, and plan routine visits for the hood, the gas line and the duct before peak season.</li>
+        <li><strong>Visits.</strong> Ask what after-sales support covers at a remote site, and get it in writing. Plan routine visits for the hood, the gas line and the duct before peak season.</li>
         </ul>
-        <p>We are based in Quezon City and work across Metro Manila and Luzon: see the <a href="/areas-we-serve/">areas we serve</a>. A project at a distance follows the same steps: consultation and site visit, design and layout, fabrication, delivery, installation and commissioning, then after-sales support. Photos and measurements of the resort make the first step easier.</p>
-      </section>
-
-      <section id="help" aria-labelledby="help-h">
-        <h2 id="help-h">How Barro Kitchens can help</h2>
-        <p>We design, fabricate, deliver and install, and we have 23 years in business. Our <a href="/services/commercial-kitchen-fit-out/">kitchen fit-outs</a> cover the cooking line, tables, sinks, storage, hood, fresh air, gas line and fire suppression.</p>
-        <p>Start with the <a href="/sales/clientinformationrequest/">project brief</a>: add your menu, your busiest day, the floor plan and photos of the site. Or configure items in the <a href="/catalogue/">catalogue</a> and request a quote online. An estimated range appears as your list grows, then our team sends the final quotation. No account is needed. We give a 12-month warranty on workmanship, and full-kitchen projects can add 12 months of preventive maintenance service (PMS) with KitchenShield™.</p>
+        <p>A project at a distance follows the same steps: consultation and site visit, design and layout, fabrication, delivery, installation and commissioning, then after-sales support. Photos and measurements of the resort make the first step easier.</p>
       </section>
 
 <section id="faq" aria-labelledby="faq-h">
@@ -1451,15 +1446,15 @@ body{margin:0;background:#fff;color:#0E1116}
       </div>
       <div class="faq-item">
         <h3>Which stainless steel suits a beach resort kitchen?</h3>
-        <p>SS304 is our food-grade standard and suits most kitchens. SS316 resists salt better and is available from us on request. For a kitchen close to the sea, ask us to quote both grades, and rinse and dry the steel every week.</p>
+        <p>SS304 is a food-grade steel and suits most kitchens. SS316 resists salt better. For a kitchen close to the sea, ask each supplier to quote both grades, and rinse and dry the steel every week.</p>
       </div>
       <div class="faq-item">
         <h3>How do I plan resort kitchen equipment for buffets and events?</h3>
-        <p>Plan the cooking and hot holding at the back first, then the counter and the route to the hall, for the largest event the resort can host. Add dishwashing and storage that can take an event wave. Our buffet restaurant equipment guide covers the counter.</p>
+        <p>Plan the cooking and hot holding at the back first, then the counter and the route to the hall, for the largest event the resort can host. Add dishwashing and storage that can take an event wave. The buffet restaurant equipment guide covers the counter.</p>
       </div>
       <div class="faq-item">
-        <h3>Do you install kitchens outside Metro Manila?</h3>
-        <p>Yes. We are based in Quezon City and work across Metro Manila and Luzon. Every project starts with a consultation and a site visit, then drawings, fabrication, delivery, installation and commissioning on site. Send a project brief with photos and measurements of the site to begin.</p>
+        <h3>How does a kitchen project outside Metro Manila work?</h3>
+        <p>A kitchen outside Metro Manila follows the same steps as one in the city: a consultation and a site visit, then drawings, fabrication, delivery, installation and commissioning on site. Ask any fabricator whether it works in your province, and give it photos and measurements of the site to begin.</p>
       </div>
       <div class="faq-item">
         <h3>What spare parts should a remote kitchen keep?</h3>
@@ -1467,6 +1462,9 @@ body{margin:0;background:#fff;color:#0E1116}
       </div>
     </div>
   </section>
+      <aside class="art-endnote" aria-label="About The Kitchen Guide">
+        <p>The Kitchen Guide is written by Barro Kitchens, a stainless-steel kitchen fabricator in Quezon City that makes <a href="/services/commercial-kitchen-fit-out/">complete kitchens</a>, <a href="/products/commercial-gas-stoves/">gas stoves</a>, <a href="/products/commercial-wok-ranges/">wok ranges</a> and <a href="/products/commercial-griddles-grillers-and-fryers/">griddles, grillers and fryers</a>. Planning a kitchen? <a href="/sales/clientinformationrequest/">Send us a brief</a>.</p>
+      </aside>
       <p class="art-copy">© 2026 Barro Industries OPC. All rights reserved. The text and designs on this page are our own work and may not be copied or reused without written permission. Photographs are credited where they appear.</p>
     </article>
   </div>
@@ -1522,21 +1520,6 @@ body{margin:0;background:#fff;color:#0E1116}
   </div>
 </section>
 
-<section class="pg-cta" id="get-a-quote" aria-labelledby="cta-h">
-  <div class="site-wrap pg-cta-in">
-    <div>
-      <p class="eyebrow">Get started</p>
-      <h2 id="cta-h">Tell us about your project</h2>
-      <p class="site-lead">Tell us what you need and we will come back with a quotation. No account needed.</p>
-    </div>
-    <div class="pg-cta-actions">
-      <a class="site-btn site-btn-primary" href="/sales/clientinformationrequest/">Send a project brief</a>
-      <a class="site-btn site-btn-outline" href="/catalogue/?quote=1">Get a quote</a>
-      <a class="site-btn site-btn-outline" href="https://m.me/barrokitchens" rel="noopener" target="_blank" data-brand><svg class="msg-ic" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>Message us</a>
-      <p class="pg-cta-or">Sales inquiries: <a href="tel:+639208018475">0920 801 8475</a><br>or call <a href="tel:+639276836300">0927 683 6300</a><br>or email <a href="mailto:hello@barroindustries.com">hello@barroindustries.com</a></p>
-    </div>
-  </div>
-</section>
 </main>
 
 <footer id="site-footer">

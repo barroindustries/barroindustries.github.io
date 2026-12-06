@@ -10,7 +10,7 @@
      from the JSON-LD data block below) and no style attribute. The scripts are the shared /js/site.js (phone menu) and /js/late-fonts.js. Not in the service
      worker's PRECACHE. Edit the text in the page, then keep the title, description, canonical, Open Graph, JSON-LD (the FAQ and the breadcrumb) and the visible
      text in step: tests/content-assets.test.mjs pins all of them. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com https://connect.facebook.net; style-src 'self' 'sha256-wr4//gmTYh2Xq32nyG30EUxCihpAEfGjaYMYaBClDr4=' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://www.google.com https://googleads.g.doubleclick.net https://www.googleadservices.com https://www.facebook.com; connect-src 'self' https://www.google.com https://googleads.g.doubleclick.net https://www.googleadservices.com https://*.google.com https://www.facebook.com https://connect.facebook.net; frame-src https://td.doubleclick.net https://www.googletagmanager.com; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com https://connect.facebook.net; style-src 'self' 'sha256-1UuzAD+DAYYJsgjZ9N6LTBkkjCLPvVuSpsx0/SUmKfY=' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://www.google.com https://googleads.g.doubleclick.net https://www.googleadservices.com https://www.facebook.com; connect-src 'self' https://www.google.com https://googleads.g.doubleclick.net https://www.googleadservices.com https://*.google.com https://www.facebook.com https://connect.facebook.net; frame-src https://td.doubleclick.net https://www.googletagmanager.com; object-src 'none'; base-uri 'self'; form-action 'self'">
 <title>Buffet Restaurant Equipment Guide | Barro Kitchens</title>
 <meta name="description" content="Buffet restaurant equipment from Barro Kitchens (Barro Industries): back-of-house batch cooking, hot and cold holding, counters, live stations and the refill path.">
 <link rel="canonical" href="https://barroindustries.com/guides/buffet-restaurant-equipment/">
@@ -193,10 +193,10 @@
         },
         {
           "@type": "Question",
-          "name": "Can you fabricate a buffet counter?",
+          "name": "Can a buffet counter be fabricated to order?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "A buffet counter is not a listed product, but we can fabricate stainless-steel items to your drawing, in our standard hairline finish or brushed, mirror or satin on request. Send the sizes of the wells and pans and the counter length, and we confirm what can be made in the quotation."
+            "text": "Yes. A stainless-steel counter body, tray slide and shelves can be fabricated to a drawing. Give the maker the sizes of the wells and pans and the counter length, and ask for what can be made to be confirmed on the quotation."
           }
         },
         {
@@ -209,10 +209,10 @@
         },
         {
           "@type": "Question",
-          "name": "Can you design and install a buffet restaurant kitchen?",
+          "name": "What should I settle before buying buffet equipment?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Yes. We design, fabricate, deliver and install across Metro Manila and Luzon, and we commission everything on site, including the hood, exhaust, fresh-air, gas and fire suppression systems. Send a project brief with your menu, the counter plan and the floor plan."
+            "text": "The dishes the counter shows and the pans of each that are out at once, the sizes of the wells and pans you will buy, the counter length and the route to the kitchen, where the live stations stand and the gas for each, and the doors and aisles a loaded trolley must pass."
           }
         }
       ]
@@ -1034,7 +1034,7 @@ body{margin:0;background:#fff;color:#0E1116}
 #site .art p,#site .art li{color:var(--site-ink);font-size:1.0625rem;line-height:1.72}
 #site .art h2{margin-top:clamp(44px,5.4vw,64px);margin-bottom:0;font-size:clamp(1.75rem,1.5vw + 1.25rem,2.35rem);scroll-margin-top:calc(var(--site-head) + 12px)}
 #site .art h2+*{margin-top:16px}
-#site .art h3{margin-top:34px;margin-bottom:0;font-size:clamp(1.25rem,.6vw + 1.1rem,1.5rem);line-height:1.25}
+#site .art h3{margin-top:34px;margin-bottom:0;font-size:clamp(1.25rem,.6vw + 1.1rem,1.5rem);line-height:1.25}#site .art .pg-card h3{margin:0 0 8px}
 #site .art h3+*{margin-top:10px}
 #site .art a{color:var(--site-navy);text-decoration-color:var(--site-gold);text-underline-offset:3px}
 #site .art a:hover{text-decoration-thickness:2px}
@@ -1055,6 +1055,8 @@ body{margin:0;background:#fff;color:#0E1116}
 #site .art-keys li{font-size:1.0625rem}
 #site .art-note{padding:16px 20px;border-left:3px solid var(--site-gold);background:var(--site-paper);color:var(--site-muted)}
 #site .art-note p{color:var(--site-muted);font-size:1rem;line-height:1.65}
+/* the one quiet note about Barro Kitchens at the end of every guide (owner 2026-12-06: the guide informs; scripts/guide-endnote.js) */
+#site .art-endnote{margin-top:32px}#site .art-endnote p{margin:0;color:var(--site-muted);font-size:.875rem;line-height:1.6}#site .art-endnote a{color:inherit;text-decoration-color:var(--site-line-gold);text-underline-offset:2px}
 
 /* ── a table inside the article: the same stacked-card table as the service pages, set a little tighter ── */
 #site .art .pg-table-wrap{margin-top:22px}
@@ -1295,7 +1297,7 @@ body{margin:0;background:#fff;color:#0E1116}
       <p class="site-lead">A buffet or eat-all-you-can restaurant looks effortless to guests. Behind it is constant cooking, holding and refilling. This guide plans the kitchen, the counter and the path between them.</p>
       <p class="art-meta"><span>By Barro Kitchens</span><span aria-hidden="true">·</span><time datetime="2026-11-19">November 2026</time><span aria-hidden="true">·</span><span>6 min read</span></p>
       <p class="art-meta-note"><a href="/guides/editorial-standards/">How we research and cite</a></p>
-      <p class="pg-hero-cta"><a class="site-btn site-btn-primary" href="/catalogue/?quote=1">Get a quote</a><a class="site-btn site-btn-outline" href="#loop">Start with the refill loop</a></p>
+      <p class="pg-hero-cta"><a class="site-btn site-btn-primary" href="#loop">Start with the refill loop</a></p>
     </div>
     <figure class="pg-hero-media">
       <img src="/site/img/guides/buffet-restaurant-equipment.webp" srcset="/site/img/guides/buffet-restaurant-equipment-thumb.webp 600w, /site/img/guides/buffet-restaurant-equipment-1000.webp 1000w, /site/img/guides/buffet-restaurant-equipment.webp 1600w" sizes="(min-width:900px) 520px, 70vw" width="1600" height="1200" alt="Guests serving themselves from long steel pans of rice, pasta, salad and noodles on a buffet line, shown from the neck down" fetchpriority="high" decoding="async">
@@ -1319,7 +1321,7 @@ body{margin:0;background:#fff;color:#0E1116}
           <li><a href="#live">Live stations: cook to order</a></li>
           <li><a href="#path">The refill path</a></li>
           <li><a href="#safe">Hot, cold and clean</a></li>
-          <li><a href="#help">How Barro Kitchens can help</a></li>
+          <li><a href="#before-you-buy">Before you buy</a></li>
           <li><a href="#faq">Questions and answers</a></li>
       </ol>
     </nav>
@@ -1337,13 +1339,13 @@ body{margin:0;background:#fff;color:#0E1116}
       <section id="loop" aria-labelledby="loop-h">
         <h2 id="loop-h">A buffet is a refill loop</h2>
         <p>Guests judge a buffet by what is on the counter right now. The counter is only the visible end of a loop: cook, hold, carry out, serve, carry back, wash. If one step is slow, a pan stays empty and the queue grows.</p>
-        <p>So plan by the loop, not by the equipment list. Decide how many dishes the counter shows, how many pans of each are out at once and how often a pan is replaced at your busiest. Those counts set the size of your buffet restaurant equipment, from the cooking line and the holding units to the trolleys and the dishwashing. Our <a href="/guides/hotel-kitchen-equipment-checklist/">hotel kitchen equipment checklist</a> shows where a buffet sits among other services.</p>
+        <p>So plan by the loop, not by the equipment list. Decide how many dishes the counter shows, how many pans of each are out at once and how often a pan is replaced at your busiest. Those counts set the size of your buffet restaurant equipment, from the cooking line and the holding units to the trolleys and the dishwashing. The <a href="/guides/hotel-kitchen-equipment-checklist/">hotel kitchen equipment checklist</a> shows where a buffet sits among other services.</p>
       </section>
 
       <section id="back" aria-labelledby="back-h">
         <h2 id="back-h">Back-of-house: cook in batches</h2>
-        <p>Cook in batches that match the refill rate, not in one large cook-off before opening. Our <a href="/products/commercial-gas-stoves/">gas stoves</a> can mix high-pressure and soup burners, a <a href="/products/commercial-wok-ranges/">wok range</a> has one to three wok holes, and <a href="/products/commercial-griddles-grillers-and-fryers/">griddles, grillers and fryers</a> come on their own stands. The catalogue lists a six-tray gas rice steamer,.</p>
-        <p>Hold the next pans hot until they are needed. Hot holding cabinets sit between the cooking line and the counter, so a refill is ready when a pan runs low (U.S. Food and Drug Administration [FDA], 2024b). They are not on our product list, so buy them from a specialist and give us their sizes: see our <a href="/guides/hot-holding-cabinet-guide/">hot holding cabinet guide</a>. Move pans on trolleys or racks, not by hand: see our <a href="/guides/kitchen-trolley-guide/">kitchen trolley guide</a>.</p>
+        <p>Cook in batches that match the refill rate, not in one large cook-off before opening. The cooking line can draw on gas stoves with high-pressure and soup burners, wok ranges, griddles, grillers and fryers, and a gas rice steamer.</p>
+        <p>Hold the next pans hot until they are needed. Hot holding cabinets sit between the cooking line and the counter, so a refill is ready when a pan runs low (U.S. Food and Drug Administration [FDA], 2024b). They are bought-in equipment, so buy them from a specialist and note their sizes: see the <a href="/guides/hot-holding-cabinet-guide/">hot holding cabinet guide</a>. Move pans on trolleys or racks, not by hand: see the <a href="/guides/kitchen-trolley-guide/">kitchen trolley guide</a>.</p>
       </section>
 
       <section id="counter" aria-labelledby="counter-h">
@@ -1361,34 +1363,31 @@ body{margin:0;background:#fff;color:#0E1116}
         </tbody>
         </table>
         </div>
-        <p>The wells, guards and cold units are bought-in equipment. A stainless-steel counter body, tray slide and shelves are not a listed product, but we can fabricate stainless-steel items to your drawing: see <a href="/services/stainless-steel-fabrication/">stainless-steel fabrication</a>. Send the sizes of the wells and pans first, because the counter is built around them. See our <a href="/guides/bain-marie-guide/">bain marie guide</a>.</p>
+        <p>The wells, guards and cold units are bought-in equipment. A stainless-steel counter body, tray slide and shelves can be fabricated to a drawing. Settle the sizes of the wells and pans first, because the counter is built around them. See the <a href="/guides/bain-marie-guide/">bain marie guide</a>.</p>
       </section>
 
       <section id="live" aria-labelledby="live-h">
         <h2 id="live-h">Live stations: cook to order</h2>
-        <p>Live stations add appeal and cut waste, because the cook makes each portion to order: a griddle for eggs at breakfast, a wok station for noodles, a grill or carving station at dinner. A lava-rock griller or a griddle comes on its own stand, and a wok range has one to three wok holes.</p>
+        <p>Live stations add appeal and cut waste, because the cook makes each portion to order: a griddle for eggs at breakfast, a wok station for noodles, a grill or carving station at dinner.</p>
         <figure class="art-fig">
         <img src="/site/img/projects/ispsc/05.webp" srcset="/site/img/projects/ispsc/05-thumb.webp 600w, /site/img/projects/ispsc/05.webp 1600w" sizes="(min-width:1024px) 704px, 100vw" width="1600" height="1200" alt="ISPSC 2026 — cooking station with range oven and sink" loading="lazy" decoding="async">
         <figcaption>A cooking station with a range oven and sink at ISPSC (March 2026).</figcaption>
         </figure>
-        <p>Each station needs gas, a hood above it, a work surface and somewhere to wash (Health and Safety Executive, 2017). A slim canopy suits a counter line or a low ceiling: see our <a href="/guides/range-hood-types-compared/">range hood types guide</a>. Put live stations where heat and smoke will not drift into the dining room, and read our <a href="/guides/open-kitchen-design/">open kitchen design guide</a> for cooking that guests can see.</p>
+        <p>Each station needs gas, a hood above it, a work surface and somewhere to wash (Health and Safety Executive, 2017). A slim canopy suits a counter line or a low ceiling: see the <a href="/guides/range-hood-types-compared/">range hood types guide</a>. Put live stations where heat and smoke will not drift into the dining room, and read the <a href="/guides/open-kitchen-design/">open kitchen design guide</a> for cooking that guests can see.</p>
       </section>
 
       <section id="path" aria-labelledby="path-h">
         <h2 id="path-h">The refill path</h2>
         <p>The path from kitchen to counter should be short, clear and one-way. Trolleys carry full pans out and empty pans back. Keep the route out of the queue if you can, and check the width of doors and aisles for a loaded trolley.</p>
-        <p>Put dishwashing near the return door, so that empty pans go straight to the wash. Our <a href="/products/stainless-steel-dish-tables/">dish tables</a> come as a soiled table, with an optional pre-rinse sink and spray faucet, or a clean table where washed items land, with the dishwasher on the left or the right. See our <a href="/guides/pre-rinse-dishwashing-station/">dishwashing station guide</a>.</p>
+        <p>Put dishwashing near the return door, so that empty pans go straight to the wash. A dish table can be a soiled table, with a pre-rinse sink and spray faucet, or a clean table where washed items land, with the dishwasher on the left or the right. See the <a href="/guides/pre-rinse-dishwashing-station/">dishwashing station guide</a>.</p>
       </section>
 
       <section id="safe" aria-labelledby="safe-h">
         <h2 id="safe-h">Hot, cold and clean</h2>
-        <p>Keep hot food hot and cold food cold (FDA, 2024b). Ask your city or municipal health office which temperatures and holding times apply to you, and fit a thermometer where you can read it. Replace a pan with a fresh one rather than topping up a pan that has been out for a while (FDA, 2024b). Keep raw and cooked food apart in the back-of-house, with separate tables and sinks (FDA, 2024a): see our <a href="/guides/raw-and-cooked-food-separation/">raw and cooked food guide</a>.</p>
+        <p>Keep hot food hot and cold food cold (FDA, 2024b). Ask your city or municipal health office which temperatures and holding times apply to you, and fit a thermometer where you can read it. Replace a pan with a fresh one rather than topping up a pan that has been out for a while (FDA, 2024b). Keep raw and cooked food apart in the back-of-house, with separate tables and sinks (FDA, 2024a): see the <a href="/guides/raw-and-cooked-food-separation/">raw and cooked food guide</a>.</p>
       </section>
-
-      <section id="help" aria-labelledby="help-h">
-        <h2 id="help-h">How Barro Kitchens can help</h2>
-        <p>We design, fabricate, deliver and install, and we have 23 years in business. Our <a href="/services/commercial-kitchen-fit-out/">kitchen fit-outs</a> cover the cooking line, tables, sinks, storage, hood, fresh air, gas line and fire suppression, and we commission everything on site.</p>
-        <p>Start with the <a href="/sales/clientinformationrequest/">project brief</a>, and tell us:</p>
+      <section id="before-you-buy" aria-labelledby="before-you-buy-h">
+        <h2 id="before-you-buy-h">What to settle before you buy</h2>
         <ul class="art-check">
         <li>The dishes the counter shows, and the pans of each that are out at once.</li>
         <li>The sizes of the wells and pans you will buy.</li>
@@ -1396,7 +1395,6 @@ body{margin:0;background:#fff;color:#0E1116}
         <li>Where the live stations stand, and the gas for each.</li>
         <li>The doors and aisles a loaded trolley must pass.</li>
         </ul>
-        <p>Or configure items in the <a href="/catalogue/">catalogue</a> and request a quote online. An estimated range appears as your list grows, then our team sends the final quotation. No account is needed. We give a 12-month warranty on workmanship, and full-kitchen projects can add 12 months of preventive maintenance service (PMS) with KitchenShield™.</p>
       </section>
 
 <section id="faq" aria-labelledby="faq-h">
@@ -1411,19 +1409,22 @@ body{margin:0;background:#fff;color:#0E1116}
         <p>Bring food up to temperature before it goes into the wells, keep it hot in a bain marie or hot holding unit, and replace pans rather than topping them up. Ask your city or municipal health office which temperatures and times apply to you.</p>
       </div>
       <div class="faq-item">
-        <h3>Can you fabricate a buffet counter?</h3>
-        <p>A buffet counter is not a listed product, but we can fabricate stainless-steel items to your drawing, in our standard hairline finish or brushed, mirror or satin on request. Send the sizes of the wells and pans and the counter length, and we confirm what can be made in the quotation.</p>
+        <h3>Can a buffet counter be fabricated to order?</h3>
+        <p>Yes. A stainless-steel counter body, tray slide and shelves can be fabricated to a drawing. Give the maker the sizes of the wells and pans and the counter length, and ask for what can be made to be confirmed on the quotation.</p>
       </div>
       <div class="faq-item">
         <h3>How many pans does a buffet counter need?</h3>
         <p>Count the dishes you show, then the pans of each that are out at your busiest time, plus the pans waiting in holding. Those counts decide the wells, the holding units and the trolleys. Pan sizes vary, so check them with your supplier before the counter is drawn.</p>
       </div>
       <div class="faq-item">
-        <h3>Can you design and install a buffet restaurant kitchen?</h3>
-        <p>Yes. We design, fabricate, deliver and install across Metro Manila and Luzon, and we commission everything on site, including the hood, exhaust, fresh-air, gas and fire suppression systems. Send a project brief with your menu, the counter plan and the floor plan.</p>
+        <h3>What should I settle before buying buffet equipment?</h3>
+        <p>The dishes the counter shows and the pans of each that are out at once, the sizes of the wells and pans you will buy, the counter length and the route to the kitchen, where the live stations stand and the gas for each, and the doors and aisles a loaded trolley must pass.</p>
       </div>
     </div>
   </section>
+      <aside class="art-endnote" aria-label="About The Kitchen Guide">
+        <p>The Kitchen Guide is written by Barro Kitchens, a stainless-steel kitchen fabricator in Quezon City that makes <a href="/services/commercial-kitchen-fit-out/">complete kitchens</a>, <a href="/products/commercial-gas-stoves/">gas stoves</a>, <a href="/products/commercial-wok-ranges/">wok ranges</a> and <a href="/products/commercial-griddles-grillers-and-fryers/">griddles, grillers and fryers</a>. Planning a kitchen? <a href="/sales/clientinformationrequest/">Send us a brief</a>.</p>
+      </aside>
       <p class="art-copy">© 2026 Barro Industries OPC. All rights reserved. The text and designs on this page are our own work and may not be copied or reused without written permission. Photographs are credited where they appear.</p>
     </article>
   </div>
@@ -1476,21 +1477,6 @@ body{margin:0;background:#fff;color:#0E1116}
   </div>
 </section>
 
-<section class="pg-cta" id="get-a-quote" aria-labelledby="cta-h">
-  <div class="site-wrap pg-cta-in">
-    <div>
-      <p class="eyebrow">Get started</p>
-      <h2 id="cta-h">Tell us about your project</h2>
-      <p class="site-lead">Tell us what you need and we will come back with a quotation. No account needed.</p>
-    </div>
-    <div class="pg-cta-actions">
-      <a class="site-btn site-btn-primary" href="/sales/clientinformationrequest/">Send a project brief</a>
-      <a class="site-btn site-btn-outline" href="/catalogue/?quote=1">Get a quote</a>
-      <a class="site-btn site-btn-outline" href="https://m.me/barrokitchens" rel="noopener" target="_blank" data-brand><svg class="msg-ic" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>Message us</a>
-      <p class="pg-cta-or">Sales inquiries: <a href="tel:+639208018475">0920 801 8475</a><br>or call <a href="tel:+639276836300">0927 683 6300</a><br>or email <a href="mailto:hello@barroindustries.com">hello@barroindustries.com</a></p>
-    </div>
-  </div>
-</section>
 </main>
 
 <footer id="site-footer">

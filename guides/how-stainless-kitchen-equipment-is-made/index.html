@@ -10,7 +10,7 @@
      from the JSON-LD data block below) and no style attribute. The scripts are the shared /js/site.js (phone menu) and /js/late-fonts.js. Not in the service
      worker's PRECACHE. Edit the text in the page, then keep the title, description, canonical, Open Graph, JSON-LD (the FAQ and the breadcrumb) and the visible
      text in step: tests/content-assets.test.mjs pins all of them. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com https://connect.facebook.net; style-src 'self' 'sha256-wr4//gmTYh2Xq32nyG30EUxCihpAEfGjaYMYaBClDr4=' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://www.google.com https://googleads.g.doubleclick.net https://www.googleadservices.com https://www.facebook.com; connect-src 'self' https://www.google.com https://googleads.g.doubleclick.net https://www.googleadservices.com https://*.google.com https://www.facebook.com https://connect.facebook.net; frame-src https://td.doubleclick.net https://www.googletagmanager.com; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com https://connect.facebook.net; style-src 'self' 'sha256-1UuzAD+DAYYJsgjZ9N6LTBkkjCLPvVuSpsx0/SUmKfY=' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://www.google.com https://googleads.g.doubleclick.net https://www.googleadservices.com https://www.facebook.com; connect-src 'self' https://www.google.com https://googleads.g.doubleclick.net https://www.googleadservices.com https://*.google.com https://www.facebook.com https://connect.facebook.net; frame-src https://td.doubleclick.net https://www.googletagmanager.com; object-src 'none'; base-uri 'self'; form-action 'self'">
 <title>How Stainless Steel Kitchen Equipment Is Made | Barro Kitchens</title>
 <meta name="description" content="How stainless steel kitchen equipment is made, from drawings and cutting to bending, welding, finishing and installation. By Barro Kitchens (Barro Industries).">
 <link rel="canonical" href="https://barroindustries.com/guides/how-stainless-kitchen-equipment-is-made/">
@@ -201,10 +201,10 @@
         },
         {
           "@type": "Question",
-          "name": "What should I send before stainless steel equipment is made?",
+          "name": "What should I give the fabricator before stainless steel equipment is made?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "A drawing or sketch with every size in millimetres, site photos, the quantity, the grade and finish, and the narrowest door or stair on the route. If you are unsure of a size, we can take the measurement at a site visit."
+            "text": "A drawing or sketch with every size in millimetres, site photos, the quantity, the grade and finish, and the narrowest door or stair on the route. If you are unsure of a size, ask the fabricator to take the measurement at a site visit."
           }
         },
         {
@@ -212,15 +212,15 @@
           "name": "What affects how long stainless steel equipment takes to make?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "The size and number of pieces, the options, how quickly you approve the drawings, the finish, and whether your site is ready. Put the date you need it in your project brief."
+            "text": "The size and number of pieces, the options, how quickly you approve the drawings, the finish, and whether your site is ready. Give the fabricator the date you need it."
           }
         },
         {
           "@type": "Question",
-          "name": "Do you make stainless steel kitchen equipment to order?",
+          "name": "Can stainless steel kitchen equipment be made to order?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Yes. Everything is made to order, built to your exact dimensions, and we design, fabricate, deliver and install from Quezon City across Metro Manila and Luzon. Send a project brief or request a quote online to start."
+            "text": "Stainless steel kitchen equipment can be made to order, built to your exact dimensions, and a fabricator can design, fabricate, deliver and install it. Ask each fabricator where it works, and give it a drawing or sketch with sizes to start from."
           }
         }
       ]
@@ -1042,7 +1042,7 @@ body{margin:0;background:#fff;color:#0E1116}
 #site .art p,#site .art li{color:var(--site-ink);font-size:1.0625rem;line-height:1.72}
 #site .art h2{margin-top:clamp(44px,5.4vw,64px);margin-bottom:0;font-size:clamp(1.75rem,1.5vw + 1.25rem,2.35rem);scroll-margin-top:calc(var(--site-head) + 12px)}
 #site .art h2+*{margin-top:16px}
-#site .art h3{margin-top:34px;margin-bottom:0;font-size:clamp(1.25rem,.6vw + 1.1rem,1.5rem);line-height:1.25}
+#site .art h3{margin-top:34px;margin-bottom:0;font-size:clamp(1.25rem,.6vw + 1.1rem,1.5rem);line-height:1.25}#site .art .pg-card h3{margin:0 0 8px}
 #site .art h3+*{margin-top:10px}
 #site .art a{color:var(--site-navy);text-decoration-color:var(--site-gold);text-underline-offset:3px}
 #site .art a:hover{text-decoration-thickness:2px}
@@ -1063,6 +1063,8 @@ body{margin:0;background:#fff;color:#0E1116}
 #site .art-keys li{font-size:1.0625rem}
 #site .art-note{padding:16px 20px;border-left:3px solid var(--site-gold);background:var(--site-paper);color:var(--site-muted)}
 #site .art-note p{color:var(--site-muted);font-size:1rem;line-height:1.65}
+/* the one quiet note about Barro Kitchens at the end of every guide (owner 2026-12-06: the guide informs; scripts/guide-endnote.js) */
+#site .art-endnote{margin-top:32px}#site .art-endnote p{margin:0;color:var(--site-muted);font-size:.875rem;line-height:1.6}#site .art-endnote a{color:inherit;text-decoration-color:var(--site-line-gold);text-underline-offset:2px}
 
 /* ── a table inside the article: the same stacked-card table as the service pages, set a little tighter ── */
 #site .art .pg-table-wrap{margin-top:22px}
@@ -1303,7 +1305,7 @@ body{margin:0;background:#fff;color:#0E1116}
       <p class="site-lead">Every piece starts as a drawing and flat sheet and ends as a table, sink, hood or range. This guide follows it through the shop, step by step, and says what to ask at each one.</p>
       <p class="art-meta"><span>By Barro Kitchens</span><span aria-hidden="true">·</span><time datetime="2026-11-19">November 2026</time><span aria-hidden="true">·</span><span>6 min read</span></p>
       <p class="art-meta-note"><a href="/guides/editorial-standards/">How we research and cite</a></p>
-      <p class="pg-hero-cta"><a class="site-btn site-btn-primary" href="/catalogue/?quote=1">Get a quote</a><a class="site-btn site-btn-outline" href="#overview">See the steps</a></p>
+      <p class="pg-hero-cta"><a class="site-btn site-btn-primary" href="#overview">See the steps</a></p>
     </div>
     <figure class="pg-hero-media">
       <img src="/site/img/guides/how-stainless-kitchen-equipment-is-made.webp" srcset="/site/img/guides/how-stainless-kitchen-equipment-is-made-thumb.webp 600w, /site/img/guides/how-stainless-kitchen-equipment-is-made-1000.webp 1000w, /site/img/guides/how-stainless-kitchen-equipment-is-made.webp 1600w" sizes="(min-width:900px) 520px, 70vw" width="1600" height="1067" alt="A welder in a protective helmet working with a welding torch while sparks fly" fetchpriority="high" decoding="async">
@@ -1327,7 +1329,6 @@ body{margin:0;background:#fff;color:#0E1116}
           <li><a href="#weld-finish">Steps 4 and 5: welding and finishing</a></li>
           <li><a href="#assemble">Step 6: assembly and checking</a></li>
           <li><a href="#delivery">Delivery, installation and the schedule</a></li>
-          <li><a href="#help">How Barro Kitchens can help</a></li>
           <li><a href="#faq">Questions and answers</a></li>
       </ol>
     </nav>
@@ -1335,16 +1336,16 @@ body{margin:0;background:#fff;color:#0E1116}
       <div class="art-keys">
         <p class="art-keys-title">In short</p>
         <ul>
-          <li>Everything is made to order: a drawing is approved first, then the sheet is cut, bent, welded, ground and polished.</li>
+          <li>Made-to-order equipment starts with a drawing: once it is approved, the sheet is cut, bent, welded, ground and polished.</li>
           <li>Good work shows in the details: sizes that match the drawing, smooth ground welds, an even finish and no sharp edges.</li>
-          <li>Check the drawing carefully, because changes are hard once cutting starts. Tell us the narrowest door and the date you need it.</li>
+          <li>Check the drawing carefully, because changes are hard once cutting starts. Tell the fabricator the narrowest door and the date you need it.</li>
         </ul>
       </div>
 
 
       <section id="overview" aria-labelledby="overview-h">
         <h2 id="overview-h">From flat sheet to finished piece</h2>
-        <p>Stainless steel kitchen equipment is sheet-metal work. Flat sheet and tube are cut, folded, welded and polished into tables, sinks, shelving, hoods and ranges. Everything we make is made to order, built to your exact dimensions, so nothing comes off a shelf: each piece begins as a drawing.</p>
+        <p>Stainless steel kitchen equipment is sheet-metal work. Flat sheet and tube are cut, folded, welded and polished into tables, sinks, shelving, hoods and ranges. Made-to-order equipment is built to your exact dimensions, so nothing comes off a shelf: each piece begins as a drawing.</p>
         <div class="art-pick">
         <div>
         <h3>Before the shop</h3>
@@ -1363,21 +1364,21 @@ body{margin:0;background:#fff;color:#0E1116}
 
       <section id="drawings" aria-labelledby="drawings-h">
         <h2 id="drawings-h">Step 1: drawings and the cut list</h2>
-        <p>Nothing is cut until there is a drawing. We prepare precise drawings from your kitchen’s layout, and you check them against your own notes. From the drawing comes the cut list: which sheets and tubes to cut, and how to lay the parts on each sheet so little is wasted.</p>
-        <p>Before you approve it, check the overall sizes and the fixed points, such as drains, water and gas points, sockets and columns. Check the layers, shelves and options, and the grade and finish written on it. A very long top may need a joint or a longer sheet, so ask where any joint will fall. Changes are easy on paper and hard once the metal is cut. Our <a href="/guides/custom-stainless-steel-fabrication-guide/">custom fabrication guide</a> shows what to send and how to measure.</p>
+        <p>Nothing is cut until there is a drawing. The fabricator prepares precise drawings from your kitchen’s layout, and you check them against your own notes. From the drawing comes the cut list: which sheets and tubes to cut, and how to lay the parts on each sheet so little is wasted.</p>
+        <p>Before you approve it, check the overall sizes and the fixed points, such as drains, water and gas points, sockets and columns. Check the layers, shelves and options, and the grade and finish written on it. A very long top may need a joint or a longer sheet, so ask where any joint will fall. Changes are easy on paper and hard once the metal is cut. The <a href="/guides/custom-stainless-steel-fabrication-guide/">custom fabrication guide</a> shows what to send and how to measure.</p>
       </section>
 
       <section id="cut-bend" aria-labelledby="cut-bend-h">
         <h2 id="cut-bend-h">Steps 2 and 3: cutting and bending</h2>
-        <p><strong>Cutting.</strong> We use industrial machines to cut, punch and bend the metal into shape. In a stainless shop, sheet is typically cut in straight lines on a shear, with holes and shapes punched or cut out, and tube is cut to length. Accurate cutting means less grinding and a better fit later. For a grained finish, the cut list should also fix which way the grain runs, so neighbouring parts match.</p>
-        <p><strong>Bending.</strong> A press brake folds the sheet into edges, returns, channels and boxes. Folds give flat sheet its stiffness without adding weight, and a turned-down edge hides the raw cut and takes away the sharp corner. Our made-to-order tables, sinks and stoves have a 1.5&nbsp;mm (16 gauge) top plate, with bodies and shelving at 1.2&nbsp;mm: see our <a href="/guides/stainless-steel-thickness-guide/">thickness guide</a> for why. Floor-standing pieces stand on square-tube posts with adjustable bullet feet.</p>
+        <p><strong>Cutting.</strong> Industrial machines cut, punch and bend the metal into shape. In a stainless shop, sheet is typically cut in straight lines on a shear, with holes and shapes punched or cut out, and tube is cut to length. Accurate cutting means less grinding and a better fit later. For a grained finish, the cut list should also fix which way the grain runs, so neighbouring parts match.</p>
+        <p><strong>Bending.</strong> A press brake folds the sheet into edges, returns, channels and boxes. Folds give flat sheet its stiffness without adding weight, and a turned-down edge hides the raw cut and takes away the sharp corner. Ask for the thickness of the top plate and of the body and shelving: see the <a href="/guides/stainless-steel-thickness-guide/">thickness guide</a> for why. Floor-standing pieces stand on square-tube posts with adjustable bullet feet.</p>
       </section>
 
       <section id="weld-finish" aria-labelledby="weld-finish-h">
         <h2 id="weld-finish-h">Steps 4 and 5: welding and finishing</h2>
-        <p><strong>Welding.</strong> The folded parts are joined by welding. On surfaces that touch food, the seam should be continuous and smooth, so nothing collects in a gap or a pit (Partington, 2006). Our technicians weld the parts together and grind down any rough seams, so every surface is smooth and easy to clean. Our guide to <a href="/guides/sanitary-welds-food-equipment/">sanitary welds</a> shows what to look for.</p>
+        <p><strong>Welding.</strong> The folded parts are joined by welding. On surfaces that touch food, the seam should be continuous and smooth, so nothing collects in a gap or a pit (Partington, 2006). Technicians weld the parts together and grind down any rough seams, so every surface is smooth and easy to clean. The guide to <a href="/guides/sanitary-welds-food-equipment/">sanitary welds</a> shows what to look for.</p>
         <p><strong>Heat tint.</strong> Welding heat leaves a coloured tint beside the seam and weakens the surface film that resists rust (Partington, 2006; TWI Ltd, n.d.). Grinding and polishing it away, or a workshop treatment called passivation, restores the film (Australian Stainless Steel Development Association [ASSDA], n.d.; Partington, 2006; TWI Ltd, n.d.). Ask any fabricator how heat tint is removed. Heat can also warp thin sheet, so look along a finished top: it should be flat (Partington, 2006).</p>
-        <p><strong>Polishing.</strong> The surface is polished to the finish you chose. Hairline is our standard, with brushed, mirror or satin on request: our <a href="/guides/stainless-steel-finishes-guide/">stainless steel finishes guide</a> compares the four.</p>
+        <p><strong>Polishing.</strong> The surface is polished to the finish you chose: hairline, brushed, mirror or satin. The <a href="/guides/stainless-steel-finishes-guide/">stainless steel finishes guide</a> compares the four.</p>
       </section>
 
       <section id="assemble" aria-labelledby="assemble-h">
@@ -1396,14 +1397,8 @@ body{margin:0;background:#fff;color:#0E1116}
 
       <section id="delivery" aria-labelledby="delivery-h">
         <h2 id="delivery-h">Delivery, installation and the schedule</h2>
-        <p>The finished equipment is delivered to your site, and we install it and commission it for use. Tell us the narrowest door, corridor or stair on the route, because a piece wider than the doorway cannot be carried in.</p>
-        <p>Several things set the schedule: the size and number of pieces, the options, how quickly you approve the drawings, the finish, and whether your site is ready, with floors, drains, power and gas points in place. Put the date you need it in your project brief.</p>
-      </section>
-
-      <section id="help" aria-labelledby="help-h">
-        <h2 id="help-h">How Barro Kitchens can help</h2>
-        <p>We design, fabricate, deliver and install, from consultation and site visit to after-sales support. We have been in business for 23 years, working from Quezon City across Metro Manila and Luzon. Read about our <a href="/services/stainless-steel-fabrication/">stainless-steel fabrication</a>, or see the <a href="/products/stainless-steel-work-tables/">work tables</a>, <a href="/products/stainless-steel-sinks/">sinks</a> and <a href="/products/stainless-steel-shelving/">shelving</a>.</p>
-        <p>The quickest way to start is the <a href="/sales/clientinformationrequest/">project brief</a>. You can also configure an item in the <a href="/catalogue/">catalogue</a> and request a quote online. We give a 12-month warranty on workmanship, and full-kitchen projects can add 12 months of preventive maintenance service (PMS) with KitchenShield™.</p>
+        <p>The finished equipment is delivered to your site, then installed and commissioned for use. Tell the fabricator the narrowest door, corridor or stair on the route, because a piece wider than the doorway cannot be carried in.</p>
+        <p>Several things set the schedule: the size and number of pieces, the options, how quickly you approve the drawings, the finish, and whether your site is ready, with floors, drains, power and gas points in place. Give the fabricator the date you need it.</p>
       </section>
 
 <section id="faq" aria-labelledby="faq-h">
@@ -1418,19 +1413,22 @@ body{margin:0;background:#fff;color:#0E1116}
         <p>A rough weld holds food and moisture in its pits and gaps, and heat tint beside it can rust. Grinding the seam smooth leaves a surface that is easy to wipe clean. Run a fingertip along each seam at handover: it should feel flat.</p>
       </div>
       <div class="faq-item">
-        <h3>What should I send before stainless steel equipment is made?</h3>
-        <p>A drawing or sketch with every size in millimetres, site photos, the quantity, the grade and finish, and the narrowest door or stair on the route. If you are unsure of a size, we can take the measurement at a site visit.</p>
+        <h3>What should I give the fabricator before stainless steel equipment is made?</h3>
+        <p>A drawing or sketch with every size in millimetres, site photos, the quantity, the grade and finish, and the narrowest door or stair on the route. If you are unsure of a size, ask the fabricator to take the measurement at a site visit.</p>
       </div>
       <div class="faq-item">
         <h3>What affects how long stainless steel equipment takes to make?</h3>
-        <p>The size and number of pieces, the options, how quickly you approve the drawings, the finish, and whether your site is ready. Put the date you need it in your project brief.</p>
+        <p>The size and number of pieces, the options, how quickly you approve the drawings, the finish, and whether your site is ready. Give the fabricator the date you need it.</p>
       </div>
       <div class="faq-item">
-        <h3>Do you make stainless steel kitchen equipment to order?</h3>
-        <p>Yes. Everything is made to order, built to your exact dimensions, and we design, fabricate, deliver and install from Quezon City across Metro Manila and Luzon. Send a project brief or request a quote online to start.</p>
+        <h3>Can stainless steel kitchen equipment be made to order?</h3>
+        <p>Stainless steel kitchen equipment can be made to order, built to your exact dimensions, and a fabricator can design, fabricate, deliver and install it. Ask each fabricator where it works, and give it a drawing or sketch with sizes to start from.</p>
       </div>
     </div>
   </section>
+      <aside class="art-endnote" aria-label="About The Kitchen Guide">
+        <p>The Kitchen Guide is written by Barro Kitchens, a stainless-steel kitchen fabricator in Quezon City that makes <a href="/services/stainless-steel-fabrication/">custom stainless work</a>, <a href="/products/stainless-steel-work-tables/">work tables</a>, <a href="/products/stainless-steel-sinks/">sinks</a> and <a href="/products/stainless-steel-shelving/">shelving</a>. Planning a kitchen? <a href="/sales/clientinformationrequest/">Send us a brief</a>.</p>
+      </aside>
       <p class="art-copy">© 2026 Barro Industries OPC. All rights reserved. The text and designs on this page are our own work and may not be copied or reused without written permission. Photographs are credited where they appear.</p>
     </article>
   </div>
@@ -1484,21 +1482,6 @@ body{margin:0;background:#fff;color:#0E1116}
   </div>
 </section>
 
-<section class="pg-cta" id="get-a-quote" aria-labelledby="cta-h">
-  <div class="site-wrap pg-cta-in">
-    <div>
-      <p class="eyebrow">Get started</p>
-      <h2 id="cta-h">Tell us about your project</h2>
-      <p class="site-lead">Tell us what you need and we will come back with a quotation. No account needed.</p>
-    </div>
-    <div class="pg-cta-actions">
-      <a class="site-btn site-btn-primary" href="/sales/clientinformationrequest/">Send a project brief</a>
-      <a class="site-btn site-btn-outline" href="/catalogue/?quote=1">Get a quote</a>
-      <a class="site-btn site-btn-outline" href="https://m.me/barrokitchens" rel="noopener" target="_blank" data-brand><svg class="msg-ic" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>Message us</a>
-      <p class="pg-cta-or">Sales inquiries: <a href="tel:+639208018475">0920 801 8475</a><br>or call <a href="tel:+639276836300">0927 683 6300</a><br>or email <a href="mailto:hello@barroindustries.com">hello@barroindustries.com</a></p>
-    </div>
-  </div>
-</section>
 </main>
 
 <footer id="site-footer">

@@ -10,7 +10,7 @@
      from the JSON-LD data block below) and no style attribute. The scripts are the shared /js/site.js (phone menu) and /js/late-fonts.js. Not in the service
      worker's PRECACHE. Edit the text in the page, then keep the title, description, canonical, Open Graph, JSON-LD (the FAQ and the breadcrumb) and the visible
      text in step: tests/content-assets.test.mjs pins all of them. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com https://connect.facebook.net; style-src 'self' 'sha256-wr4//gmTYh2Xq32nyG30EUxCihpAEfGjaYMYaBClDr4=' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://www.google.com https://googleads.g.doubleclick.net https://www.googleadservices.com https://www.facebook.com; connect-src 'self' https://www.google.com https://googleads.g.doubleclick.net https://www.googleadservices.com https://*.google.com https://www.facebook.com https://connect.facebook.net; frame-src https://td.doubleclick.net https://www.googletagmanager.com; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com https://connect.facebook.net; style-src 'self' 'sha256-1UuzAD+DAYYJsgjZ9N6LTBkkjCLPvVuSpsx0/SUmKfY=' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://www.google.com https://googleads.g.doubleclick.net https://www.googleadservices.com https://www.facebook.com; connect-src 'self' https://www.google.com https://googleads.g.doubleclick.net https://www.googleadservices.com https://*.google.com https://www.facebook.com https://connect.facebook.net; frame-src https://td.doubleclick.net https://www.googletagmanager.com; object-src 'none'; base-uri 'self'; form-action 'self'">
 <title>Food Court Stall Equipment: Compact Setup | Barro Kitchens</title>
 <meta name="description" content="Food court stall equipment for a compact kitchen: menu-led cooking, narrow counters, storage and mall questions. A guide from Barro Kitchens (Barro Industries).">
 <link rel="canonical" href="https://barroindustries.com/guides/food-court-stall-equipment/">
@@ -195,7 +195,7 @@
           "name": "Can equipment be moved if I transfer stalls?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Floor-standing pieces on adjustable feet and racks on wheels can usually be moved and reinstalled, if the new stall’s door, size and services allow. Hoods, ducts, gas pipes and wall shelving belong to the space and stay. If you may move, tell us at the start."
+            "text": "Floor-standing pieces on adjustable feet and racks on wheels can usually be moved and reinstalled, if the new stall’s door, size and services allow. Hoods, ducts, gas pipes and wall shelving belong to the space and stay. If you may move, tell the supplier at the start."
           }
         },
         {
@@ -208,10 +208,10 @@
         },
         {
           "@type": "Question",
-          "name": "Do you make equipment for small stalls and kiosks?",
+          "name": "Can equipment be made to order for a small stall or kiosk?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Yes. Our work tables, sink tables, shelving, racks, cabinets, gas stoves, griddles, grillers and fryers are made to order, built to the exact size you give us. Send your stall measurements with a project brief."
+            "text": "Work tables, sink tables, shelving, racks, cabinets, gas stoves, griddles, grillers and fryers can be made to order, built to the exact size you give. Give the supplier your stall measurements."
           }
         }
       ]
@@ -1033,7 +1033,7 @@ body{margin:0;background:#fff;color:#0E1116}
 #site .art p,#site .art li{color:var(--site-ink);font-size:1.0625rem;line-height:1.72}
 #site .art h2{margin-top:clamp(44px,5.4vw,64px);margin-bottom:0;font-size:clamp(1.75rem,1.5vw + 1.25rem,2.35rem);scroll-margin-top:calc(var(--site-head) + 12px)}
 #site .art h2+*{margin-top:16px}
-#site .art h3{margin-top:34px;margin-bottom:0;font-size:clamp(1.25rem,.6vw + 1.1rem,1.5rem);line-height:1.25}
+#site .art h3{margin-top:34px;margin-bottom:0;font-size:clamp(1.25rem,.6vw + 1.1rem,1.5rem);line-height:1.25}#site .art .pg-card h3{margin:0 0 8px}
 #site .art h3+*{margin-top:10px}
 #site .art a{color:var(--site-navy);text-decoration-color:var(--site-gold);text-underline-offset:3px}
 #site .art a:hover{text-decoration-thickness:2px}
@@ -1054,6 +1054,8 @@ body{margin:0;background:#fff;color:#0E1116}
 #site .art-keys li{font-size:1.0625rem}
 #site .art-note{padding:16px 20px;border-left:3px solid var(--site-gold);background:var(--site-paper);color:var(--site-muted)}
 #site .art-note p{color:var(--site-muted);font-size:1rem;line-height:1.65}
+/* the one quiet note about Barro Kitchens at the end of every guide (owner 2026-12-06: the guide informs; scripts/guide-endnote.js) */
+#site .art-endnote{margin-top:32px}#site .art-endnote p{margin:0;color:var(--site-muted);font-size:.875rem;line-height:1.6}#site .art-endnote a{color:inherit;text-decoration-color:var(--site-line-gold);text-underline-offset:2px}
 
 /* ── a table inside the article: the same stacked-card table as the service pages, set a little tighter ── */
 #site .art .pg-table-wrap{margin-top:22px}
@@ -1294,7 +1296,7 @@ body{margin:0;background:#fff;color:#0E1116}
       <p class="site-lead">A food court stall is tiny and busy, so every piece of equipment has to earn its space. Start from the menu, measure everything, and ask the mall before you design.</p>
       <p class="art-meta"><span>By Barro Kitchens</span><span aria-hidden="true">·</span><time datetime="2026-11-19">November 2026</time><span aria-hidden="true">·</span><span>6 min read</span></p>
       <p class="art-meta-note"><a href="/guides/editorial-standards/">How we research and cite</a></p>
-      <p class="pg-hero-cta"><a class="site-btn site-btn-primary" href="/catalogue/?quote=1">Get a quote</a><a class="site-btn site-btn-outline" href="#menu">Start from the menu</a></p>
+      <p class="pg-hero-cta"><a class="site-btn site-btn-primary" href="#menu">Start from the menu</a></p>
     </div>
     <figure class="pg-hero-media">
       <img src="/site/img/guides/food-court-stall-equipment.webp" srcset="/site/img/guides/food-court-stall-equipment-thumb.webp 600w, /site/img/guides/food-court-stall-equipment-1000.webp 1000w, /site/img/guides/food-court-stall-equipment.webp 1600w" sizes="(min-width:900px) 520px, 70vw" width="1600" height="1200" alt="A small wooden food cart with a built-in oven and racks, parked on a street in front of a corrugated metal fence, with a person sitting beside it" fetchpriority="high" decoding="async">
@@ -1318,7 +1320,6 @@ body{margin:0;background:#fff;color:#0E1116}
           <li><a href="#storage">Sinks, storage and the stock you hold</a></li>
           <li><a href="#mall">Ask the mall before you design</a></li>
           <li><a href="#park">Food parks and open-air stalls</a></li>
-          <li><a href="#help">How we can help</a></li>
           <li><a href="#faq">Questions and answers</a></li>
       </ol>
     </nav>
@@ -1347,17 +1348,17 @@ body{margin:0;background:#fff;color:#0E1116}
         </tbody>
         </table>
         </div>
-        <p>See our <a href="/products/commercial-wok-ranges/">wok ranges</a>, <a href="/products/commercial-gas-stoves/">gas stoves</a> and <a href="/products/commercial-griddles-grillers-and-fryers/">griddles, grillers and fryers</a>. For rice by the tray, the catalogue lists a six-tray gas rice steamer.</p>
+        <p>For rice by the tray, see the <a href="/guides/commercial-rice-steamer-guide/">rice steamer guide</a>.</p>
       </section>
 
       <section id="compact" aria-labelledby="compact-h">
         <h2 id="compact-h">Compact equipment: measure the footprint</h2>
-        <p>Each of our griddles, grillers and fryers stands on its own stainless-steel stand, so measure the footprint, not only the top. A tabletop unit is a different product from a general supplier: check that your counter can carry its weight. Our wok ranges, griddles, grillers, fryers and dish tables are built to a working height of 850&nbsp;mm as standard, and our tables and stoves are made to the height you set. Equipment at one height gives you one continuous worktop.</p>
+        <p>Where a griddle, griller or fryer stands on its own stand, measure the footprint, not only the top. A tabletop unit is a different product from a general supplier: check that your counter can carry its weight. As a planning figure, allow about 850&nbsp;mm for the working height of wok ranges, griddles, grillers, fryers and dish tables, and confirm the height with whoever builds each one. Equipment at one height gives you one continuous worktop.</p>
         <p>Then use the wall and the floor under the counter:</p>
         <ul>
-        <li>A narrow <a href="/products/stainless-steel-work-tables/">work table</a> with an undershelf and one or two upper shelves. Give the depth the stall allows, because every table is made to your exact dimensions.</li>
-        <li><a href="/products/stainless-steel-shelving/">Wall shelving</a> in one to three tiers above the line.</li>
-        <li>Undercounter chillers and an undercounter freezer, which the catalogue lists under <a href="/catalogue/#cat-refrigeration">Refrigeration</a>.</li>
+        <li>A narrow work table with an undershelf and one or two upper shelves. Give the fabricator the depth the stall allows, because a made-to-order table is built to your exact dimensions.</li>
+        <li>Wall shelving in one to three tiers above the line.</li>
+        <li>Undercounter chillers and an undercounter freezer.</li>
         </ul>
         <p>Leave room for two cooks to pass. Kiosk kitchen equipment that blocks the aisle makes a stall slow and unsafe. See <a href="/guides/small-kitchen-design-tips/">small kitchen design tips</a>.</p>
       </section>
@@ -1365,13 +1366,13 @@ body{margin:0;background:#fff;color:#0E1116}
       <section id="counter" aria-labelledby="counter-h">
         <h2 id="counter-h">The front counter: display, till and pickup</h2>
         <p>Customers judge a stall by its counter. It needs room to order, pay and collect without blocking the line. Plan space for the till, with a route for its cables and a power outlet, a pickup shelf clear of the cooking side, and the food on display.</p>
-        <p>The catalogue lists a three-shelf display warmer for hot food and a single-door display chiller for cold items: see <a href="/catalogue/">the catalogue</a>. A counter built to your own drawing is stainless-steel fabrication work: see <a href="/services/stainless-steel-fabrication/">stainless-steel fabrication</a>. Keep raw food out of sight, and put a hand-wash sink within reach of the counter.</p>
+        <p>A display warmer suits hot food and a display chiller suits cold items. A counter can be built to your own drawing by a stainless-steel fabricator. Keep raw food out of sight, and put a hand-wash sink within reach of the counter.</p>
       </section>
 
       <section id="storage" aria-labelledby="storage-h">
         <h2 id="storage-h">Sinks, storage and the stock you hold</h2>
-        <p>A stall has little storage, so decide how much stock it holds each day. <a href="/products/stainless-steel-racks/">Racks</a> of three to six tiers, on wheels if you want to roll them to a stock room, and <a href="/products/stainless-steel-cabinets/">cabinets</a> with swing or sliding doors keep stock off the floor and out of the aisle.</p>
-        <p>For washing, a hand sink and a small wash sink are the minimum. Our <a href="/products/stainless-steel-sinks/">sink tables</a> have one to four sinks. Ask whether the food court has a shared dishwashing area, and what it expects of each stall.</p>
+        <p>A stall has little storage, so decide how much stock it holds each day. Racks of three to six tiers, on wheels if you want to roll them to a stock room, and cabinets with swing or sliding doors keep stock off the floor and out of the aisle.</p>
+        <p>For washing, a hand sink and a small wash sink are the minimum. Ask whether the food court has a shared dishwashing area, and what it expects of each stall.</p>
         <figure class="art-fig">
         <img src="/site/img/projects/dmmmsu/02.webp" srcset="/site/img/projects/dmmmsu/02-thumb.webp 600w, /site/img/projects/dmmmsu/02.webp 1600w" sizes="(min-width:1024px) 704px, 100vw" width="1600" height="1200" alt="DMMMSU — room installed with stainless-steel tables, racks and shelving" loading="lazy" decoding="async">
         <figcaption>Stainless-steel tables, racks and shelving installed at DMMMSU.</figcaption>
@@ -1380,7 +1381,7 @@ body{margin:0;background:#fff;color:#0E1116}
 
       <section id="mall" aria-labelledby="mall-h">
         <h2 id="mall-h">Ask the mall before you design</h2>
-        <p>Malls and food courts set their own tenant guidelines, and the city sets its own rules too. We do not list them here, because they differ from building to building. Ask the mall office or building administrator, in writing, before you design anything:</p>
+        <p>Malls and food courts set their own tenant guidelines, and the city sets its own rules too. They are not listed here, because they differ from building to building. Ask the mall office or building administrator, in writing, before you design anything:</p>
         <ul class="art-check">
         <li>Which fuel is allowed: LPG cylinders, a piped supply or electric cooking only.</li>
         <li>Where the exhaust connects, and whether you may run your own duct.</li>
@@ -1389,19 +1390,13 @@ body{margin:0;background:#fff;color:#0E1116}
         <li>When and how contractors may work in the building.</li>
         <li>Which drawings the mall wants, and who must sign them.</li>
         </ul>
-        <p>Then ask the Bureau of Fire Protection (BFP) and the city or municipal building office what applies as well. Our <a href="/guides/mall-kitchen-fit-out-requirements/">guide to restaurant fit-out in a mall</a> covers what malls commonly ask of a tenant, and our <a href="/services/kitchen-fire-suppression/">kitchen fire suppression</a> page explains what a hood system can include.</p>
+        <p>Then ask the Bureau of Fire Protection (BFP) and the city or municipal building office what applies as well. The <a href="/guides/mall-kitchen-fit-out-requirements/">guide to restaurant fit-out in a mall</a> covers what malls commonly ask of a tenant, and the guide to <a href="/guides/fire-code-kitchen-exhaust-and-suppression/">Fire Code basics for kitchen hoods and fire suppression</a> covers hood systems.</p>
       </section>
 
       <section id="park" aria-labelledby="park-h">
         <h2 id="park-h">Food parks and open-air stalls</h2>
         <p>A food park stall setup is often open to the weather. Rain, wind and splash reach the equipment, and wind blows flames and fumes sideways. Choose stable, low equipment, shield the burners from the wind, and keep gas cylinders upright, secured and away from anything that can ignite (Canadian Centre for Occupational Health and Safety, 2022; Department of Energy, 2019). Ask the park’s management whether you need a cover or a hood, and ask the BFP what applies.</p>
-        <p>Stainless steel suits wet, open-air work because it resists rust, but rain, sea air and cleaning chemicals can still mark it (Australian Stainless Steel Development Association, n.d.). Near the coast, ask about SS316: see our <a href="/guides/ss304-vs-ss316-stainless-steel/">SS304 vs SS316 guide</a> and our <a href="/guides/how-to-clean-and-care-for-stainless-steel/">cleaning guide</a>.</p>
-      </section>
-
-      <section id="help" aria-labelledby="help-h">
-        <h2 id="help-h">How Barro Kitchens can help</h2>
-        <p>We design, fabricate, deliver and install, from consultation and site visit to after-sales support, from Quezon City across Metro Manila and Luzon. For a stall we make work tables, sink tables, shelving, racks, cabinets, gas stoves, griddles, grillers and fryers to your exact dimensions, in food-grade SS304 as standard. Where the stall needs a hood, we plan it with the exhaust and fresh air: see <a href="/services/exhaust-and-fresh-air-systems/">exhaust and fresh-air systems</a>.</p>
-        <p>Floor-standing pieces stand on adjustable bullet feet and can usually be moved if you change stalls. Send your stall measurements, your menu and the mall’s guidelines with the <a href="/sales/clientinformationrequest/">project brief</a>. Or configure items in the catalogue and request a quote online: an estimated range appears, then our team sends the final quotation. We give a 12-month warranty on workmanship, and full-kitchen projects can add 12 months of preventive maintenance service (PMS) with KitchenShield™.</p>
+        <p>Stainless steel suits wet, open-air work because it resists rust, but rain, sea air and cleaning chemicals can still mark it (Australian Stainless Steel Development Association, n.d.). Near the coast, ask about SS316: see the <a href="/guides/ss304-vs-ss316-stainless-steel/">SS304 vs SS316 guide</a> and the <a href="/guides/how-to-clean-and-care-for-stainless-steel/">cleaning guide</a>.</p>
       </section>
 
 <section id="faq" aria-labelledby="faq-h">
@@ -1417,18 +1412,21 @@ body{margin:0;background:#fff;color:#0E1116}
       </div>
       <div class="faq-item">
         <h3>Can equipment be moved if I transfer stalls?</h3>
-        <p>Floor-standing pieces on adjustable feet and racks on wheels can usually be moved and reinstalled, if the new stall’s door, size and services allow. Hoods, ducts, gas pipes and wall shelving belong to the space and stay. If you may move, tell us at the start.</p>
+        <p>Floor-standing pieces on adjustable feet and racks on wheels can usually be moved and reinstalled, if the new stall’s door, size and services allow. Hoods, ducts, gas pipes and wall shelving belong to the space and stay. If you may move, tell the supplier at the start.</p>
       </div>
       <div class="faq-item">
         <h3>What does a food park stall need?</h3>
         <p>Stable equipment, protection from rain and wind, a cover or hood where the park allows one, secured gas cylinders and a hand sink. Stainless steel resists rust but can still mark in rain and sea air. Ask the park’s management and the Bureau of Fire Protection (BFP) what applies.</p>
       </div>
       <div class="faq-item">
-        <h3>Do you make equipment for small stalls and kiosks?</h3>
-        <p>Yes. Our work tables, sink tables, shelving, racks, cabinets, gas stoves, griddles, grillers and fryers are made to order, built to the exact size you give us. Send your stall measurements with a project brief.</p>
+        <h3>Can equipment be made to order for a small stall or kiosk?</h3>
+        <p>Work tables, sink tables, shelving, racks, cabinets, gas stoves, griddles, grillers and fryers can be made to order, built to the exact size you give. Give the supplier your stall measurements.</p>
       </div>
     </div>
   </section>
+      <aside class="art-endnote" aria-label="About The Kitchen Guide">
+        <p>The Kitchen Guide is written by Barro Kitchens, a stainless-steel kitchen fabricator in Quezon City that makes <a href="/services/exhaust-and-fresh-air-systems/">exhaust systems</a>, <a href="/products/commercial-wok-ranges/">wok ranges</a>, <a href="/products/commercial-gas-stoves/">gas stoves</a> and <a href="/products/commercial-griddles-grillers-and-fryers/">griddles, grillers and fryers</a>. Planning a kitchen? <a href="/sales/clientinformationrequest/">Send us a brief</a>.</p>
+      </aside>
       <p class="art-copy">© 2026 Barro Industries OPC. All rights reserved. The text and designs on this page are our own work and may not be copied or reused without written permission. Photographs are credited where they appear.</p>
     </article>
   </div>
@@ -1478,21 +1476,6 @@ body{margin:0;background:#fff;color:#0E1116}
   </div>
 </section>
 
-<section class="pg-cta" id="get-a-quote" aria-labelledby="cta-h">
-  <div class="site-wrap pg-cta-in">
-    <div>
-      <p class="eyebrow">Get started</p>
-      <h2 id="cta-h">Tell us about your project</h2>
-      <p class="site-lead">Tell us what you need and we will come back with a quotation. No account needed.</p>
-    </div>
-    <div class="pg-cta-actions">
-      <a class="site-btn site-btn-primary" href="/sales/clientinformationrequest/">Send a project brief</a>
-      <a class="site-btn site-btn-outline" href="/catalogue/?quote=1">Get a quote</a>
-      <a class="site-btn site-btn-outline" href="https://m.me/barrokitchens" rel="noopener" target="_blank" data-brand><svg class="msg-ic" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>Message us</a>
-      <p class="pg-cta-or">Sales inquiries: <a href="tel:+639208018475">0920 801 8475</a><br>or call <a href="tel:+639276836300">0927 683 6300</a><br>or email <a href="mailto:hello@barroindustries.com">hello@barroindustries.com</a></p>
-    </div>
-  </div>
-</section>
 </main>
 
 <footer id="site-footer">

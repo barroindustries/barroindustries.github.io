@@ -10,7 +10,7 @@
      from the JSON-LD data block below) and no style attribute. The scripts are the shared /js/site.js (phone menu) and /js/late-fonts.js. Not in the service
      worker's PRECACHE. Edit the text in the page, then keep the title, description, canonical, Open Graph, JSON-LD (the FAQ and the breadcrumb) and the visible
      text in step: tests/content-assets.test.mjs pins all of them. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com https://connect.facebook.net; style-src 'self' 'sha256-wr4//gmTYh2Xq32nyG30EUxCihpAEfGjaYMYaBClDr4=' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://www.google.com https://googleads.g.doubleclick.net https://www.googleadservices.com https://www.facebook.com; connect-src 'self' https://www.google.com https://googleads.g.doubleclick.net https://www.googleadservices.com https://*.google.com https://www.facebook.com https://connect.facebook.net; frame-src https://td.doubleclick.net https://www.googletagmanager.com; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com https://connect.facebook.net; style-src 'self' 'sha256-1UuzAD+DAYYJsgjZ9N6LTBkkjCLPvVuSpsx0/SUmKfY=' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://www.google.com https://googleads.g.doubleclick.net https://www.googleadservices.com https://www.facebook.com; connect-src 'self' https://www.google.com https://googleads.g.doubleclick.net https://www.googleadservices.com https://*.google.com https://www.facebook.com https://connect.facebook.net; frame-src https://td.doubleclick.net https://www.googletagmanager.com; object-src 'none'; base-uri 'self'; form-action 'self'">
 <title>Lava Rock vs Charcoal Grill for Restaurants | Barro Kitchens</title>
 <meta name="description" content="Lava rock griller or charcoal grill? Compare flavour, heat control, smoke and cleaning, and the hood and gas each needs. By Barro Kitchens (Barro Industries).">
 <link rel="canonical" href="https://barroindustries.com/guides/lava-rock-vs-charcoal-grill/">
@@ -224,15 +224,15 @@
           "name": "Does a gas griller need a hood and a gas line?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Yes. A gas griller burns LPG, so it needs a sound gas line with safety controls, and it gives off heat, smoke and grease, so it needs a hood, an exhaust and fresh air. We plan them with the griller."
+            "text": "Yes. A gas griller burns LPG, so it needs a sound gas line with safety controls, and it gives off heat, smoke and grease, so it needs a hood, an exhaust and fresh air. Plan them together with the griller."
           }
         },
         {
           "@type": "Question",
-          "name": "Can you make a lava rock griller to my size?",
+          "name": "Can a lava rock griller be made to my size?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Yes. Our gas-fired grillers have one to three burners, an open stand or a stand with a bottom shelf, and your own length and width. For charcoal, we also make an inasal grill in 900, 1200 and 1500 mm lengths, in the same grilling line."
+            "text": "A gas-fired griller can be made to order, with the number of burners, the stand, and the length and width you choose. A charcoal grill for chicken inasal can be made to order too."
           }
         }
       ]
@@ -1054,7 +1054,7 @@ body{margin:0;background:#fff;color:#0E1116}
 #site .art p,#site .art li{color:var(--site-ink);font-size:1.0625rem;line-height:1.72}
 #site .art h2{margin-top:clamp(44px,5.4vw,64px);margin-bottom:0;font-size:clamp(1.75rem,1.5vw + 1.25rem,2.35rem);scroll-margin-top:calc(var(--site-head) + 12px)}
 #site .art h2+*{margin-top:16px}
-#site .art h3{margin-top:34px;margin-bottom:0;font-size:clamp(1.25rem,.6vw + 1.1rem,1.5rem);line-height:1.25}
+#site .art h3{margin-top:34px;margin-bottom:0;font-size:clamp(1.25rem,.6vw + 1.1rem,1.5rem);line-height:1.25}#site .art .pg-card h3{margin:0 0 8px}
 #site .art h3+*{margin-top:10px}
 #site .art a{color:var(--site-navy);text-decoration-color:var(--site-gold);text-underline-offset:3px}
 #site .art a:hover{text-decoration-thickness:2px}
@@ -1075,6 +1075,8 @@ body{margin:0;background:#fff;color:#0E1116}
 #site .art-keys li{font-size:1.0625rem}
 #site .art-note{padding:16px 20px;border-left:3px solid var(--site-gold);background:var(--site-paper);color:var(--site-muted)}
 #site .art-note p{color:var(--site-muted);font-size:1rem;line-height:1.65}
+/* the one quiet note about Barro Kitchens at the end of every guide (owner 2026-12-06: the guide informs; scripts/guide-endnote.js) */
+#site .art-endnote{margin-top:32px}#site .art-endnote p{margin:0;color:var(--site-muted);font-size:.875rem;line-height:1.6}#site .art-endnote a{color:inherit;text-decoration-color:var(--site-line-gold);text-underline-offset:2px}
 
 /* ── a table inside the article: the same stacked-card table as the service pages, set a little tighter ── */
 #site .art .pg-table-wrap{margin-top:22px}
@@ -1315,7 +1317,7 @@ body{margin:0;background:#fff;color:#0E1116}
       <p class="site-lead">Both grills put char marks and a smoky taste on food. The choice comes down to the flavour you sell, the control your cooks need, and what your building, hood and gas supply can handle.</p>
       <p class="art-meta"><span>By Barro Kitchens</span><span aria-hidden="true">·</span><time datetime="2026-11-19">November 2026</time><span aria-hidden="true">·</span><span>6 min read</span></p>
       <p class="art-meta-note"><a href="/guides/editorial-standards/">How we research and cite</a></p>
-      <p class="pg-hero-cta"><a class="site-btn site-btn-primary" href="/catalogue/?quote=1">Get a quote</a><a class="site-btn site-btn-outline" href="#compare">See them side by side</a></p>
+      <p class="pg-hero-cta"><a class="site-btn site-btn-primary" href="#compare">See them side by side</a></p>
     </div>
     <figure class="pg-hero-media">
       <img src="/site/img/guides/lava-rock-vs-charcoal-grill.webp" srcset="/site/img/guides/lava-rock-vs-charcoal-grill-thumb.webp 600w, /site/img/guides/lava-rock-vs-charcoal-grill-1000.webp 1000w, /site/img/guides/lava-rock-vs-charcoal-grill.webp 1600w" sizes="(min-width:900px) 520px, 70vw" width="1600" height="1067" alt="Pork belly slices charring on a grill over glowing charcoal" fetchpriority="high" decoding="async">
@@ -1338,9 +1340,8 @@ body{margin:0;background:#fff;color:#0E1116}
           <li><a href="#choose">Which one suits your kitchen</a></li>
           <li><a href="#hood">Smoke, hood and fire safety</a></li>
           <li><a href="#upkeep">Cleaning and upkeep</a></li>
-          <li><a href="#options">What you can choose on our griller</a></li>
+          <li><a href="#options">What to specify on a gas griller</a></li>
           <li><a href="#checklist">A checklist before you decide</a></li>
-          <li><a href="#help">How Barro Kitchens can help</a></li>
           <li><a href="#faq">Questions and answers</a></li>
       </ol>
     </nav>
@@ -1400,14 +1401,14 @@ body{margin:0;background:#fff;color:#0E1116}
         <p>The main menu needs steady gas grilling and one signature dish needs coals. Give each station its own hood and fuel storage.</p>
         </div>
         </div>
-        <p>Before you design around charcoal, ask the BFP and your building administrator whether solid-fuel cooking is allowed on your site, because some buildings restrict it. Read our <a href="/guides/chicken-inasal-grill-guide/">chicken inasal grill guide</a> for a menu built on coals.</p>
+        <p>Before you design around charcoal, ask the BFP and your building administrator whether solid-fuel cooking is allowed on your site, because some buildings restrict it. Read the <a href="/guides/chicken-inasal-grill-guide/">chicken inasal grill guide</a> for a menu built on coals.</p>
       </section>
 
       <section id="hood" aria-labelledby="hood-h">
         <h2 id="hood-h">Smoke, hood and fire safety</h2>
-        <p>Any grill that drips fat makes smoke and grease, so both need a stainless-steel hood with baffle filters and an exhaust blower that carries the smoke outside (Health and Safety Executive [HSE], 2017). Size the canopy for the grill, as our <a href="/guides/commercial-kitchen-exhaust-hood-guide/">exhaust hood guide</a> explains, and plan a fresh-air supply so the hood can pull (HSE, 2017).</p>
+        <p>Any grill that drips fat makes smoke and grease, so both need a stainless-steel hood with baffle filters and an exhaust blower that carries the smoke outside (Health and Safety Executive [HSE], 2017). Size the canopy for the grill, as the <a href="/guides/commercial-kitchen-exhaust-hood-guide/">exhaust hood guide</a> explains, and plan a fresh-air supply so the hood can pull (HSE, 2017).</p>
         <ul>
-        <li><strong>Gas.</strong> Fat on hot rock can flare, so plan a wet chemical <a href="/services/kitchen-fire-suppression/">fire suppression system</a> integrated with the hood (Kansas State Fire Marshal, 2025). The griller burns LPG, so it needs a sound <a href="/services/lpg-gas-line-installation/">gas line</a> with safety controls.</li>
+        <li><strong>Gas.</strong> Fat on hot rock can flare, so plan a wet chemical fire suppression system integrated with the hood (Kansas State Fire Marshal, 2025). The griller burns LPG, so it needs a sound gas line with safety controls.</li>
         <li><strong>Charcoal.</strong> Coals throw sparks and give off smoke and carbon monoxide, so a charcoal line generally needs stronger extraction and more frequent filter cleaning (HSE, 2016). Ask the BFP what it expects for solid fuel before the drawings are fixed.</li>
         </ul>
         <figure class="art-fig">
@@ -1428,23 +1429,23 @@ body{margin:0;background:#fff;color:#0E1116}
         <tr><th scope="row">Rock</th><td data-label="Typical care">Replace it when it is clogged with grease and the grill no longer heats evenly.</td></tr>
         <tr><th scope="row">Gas burners</th><td data-label="Typical care">Check that the flames are steady. If they burn yellow or leave soot, call a technician.</td></tr>
         <tr><th scope="row">Charcoal and ash</th><td data-label="Typical care">Let the ash cool completely, then clear it every day into a metal container (Clallam County Fire District 3, 2017). Keep unused charcoal dry (HSE, 2016).</td></tr>
-        <tr><th scope="row">Hood filters</th><td data-label="Typical care">Wash the baffle filters often and empty the grease trough (U.S. Food and Drug Administration, 2026). See our <a href="/guides/kitchen-exhaust-problems/">exhaust problems guide</a>.</td></tr>
+        <tr><th scope="row">Hood filters</th><td data-label="Typical care">Wash the baffle filters often and empty the grease trough (U.S. Food and Drug Administration, 2026). See the <a href="/guides/kitchen-exhaust-problems/">exhaust problems guide</a>.</td></tr>
         </tbody>
         </table>
         </div>
       </section>
 
       <section id="options" aria-labelledby="options-h">
-        <h2 id="options-h">What you can choose on our griller</h2>
-        <p>Our gas-fired grillers are made to order. You choose:</p>
+        <h2 id="options-h">What to specify on a gas griller</h2>
+        <p>A gas-fired griller can be made to order. Settle these points:</p>
         <ul>
         <li><strong>Type.</strong> A griller on its own, or a griller and a griddle side by side, with one burner under each.</li>
-        <li><strong>Burners.</strong> One, two or three, for a griller on its own.</li>
+        <li><strong>Burners.</strong> How many, matched to how much you grill in your busiest hour.</li>
         <li><strong>Base.</strong> An open stand, or a stand with a bottom shelf.</li>
-        <li><strong>Size.</strong> Your own length and width, at the standard working height of 850&nbsp;mm.</li>
+        <li><strong>Size.</strong> Your own length and width, at a working height that matches the line: as a planning figure, about 850&nbsp;mm.</li>
         </ul>
-        <p>The body and panels are 1.2&nbsp;mm food-grade SS304 as standard, with V-type grill plates over the rock, seams welded and ground smooth, and a square-tube stand on adjustable bullet feet. Laboratory-grade SS316 is available on request.</p>
-        <p>Our grilling line also has a charcoal inasal grill, built for chicken inasal, with 5/16&nbsp;inch stainless grill bars and a pull-out charcoal bin, in 900, 1200 and 1500&nbsp;mm lengths. <a href="/catalogue/?quote=1">Request a quote</a>, or describe your station in the project brief.</p>
+        <p>Ask for the grade and the thickness of the body and panels in writing. Look for V-type grill plates over the rock, seams welded and ground smooth, and a square-tube stand on adjustable bullet feet.</p>
+        <p>A charcoal inasal grill is built for chicken inasal, with stainless grill bars and a pull-out charcoal bin. Give the fabricator the length your station needs.</p>
       </section>
 
       <section id="checklist" aria-labelledby="checklist-h">
@@ -1458,12 +1459,6 @@ body{margin:0;background:#fff;color:#0E1116}
         <li>Where the ash or the old rock will go.</li>
         <li>Who cleans the grill, the filters and the grease trough.</li>
         </ul>
-      </section>
-
-      <section id="help" aria-labelledby="help-h">
-        <h2 id="help-h">How Barro Kitchens can help</h2>
-        <p>We design, fabricate, deliver and install stainless-steel kitchens, with 23 years in business. A commercial griller in the Philippines is one part of the cooking line, so we plan the hood, exhaust, LPG gas line and fire suppression with it: see our <a href="/products/commercial-griddles-grillers-and-fryers/">griddles, grillers and fryers</a> and <a href="/services/commercial-kitchen-fit-out/">commercial kitchen fit-outs</a>.</p>
-        <p>Start with the <a href="/sales/clientinformationrequest/">project brief</a>: your menu, how much you grill and your room measurements. Or configure a griller in the <a href="/catalogue/?configure=cooking_line#cat-cooking">catalogue</a> and request a quote online. An estimated range appears, then our team sends the final quotation. No account is needed. We give a 12-month warranty on workmanship, and full-kitchen projects can add 12 months of preventive maintenance service (PMS) with KitchenShield™.</p>
       </section>
 
 <section id="faq" aria-labelledby="faq-h">
@@ -1483,14 +1478,17 @@ body{margin:0;background:#fff;color:#0E1116}
       </div>
       <div class="faq-item">
         <h3>Does a gas griller need a hood and a gas line?</h3>
-        <p>Yes. A gas griller burns LPG, so it needs a sound gas line with safety controls, and it gives off heat, smoke and grease, so it needs a hood, an exhaust and fresh air. We plan them with the griller.</p>
+        <p>Yes. A gas griller burns LPG, so it needs a sound gas line with safety controls, and it gives off heat, smoke and grease, so it needs a hood, an exhaust and fresh air. Plan them together with the griller.</p>
       </div>
       <div class="faq-item">
-        <h3>Can you make a lava rock griller to my size?</h3>
-        <p>Yes. Our gas-fired grillers have one to three burners, an open stand or a stand with a bottom shelf, and your own length and width. For charcoal, we also make an inasal grill in 900, 1200 and 1500 mm lengths, in the same grilling line.</p>
+        <h3>Can a lava rock griller be made to my size?</h3>
+        <p>A gas-fired griller can be made to order, with the number of burners, the stand, and the length and width you choose. A charcoal grill for chicken inasal can be made to order too.</p>
       </div>
     </div>
   </section>
+      <aside class="art-endnote" aria-label="About The Kitchen Guide">
+        <p>The Kitchen Guide is written by Barro Kitchens, a stainless-steel kitchen fabricator in Quezon City that makes <a href="/products/commercial-griddles-grillers-and-fryers/">griddles, grillers and fryers</a>, <a href="/services/commercial-kitchen-fit-out/">complete kitchens</a>, <a href="/services/kitchen-fire-suppression/">fire suppression</a> and <a href="/services/lpg-gas-line-installation/">LPG gas lines</a>. Planning a kitchen? <a href="/sales/clientinformationrequest/">Send us a brief</a>.</p>
+      </aside>
       <p class="art-copy">© 2026 Barro Industries OPC. All rights reserved. The text and designs on this page are our own work and may not be copied or reused without written permission. Photographs are credited where they appear.</p>
     </article>
   </div>
@@ -1542,21 +1540,6 @@ body{margin:0;background:#fff;color:#0E1116}
   </div>
 </section>
 
-<section class="pg-cta" id="get-a-quote" aria-labelledby="cta-h">
-  <div class="site-wrap pg-cta-in">
-    <div>
-      <p class="eyebrow">Get started</p>
-      <h2 id="cta-h">Tell us about your project</h2>
-      <p class="site-lead">Tell us what you need and we will come back with a quotation. No account needed.</p>
-    </div>
-    <div class="pg-cta-actions">
-      <a class="site-btn site-btn-primary" href="/sales/clientinformationrequest/">Send a project brief</a>
-      <a class="site-btn site-btn-outline" href="/catalogue/?quote=1">Get a quote</a>
-      <a class="site-btn site-btn-outline" href="https://m.me/barrokitchens" rel="noopener" target="_blank" data-brand><svg class="msg-ic" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>Message us</a>
-      <p class="pg-cta-or">Sales inquiries: <a href="tel:+639208018475">0920 801 8475</a><br>or call <a href="tel:+639276836300">0927 683 6300</a><br>or email <a href="mailto:hello@barroindustries.com">hello@barroindustries.com</a></p>
-    </div>
-  </div>
-</section>
 </main>
 
 <footer id="site-footer">

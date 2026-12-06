@@ -10,7 +10,7 @@
      from the JSON-LD data block below) and no style attribute. The scripts are the shared /js/site.js (phone menu) and /js/late-fonts.js. Not in the service
      worker's PRECACHE. Edit the text in the page, then keep the title, description, canonical, Open Graph, JSON-LD (the FAQ and the breadcrumb) and the visible
      text in step: tests/content-assets.test.mjs pins all of them. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com https://connect.facebook.net; style-src 'self' 'sha256-wr4//gmTYh2Xq32nyG30EUxCihpAEfGjaYMYaBClDr4=' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://www.google.com https://googleads.g.doubleclick.net https://www.googleadservices.com https://www.facebook.com; connect-src 'self' https://www.google.com https://googleads.g.doubleclick.net https://www.googleadservices.com https://*.google.com https://www.facebook.com https://connect.facebook.net; frame-src https://td.doubleclick.net https://www.googletagmanager.com; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com https://connect.facebook.net; style-src 'self' 'sha256-1UuzAD+DAYYJsgjZ9N6LTBkkjCLPvVuSpsx0/SUmKfY=' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://www.google.com https://googleads.g.doubleclick.net https://www.googleadservices.com https://www.facebook.com; connect-src 'self' https://www.google.com https://googleads.g.doubleclick.net https://www.googleadservices.com https://*.google.com https://www.facebook.com https://connect.facebook.net; frame-src https://td.doubleclick.net https://www.googletagmanager.com; object-src 'none'; base-uri 'self'; form-action 'self'">
 <title>Food Processing Equipment in Stainless Steel | Barro Kitchens</title>
 <meta name="description" content="Food processing equipment for a production room: stainless tables, sinks, racks and hygienic design. A guide from Barro Kitchens (Barro Industries).">
 <link rel="canonical" href="https://barroindustries.com/guides/food-processing-stainless-equipment/">
@@ -196,31 +196,31 @@
           "name": "Which stainless steel suits food processing?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Food-grade SS304 suits most food contact and is our standard. Laboratory-grade SS316 is available on request and is worth asking about where brine, salty sauces or chlorine-based cleaners touch the steel daily. The two look the same, so get the grade written on the quotation."
+            "text": "Food-grade SS304 suits most food contact. SS316 is worth asking about where brine, salty sauces or chlorine-based cleaners touch the steel daily. The two look the same, so get the grade written on the quotation."
           }
         },
         {
           "@type": "Question",
-          "name": "How do you make stainless-steel tables easy to clean?",
+          "name": "What makes a stainless-steel table easy to clean?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Ask for seams welded and ground smooth, a frame you can clean under and feet that lift the piece off the floor. Ours stand on adjustable bullet feet. A raised edge or rounded corners can be added as a note on your request, and we confirm it in the quotation."
+            "text": "Ask for seams welded and ground smooth, a frame you can clean under and feet that lift the piece off the floor. A raised edge or rounded corners can be added as a note on your order, and the supplier should confirm it in the quotation."
           }
         },
         {
           "@type": "Question",
-          "name": "Can you build equipment for a specific process?",
+          "name": "How do I get equipment built for a specific process?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Yes. Tell us the process, the batch size and the trays or machines involved, and we plan the layout and prepare drawings around it. For a piece our options do not cover, we can fabricate stainless-steel items to your drawing."
+            "text": "Give the fabricator the process, the batch size and the trays or machines involved, so the layout and drawings can be planned around them. For a piece that is not a standard item, ask whether it can be fabricated to your drawing."
           }
         },
         {
           "@type": "Question",
-          "name": "Do you supply and install equipment for food manufacturing?",
+          "name": "Who can supply and install equipment for a food production room?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Yes. We design, fabricate, deliver and install stainless-steel equipment, across Metro Manila and Luzon. Send a project brief for a production room, or configure items in the catalogue and request a quote online."
+            "text": "A stainless-steel fabricator can design, fabricate, deliver and install the equipment. Ask each supplier which of those steps it handles itself, and give it the layout, the process and the trays or machines involved."
           }
         }
       ]
@@ -1042,7 +1042,7 @@ body{margin:0;background:#fff;color:#0E1116}
 #site .art p,#site .art li{color:var(--site-ink);font-size:1.0625rem;line-height:1.72}
 #site .art h2{margin-top:clamp(44px,5.4vw,64px);margin-bottom:0;font-size:clamp(1.75rem,1.5vw + 1.25rem,2.35rem);scroll-margin-top:calc(var(--site-head) + 12px)}
 #site .art h2+*{margin-top:16px}
-#site .art h3{margin-top:34px;margin-bottom:0;font-size:clamp(1.25rem,.6vw + 1.1rem,1.5rem);line-height:1.25}
+#site .art h3{margin-top:34px;margin-bottom:0;font-size:clamp(1.25rem,.6vw + 1.1rem,1.5rem);line-height:1.25}#site .art .pg-card h3{margin:0 0 8px}
 #site .art h3+*{margin-top:10px}
 #site .art a{color:var(--site-navy);text-decoration-color:var(--site-gold);text-underline-offset:3px}
 #site .art a:hover{text-decoration-thickness:2px}
@@ -1063,6 +1063,8 @@ body{margin:0;background:#fff;color:#0E1116}
 #site .art-keys li{font-size:1.0625rem}
 #site .art-note{padding:16px 20px;border-left:3px solid var(--site-gold);background:var(--site-paper);color:var(--site-muted)}
 #site .art-note p{color:var(--site-muted);font-size:1rem;line-height:1.65}
+/* the one quiet note about Barro Kitchens at the end of every guide (owner 2026-12-06: the guide informs; scripts/guide-endnote.js) */
+#site .art-endnote{margin-top:32px}#site .art-endnote p{margin:0;color:var(--site-muted);font-size:.875rem;line-height:1.6}#site .art-endnote a{color:inherit;text-decoration-color:var(--site-line-gold);text-underline-offset:2px}
 
 /* ── a table inside the article: the same stacked-card table as the service pages, set a little tighter ── */
 #site .art .pg-table-wrap{margin-top:22px}
@@ -1303,7 +1305,7 @@ body{margin:0;background:#fff;color:#0E1116}
       <p class="site-lead">Tocino, longganisa, sauces, baked goods and frozen meals all start in a room that is used hard and washed often. Here is how to choose food processing equipment that stays easy to clean.</p>
       <p class="art-meta"><span>By Barro Kitchens</span><span aria-hidden="true">·</span><time datetime="2026-11-19">November 2026</time><span aria-hidden="true">·</span><span>6 min read</span></p>
       <p class="art-meta-note"><a href="/guides/editorial-standards/">How we research and cite</a></p>
-      <p class="pg-hero-cta"><a class="site-btn site-btn-primary" href="/catalogue/?quote=1">Get a quote</a><a class="site-btn site-btn-outline" href="#hygiene">See the hygienic design points</a></p>
+      <p class="pg-hero-cta"><a class="site-btn site-btn-primary" href="#hygiene">See the hygienic design points</a></p>
     </div>
     <figure class="pg-hero-media">
       <img src="/site/img/guides/food-processing-stainless-equipment.webp" srcset="/site/img/guides/food-processing-stainless-equipment-thumb.webp 600w, /site/img/guides/food-processing-stainless-equipment-1000.webp 1000w, /site/img/guides/food-processing-stainless-equipment.webp 1600w" sizes="(min-width:900px) 520px, 70vw" width="1600" height="1200" alt="A processing room with polished stainless-steel tanks, pipework, a stainless handrail and a tiled floor" fetchpriority="high" decoding="async">
@@ -1327,7 +1329,7 @@ body{margin:0;background:#fff;color:#0E1116}
           <li><a href="#steel">SS304, SS316 and the finish</a></li>
           <li><a href="#moving">Moving and storing product</a></li>
           <li><a href="#cleaning">Cleaning between batches</a></li>
-          <li><a href="#help">How Barro Kitchens can help</a></li>
+          <li><a href="#before-you-buy">Before you buy</a></li>
           <li><a href="#faq">Questions and answers</a></li>
       </ol>
     </nav>
@@ -1347,30 +1349,30 @@ body{margin:0;background:#fff;color:#0E1116}
         <div class="pg-table-wrap">
         <table class="pg-table">
         <caption>The usual stainless-steel equipment in a production room</caption>
-        <thead><tr><th scope="col">Equipment</th><th scope="col">Job in the room</th><th scope="col">What you choose</th></tr></thead>
+        <thead><tr><th scope="col">Equipment</th><th scope="col">Job in the room</th><th scope="col">What to decide</th></tr></thead>
         <tbody>
-        <tr><th scope="row"><a href="/products/stainless-steel-work-tables/">Work tables</a></th><td data-label="Job in the room">Cutting, mixing, filling and packing.</td><td data-label="What you choose">One to three layers, up to two upper shelves.</td></tr>
-        <tr><th scope="row"><a href="/products/stainless-steel-sinks/">Sinks</a></th><td data-label="Job in the room">Washing ingredients, tools and trays.</td><td data-label="What you choose">One to four sinks, a gooseneck or pre-rinse spray faucet.</td></tr>
-        <tr><th scope="row"><a href="/products/stainless-steel-racks/">Racks</a></th><td data-label="Job in the room">Holding trays and rolling them between rooms.</td><td data-label="What you choose">Three to six tiers, with or without wheels.</td></tr>
-        <tr><th scope="row"><a href="/products/stainless-steel-shelving/">Wall shelving</a></th><td data-label="Job in the room">Keeping washed items off the floor.</td><td data-label="What you choose">One to three tiers, solid or slotted.</td></tr>
-        <tr><th scope="row"><a href="/products/stainless-steel-cabinets/">Cabinets</a></th><td data-label="Job in the room">Closed storage for packaging.</td><td data-label="What you choose">Floor-standing or wall-hung, swing or sliding doors.</td></tr>
+        <tr><th scope="row">Work tables</th><td data-label="Job in the room">Cutting, mixing, filling and packing.</td><td data-label="What to decide">How many layers, and whether to add upper shelves.</td></tr>
+        <tr><th scope="row">Sinks</th><td data-label="Job in the room">Washing ingredients, tools and trays.</td><td data-label="What to decide">How many sinks, and a gooseneck or pre-rinse spray faucet.</td></tr>
+        <tr><th scope="row">Racks</th><td data-label="Job in the room">Holding trays and rolling them between rooms.</td><td data-label="What to decide">How many tiers, with or without wheels.</td></tr>
+        <tr><th scope="row">Wall shelving</th><td data-label="Job in the room">Keeping washed items off the floor.</td><td data-label="What to decide">How many tiers, solid or slotted.</td></tr>
+        <tr><th scope="row">Cabinets</th><td data-label="Job in the room">Closed storage for packaging.</td><td data-label="What to decide">Floor-standing or wall-hung, swing or sliding doors.</td></tr>
         </tbody>
         </table>
         </div>
-        <p>For heat and cold, see our <a href="/products/commercial-gas-stoves/">gas stoves</a>, the <a href="/catalogue/#cat-cooking">Pugon pandesal oven</a> and the <a href="/catalogue/#cat-refrigeration">refrigeration</a> items in the catalogue, which also lists an industrial meat grinder and an industrial meat slicer. For meat processing, see <a href="/guides/butchery-meat-prep-room-equipment/">meat prep room equipment</a>.</p>
+        <p>Heat and cold come from cooking and refrigeration equipment such as gas stoves, ovens, chillers and freezers, and some processes also need a meat grinder or a meat slicer. For meat processing, see <a href="/guides/butchery-meat-prep-room-equipment/">meat prep room equipment</a>.</p>
       </section>
 
       <section id="hygiene" aria-labelledby="hygiene-h">
         <h2 id="hygiene-h">Hygienic design to ask for</h2>
-        <p>Dirt collects where water cannot drain and a cloth cannot reach. When you order steel made to size, write these points into the brief:</p>
+        <p>Dirt collects where water cannot drain and a cloth cannot reach. When you order steel made to size, ask for these points in writing:</p>
         <ul class="art-check">
-        <li><strong>Seams welded and ground smooth.</strong> A fingertip along a weld should feel flat. See our <a href="/guides/sanitary-welds-food-equipment/">sanitary welds guide</a>.</li>
+        <li><strong>Seams welded and ground smooth.</strong> A fingertip along a weld should feel flat. See the <a href="/guides/sanitary-welds-food-equipment/">sanitary welds guide</a>.</li>
         <li><strong>Rounded inside corners.</strong> A sharp corner holds residue that a cloth cannot lift.</li>
-        <li><strong>An open frame.</strong> Pieces on posts and feet can be cleaned underneath. Ours stand on square-tube posts with adjustable bullet feet.</li>
+        <li><strong>An open frame.</strong> Pieces on posts and feet can be cleaned underneath.</li>
         <li><strong>Closed tube ends.</strong> A hollow tube open at the top or the foot lets water and dirt in. Ask how the ends are closed.</li>
         <li><strong>A raised edge where liquid runs.</strong> A raised, or marine, edge keeps brine and wash water on the table.</li>
         </ul>
-        <div class="art-note"><p>Rounded corners, a raised edge and closed tube ends are not among the listed options. Add them as a note on your request and we will confirm them in the quotation.</p></div>
+        <div class="art-note"><p>Rounded corners, a raised edge and closed tube ends are details to write into your order, so that the quotation confirms them.</p></div>
       </section>
 
       <section id="flow" aria-labelledby="flow-h">
@@ -1378,15 +1380,15 @@ body{margin:0;background:#fff;color:#0E1116}
         <p>Material should move one way: receiving, storage, raw processing, cooking or mixing, cooling, packing, dispatch. Finished product never passes back through the raw room.</p>
         <ul>
         <li>Give raw processing its own tables and sinks, apart from cooked or ready-to-pack product (U.S. Food and Drug Administration, 2024).</li>
-        <li>Put a hand-wash sink at the entrance of every room. We make hand sinks, sized for your workflow and plumbing: see our <a href="/guides/hand-sink-guide-food-business/">hand sink guide</a>.</li>
+        <li>Put a hand-wash sink at the entrance of every room, sized for your workflow and plumbing: see the <a href="/guides/hand-sink-guide-food-business/">hand sink guide</a>.</li>
         <li>Wash tools and trays in their own area, with dirty items in on one side and clean ones out on the other.</li>
         </ul>
-        <p>Our <a href="/guides/commissary-kitchen-requirements-philippines/">commissary guide</a> draws the zones in order, and <a href="/guides/raw-and-cooked-food-separation/">separating raw and cooked food</a> goes deeper. Ask the city or municipal health office what it expects of a production room, and the Food and Drug Administration (FDA) too if you pack food for sale, before the drawings are fixed. This is planning advice, not legal advice.</p>
+        <p>The <a href="/guides/commissary-kitchen-requirements-philippines/">commissary guide</a> draws the zones in order, and <a href="/guides/raw-and-cooked-food-separation/">separating raw and cooked food</a> goes deeper. Ask the city or municipal health office what it expects of a production room, and the Food and Drug Administration (FDA) too if you pack food for sale, before the drawings are fixed. This is planning advice, not legal advice.</p>
       </section>
 
       <section id="steel" aria-labelledby="steel-h">
         <h2 id="steel-h">SS304, SS316 and the finish</h2>
-        <p>Food-grade SS304 is our standard and suits most food contact. Laboratory-grade SS316 is available on request, and its molybdenum resists chlorides such as salt better (Australian Stainless Steel Development Association, n.d.). Our <a href="/guides/ss304-vs-ss316-stainless-steel/">SS304 vs SS316 guide</a> explains.</p>
+        <p>Food-grade SS304 suits most food contact. SS316 resists chlorides such as salt better, because of its molybdenum (Australian Stainless Steel Development Association, n.d.). The <a href="/guides/ss304-vs-ss316-stainless-steel/">SS304 vs SS316 guide</a> explains.</p>
         <div class="art-pick">
         <div>
         <h3>SS304</h3>
@@ -1398,7 +1400,7 @@ body{margin:0;background:#fff;color:#0E1116}
         </div>
         <div>
         <h3>Finish</h3>
-        <p>Hairline is our standard. Brushed hides everyday scratches. Mirror shows fingerprints.</p>
+        <p>Brushed hides everyday scratches. Mirror shows fingerprints.</p>
         </div>
         </div>
         <p>The two grades look the same, so get the grade written on the quotation. With either, rinse acidic marinades and sauces off promptly (British Stainless Steel Association, 2001).</p>
@@ -1408,7 +1410,7 @@ body{margin:0;background:#fff;color:#0E1116}
         <h2 id="moving-h">Moving and storing product</h2>
         <p>Product travels on racks, so start from the tray or container you use and give its size to the fabricator, so the tiers are spaced to suit.</p>
         <ul>
-        <li><strong>Racks and trolleys.</strong> Choose wheels for racks that travel. We also make trolleys, built in SS304 to your kitchen’s sizes: see our <a href="/guides/kitchen-trolley-guide/">kitchen trolley guide</a> and the <a href="/catalogue/">catalogue</a>.</li>
+        <li><strong>Racks and trolleys.</strong> Choose wheels for racks that travel, and see the <a href="/guides/kitchen-trolley-guide/">kitchen trolley guide</a> for trolleys.</li>
         <li><strong>Slotted shelving.</strong> A slotted shelf is open, so water can drain through. Use it for washed trays and containers.</li>
         </ul>
         <p>Measure the narrowest door and every threshold on the route. These are rules of thumb, not codes: leave about 1.2 to 1.5&nbsp;metres in an aisle where two people pass or a rack rolls, and a level place to park a loaded rack, because a floor that slopes to a drain pulls it sideways.</p>
@@ -1426,20 +1428,16 @@ body{margin:0;background:#fff;color:#0E1116}
         <li>Avoid chlorine bleach and steel wool. If your sanitiser contains chlorine, follow its label, rinse thoroughly and dry the steel straight away (British Stainless Steel Association, 2001).</li>
         <li>Check welds, seams and feet regularly for rust-coloured marks or pooled water.</li>
         </ul>
-        <p>Plan the cleaning before you buy, because a routine that takes too long does not get done. Our <a href="/guides/how-to-clean-and-care-for-stainless-steel/">cleaning and care guide</a> has the full routine.</p>
+        <p>Plan the cleaning before you buy, because a routine that takes too long does not get done. The <a href="/guides/how-to-clean-and-care-for-stainless-steel/">cleaning and care guide</a> has the full routine.</p>
       </section>
-
-      <section id="help" aria-labelledby="help-h">
-        <h2 id="help-h">How Barro Kitchens can help</h2>
-        <p>We design, fabricate, deliver and install stainless-steel equipment from Quezon City, across Metro Manila and Luzon, with 23 years in business. Everything is made to order, built to your exact dimensions, in food-grade SS304 as standard. Our washing line includes hand sinks, mop sinks and grease traps, sized for your workflow and plumbing. See our <a href="/services/stainless-steel-fabrication/">stainless-steel fabrication</a> and <a href="/services/commercial-kitchen-fit-out/">kitchen fit-outs</a>.</p>
-        <p>For a piece the options do not cover, we can fabricate stainless-steel items to your drawing: see our <a href="/guides/custom-stainless-steel-fabrication-guide/">custom fabrication guide</a>. Before you send a brief, settle:</p>
+      <section id="before-you-buy" aria-labelledby="before-you-buy-h">
+        <h2 id="before-you-buy-h">What to settle before you buy</h2>
         <ul class="art-check">
         <li>What you make, and the size of a batch.</li>
         <li>The rooms, the doors and the route product takes.</li>
         <li>The trays and machines, with their sizes and weights.</li>
         <li>The grade, the finish, and the drain and water points.</li>
         </ul>
-        <p>The quickest way to start is the <a href="/sales/clientinformationrequest/">project brief</a>. Or configure a table, sink or rack in the <a href="/catalogue/">catalogue</a> and request a quote online: an estimated range appears, then our team sends the final quotation. We give a 12-month warranty on workmanship, and full-kitchen projects can add 12 months of preventive maintenance service (PMS) with KitchenShield™.</p>
       </section>
 
 <section id="faq" aria-labelledby="faq-h">
@@ -1451,22 +1449,25 @@ body{margin:0;background:#fff;color:#0E1116}
       </div>
       <div class="faq-item">
         <h3>Which stainless steel suits food processing?</h3>
-        <p>Food-grade SS304 suits most food contact and is our standard. Laboratory-grade SS316 is available on request and is worth asking about where brine, salty sauces or chlorine-based cleaners touch the steel daily. The two look the same, so get the grade written on the quotation.</p>
+        <p>Food-grade SS304 suits most food contact. SS316 is worth asking about where brine, salty sauces or chlorine-based cleaners touch the steel daily. The two look the same, so get the grade written on the quotation.</p>
       </div>
       <div class="faq-item">
-        <h3>How do you make stainless-steel tables easy to clean?</h3>
-        <p>Ask for seams welded and ground smooth, a frame you can clean under and feet that lift the piece off the floor. Ours stand on adjustable bullet feet. A raised edge or rounded corners can be added as a note on your request, and we confirm it in the quotation.</p>
+        <h3>What makes a stainless-steel table easy to clean?</h3>
+        <p>Ask for seams welded and ground smooth, a frame you can clean under and feet that lift the piece off the floor. A raised edge or rounded corners can be added as a note on your order, and the supplier should confirm it in the quotation.</p>
       </div>
       <div class="faq-item">
-        <h3>Can you build equipment for a specific process?</h3>
-        <p>Yes. Tell us the process, the batch size and the trays or machines involved, and we plan the layout and prepare drawings around it. For a piece our options do not cover, we can fabricate stainless-steel items to your drawing.</p>
+        <h3>How do I get equipment built for a specific process?</h3>
+        <p>Give the fabricator the process, the batch size and the trays or machines involved, so the layout and drawings can be planned around them. For a piece that is not a standard item, ask whether it can be fabricated to your drawing.</p>
       </div>
       <div class="faq-item">
-        <h3>Do you supply and install equipment for food manufacturing?</h3>
-        <p>Yes. We design, fabricate, deliver and install stainless-steel equipment, across Metro Manila and Luzon. Send a project brief for a production room, or configure items in the catalogue and request a quote online.</p>
+        <h3>Who can supply and install equipment for a food production room?</h3>
+        <p>A stainless-steel fabricator can design, fabricate, deliver and install the equipment. Ask each supplier which of those steps it handles itself, and give it the layout, the process and the trays or machines involved.</p>
       </div>
     </div>
   </section>
+      <aside class="art-endnote" aria-label="About The Kitchen Guide">
+        <p>The Kitchen Guide is written by Barro Kitchens, a stainless-steel kitchen fabricator in Quezon City that makes <a href="/services/stainless-steel-fabrication/">custom stainless work</a>, <a href="/services/commercial-kitchen-fit-out/">complete kitchens</a>, <a href="/products/stainless-steel-work-tables/">work tables</a> and <a href="/products/stainless-steel-sinks/">sinks</a>. Planning a kitchen? <a href="/sales/clientinformationrequest/">Send us a brief</a>.</p>
+      </aside>
       <p class="art-copy">© 2026 Barro Industries OPC. All rights reserved. The text and designs on this page are our own work and may not be copied or reused without written permission. Photographs are credited where they appear.</p>
     </article>
   </div>
@@ -1520,21 +1521,6 @@ body{margin:0;background:#fff;color:#0E1116}
   </div>
 </section>
 
-<section class="pg-cta" id="get-a-quote" aria-labelledby="cta-h">
-  <div class="site-wrap pg-cta-in">
-    <div>
-      <p class="eyebrow">Get started</p>
-      <h2 id="cta-h">Tell us about your project</h2>
-      <p class="site-lead">Tell us what you need and we will come back with a quotation. No account needed.</p>
-    </div>
-    <div class="pg-cta-actions">
-      <a class="site-btn site-btn-primary" href="/sales/clientinformationrequest/">Send a project brief</a>
-      <a class="site-btn site-btn-outline" href="/catalogue/?quote=1">Get a quote</a>
-      <a class="site-btn site-btn-outline" href="https://m.me/barrokitchens" rel="noopener" target="_blank" data-brand><svg class="msg-ic" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>Message us</a>
-      <p class="pg-cta-or">Sales inquiries: <a href="tel:+639208018475">0920 801 8475</a><br>or call <a href="tel:+639276836300">0927 683 6300</a><br>or email <a href="mailto:hello@barroindustries.com">hello@barroindustries.com</a></p>
-    </div>
-  </div>
-</section>
 </main>
 
 <footer id="site-footer">

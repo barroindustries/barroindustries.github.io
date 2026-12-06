@@ -10,7 +10,7 @@
      from the JSON-LD data block below) and no style attribute. The scripts are the shared /js/site.js (phone menu) and /js/late-fonts.js. Not in the service
      worker's PRECACHE. Edit the text in the page, then keep the title, description, canonical, Open Graph, JSON-LD (the FAQ and the breadcrumb) and the visible
      text in step: tests/content-assets.test.mjs pins all of them. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com https://connect.facebook.net; style-src 'self' 'sha256-wr4//gmTYh2Xq32nyG30EUxCihpAEfGjaYMYaBClDr4=' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://www.google.com https://googleads.g.doubleclick.net https://www.googleadservices.com https://www.facebook.com; connect-src 'self' https://www.google.com https://googleads.g.doubleclick.net https://www.googleadservices.com https://*.google.com https://www.facebook.com https://connect.facebook.net; frame-src https://td.doubleclick.net https://www.googletagmanager.com; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com https://connect.facebook.net; style-src 'self' 'sha256-1UuzAD+DAYYJsgjZ9N6LTBkkjCLPvVuSpsx0/SUmKfY=' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://www.google.com https://googleads.g.doubleclick.net https://www.googleadservices.com https://www.facebook.com; connect-src 'self' https://www.google.com https://googleads.g.doubleclick.net https://www.googleadservices.com https://*.google.com https://www.facebook.com https://connect.facebook.net; frame-src https://td.doubleclick.net https://www.googletagmanager.com; object-src 'none'; base-uri 'self'; form-action 'self'">
 <title>Planning a hospital kitchen and its equipment | Barro Kitchens</title>
 <meta name="description" content="How to plan a hospital kitchen: meals, zones, special diets, tray assembly and hygiene, and the equipment each needs. By Barro Kitchens (Barro Industries).">
 <link rel="canonical" href="https://barroindustries.com/guides/hospital-kitchen-equipment-planning/">
@@ -198,12 +198,12 @@
           "name": "What equipment does a hospital kitchen need?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Stainless-steel work tables and sinks, hand-wash basins, a cooking line under a hood, hot holding, enclosed trolleys, racks, cold storage and a dishwashing line. Our tables, sinks, dish tables, racks, shelving, cabinets, gas stoves and hoods are made to order."
+            "text": "Stainless-steel work tables and sinks, hand-wash basins, a cooking line under a hood, hot holding, enclosed trolleys, racks, cold storage and a dishwashing line. Tables, sinks, dish tables, racks, shelving, cabinets, gas stoves and hoods can be made to order."
           }
         },
         {
           "@type": "Question",
-          "name": "How do you handle special diets in a hospital kitchen?",
+          "name": "How are special diets handled in a hospital kitchen?",
           "acceptedAnswer": {
             "@type": "Answer",
             "text": "Give them their own preparation table, sink and utensils, away from raw meat and vegetables, with colour-coded tools. Add a small cooking point nearby and a labelled place to hold finished diet meals. Your dietitian sets the diets; the layout keeps them apart."
@@ -211,18 +211,18 @@
         },
         {
           "@type": "Question",
-          "name": "Can you supply equipment for a hospital kitchen?",
+          "name": "Can a fabricator supply equipment for a hospital kitchen?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Yes, we can quote it. Our made-to-order tables, sinks, dish tables, racks, shelving, cabinets, gas stoves and range hoods are built for restaurant, hotel, hospital, school and commissary kitchens, to your dimensions. For a larger project, send a full project brief."
+            "text": "Yes, a fabricator can quote made-to-order tables, sinks, dish tables, racks, shelving, cabinets, gas stoves and range hoods, built to your dimensions. For a larger project, prepare a full brief first: the meals, the diet list and the six zones."
           }
         },
         {
           "@type": "Question",
-          "name": "Do you supply government buyers through public bidding?",
+          "name": "How does a government hospital buy equipment through public bidding?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Yes. We are PhilGEPS-registered and supply schools, local government units and government agencies through public bidding. If you are writing a hospital specification, our product pages list every option and size limit. Send procurement questions to your agency’s bidding committee."
+            "text": "A government-run hospital usually buys through public bidding. If you are writing the specification, state the size, the material and build, the features and connections, and the delivery and installation of each piece. Send procurement questions to your agency’s bidding committee."
           }
         }
       ]
@@ -1044,7 +1044,7 @@ body{margin:0;background:#fff;color:#0E1116}
 #site .art p,#site .art li{color:var(--site-ink);font-size:1.0625rem;line-height:1.72}
 #site .art h2{margin-top:clamp(44px,5.4vw,64px);margin-bottom:0;font-size:clamp(1.75rem,1.5vw + 1.25rem,2.35rem);scroll-margin-top:calc(var(--site-head) + 12px)}
 #site .art h2+*{margin-top:16px}
-#site .art h3{margin-top:34px;margin-bottom:0;font-size:clamp(1.25rem,.6vw + 1.1rem,1.5rem);line-height:1.25}
+#site .art h3{margin-top:34px;margin-bottom:0;font-size:clamp(1.25rem,.6vw + 1.1rem,1.5rem);line-height:1.25}#site .art .pg-card h3{margin:0 0 8px}
 #site .art h3+*{margin-top:10px}
 #site .art a{color:var(--site-navy);text-decoration-color:var(--site-gold);text-underline-offset:3px}
 #site .art a:hover{text-decoration-thickness:2px}
@@ -1065,6 +1065,8 @@ body{margin:0;background:#fff;color:#0E1116}
 #site .art-keys li{font-size:1.0625rem}
 #site .art-note{padding:16px 20px;border-left:3px solid var(--site-gold);background:var(--site-paper);color:var(--site-muted)}
 #site .art-note p{color:var(--site-muted);font-size:1rem;line-height:1.65}
+/* the one quiet note about Barro Kitchens at the end of every guide (owner 2026-12-06: the guide informs; scripts/guide-endnote.js) */
+#site .art-endnote{margin-top:32px}#site .art-endnote p{margin:0;color:var(--site-muted);font-size:.875rem;line-height:1.6}#site .art-endnote a{color:inherit;text-decoration-color:var(--site-line-gold);text-underline-offset:2px}
 
 /* ── a table inside the article: the same stacked-card table as the service pages, set a little tighter ── */
 #site .art .pg-table-wrap{margin-top:22px}
@@ -1305,7 +1307,7 @@ body{margin:0;background:#fff;color:#0E1116}
       <p class="site-lead">Patients eat three meals a day, many on special diets, and every tray must leave on time. This guide covers the zones, equipment and surfaces to plan, and how to buy them.</p>
       <p class="art-meta"><span>By Barro Kitchens</span><span aria-hidden="true">·</span><time datetime="2026-11-19">November 2026</time><span aria-hidden="true">·</span><span>6 min read</span></p>
       <p class="art-meta-note"><a href="/guides/editorial-standards/">How we research and cite</a></p>
-      <p class="pg-hero-cta"><a class="site-btn site-btn-primary" href="/catalogue/?quote=1">Get a quote</a><a class="site-btn site-btn-outline" href="#zones">See the six zones</a></p>
+      <p class="pg-hero-cta"><a class="site-btn site-btn-primary" href="#zones">See the six zones</a></p>
     </div>
     <figure class="pg-hero-media">
       <img src="/site/img/guides/hospital-kitchen-equipment-planning.webp" srcset="/site/img/guides/hospital-kitchen-equipment-planning-thumb.webp 600w, /site/img/guides/hospital-kitchen-equipment-planning-1000.webp 1000w, /site/img/guides/hospital-kitchen-equipment-planning.webp 1600w" sizes="(min-width:900px) 520px, 70vw" width="1600" height="1067" alt="Cooks in hairnets and face masks working at stainless steel tables in a bright training kitchen" fetchpriority="high" decoding="async">
@@ -1329,7 +1331,6 @@ body{margin:0;background:#fff;color:#0E1116}
           <li><a href="#equipment">Equipment that matters</a></li>
           <li><a href="#hygiene">Surfaces, gaps and air</a></li>
           <li><a href="#bidding">Buying through public bidding</a></li>
-          <li><a href="#help">How Barro Kitchens can help</a></li>
           <li><a href="#faq">Questions and answers</a></li>
       </ol>
     </nav>
@@ -1369,11 +1370,11 @@ body{margin:0;background:#fff;color:#0E1116}
         <tr><th scope="row">Cooking</th><td data-label="What happens">Food is cooked, steamed and held hot.</td><td data-label="What to plan">The cooking line under one hood, with room for pots and people.</td></tr>
         <tr><th scope="row">Tray assembly</th><td data-label="What happens">Each tray is plated against the diet list.</td><td data-label="What to plan">A long, clear table between cooking and the trolleys: hot items one side, cold the other.</td></tr>
         <tr><th scope="row">Transport</th><td data-label="What happens">Loaded trolleys leave for the wards together.</td><td data-label="What to plan">Space to queue trolleys, wide doors, and a route that avoids the dirty return.</td></tr>
-        <tr><th scope="row">Dishwashing and return</th><td data-label="What happens">Soiled trays and trolleys come back and are washed.</td><td data-label="What to plan">A separate return entrance, soiled and clean <a href="/products/stainless-steel-dish-tables/">dish tables</a> either side of the dishwasher, and drying racks.</td></tr>
+        <tr><th scope="row">Dishwashing and return</th><td data-label="What happens">Soiled trays and trolleys come back and are washed.</td><td data-label="What to plan">A separate return entrance, soiled and clean dish tables either side of the dishwasher, and drying racks.</td></tr>
         </tbody>
         </table>
         </div>
-        <p>Our <a href="/guides/how-to-plan-a-commercial-kitchen-layout/">kitchen layout guide</a> covers aisles, and our <a href="/guides/commissary-kitchen-requirements-philippines/">commissary guide</a> applies the same flow to a production kitchen.</p>
+        <p>The <a href="/guides/how-to-plan-a-commercial-kitchen-layout/">kitchen layout guide</a> covers aisles, and the <a href="/guides/commissary-kitchen-requirements-philippines/">commissary guide</a> applies the same flow to a production kitchen.</p>
       </section>
 
       <section id="diets" aria-labelledby="diets-h">
@@ -1388,14 +1389,14 @@ body{margin:0;background:#fff;color:#0E1116}
 
       <section id="equipment" aria-labelledby="equipment-h">
         <h2 id="equipment-h">Equipment that matters</h2>
-        <p>Our product pages list schools, hospitals and canteens among the places our stainless-steel tables, sinks, dish tables, racks, shelving and cabinets are built for, to fit your room, in food-grade SS304. Plan for these:</p>
+        <p>Stainless-steel tables, sinks, dish tables, racks, shelving and cabinets can be built to fit your room. Plan for these:</p>
         <ul>
-        <li><strong>Work tables and sinks.</strong> One to three layers and up to two upper shelves, and one to four sinks. See <a href="/products/stainless-steel-work-tables/">work tables</a> and <a href="/products/stainless-steel-sinks/">sinks</a>.</li>
-        <li><strong>Hand-wash basins.</strong> One at every entrance and in each zone (FDA, 2023), from a specialist supplier. Our <a href="/guides/commercial-kitchen-sink-guide/">sink guide</a> explains what each sink is for.</li>
-        <li><strong>The cooking line.</strong> <a href="/products/commercial-gas-stoves/">Gas stoves</a> built burner by burner, under a <a href="/products/stainless-steel-range-hoods/">range hood</a>. Our catalogue also lists a gas rice steamer (6-tray), and steaming suits rice and soft foods.</li>
-        <li><strong>Hot holding.</strong> A bain-marie keeps food hot during tray assembly. Buy it from a specialist supplier and give us its size for the layout.</li>
-        <li><strong>Trolleys.</strong> Enclosed trolleys keep trays covered on the way to the wards. Measure the lift and the doors first; our <a href="/guides/kitchen-trolley-guide/">trolley guide</a> lists what to check.</li>
-        <li><strong>Storage.</strong> <a href="/products/stainless-steel-racks/">Racks</a> in three to six tiers keep stock off the floor, with <a href="/products/stainless-steel-shelving/">wall shelving</a> and <a href="/products/stainless-steel-cabinets/">cabinets</a> for the rest. Chillers and freezers are in the <a href="/catalogue/#cat-refrigeration">catalogue</a>.</li>
+        <li><strong>Work tables and sinks.</strong> Decide how many layers and upper shelves each table needs, and how many sinks each station needs.</li>
+        <li><strong>Hand-wash basins.</strong> One at every entrance and in each zone (FDA, 2023), from a specialist supplier. The <a href="/guides/commercial-kitchen-sink-guide/">sink guide</a> explains what each sink is for.</li>
+        <li><strong>The cooking line.</strong> Gas stoves built burner by burner, under a range hood. Steaming suits rice and soft foods, so consider a gas rice steamer.</li>
+        <li><strong>Hot holding.</strong> A bain-marie keeps food hot during tray assembly. Buy it from a specialist supplier and give its size to whoever draws the layout.</li>
+        <li><strong>Trolleys.</strong> Enclosed trolleys keep trays covered on the way to the wards. Measure the lift and the doors first; the <a href="/guides/kitchen-trolley-guide/">trolley guide</a> lists what to check.</li>
+        <li><strong>Storage.</strong> Racks in three to six tiers keep stock off the floor, with wall shelving and cabinets for the rest. Add chillers and freezers for cold storage.</li>
         </ul>
         <figure class="art-fig">
         <img src="/site/img/projects/dmmmsu/03.webp" srcset="/site/img/projects/dmmmsu/03-thumb.webp 600w, /site/img/projects/dmmmsu/03.webp 1600w" sizes="(min-width:1024px) 704px, 100vw" width="1600" height="1200" alt="DMMMSU — stainless-steel tables and racks installed in the room" loading="lazy" decoding="async">
@@ -1406,9 +1407,9 @@ body{margin:0;background:#fff;color:#0E1116}
       <section id="hygiene" aria-labelledby="hygiene-h">
         <h2 id="hygiene-h">Surfaces, gaps and air</h2>
         <ul>
-        <li><strong>Smooth, welded steel.</strong> Our seams are welded and ground smooth, so food and moisture have no joints to collect in. See how to <a href="/guides/how-to-clean-and-care-for-stainless-steel/">clean stainless steel</a>.</li>
-        <li><strong>No gaps to clean around.</strong> Floor-standing pieces stand on square-tube posts with adjustable bullet feet, so they sit level and can be cleaned underneath. Ask for a backsplash as a note on your request.</li>
-        <li><strong>Air.</strong> Cooking, steaming and dishwashing give off heat and steam. A hood over the cooking line, with a fresh-air supply to replace the air it removes, keeps the room workable (American Society of Heating, Refrigerating and Air-Conditioning Engineers [ASHRAE], 2019). See <a href="/services/exhaust-and-fresh-air-systems/">exhaust and fresh-air systems</a>.</li>
+        <li><strong>Smooth, welded steel.</strong> Seams that are welded and ground smooth leave food and moisture no joints to collect in. See how to <a href="/guides/how-to-clean-and-care-for-stainless-steel/">clean stainless steel</a>.</li>
+        <li><strong>No gaps to clean around.</strong> Floor-standing pieces on adjustable feet sit level and can be cleaned underneath. Ask for a backsplash where a table meets a wall.</li>
+        <li><strong>Air.</strong> Cooking, steaming and dishwashing give off heat and steam. A hood over the cooking line, with a fresh-air supply to replace the air it removes, keeps the room workable (American Society of Heating, Refrigerating and Air-Conditioning Engineers [ASHRAE], 2019).</li>
         </ul>
         <div class="art-note">
         <p>This is planning advice, not legal advice. Ask your hospital’s infection control team, the city or municipal health office and the Bureau of Fire Protection (BFP) what applies before the drawings are fixed.</p>
@@ -1424,14 +1425,7 @@ body{margin:0;background:#fff;color:#0E1116}
         <li>Features and connections: the number of sinks, layers, shelves or burners, any backsplash, and the water, drain, gas and exhaust points.</li>
         <li>Delivery, installation and commissioning, and what is checked on delivery.</li>
         </ul>
-        <p>For reference, our made-to-order tables, sinks and stoves have a 1.5&nbsp;mm (16 gauge) top plate; bodies and shelving are 1.2&nbsp;mm. Describe what you need rather than one maker’s catalogue, and group related items, such as all tables and sinks, into one lot (GPPB, 2025). Send procurement questions to your agency’s bidding committee.</p>
-        <p>We are PhilGEPS-registered and supply schools, local government units and government agencies through public bidding: see <a href="/services/institutional-and-government-supply/">institutional and government supply</a>.</p>
-      </section>
-
-      <section id="help" aria-labelledby="help-h">
-        <h2 id="help-h">How Barro Kitchens can help</h2>
-        <p>For a larger project such as a hospital kitchen, send us a full <a href="/sales/clientinformationrequest/">project brief</a>. We design, fabricate, deliver and install, from a consultation and site visit through drawings, fabrication and commissioning to after-sales support. Everything is made to order, built to your exact dimensions.</p>
-        <p>For single items, request a quote online from the <a href="/catalogue/">catalogue</a>: an estimated range appears online, then our team sends the final quotation. No account is needed. We give a 12-month warranty on workmanship, and full-kitchen projects can add 12 months of preventive maintenance service (PMS) with KitchenShield™.</p>
+        <p>Describe what you need rather than one maker’s catalogue, and group related items, such as all tables and sinks, into one lot (GPPB, 2025). Send procurement questions to your agency’s bidding committee.</p>
       </section>
 
 <section id="faq" aria-labelledby="faq-h">
@@ -1443,22 +1437,25 @@ body{margin:0;background:#fff;color:#0E1116}
       </div>
       <div class="faq-item">
         <h3>What equipment does a hospital kitchen need?</h3>
-        <p>Stainless-steel work tables and sinks, hand-wash basins, a cooking line under a hood, hot holding, enclosed trolleys, racks, cold storage and a dishwashing line. Our tables, sinks, dish tables, racks, shelving, cabinets, gas stoves and hoods are made to order.</p>
+        <p>Stainless-steel work tables and sinks, hand-wash basins, a cooking line under a hood, hot holding, enclosed trolleys, racks, cold storage and a dishwashing line. Tables, sinks, dish tables, racks, shelving, cabinets, gas stoves and hoods can be made to order.</p>
       </div>
       <div class="faq-item">
-        <h3>How do you handle special diets in a hospital kitchen?</h3>
+        <h3>How are special diets handled in a hospital kitchen?</h3>
         <p>Give them their own preparation table, sink and utensils, away from raw meat and vegetables, with colour-coded tools. Add a small cooking point nearby and a labelled place to hold finished diet meals. Your dietitian sets the diets; the layout keeps them apart.</p>
       </div>
       <div class="faq-item">
-        <h3>Can you supply equipment for a hospital kitchen?</h3>
-        <p>Yes, we can quote it. Our made-to-order tables, sinks, dish tables, racks, shelving, cabinets, gas stoves and range hoods are built for restaurant, hotel, hospital, school and commissary kitchens, to your dimensions. For a larger project, send a full project brief.</p>
+        <h3>Can a fabricator supply equipment for a hospital kitchen?</h3>
+        <p>Yes, a fabricator can quote made-to-order tables, sinks, dish tables, racks, shelving, cabinets, gas stoves and range hoods, built to your dimensions. For a larger project, prepare a full brief first: the meals, the diet list and the six zones.</p>
       </div>
       <div class="faq-item">
-        <h3>Do you supply government buyers through public bidding?</h3>
-        <p>Yes. We are PhilGEPS-registered and supply schools, local government units and government agencies through public bidding. If you are writing a hospital specification, our product pages list every option and size limit. Send procurement questions to your agency’s bidding committee.</p>
+        <h3>How does a government hospital buy equipment through public bidding?</h3>
+        <p>A government-run hospital usually buys through public bidding. If you are writing the specification, state the size, the material and build, the features and connections, and the delivery and installation of each piece. Send procurement questions to your agency’s bidding committee.</p>
       </div>
     </div>
   </section>
+      <aside class="art-endnote" aria-label="About The Kitchen Guide">
+        <p>The Kitchen Guide is written by Barro Kitchens, a stainless-steel kitchen fabricator in Quezon City that makes <a href="/products/stainless-steel-dish-tables/">dish tables</a>, <a href="/products/stainless-steel-work-tables/">work tables</a>, <a href="/products/stainless-steel-sinks/">sinks</a> and <a href="/products/commercial-gas-stoves/">gas stoves</a>. Planning a kitchen? <a href="/sales/clientinformationrequest/">Send us a brief</a>.</p>
+      </aside>
       <p class="art-copy">© 2026 Barro Industries OPC. All rights reserved. The text and designs on this page are our own work and may not be copied or reused without written permission. Photographs are credited where they appear.</p>
     </article>
   </div>
@@ -1509,21 +1506,6 @@ body{margin:0;background:#fff;color:#0E1116}
   </div>
 </section>
 
-<section class="pg-cta" id="get-a-quote" aria-labelledby="cta-h">
-  <div class="site-wrap pg-cta-in">
-    <div>
-      <p class="eyebrow">Get started</p>
-      <h2 id="cta-h">Tell us about your project</h2>
-      <p class="site-lead">Tell us what you need and we will come back with a quotation. No account needed.</p>
-    </div>
-    <div class="pg-cta-actions">
-      <a class="site-btn site-btn-primary" href="/sales/clientinformationrequest/">Send a project brief</a>
-      <a class="site-btn site-btn-outline" href="/catalogue/?quote=1">Get a quote</a>
-      <a class="site-btn site-btn-outline" href="https://m.me/barrokitchens" rel="noopener" target="_blank" data-brand><svg class="msg-ic" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>Message us</a>
-      <p class="pg-cta-or">Sales inquiries: <a href="tel:+639208018475">0920 801 8475</a><br>or call <a href="tel:+639276836300">0927 683 6300</a><br>or email <a href="mailto:hello@barroindustries.com">hello@barroindustries.com</a></p>
-    </div>
-  </div>
-</section>
 </main>
 
 <footer id="site-footer">

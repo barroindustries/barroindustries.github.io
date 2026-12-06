@@ -10,7 +10,7 @@
      from the JSON-LD data block below) and no style attribute. The scripts are the shared /js/site.js (phone menu) and /js/late-fonts.js. Not in the service
      worker's PRECACHE. Edit the text in the page, then keep the title, description, canonical, Open Graph, JSON-LD (the FAQ and the breadcrumb) and the visible
      text in step: tests/content-assets.test.mjs pins all of them. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com https://connect.facebook.net; style-src 'self' 'sha256-wr4//gmTYh2Xq32nyG30EUxCihpAEfGjaYMYaBClDr4=' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://www.google.com https://googleads.g.doubleclick.net https://www.googleadservices.com https://www.facebook.com; connect-src 'self' https://www.google.com https://googleads.g.doubleclick.net https://www.googleadservices.com https://*.google.com https://www.facebook.com https://connect.facebook.net; frame-src https://td.doubleclick.net https://www.googletagmanager.com; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com https://connect.facebook.net; style-src 'self' 'sha256-1UuzAD+DAYYJsgjZ9N6LTBkkjCLPvVuSpsx0/SUmKfY=' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://www.google.com https://googleads.g.doubleclick.net https://www.googleadservices.com https://www.facebook.com; connect-src 'self' https://www.google.com https://googleads.g.doubleclick.net https://www.googleadservices.com https://*.google.com https://www.facebook.com https://connect.facebook.net; frame-src https://td.doubleclick.net https://www.googletagmanager.com; object-src 'none'; base-uri 'self'; form-action 'self'">
 <title>Community Kitchen Equipment: LGUs and Parishes | Barro Kitchens</title>
 <meta name="description" content="Community kitchen equipment from Barro Kitchens (Barro Industries): plan batch cooking, tough simple equipment, storage and power cuts for feeding programmes.">
 <link rel="canonical" href="https://barroindustries.com/guides/community-kitchen-lgu/">
@@ -205,7 +205,7 @@
           "name": "How does an LGU buy kitchen equipment?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Usually through public bidding, and the procurement rules allow other ways in some cases. Describe the need, give sizes, grade and thickness, and state delivery and installation. Ask your procurement office and the bidding committee (BAC) which one applies, and read our government bidding guide for the specification side."
+            "text": "Usually through public bidding, and the procurement rules allow other ways in some cases. Describe the need, give sizes, grade and thickness, and state delivery and installation. Ask your procurement office and the bidding committee (BAC) which one applies, and read the government bidding guide for the specification side."
           }
         },
         {
@@ -213,15 +213,15 @@
           "name": "Can community kitchen equipment be mobile?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Our stainless steel racks come with or without wheels, in three to six tiers. Other mobile pieces, such as a serving table on casters, are not listed products, but we can fabricate stainless-steel items to your drawing. Send a sketch with the sizes, the load and how it will be moved."
+            "text": "Yes. A stainless steel rack can have wheels, and other mobile pieces, such as a serving table on casters, can be fabricated to a drawing. Give the maker a sketch with the sizes, the load and how it will be moved."
           }
         },
         {
           "@type": "Question",
-          "name": "Do you supply and install equipment for local governments?",
+          "name": "What should the one-page routine at the stove cover?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Yes. We supply and install stainless-steel equipment for schools, LGUs and government agencies through public bidding, and Barro Industries OPC is PhilGEPS-registered. We work across Metro Manila and Luzon from Quezon City."
+            "text": "How to light each burner and how to shut it off, where the main gas shut-off is, how to clean the steel and the hood filters, and who checks the kitchen at the start and the end of each cooking day."
           }
         }
       ]
@@ -1043,7 +1043,7 @@ body{margin:0;background:#fff;color:#0E1116}
 #site .art p,#site .art li{color:var(--site-ink);font-size:1.0625rem;line-height:1.72}
 #site .art h2{margin-top:clamp(44px,5.4vw,64px);margin-bottom:0;font-size:clamp(1.75rem,1.5vw + 1.25rem,2.35rem);scroll-margin-top:calc(var(--site-head) + 12px)}
 #site .art h2+*{margin-top:16px}
-#site .art h3{margin-top:34px;margin-bottom:0;font-size:clamp(1.25rem,.6vw + 1.1rem,1.5rem);line-height:1.25}
+#site .art h3{margin-top:34px;margin-bottom:0;font-size:clamp(1.25rem,.6vw + 1.1rem,1.5rem);line-height:1.25}#site .art .pg-card h3{margin:0 0 8px}
 #site .art h3+*{margin-top:10px}
 #site .art a{color:var(--site-navy);text-decoration-color:var(--site-gold);text-underline-offset:3px}
 #site .art a:hover{text-decoration-thickness:2px}
@@ -1064,6 +1064,8 @@ body{margin:0;background:#fff;color:#0E1116}
 #site .art-keys li{font-size:1.0625rem}
 #site .art-note{padding:16px 20px;border-left:3px solid var(--site-gold);background:var(--site-paper);color:var(--site-muted)}
 #site .art-note p{color:var(--site-muted);font-size:1rem;line-height:1.65}
+/* the one quiet note about Barro Kitchens at the end of every guide (owner 2026-12-06: the guide informs; scripts/guide-endnote.js) */
+#site .art-endnote{margin-top:32px}#site .art-endnote p{margin:0;color:var(--site-muted);font-size:.875rem;line-height:1.6}#site .art-endnote a{color:inherit;text-decoration-color:var(--site-line-gold);text-underline-offset:2px}
 
 /* ── a table inside the article: the same stacked-card table as the service pages, set a little tighter ── */
 #site .art .pg-table-wrap{margin-top:22px}
@@ -1304,7 +1306,7 @@ body{margin:0;background:#fff;color:#0E1116}
       <p class="site-lead">Local governments, parishes and community groups run kitchens for feeding programmes, events and disaster response. These kitchens cook large volumes with simple, tough equipment. This guide covers what to plan.</p>
       <p class="art-meta"><span>By Barro Kitchens</span><span aria-hidden="true">·</span><time datetime="2026-11-19">November 2026</time><span aria-hidden="true">·</span><span>6 min read</span></p>
       <p class="art-meta-note"><a href="/guides/editorial-standards/">How we research and cite</a></p>
-      <p class="pg-hero-cta"><a class="site-btn site-btn-primary" href="/catalogue/?quote=1">Get a quote</a><a class="site-btn site-btn-outline" href="#jobs">Start with the three jobs</a></p>
+      <p class="pg-hero-cta"><a class="site-btn site-btn-primary" href="#jobs">Start with the three jobs</a></p>
     </div>
     <figure class="pg-hero-media">
       <img src="/site/img/guides/community-kitchen-lgu.webp" srcset="/site/img/guides/community-kitchen-lgu-thumb.webp 600w, /site/img/guides/community-kitchen-lgu-1000.webp 1000w, /site/img/guides/community-kitchen-lgu.webp 1600w" sizes="(min-width:900px) 520px, 70vw" width="1600" height="1200" alt="A very large black pot of rice cooked with meat and carrots, cooking outdoors on grass" fetchpriority="high" decoding="async">
@@ -1328,7 +1330,6 @@ body{margin:0;background:#fff;color:#0E1116}
           <li><a href="#outage">Power cuts and disaster readiness</a></li>
           <li><a href="#stores">Storing donated and relief goods</a></li>
           <li><a href="#buying">Buying through public bidding</a></li>
-          <li><a href="#help">How Barro Kitchens can help</a></li>
           <li><a href="#faq">Questions and answers</a></li>
       </ol>
     </nav>
@@ -1356,20 +1357,20 @@ body{margin:0;background:#fff;color:#0E1116}
         <caption>What a community kitchen needs, and what to check</caption>
         <thead><tr><th scope="col">Need</th><th scope="col">Equipment</th><th scope="col">What to check</th></tr></thead>
         <tbody>
-        <tr><th scope="row">Batch cooking</th><td data-label="Equipment"><a href="/products/commercial-gas-stoves/">Gas stoves</a> with high-pressure and soup burners for stock pots, and large pots.</td><td data-label="What to check">Burner positions that match your pot sizes, and room to lift and stir.</td></tr>
-        <tr><th scope="row">Rice</th><td data-label="Equipment">The catalogue’s six-tray gas rice steamer, or rice in large pots.</td><td data-label="What to check">The trays or pots you need at one meal.</td></tr>
-        <tr><th scope="row">Preparation</th><td data-label="Equipment">Long <a href="/products/stainless-steel-work-tables/">work tables</a> and <a href="/products/stainless-steel-sinks/">sink tables</a> with up to four sinks.</td><td data-label="What to check">Table length that fits the room, and a sink for each step of washing.</td></tr>
+        <tr><th scope="row">Batch cooking</th><td data-label="Equipment">Gas stoves with high-pressure and soup burners for stock pots, and large pots.</td><td data-label="What to check">Burner positions that match your pot sizes, and room to lift and stir.</td></tr>
+        <tr><th scope="row">Rice</th><td data-label="Equipment">A gas rice steamer, or rice in large pots.</td><td data-label="What to check">The trays or pots you need at one meal.</td></tr>
+        <tr><th scope="row">Preparation</th><td data-label="Equipment">Long work tables and sink tables with several sinks.</td><td data-label="What to check">Table length that fits the room, and a sink for each step of washing.</td></tr>
         <tr><th scope="row">Serving</th><td data-label="Equipment">A counter where people line up.</td><td data-label="What to check">A one-way queue and space for trays or containers.</td></tr>
-        <tr><th scope="row">Storage</th><td data-label="Equipment"><a href="/products/stainless-steel-racks/">Racks</a>, <a href="/products/stainless-steel-shelving/">wall shelving</a> and <a href="/products/stainless-steel-cabinets/">cabinets</a>.</td><td data-label="What to check">Height, load and a floor that stays clear.</td></tr>
+        <tr><th scope="row">Storage</th><td data-label="Equipment">Racks, wall shelving and cabinets.</td><td data-label="What to check">Height, load and a floor that stays clear.</td></tr>
         </tbody>
         </table>
         </div>
-        <p>Pots and serving pans are bought separately, so give us their sizes. Serving counters are not a listed product, but we can fabricate stainless-steel items to your drawing: see <a href="/services/stainless-steel-fabrication/">stainless-steel fabrication</a>.</p>
+        <p>Pots and serving pans are bought separately, so note their sizes. A serving counter can be fabricated in stainless steel to a drawing.</p>
       </section>
 
       <section id="simple" aria-labelledby="simple-h">
         <h2 id="simple-h">Simple, tough and easy to teach</h2>
-        <p>Volunteers and rotating cooks mean nobody knows the kitchen by heart, so choose equipment that is simple to run and hard to break. Gas burners with simple manual controls are easy to teach. Stainless steel does not chip or peel, and it wipes clean. Our made-to-order tables, sinks and stoves have a 1.5&nbsp;mm (16 gauge) top plate, bodies and shelving of 1.2&nbsp;mm, seams welded and ground smooth, and square-tube posts with adjustable bullet feet.</p>
+        <p>Volunteers and rotating cooks mean nobody knows the kitchen by heart, so choose equipment that is simple to run and hard to break. Gas burners with simple manual controls are easy to teach. Stainless steel does not chip or peel, and it wipes clean.</p>
         <p>Fewer parts means fewer failures, so leave out features you will not use. Then fix a one-page routine near the stove:</p>
         <ul class="art-check">
         <li>How to light each burner and how to shut it off.</li>
@@ -1384,7 +1385,7 @@ body{margin:0;background:#fff;color:#0E1116}
         <p>Gas cooking works without electricity, which is why many community kitchens cook on gas. But a power cut also stops the exhaust blower, the lights, the pumps and the chillers. Plan for it:</p>
         <ul>
         <li><strong>Air.</strong> A gas flame needs fresh air and gives off hot gas. If the blower stops, open doors and windows, cook where air can move and never run gas appliances in a closed room (Health and Safety Executive, 2017). Ask the Bureau of Fire Protection (BFP) what it expects of a kitchen used in emergencies.</li>
-        <li><strong>Gas.</strong> Keep cylinders outside in a secured cage, with a marked manual shut-off that everyone can find, and check hoses and joints on a routine (Canadian Centre for Occupational Health and Safety, 2022; Department of Energy, 2019). See our <a href="/guides/lpg-gas-line-for-restaurants/">LPG gas line guide</a> and <a href="/guides/gas-leak-safety-commercial-kitchen/">gas leak safety guide</a>.</li>
+        <li><strong>Gas.</strong> Keep cylinders outside in a secured cage, with a marked manual shut-off that everyone can find, and check hoses and joints on a routine (Canadian Centre for Occupational Health and Safety, 2022; Department of Energy, 2019). See the <a href="/guides/lpg-gas-line-for-restaurants/">LPG gas line guide</a> and <a href="/guides/gas-leak-safety-commercial-kitchen/">gas leak safety guide</a>.</li>
         <li><strong>Water.</strong> Store water for cooking and washing, and use a sink table with several sinks so that dishes can be washed by hand in steps (Minnesota Department of Health, n.d.).</li>
         </ul>
         <figure class="art-fig">
@@ -1395,19 +1396,12 @@ body{margin:0;background:#fff;color:#0E1116}
 
       <section id="stores" aria-labelledby="stores-h">
         <h2 id="stores-h">Storing donated and relief goods</h2>
-        <p>Donations arrive in surges: rice, cans, vegetables and relief packs. Keep them off the floor, dry and sorted. Racks of three to six tiers, wall shelving and closed cabinets give three kinds of storage. Our racks come with or without wheels, built to your size, and a rack on wheels moves to where it is needed. Weigh the heaviest load and keep it low, keep dry goods apart from cleaning supplies and cooked food, and label each tier. The catalogue lists chillers and freezers under Refrigeration: plan their power, and decide what is lost if it stops. See our <a href="/guides/commercial-storage-rack-guide/">storage rack guide</a>.</p>
+        <p>Donations arrive in surges: rice, cans, vegetables and relief packs. Keep them off the floor, dry and sorted. Racks, wall shelving and closed cabinets give three kinds of storage. A rack on wheels moves to where it is needed. Weigh the heaviest load and keep it low, keep dry goods apart from cleaning supplies and cooked food, and label each tier. If chillers and freezers are used, plan their power, and decide what is lost if it stops. See the <a href="/guides/commercial-storage-rack-guide/">storage rack guide</a>.</p>
       </section>
 
       <section id="buying" aria-labelledby="buying-h">
         <h2 id="buying-h">Buying through public bidding</h2>
-        <p>Public bidding is the usual way local governments buy, and the procurement rules allow other ways in some cases. Ask your procurement office and the bidding committee (BAC) which one applies to you. A clear specification helps: describe the need (how many people, what menu, gas only), give sizes in millimetres, the grade and the thickness, and state delivery and installation. Our <a href="/guides/government-bidding-kitchen-equipment/">government bidding guide</a> covers specifications, lots and acceptance.</p>
-        <p>Barro Industries OPC is PhilGEPS-registered, and we supply and install through public bidding: see <a href="/services/institutional-and-government-supply/">institutional and government supply</a>. Our completed government projects are <a href="/work/ispsc-2026/">ISPSC</a>, where we fabricated and installed work tables, sinks, gas ranges and exhaust hoods in a school room in March 2026, and <a href="/work/dmmmsu-2022-2023/">DMMMSU</a>, where we delivered and installed stainless-steel equipment on campus in La Union.</p>
-      </section>
-
-      <section id="help" aria-labelledby="help-h">
-        <h2 id="help-h">How Barro Kitchens can help</h2>
-        <p>We design, fabricate, deliver and install, and we have 23 years in business. Our product pages list canteens among the places our tables, sinks, racks and cabinets are used, each built to your size, and our <a href="/services/commercial-kitchen-fit-out/">kitchen fit-outs</a> add the hood, fresh air, gas line and fire suppression, commissioned on site.</p>
-        <p>Start with the <a href="/sales/clientinformationrequest/">project brief</a>: add the number of people you feed, your menu and the room. Or configure items in the <a href="/catalogue/">catalogue</a> and request a quote online. An estimated range appears as your list grows, then our team sends the final quotation. No account is needed. We give a 12-month warranty on workmanship, and full-kitchen projects can add 12 months of preventive maintenance service (PMS) with KitchenShield™.</p>
+        <p>Public bidding is the usual way local governments buy, and the procurement rules allow other ways in some cases. Ask your procurement office and the bidding committee (BAC) which one applies to you. A clear specification helps: describe the need (how many people, what menu, gas only), give sizes in millimetres, the grade and the thickness, and state delivery and installation. The <a href="/guides/government-bidding-kitchen-equipment/">government bidding guide</a> covers specifications, lots and acceptance.</p>
       </section>
 
 <section id="faq" aria-labelledby="faq-h">
@@ -1423,18 +1417,21 @@ body{margin:0;background:#fff;color:#0E1116}
       </div>
       <div class="faq-item">
         <h3>How does an LGU buy kitchen equipment?</h3>
-        <p>Usually through public bidding, and the procurement rules allow other ways in some cases. Describe the need, give sizes, grade and thickness, and state delivery and installation. Ask your procurement office and the bidding committee (BAC) which one applies, and read our government bidding guide for the specification side.</p>
+        <p>Usually through public bidding, and the procurement rules allow other ways in some cases. Describe the need, give sizes, grade and thickness, and state delivery and installation. Ask your procurement office and the bidding committee (BAC) which one applies, and read the government bidding guide for the specification side.</p>
       </div>
       <div class="faq-item">
         <h3>Can community kitchen equipment be mobile?</h3>
-        <p>Our stainless steel racks come with or without wheels, in three to six tiers. Other mobile pieces, such as a serving table on casters, are not listed products, but we can fabricate stainless-steel items to your drawing. Send a sketch with the sizes, the load and how it will be moved.</p>
+        <p>Yes. A stainless steel rack can have wheels, and other mobile pieces, such as a serving table on casters, can be fabricated to a drawing. Give the maker a sketch with the sizes, the load and how it will be moved.</p>
       </div>
       <div class="faq-item">
-        <h3>Do you supply and install equipment for local governments?</h3>
-        <p>Yes. We supply and install stainless-steel equipment for schools, LGUs and government agencies through public bidding, and Barro Industries OPC is PhilGEPS-registered. We work across Metro Manila and Luzon from Quezon City.</p>
+        <h3>What should the one-page routine at the stove cover?</h3>
+        <p>How to light each burner and how to shut it off, where the main gas shut-off is, how to clean the steel and the hood filters, and who checks the kitchen at the start and the end of each cooking day.</p>
       </div>
     </div>
   </section>
+      <aside class="art-endnote" aria-label="About The Kitchen Guide">
+        <p>The Kitchen Guide is written by Barro Kitchens, a stainless-steel kitchen fabricator in Quezon City that makes <a href="/services/commercial-kitchen-fit-out/">complete kitchens</a>, <a href="/products/commercial-gas-stoves/">gas stoves</a>, <a href="/products/stainless-steel-work-tables/">work tables</a> and <a href="/products/stainless-steel-sinks/">sinks</a>. Planning a kitchen? <a href="/sales/clientinformationrequest/">Send us a brief</a>.</p>
+      </aside>
       <p class="art-copy">© 2026 Barro Industries OPC. All rights reserved. The text and designs on this page are our own work and may not be copied or reused without written permission. Photographs are credited where they appear.</p>
     </article>
   </div>
@@ -1485,21 +1482,6 @@ body{margin:0;background:#fff;color:#0E1116}
   </div>
 </section>
 
-<section class="pg-cta" id="get-a-quote" aria-labelledby="cta-h">
-  <div class="site-wrap pg-cta-in">
-    <div>
-      <p class="eyebrow">Get started</p>
-      <h2 id="cta-h">Tell us about your project</h2>
-      <p class="site-lead">Tell us what you need and we will come back with a quotation. No account needed.</p>
-    </div>
-    <div class="pg-cta-actions">
-      <a class="site-btn site-btn-primary" href="/sales/clientinformationrequest/">Send a project brief</a>
-      <a class="site-btn site-btn-outline" href="/catalogue/?quote=1">Get a quote</a>
-      <a class="site-btn site-btn-outline" href="https://m.me/barrokitchens" rel="noopener" target="_blank" data-brand><svg class="msg-ic" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>Message us</a>
-      <p class="pg-cta-or">Sales inquiries: <a href="tel:+639208018475">0920 801 8475</a><br>or call <a href="tel:+639276836300">0927 683 6300</a><br>or email <a href="mailto:hello@barroindustries.com">hello@barroindustries.com</a></p>
-    </div>
-  </div>
-</section>
 </main>
 
 <footer id="site-footer">

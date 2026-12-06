@@ -10,7 +10,7 @@
      from the JSON-LD data block below) and no style attribute. The scripts are the shared /js/site.js (phone menu) and /js/late-fonts.js. Not in the service
      worker's PRECACHE. Edit the text in the page, then keep the title, description, canonical, Open Graph, JSON-LD (the FAQ and the breadcrumb) and the visible
      text in step: tests/content-assets.test.mjs pins all of them. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com https://connect.facebook.net; style-src 'self' 'sha256-wr4//gmTYh2Xq32nyG30EUxCihpAEfGjaYMYaBClDr4=' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://www.google.com https://googleads.g.doubleclick.net https://www.googleadservices.com https://www.facebook.com; connect-src 'self' https://www.google.com https://googleads.g.doubleclick.net https://www.googleadservices.com https://*.google.com https://www.facebook.com https://connect.facebook.net; frame-src https://td.doubleclick.net https://www.googletagmanager.com; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com https://connect.facebook.net; style-src 'self' 'sha256-1UuzAD+DAYYJsgjZ9N6LTBkkjCLPvVuSpsx0/SUmKfY=' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://www.google.com https://googleads.g.doubleclick.net https://www.googleadservices.com https://www.facebook.com; connect-src 'self' https://www.google.com https://googleads.g.doubleclick.net https://www.googleadservices.com https://*.google.com https://www.facebook.com https://connect.facebook.net; frame-src https://td.doubleclick.net https://www.googletagmanager.com; object-src 'none'; base-uri 'self'; form-action 'self'">
 <title>How to Read a Kitchen Floor Plan: Symbols | Barro Kitchens</title>
 <meta name="description" content="How to read a kitchen floor plan: scale, symbols, abbreviations and what to mark before a quote. By Barro Kitchens (Barro Industries) in Quezon City.">
 <link rel="canonical" href="https://barroindustries.com/guides/how-to-read-a-kitchen-floor-plan/">
@@ -217,10 +217,10 @@
         },
         {
           "@type": "Question",
-          "name": "Can I send a hand-drawn floor plan or a photo of one?",
+          "name": "Is a hand-drawn floor plan, or a photo of one, enough to start?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Yes. A hand sketch with the room’s length, width and ceiling height is enough to start. You can attach a photo or screenshot of a plan in our project brief. We confirm every measurement at the site visit."
+            "text": "Yes. A hand sketch with the room’s length, width and ceiling height is enough to start, and a photo or screenshot of a plan can go with it. Every measurement should be confirmed at the site visit."
           }
         }
       ]
@@ -1042,7 +1042,7 @@ body{margin:0;background:#fff;color:#0E1116}
 #site .art p,#site .art li{color:var(--site-ink);font-size:1.0625rem;line-height:1.72}
 #site .art h2{margin-top:clamp(44px,5.4vw,64px);margin-bottom:0;font-size:clamp(1.75rem,1.5vw + 1.25rem,2.35rem);scroll-margin-top:calc(var(--site-head) + 12px)}
 #site .art h2+*{margin-top:16px}
-#site .art h3{margin-top:34px;margin-bottom:0;font-size:clamp(1.25rem,.6vw + 1.1rem,1.5rem);line-height:1.25}
+#site .art h3{margin-top:34px;margin-bottom:0;font-size:clamp(1.25rem,.6vw + 1.1rem,1.5rem);line-height:1.25}#site .art .pg-card h3{margin:0 0 8px}
 #site .art h3+*{margin-top:10px}
 #site .art a{color:var(--site-navy);text-decoration-color:var(--site-gold);text-underline-offset:3px}
 #site .art a:hover{text-decoration-thickness:2px}
@@ -1063,6 +1063,8 @@ body{margin:0;background:#fff;color:#0E1116}
 #site .art-keys li{font-size:1.0625rem}
 #site .art-note{padding:16px 20px;border-left:3px solid var(--site-gold);background:var(--site-paper);color:var(--site-muted)}
 #site .art-note p{color:var(--site-muted);font-size:1rem;line-height:1.65}
+/* the one quiet note about Barro Kitchens at the end of every guide (owner 2026-12-06: the guide informs; scripts/guide-endnote.js) */
+#site .art-endnote{margin-top:32px}#site .art-endnote p{margin:0;color:var(--site-muted);font-size:.875rem;line-height:1.6}#site .art-endnote a{color:inherit;text-decoration-color:var(--site-line-gold);text-underline-offset:2px}
 
 /* ── a table inside the article: the same stacked-card table as the service pages, set a little tighter ── */
 #site .art .pg-table-wrap{margin-top:22px}
@@ -1303,7 +1305,7 @@ body{margin:0;background:#fff;color:#0E1116}
       <p class="site-lead">A kitchen floor plan shows the room, the equipment and the utilities in one drawing. This guide explains scale, sizes in millimetres and metres, symbols and abbreviations. It also shows what to mark before you ask for a quote.</p>
       <p class="art-meta"><span>By Barro Kitchens</span><span aria-hidden="true">·</span><time datetime="2026-11-23">November 2026</time><span aria-hidden="true">·</span><span>6 min read</span></p>
       <p class="art-meta-note"><a href="/guides/editorial-standards/">How we research and cite</a></p>
-      <p class="pg-hero-cta"><a class="site-btn site-btn-primary" href="/catalogue/?quote=1">Get a quote</a><a class="site-btn site-btn-outline" href="#scale">Read the scale</a></p>
+      <p class="pg-hero-cta"><a class="site-btn site-btn-primary" href="#scale">Read the scale</a></p>
     </div>
     <figure class="pg-hero-media">
       <img src="/site/img/guides/how-to-read-a-kitchen-floor-plan.webp" srcset="/site/img/guides/how-to-read-a-kitchen-floor-plan-thumb.webp 600w, /site/img/guides/how-to-read-a-kitchen-floor-plan-1000.webp 1000w, /site/img/guides/how-to-read-a-kitchen-floor-plan.webp 1600w" sizes="(min-width:900px) 520px, 70vw" width="1600" height="1200" alt="A black-and-white historic architectural drawing of café-restaurant floor plans, with room labels and a scale note" fetchpriority="high" decoding="async">
@@ -1326,7 +1328,6 @@ body{margin:0;background:#fff;color:#0E1116}
           <li><a href="#symbols">Common symbols</a></li>
           <li><a href="#abbreviations">Common abbreviations</a></li>
           <li><a href="#mark">What to mark before you ask for a quote</a></li>
-          <li><a href="#help">How Barro Kitchens can help</a></li>
           <li><a href="#faq">Questions and answers</a></li>
       </ol>
     </nav>
@@ -1432,14 +1433,6 @@ body{margin:0;background:#fff;color:#0E1116}
         <p>Britain’s Health and Safety Executive (2017) says a ventilation designer needs the amount and type of equipment, the menu, the number of meals and the busiest demands. It also says the space available can limit where air can come in and go out. A plan with your menu beside it answers many of those questions at once.</p>
       </section>
 
-      <section id="help" aria-labelledby="help-h">
-        <h2 id="help-h">How Barro Kitchens can help</h2>
-        <h3>The project brief</h3>
-        <p>Our <a href="/sales/clientinformationrequest/">project brief</a> asks for the approximate floor area in square metres and the dimensions, if you know them. It asks whether you have a floor plan, and which utilities are on site: LPG, natural gas, electricity, water, drainage and any existing exhaust. You can attach a photo or screenshot of your plan in the Photos step, with up to 20 photos in all. You can leave blank anything you are unsure of.</p>
-        <h3>The site visit</h3>
-        <p>Every project starts with a consultation and a site visit, where we take measurements. We then plan the layout and prepare drawings. Our equipment is built by our own team. We give a 12-month warranty on workmanship. Full-kitchen projects can add 12 months of preventive maintenance service (PMS) with KitchenShield™. See our <a href="/services/commercial-kitchen-fit-out/">commercial kitchen fit-out</a> service.</p>
-      </section>
-
 <section id="faq" aria-labelledby="faq-h">
     <h2 id="faq-h">Frequently asked questions</h2>
     <div class="faq-list">
@@ -1460,11 +1453,14 @@ body{margin:0;background:#fff;color:#0E1116}
         <p>Usually floor drain, hand sink and refrigerator. Other common labels are WT for work table, RH for range hood, EXH for exhaust and FA for fresh air. Abbreviations vary, so ask the person who drew the plan about any the legend does not explain.</p>
       </div>
       <div class="faq-item">
-        <h3>Can I send a hand-drawn floor plan or a photo of one?</h3>
-        <p>Yes. A hand sketch with the room’s length, width and ceiling height is enough to start. You can attach a photo or screenshot of a plan in our project brief. We confirm every measurement at the site visit.</p>
+        <h3>Is a hand-drawn floor plan, or a photo of one, enough to start?</h3>
+        <p>Yes. A hand sketch with the room’s length, width and ceiling height is enough to start, and a photo or screenshot of a plan can go with it. Every measurement should be confirmed at the site visit.</p>
       </div>
     </div>
   </section>
+      <aside class="art-endnote" aria-label="About The Kitchen Guide">
+        <p>The Kitchen Guide is written by Barro Kitchens, a stainless-steel kitchen fabricator in Quezon City that makes <a href="/services/commercial-kitchen-fit-out/">complete kitchens</a>. Planning a kitchen? <a href="/sales/clientinformationrequest/">Send us a brief</a>.</p>
+      </aside>
       <p class="art-copy">© 2026 Barro Industries OPC. All rights reserved. The text and designs on this page are our own work and may not be copied or reused without written permission. Photographs are credited where they appear.</p>
     </article>
   </div>
@@ -1518,21 +1514,6 @@ body{margin:0;background:#fff;color:#0E1116}
   </div>
 </section>
 
-<section class="pg-cta" id="get-a-quote" aria-labelledby="cta-h">
-  <div class="site-wrap pg-cta-in">
-    <div>
-      <p class="eyebrow">Get started</p>
-      <h2 id="cta-h">Tell us about your project</h2>
-      <p class="site-lead">Tell us what you need and we will come back with a quotation. No account needed.</p>
-    </div>
-    <div class="pg-cta-actions">
-      <a class="site-btn site-btn-primary" href="/sales/clientinformationrequest/">Send a project brief</a>
-      <a class="site-btn site-btn-outline" href="/catalogue/?quote=1">Get a quote</a>
-      <a class="site-btn site-btn-outline" href="https://m.me/barrokitchens" rel="noopener" target="_blank" data-brand><svg class="msg-ic" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>Message us</a>
-      <p class="pg-cta-or">Sales inquiries: <a href="tel:+639208018475">0920 801 8475</a><br>or call <a href="tel:+639276836300">0927 683 6300</a><br>or email <a href="mailto:hello@barroindustries.com">hello@barroindustries.com</a></p>
-    </div>
-  </div>
-</section>
 </main>
 
 <footer id="site-footer">

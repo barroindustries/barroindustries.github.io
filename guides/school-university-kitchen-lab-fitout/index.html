@@ -10,7 +10,7 @@
      from the JSON-LD data block below) and no style attribute. The scripts are the shared /js/site.js (phone menu) and /js/late-fonts.js. Not in the service
      worker's PRECACHE. Edit the text in the page, then keep the title, description, canonical, Open Graph, JSON-LD (the FAQ and the breadcrumb) and the visible
      text in step: tests/content-assets.test.mjs pins all of them. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com https://connect.facebook.net; style-src 'self' 'sha256-wr4//gmTYh2Xq32nyG30EUxCihpAEfGjaYMYaBClDr4=' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://www.google.com https://googleads.g.doubleclick.net https://www.googleadservices.com https://www.facebook.com; connect-src 'self' https://www.google.com https://googleads.g.doubleclick.net https://www.googleadservices.com https://*.google.com https://www.facebook.com https://connect.facebook.net; frame-src https://td.doubleclick.net https://www.googletagmanager.com; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com https://connect.facebook.net; style-src 'self' 'sha256-1UuzAD+DAYYJsgjZ9N6LTBkkjCLPvVuSpsx0/SUmKfY=' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://www.google.com https://googleads.g.doubleclick.net https://www.googleadservices.com https://www.facebook.com; connect-src 'self' https://www.google.com https://googleads.g.doubleclick.net https://www.googleadservices.com https://*.google.com https://www.facebook.com https://connect.facebook.net; frame-src https://td.doubleclick.net https://www.googletagmanager.com; object-src 'none'; base-uri 'self'; form-action 'self'">
 <title>Stainless Steel for School Kitchens and Labs | Barro Kitchens</title>
 <meta name="description" content="What stainless steel a school needs for canteens, HRM training kitchens and science labs, and how public bidding fits in. By Barro Kitchens (Barro Industries).">
 <link rel="canonical" href="https://barroindustries.com/guides/school-university-kitchen-lab-fitout/">
@@ -188,7 +188,7 @@
           "name": "What stainless steel equipment does a canteen or training kitchen need?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Work tables, sinks, a cooking line under a range hood, racks, shelving or cabinets for storage, and a dishwashing area. A canteen adds a serving counter and hot holding for batch cooking. Our tables, sinks, gas stoves, hoods, racks, shelving and cabinets are made to order, built to your dimensions."
+            "text": "Work tables, sinks, a cooking line under a range hood, racks, shelving or cabinets for storage, and a dishwashing area. A canteen adds a serving counter and hot holding for batch cooking."
           }
         },
         {
@@ -196,7 +196,7 @@
           "name": "What does an HRM training kitchen need?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Student stations with work tables and sinks, an instructor’s demonstration table, a cooking line under a hood, a baking corner and a dishwashing area. Leave aisles wide enough for groups to move safely. Send a project brief with your room measurements and we plan the layout with you."
+            "text": "Student stations with work tables and sinks, an instructor’s demonstration table, a cooking line under a hood, a baking corner and a dishwashing area. Leave aisles wide enough for groups to move safely. Give the fabricator your room measurements, so the layout can be drawn to fit."
           }
         },
         {
@@ -204,7 +204,7 @@
           "name": "Which stainless steel grade is right for a laboratory?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "We use food-grade SS304 as standard, and laboratory-grade SS316 is available on request for laboratories and science rooms. If chemicals will touch the tables or sinks, name them when you ask for a quotation. Say you need SS316 when you message us or send a project brief."
+            "text": "Laboratory-grade SS316 suits laboratories and science rooms, and food-grade SS304 suits kitchens. If chemicals will touch the tables or sinks, name them when you ask for a quotation, and say whether you need SS316."
           }
         },
         {
@@ -212,15 +212,15 @@
           "name": "How do state universities and public schools buy stainless equipment?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Through public bidding, run by the agency’s bidding committee. Write specifications that state sizes, grade, finish and features, and send procurement questions to that committee. We are PhilGEPS-registered and supply government agencies through public bidding."
+            "text": "Through public bidding, run by the agency’s bidding committee. Write specifications that state sizes, grade, finish and features, and send procurement questions to that committee."
           }
         },
         {
           "@type": "Question",
-          "name": "Can you deliver and install outside Metro Manila?",
+          "name": "Can equipment be delivered and installed outside Metro Manila?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Yes. We have completed projects across Luzon, from Ilocos Sur in the north to Batangas in the south, including the ISPSC and DMMMSU projects on our work pages. We design, fabricate, deliver and install, then commission everything on site."
+            "text": "Ask each supplier whether delivery, installation and commissioning on site are included for your location, and who carries them out. This matters most when the campus is far from the supplier, so write it into the specification."
           }
         }
       ]
@@ -1042,7 +1042,7 @@ body{margin:0;background:#fff;color:#0E1116}
 #site .art p,#site .art li{color:var(--site-ink);font-size:1.0625rem;line-height:1.72}
 #site .art h2{margin-top:clamp(44px,5.4vw,64px);margin-bottom:0;font-size:clamp(1.75rem,1.5vw + 1.25rem,2.35rem);scroll-margin-top:calc(var(--site-head) + 12px)}
 #site .art h2+*{margin-top:16px}
-#site .art h3{margin-top:34px;margin-bottom:0;font-size:clamp(1.25rem,.6vw + 1.1rem,1.5rem);line-height:1.25}
+#site .art h3{margin-top:34px;margin-bottom:0;font-size:clamp(1.25rem,.6vw + 1.1rem,1.5rem);line-height:1.25}#site .art .pg-card h3{margin:0 0 8px}
 #site .art h3+*{margin-top:10px}
 #site .art a{color:var(--site-navy);text-decoration-color:var(--site-gold);text-underline-offset:3px}
 #site .art a:hover{text-decoration-thickness:2px}
@@ -1063,6 +1063,8 @@ body{margin:0;background:#fff;color:#0E1116}
 #site .art-keys li{font-size:1.0625rem}
 #site .art-note{padding:16px 20px;border-left:3px solid var(--site-gold);background:var(--site-paper);color:var(--site-muted)}
 #site .art-note p{color:var(--site-muted);font-size:1rem;line-height:1.65}
+/* the one quiet note about Barro Kitchens at the end of every guide (owner 2026-12-06: the guide informs; scripts/guide-endnote.js) */
+#site .art-endnote{margin-top:32px}#site .art-endnote p{margin:0;color:var(--site-muted);font-size:.875rem;line-height:1.6}#site .art-endnote a{color:inherit;text-decoration-color:var(--site-line-gold);text-underline-offset:2px}
 
 /* ── a table inside the article: the same stacked-card table as the service pages, set a little tighter ── */
 #site .art .pg-table-wrap{margin-top:22px}
@@ -1303,7 +1305,7 @@ body{margin:0;background:#fff;color:#0E1116}
       <p class="site-lead">School kitchen equipment in the Philippines has to survive years of daily use by many hands. This guide covers training kitchens, laboratories, canteens and buying through public bidding.</p>
       <p class="art-meta"><span>By Barro Kitchens</span><span aria-hidden="true">·</span><time datetime="2026-11-19">November 2026</time><span aria-hidden="true">·</span><span>6 min read</span></p>
       <p class="art-meta-note"><a href="/guides/editorial-standards/">How we research and cite</a></p>
-      <p class="pg-hero-cta"><a class="site-btn site-btn-primary" href="/catalogue/?quote=1">Get a quote</a><a class="site-btn site-btn-outline" href="#training-kitchens">See training kitchens</a></p>
+      <p class="pg-hero-cta"><a class="site-btn site-btn-primary" href="#training-kitchens">See training kitchens</a></p>
     </div>
     <figure class="pg-hero-media">
       <img src="/site/img/guides/school-university-kitchen-lab-fitout.webp" srcset="/site/img/guides/school-university-kitchen-lab-fitout-thumb.webp 600w, /site/img/guides/school-university-kitchen-lab-fitout-1000.webp 1000w, /site/img/guides/school-university-kitchen-lab-fitout.webp 1600w" sizes="(min-width:900px) 520px, 70vw" width="1600" height="1067" alt="Students in chef whites and hairnets prepping food at stainless steel sinks and counters in a training kitchen" fetchpriority="high" decoding="async">
@@ -1326,7 +1328,6 @@ body{margin:0;background:#fff;color:#0E1116}
           <li><a href="#canteens">Canteens</a></li>
           <li><a href="#heavy-use">Built for heavy use</a></li>
           <li><a href="#bidding">Buying through public bidding</a></li>
-          <li><a href="#help">How Barro Kitchens can help</a></li>
           <li><a href="#faq">Questions and answers</a></li>
       </ol>
     </nav>
@@ -1335,7 +1336,7 @@ body{margin:0;background:#fff;color:#0E1116}
         <p class="art-keys-title">In short</p>
         <ul>
           <li>Training kitchens, laboratories and canteens each need a different layout, but all three need steel that survives daily use by many people.</li>
-          <li>We use food-grade SS304 as standard. Laboratory-grade SS316 is available on request for laboratories and science rooms.</li>
+          <li>Choose the grade by what touches the steel: food-grade SS304 for kitchens, laboratory-grade SS316 for laboratories and science rooms.</li>
           <li>Public bidding is run by your agency’s bidding committee. Write specifications that state sizes, grade, finish and features.</li>
         </ul>
       </div>
@@ -1345,20 +1346,20 @@ body{margin:0;background:#fff;color:#0E1116}
         <h2 id="training-kitchens-h">Training kitchens</h2>
         <p>A hospitality management (HRM) laboratory or culinary room is used by many students at once, so plan it as stations. The usual parts are:</p>
         <ul>
-        <li><strong>Student stations.</strong> A <a href="/products/stainless-steel-work-tables/">stainless-steel work table</a> with an undershelf, and a <a href="/products/stainless-steel-sinks/">sink</a> within reach. In our ISPSC photographs, the cooking stations have gas ranges, sinks and overhead hoods.</li>
+        <li><strong>Student stations.</strong> A stainless-steel work table with an undershelf, and a sink within reach. Cooking stations have gas ranges, sinks and overhead hoods.</li>
         <li><strong>A demonstration table.</strong> The instructor’s table faces the class, often with a mirror or a camera above it, so leave clear space for both.</li>
-        <li><strong>A cooking line.</strong> <a href="/products/commercial-gas-stoves/">Gas ranges</a> with ovens, and <a href="/products/commercial-griddles-grillers-and-fryers/">griddles, grillers and fryers</a> where the course needs them, under a <a href="/products/stainless-steel-range-hoods/">range hood</a>.</li>
-        <li><strong>A baking corner.</strong> Work tables, racks and, if the course bakes, a <a href="/catalogue/#cat-cooking">Pugon pandesal oven</a> built to fit your layout.</li>
-        <li><strong>A dishwashing area.</strong> A three-compartment sink or a <a href="/products/stainless-steel-dish-tables/">dish table</a>, with drying racks.</li>
+        <li><strong>A cooking line.</strong> Gas ranges with ovens, and griddles, grillers and fryers where the course needs them, under a range hood.</li>
+        <li><strong>A baking corner.</strong> Work tables, racks and, if the course bakes, a pugon pandesal oven sized to fit your layout.</li>
+        <li><strong>A dishwashing area.</strong> A three-compartment sink or a dish table, with drying racks.</li>
         </ul>
-        <p>Plan the aisles for groups, not for one cook: students carry hot pots and cross each other’s paths. Walk a full class through the drawing on paper before it is fixed. Our <a href="/guides/how-to-plan-a-commercial-kitchen-layout/">layout guide</a> gives aisle rules of thumb.</p>
+        <p>Plan the aisles for groups, not for one cook: students carry hot pots and cross each other’s paths. Walk a full class through the drawing on paper before it is fixed. The <a href="/guides/how-to-plan-a-commercial-kitchen-layout/">layout guide</a> gives aisle rules of thumb.</p>
       </section>
 
       <section id="laboratories" aria-labelledby="laboratories-h">
         <h2 id="laboratories-h">Laboratories and science rooms</h2>
-        <p>A laboratory needs work tables in rows and sinks along the walls, in a material that wipes clean and takes years of use (Walston, n.d.). Our <a href="/services/stainless-steel-fabrication/">fabrication service</a> makes laboratory and kitchen work tables and sinks to your sizes and installs them on site, as at ISPSC.</p>
+        <p>A laboratory needs work tables in rows and sinks along the walls, in a material that wipes clean and takes years of use (Walston, n.d.).</p>
         <h3>Choose the grade by what touches the steel</h3>
-        <p>We use food-grade SS304 as standard. Laboratory-grade SS316 is available on request and suits laboratories and school science rooms. No stainless steel stands up to every chemical, so name the chemicals you use when you ask for a quotation (Euro Inox, 2007). Our <a href="/guides/ss304-vs-ss316-stainless-steel/">SS304 vs SS316 guide</a> explains the difference.</p>
+        <p>Food-grade SS304 suits kitchens. Laboratory-grade SS316 suits laboratories and school science rooms. No stainless steel stands up to every chemical, so name the chemicals you use when you ask for a quotation (Euro Inox, 2007). The <a href="/guides/ss304-vs-ss316-stainless-steel/">SS304 vs SS316 guide</a> explains the difference.</p>
         <figure class="art-fig">
         <img src="/site/img/projects/ispsc/02.webp" srcset="/site/img/projects/ispsc/02-thumb.webp 600w, /site/img/projects/ispsc/02.webp 1600w" sizes="(min-width:1024px) 704px, 100vw" width="1600" height="1200" alt="ISPSC 2026 — rows of stainless-steel work tables in the school room" loading="lazy" decoding="async">
         <figcaption>Rows of stainless-steel work tables at ISPSC (March 2026).</figcaption>
@@ -1369,10 +1370,10 @@ body{margin:0;background:#fff;color:#0E1116}
         <h2 id="canteens-h">Canteens</h2>
         <p>Canteen equipment is chosen for batches and speed: a canteen serves a large crowd in a short break.</p>
         <ul>
-        <li><strong>Serving counter and hot holding.</strong> A serving counter is not a catalogue item, so ask for a quotation built to your specifications and give the length of the serving line. The catalogue lists a 3-shelf display warmer.</li>
-        <li><strong>Cooking in batches.</strong> A gas stove with a soup burner, or a <a href="/products/commercial-wok-ranges/">wok range</a> with a rear stock burner, takes stock pots. A fryer or griddle on its own stand suits the counter line.</li>
-        <li><strong>Storage and washing.</strong> <a href="/products/stainless-steel-racks/">Racks</a>, <a href="/products/stainless-steel-shelving/">shelving</a> and <a href="/products/stainless-steel-cabinets/">cabinets</a> keep stock off the floor, and sinks and a dish table handle the trays that come back after the break.</li>
-        <li><strong>Exhaust and fresh air.</strong> A busy line gives off a lot of heat and smoke, so plan the hood, ducting and fresh-air supply with it: see <a href="/services/exhaust-and-fresh-air-systems/">exhaust and fresh-air systems</a>.</li>
+        <li><strong>Serving counter and hot holding.</strong> Ask for a serving counter built to your specifications, and give the length of the serving line.</li>
+        <li><strong>Cooking in batches.</strong> A gas stove with a soup burner, or a wok range with a rear stock burner, takes stock pots. A fryer or griddle on its own stand suits the counter line.</li>
+        <li><strong>Storage and washing.</strong> Racks, shelving and cabinets keep stock off the floor, and sinks and a dish table handle the trays that come back after the break.</li>
+        <li><strong>Exhaust and fresh air.</strong> A busy line gives off a lot of heat and smoke, so plan the hood, ducting and fresh-air supply with it: see the <a href="/guides/commercial-kitchen-exhaust-hood-guide/">exhaust hood guide</a> and the <a href="/guides/kitchen-fresh-air-system-guide/">fresh-air guide</a>.</li>
         </ul>
       </section>
 
@@ -1380,13 +1381,13 @@ body{margin:0;background:#fff;color:#0E1116}
         <h2 id="heavy-use-h">Built for heavy use</h2>
         <p>Equipment in a teaching room is used by many hands, moved often and cleaned every day. Ask what the maker builds in:</p>
         <ul class="art-check">
-        <li>A thick top plate, because the top takes the knocks. Our made-to-order tables, sinks and stoves have a 1.5&nbsp;mm (16 gauge) top plate; bodies and shelving are 1.2&nbsp;mm.</li>
+        <li>A thick top plate, because the top takes the knocks. Ask the maker for the thickness of the top plate, the body and the shelving.</li>
         <li>Floor-standing pieces on square-tube posts with adjustable bullet feet, so they sit level on an old floor.</li>
         <li>Seams welded and ground smooth, so there is no rough seam to catch a hand.</li>
-        <li>A finish that suits daily use. Ours is hairline as standard, with brushed, mirror or satin on request. A mirror finish marks easily (Specialty Steel Industry of North America, n.d.).</li>
-        <li>A backsplash against the wall, added as a note on your request.</li>
+        <li>A finish that suits daily use, because a mirror finish marks easily (Specialty Steel Industry of North America, n.d.).</li>
+        <li>A backsplash against the wall, which you ask for when you order.</li>
         </ul>
-        <p>New steel arrives with a protective film. Peel it off once the piece is installed (Euro Inox, 2011) and before it is used near heat. Teach students the care routine in our guide to <a href="/guides/how-to-clean-and-care-for-stainless-steel/">cleaning stainless steel</a>.</p>
+        <p>New steel arrives with a protective film. Peel it off once the piece is installed (Euro Inox, 2011) and before it is used near heat. Teach students the care routine in the guide to <a href="/guides/how-to-clean-and-care-for-stainless-steel/">cleaning stainless steel</a>.</p>
       </section>
 
       <section id="bidding" aria-labelledby="bidding-h">
@@ -1398,13 +1399,7 @@ body{margin:0;background:#fff;color:#0E1116}
         <li><strong>Group sensibly.</strong> Put tables and sinks in one lot and cooking equipment and hoods in another, so each lot is one delivery and one installation.</li>
         <li><strong>Include delivery, installation and after-sales support,</strong> particularly if the campus is far from the supplier.</li>
         </ul>
-        <p>We are PhilGEPS-registered and supply and install stainless-steel equipment for schools, local government units and government agencies through public bidding. For a longer checklist, see <a href="/guides/government-bidding-kitchen-equipment/">buying kitchen equipment through government bidding</a>.</p>
-      </section>
-
-      <section id="help" aria-labelledby="help-h">
-        <h2 id="help-h">How Barro Kitchens can help</h2>
-        <p>Our <a href="/services/institutional-and-government-supply/">institutional and government supply</a> covers stainless-steel laboratory and kitchen work tables, sinks, gas ranges, exhaust hoods, racks, shelving and cabinets, built to your sizes, delivered and installed on site. At <a href="/work/ispsc-2026/">ISPSC</a> (March 2026) we fabricated and installed laboratory and kitchen work tables, sinks, gas ranges and exhaust hoods in a school room. At <a href="/work/dmmmsu-2022-2023/">DMMMSU</a> in La Union we delivered and installed stainless-steel equipment on campus.</p>
-        <p>To plan your project, send a <a href="/sales/clientinformationrequest/">project brief</a> or request a quote online from the <a href="/catalogue/">catalogue</a>. No account is needed. We have completed projects across Luzon, from Ilocos Sur in the north to Batangas in the south, and we give a 12-month warranty on workmanship.</p>
+        <p>For a longer checklist, see <a href="/guides/government-bidding-kitchen-equipment/">buying kitchen equipment through government bidding</a>.</p>
       </section>
 
 <section id="faq" aria-labelledby="faq-h">
@@ -1412,26 +1407,29 @@ body{margin:0;background:#fff;color:#0E1116}
     <div class="faq-list">
       <div class="faq-item">
         <h3>What stainless steel equipment does a canteen or training kitchen need?</h3>
-        <p>Work tables, sinks, a cooking line under a range hood, racks, shelving or cabinets for storage, and a dishwashing area. A canteen adds a serving counter and hot holding for batch cooking. Our tables, sinks, gas stoves, hoods, racks, shelving and cabinets are made to order, built to your dimensions.</p>
+        <p>Work tables, sinks, a cooking line under a range hood, racks, shelving or cabinets for storage, and a dishwashing area. A canteen adds a serving counter and hot holding for batch cooking.</p>
       </div>
       <div class="faq-item">
         <h3>What does an HRM training kitchen need?</h3>
-        <p>Student stations with work tables and sinks, an instructor’s demonstration table, a cooking line under a hood, a baking corner and a dishwashing area. Leave aisles wide enough for groups to move safely. Send a project brief with your room measurements and we plan the layout with you.</p>
+        <p>Student stations with work tables and sinks, an instructor’s demonstration table, a cooking line under a hood, a baking corner and a dishwashing area. Leave aisles wide enough for groups to move safely. Give the fabricator your room measurements, so the layout can be drawn to fit.</p>
       </div>
       <div class="faq-item">
         <h3>Which stainless steel grade is right for a laboratory?</h3>
-        <p>We use food-grade SS304 as standard, and laboratory-grade SS316 is available on request for laboratories and science rooms. If chemicals will touch the tables or sinks, name them when you ask for a quotation. Say you need SS316 when you message us or send a project brief.</p>
+        <p>Laboratory-grade SS316 suits laboratories and science rooms, and food-grade SS304 suits kitchens. If chemicals will touch the tables or sinks, name them when you ask for a quotation, and say whether you need SS316.</p>
       </div>
       <div class="faq-item">
         <h3>How do state universities and public schools buy stainless equipment?</h3>
-        <p>Through public bidding, run by the agency’s bidding committee. Write specifications that state sizes, grade, finish and features, and send procurement questions to that committee. We are PhilGEPS-registered and supply government agencies through public bidding.</p>
+        <p>Through public bidding, run by the agency’s bidding committee. Write specifications that state sizes, grade, finish and features, and send procurement questions to that committee.</p>
       </div>
       <div class="faq-item">
-        <h3>Can you deliver and install outside Metro Manila?</h3>
-        <p>Yes. We have completed projects across Luzon, from Ilocos Sur in the north to Batangas in the south, including the ISPSC and DMMMSU projects on our work pages. We design, fabricate, deliver and install, then commission everything on site.</p>
+        <h3>Can equipment be delivered and installed outside Metro Manila?</h3>
+        <p>Ask each supplier whether delivery, installation and commissioning on site are included for your location, and who carries them out. This matters most when the campus is far from the supplier, so write it into the specification.</p>
       </div>
     </div>
   </section>
+      <aside class="art-endnote" aria-label="About The Kitchen Guide">
+        <p>The Kitchen Guide is written by Barro Kitchens, a stainless-steel kitchen fabricator in Quezon City that makes <a href="/services/institutional-and-government-supply/">school and government kitchens</a>, <a href="/products/stainless-steel-work-tables/">work tables</a>, <a href="/products/stainless-steel-sinks/">sinks</a> and <a href="/products/commercial-gas-stoves/">gas stoves</a>. Planning a kitchen? <a href="/sales/clientinformationrequest/">Send us a brief</a>.</p>
+      </aside>
       <p class="art-copy">© 2026 Barro Industries OPC. All rights reserved. The text and designs on this page are our own work and may not be copied or reused without written permission. Photographs are credited where they appear.</p>
     </article>
   </div>
@@ -1482,21 +1480,6 @@ body{margin:0;background:#fff;color:#0E1116}
   </div>
 </section>
 
-<section class="pg-cta" id="get-a-quote" aria-labelledby="cta-h">
-  <div class="site-wrap pg-cta-in">
-    <div>
-      <p class="eyebrow">Get started</p>
-      <h2 id="cta-h">Tell us about your project</h2>
-      <p class="site-lead">Tell us what you need and we will come back with a quotation. No account needed.</p>
-    </div>
-    <div class="pg-cta-actions">
-      <a class="site-btn site-btn-primary" href="/sales/clientinformationrequest/">Send a project brief</a>
-      <a class="site-btn site-btn-outline" href="/catalogue/?quote=1">Get a quote</a>
-      <a class="site-btn site-btn-outline" href="https://m.me/barrokitchens" rel="noopener" target="_blank" data-brand><svg class="msg-ic" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>Message us</a>
-      <p class="pg-cta-or">Sales inquiries: <a href="tel:+639208018475">0920 801 8475</a><br>or call <a href="tel:+639276836300">0927 683 6300</a><br>or email <a href="mailto:hello@barroindustries.com">hello@barroindustries.com</a></p>
-    </div>
-  </div>
-</section>
 </main>
 
 <footer id="site-footer">

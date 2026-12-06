@@ -10,7 +10,7 @@
      from the JSON-LD data block below) and no style attribute. The scripts are the shared /js/site.js (phone menu) and /js/late-fonts.js. Not in the service
      worker's PRECACHE. Edit the text in the page, then keep the title, description, canonical, Open Graph, JSON-LD (the FAQ and the breadcrumb) and the visible
      text in step: tests/content-assets.test.mjs pins all of them. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com https://connect.facebook.net; style-src 'self' 'sha256-wr4//gmTYh2Xq32nyG30EUxCihpAEfGjaYMYaBClDr4=' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://www.google.com https://googleads.g.doubleclick.net https://www.googleadservices.com https://www.facebook.com; connect-src 'self' https://www.google.com https://googleads.g.doubleclick.net https://www.googleadservices.com https://*.google.com https://www.facebook.com https://connect.facebook.net; frame-src https://td.doubleclick.net https://www.googletagmanager.com; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com https://connect.facebook.net; style-src 'self' 'sha256-1UuzAD+DAYYJsgjZ9N6LTBkkjCLPvVuSpsx0/SUmKfY=' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://www.google.com https://googleads.g.doubleclick.net https://www.googleadservices.com https://www.facebook.com; connect-src 'self' https://www.google.com https://googleads.g.doubleclick.net https://www.googleadservices.com https://*.google.com https://www.facebook.com https://connect.facebook.net; frame-src https://td.doubleclick.net https://www.googletagmanager.com; object-src 'none'; base-uri 'self'; form-action 'self'">
 <title>Custom Kitchen Equipment or Standard Sizes? | Barro Kitchens</title>
 <meta name="description" content="Custom kitchen equipment or standard sizes? When a size made to your room is worth it, and when a repeated size is simpler. By Barro Kitchens (Barro Industries).">
 <link rel="canonical" href="https://barroindustries.com/guides/custom-vs-standard-kitchen-equipment/">
@@ -160,7 +160,7 @@
           "name": "Is custom kitchen equipment better than a standard size?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Neither is better by default. A custom size suits an irregular room, a tight space or a piece built around a fixed item. A repeated size is simpler where many pieces are alike or the layout may change. Everything we make is made to order, so you can mix both."
+            "text": "Neither is better by default. A custom size suits an irregular room, a tight space or a piece built around a fixed item. A repeated size is simpler where many pieces are alike or the layout may change. Made-to-order equipment lets you mix both."
           }
         },
         {
@@ -168,15 +168,15 @@
           "name": "Can I order stainless steel kitchen equipment in my own size?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Yes. Everything is made to order, built to your exact dimensions. In the catalogue, our configurable products let you set your own length, width and height, and for any other item you can ask us for a quotation built to your specifications."
+            "text": "Yes, when it is made to order. A fabricator builds the piece to your exact dimensions, so give it the length, width and height, and for any special item ask for a quotation built to your specifications."
           }
         },
         {
           "@type": "Question",
-          "name": "Does a custom size change the thickness of the steel?",
+          "name": "How do I avoid mistakes when ordering a custom size?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "No. Made-to-order tables, sinks and stoves have a 1.5 mm (16 gauge) top plate, and bodies and shelving are 1.2 mm, whatever the size. Seams are welded and ground smooth."
+            "text": "Choose the machine that must fit beside a piece before you fix its length, and keep one working height along a run. Do not ask for a custom size by habit, and write every size in millimetres, saying whether it is overall or between walls."
           }
         },
         {
@@ -184,7 +184,7 @@
           "name": "What is a standard working height for kitchen tables and cooking equipment?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "About 850 to 900 mm is a common planning rule of thumb. Our dish tables, wok ranges, griddles, grillers and fryers use a standard working height of 850 mm, so a table beside one can match it."
+            "text": "About 850 to 900 mm is a common planning rule of thumb. Keep one working height along a line, so a table beside a range or fryer can match it."
           }
         },
         {
@@ -192,7 +192,7 @@
           "name": "Which sizes are fixed when I order made-to-order equipment?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "A few follow the equipment. A dish table keeps a working height of 850 mm, and an oven body size follows its trays and decks. The rest, such as the length of a work table, is yours to set."
+            "text": "A few follow the equipment. A dish table keeps a working height of about 850 mm, and an oven body size follows its trays and decks. The rest, such as the length of a work table, is yours to set."
           }
         }
       ]
@@ -1014,7 +1014,7 @@ body{margin:0;background:#fff;color:#0E1116}
 #site .art p,#site .art li{color:var(--site-ink);font-size:1.0625rem;line-height:1.72}
 #site .art h2{margin-top:clamp(44px,5.4vw,64px);margin-bottom:0;font-size:clamp(1.75rem,1.5vw + 1.25rem,2.35rem);scroll-margin-top:calc(var(--site-head) + 12px)}
 #site .art h2+*{margin-top:16px}
-#site .art h3{margin-top:34px;margin-bottom:0;font-size:clamp(1.25rem,.6vw + 1.1rem,1.5rem);line-height:1.25}
+#site .art h3{margin-top:34px;margin-bottom:0;font-size:clamp(1.25rem,.6vw + 1.1rem,1.5rem);line-height:1.25}#site .art .pg-card h3{margin:0 0 8px}
 #site .art h3+*{margin-top:10px}
 #site .art a{color:var(--site-navy);text-decoration-color:var(--site-gold);text-underline-offset:3px}
 #site .art a:hover{text-decoration-thickness:2px}
@@ -1035,6 +1035,8 @@ body{margin:0;background:#fff;color:#0E1116}
 #site .art-keys li{font-size:1.0625rem}
 #site .art-note{padding:16px 20px;border-left:3px solid var(--site-gold);background:var(--site-paper);color:var(--site-muted)}
 #site .art-note p{color:var(--site-muted);font-size:1rem;line-height:1.65}
+/* the one quiet note about Barro Kitchens at the end of every guide (owner 2026-12-06: the guide informs; scripts/guide-endnote.js) */
+#site .art-endnote{margin-top:32px}#site .art-endnote p{margin:0;color:var(--site-muted);font-size:.875rem;line-height:1.6}#site .art-endnote a{color:inherit;text-decoration-color:var(--site-line-gold);text-underline-offset:2px}
 
 /* ── a table inside the article: the same stacked-card table as the service pages, set a little tighter ── */
 #site .art .pg-table-wrap{margin-top:22px}
@@ -1272,10 +1274,10 @@ body{margin:0;background:#fff;color:#0E1116}
       <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/guides/">The Kitchen Guide</a></li><li><span aria-current="page">Custom or standard kitchen equipment</span></li></ol></nav>
       <p class="eyebrow kg-kicker"><a href="/guides/#equipment">Equipment guides</a></p>
       <h1>Custom Kitchen Equipment or Standard Sizes: How to Choose</h1>
-      <p class="site-lead">Everything we make is built to your size, so the real choice is how far to depart from a regular one. This guide shows when custom kitchen equipment earns its place and when a repeated size is simpler.</p>
+      <p class="site-lead">Custom kitchen equipment is built to your size, so the real choice is how far to depart from a regular one. This guide shows when a custom size earns its place and when a repeated size is simpler.</p>
       <p class="art-meta"><span>By Barro Kitchens</span><span aria-hidden="true">·</span><time datetime="2026-11-19">November 2026</time><span aria-hidden="true">·</span><span>6 min read</span></p>
       <p class="art-meta-note"><a href="/guides/editorial-standards/">How we research and cite</a></p>
-      <p class="pg-hero-cta"><a class="site-btn site-btn-primary" href="/catalogue/?quote=1">Get a quote</a><a class="site-btn site-btn-outline" href="#dimensions">Which sizes are yours to set</a></p>
+      <p class="pg-hero-cta"><a class="site-btn site-btn-primary" href="#dimensions">Which sizes are yours to set</a></p>
     </div>
     <figure class="pg-hero-media">
       <img src="/site/img/guides/custom-vs-standard-kitchen-equipment.webp" srcset="/site/img/guides/custom-vs-standard-kitchen-equipment-thumb.webp 600w, /site/img/guides/custom-vs-standard-kitchen-equipment-1000.webp 1000w, /site/img/guides/custom-vs-standard-kitchen-equipment.webp 1600w" sizes="(min-width:900px) 520px, 70vw" width="1600" height="1200" alt="A brushed stainless-steel tube frame with mitred welded joints casting sharp shadows on a pale corrugated metal wall" fetchpriority="high" decoding="async">
@@ -1299,7 +1301,6 @@ body{margin:0;background:#fff;color:#0E1116}
           <li><a href="#dimensions">Which dimensions are yours to set</a></li>
           <li><a href="#mix">Mixing both</a></li>
           <li><a href="#mistakes">Mistakes to avoid</a></li>
-          <li><a href="#help">How we can help</a></li>
           <li><a href="#faq">Questions and answers</a></li>
       </ol>
     </nav>
@@ -1307,17 +1308,17 @@ body{margin:0;background:#fff;color:#0E1116}
       <div class="art-keys">
         <p class="art-keys-title">In short</p>
         <ul>
-          <li>Everything we make is made to order, built to your exact dimensions. The choice is whether to size each piece to the room or to repeat one size.</li>
+          <li>Made-to-order equipment is built to your exact dimensions. The choice is whether to size each piece to the room or to repeat one size.</li>
           <li>Keep the height, depth and finish the same along a run of equipment, and let the length follow the room.</li>
-          <li>Some sizes follow the equipment, such as the 850&nbsp;mm working height of a dish table or the body size of an oven. Ask which dimensions are yours to set.</li>
+          <li>Some sizes follow the equipment, such as a working height of about 850&nbsp;mm on a dish table or the body size of an oven. Ask which dimensions are yours to set.</li>
         </ul>
       </div>
 
 
       <section id="meaning" aria-labelledby="meaning-h">
         <h2 id="meaning-h">What custom and standard mean here</h2>
-        <p>Everything we make is made to order, built to your exact dimensions. In this guide, a custom size is one set by your room. A standard size is one you choose to keep: a single working height along a line, a single depth along a wall, or the fixed size of a machine you buy in.</p>
-        <p>So the choice is not made-to-order or ready-made. It is how far each piece should depart from a regular size. The build stays the same: made-to-order tables, sinks and stoves have a 1.5&nbsp;mm (16 gauge) top plate; bodies and shelving are 1.2&nbsp;mm; floor-standing pieces stand on square-tube posts with adjustable bullet feet.</p>
+        <p>Made-to-order equipment is built to your exact dimensions. In this guide, a custom size is one set by your room. A standard size is one you choose to keep: a single working height along a line, a single depth along a wall, or the fixed size of a machine you buy in.</p>
+        <p>So the choice is not made-to-order or ready-made. It is how far each piece should depart from a regular size.</p>
       </section>
 
       <section id="custom" aria-labelledby="custom-h">
@@ -1326,8 +1327,8 @@ body{margin:0;background:#fff;color:#0E1116}
         <li><strong>The room is not square.</strong> Walls, columns and corners rarely give a neat length. A custom length fills the gap a standard one would leave.</li>
         <li><strong>Space is tight.</strong> Where a few centimetres decide whether an aisle stays clear, size the piece to the space.</li>
         <li><strong>A piece sits between fixed points,</strong> such as a window, a column or a machine, and needs a length measured to them.</li>
-        <li><strong>One continuous run.</strong> Work tables and sink tables can be sized to sit end to end with no gap. Say so in a note on your request.</li>
-        <li><strong>Front of house.</strong> A piece your customers see may need its own size and a finish to match the room. Hairline is our standard, with brushed, mirror or satin on request.</li>
+        <li><strong>One continuous run.</strong> Work tables and sink tables can be sized to sit end to end with no gap. Say so when you order.</li>
+        <li><strong>Front of house.</strong> A piece your customers see may need its own size and a finish to match the room.</li>
         </ul>
       </section>
 
@@ -1337,7 +1338,7 @@ body{margin:0;background:#fff;color:#0E1116}
         <li><strong>Pieces repeat.</strong> Rows of tables in a school room, a commissary or a canteen can share one size, so every station is alike and the drawing is simple to check.</li>
         <li><strong>The layout may change.</strong> Pieces that share a depth and a height are easy to rearrange, and a table that passes the narrowest door can move with you.</li>
         <li><strong>You will add or replace later.</strong> Keep the drawing, and a later piece of the same size lines up with the first.</li>
-        <li><strong>People move between stations.</strong> One working height lets a cook slide a pan along the line. Our dish tables, wok ranges, griddles, grillers and fryers use a standard working height of 850&nbsp;mm.</li>
+        <li><strong>People move between stations.</strong> One working height lets a cook slide a pan along the line.</li>
         </ul>
         <p>Rows of tables like these are where a repeated size is the natural choice.</p>
         <figure class="art-fig">
@@ -1348,23 +1349,23 @@ body{margin:0;background:#fff;color:#0E1116}
 
       <section id="dimensions" aria-labelledby="dimensions-h">
         <h2 id="dimensions-h">Which dimensions are yours to set</h2>
-        <p>Even made-to-order products have a few sizes that follow the equipment. On our product pages:</p>
+        <p>Even made-to-order products have a few sizes that follow the equipment. As planning figures, to confirm with whoever builds the piece:</p>
         <div class="pg-table-wrap">
         <table class="pg-table">
         <caption>What you set, and what follows the equipment</caption>
         <thead><tr><th scope="col">Piece</th><th scope="col">You set</th><th scope="col">Follows the equipment</th></tr></thead>
         <tbody>
-        <tr><th scope="row">Work tables, cabinets and racks</th><td data-label="You set">Length, width and height.</td><td data-label="Follows the equipment">Options (layers, shelves, doors, tiers) are chosen separately.</td></tr>
+        <tr><th scope="row">Work tables, cabinets and racks</th><td data-label="You set">Length, width and height.</td><td data-label="Follows the equipment">Layers, shelves, doors and tiers are chosen separately.</td></tr>
         <tr><th scope="row">Sink tables</th><td data-label="You set">Length, width and height.</td><td data-label="Follows the equipment">Length must suit the number of sinks.</td></tr>
-        <tr><th scope="row">Dish tables</th><td data-label="You set">Length and width.</td><td data-label="Follows the equipment">Working height 850&nbsp;mm. Length 1200&nbsp;mm or more with a pre-rinse sink.</td></tr>
-        <tr><th scope="row">Wok ranges</th><td data-label="You set">Length and width.</td><td data-label="Follows the equipment">Working height 850&nbsp;mm. Length 600&nbsp;mm or more per wok hole; width 800&nbsp;mm or more with a rear stock burner.</td></tr>
-        <tr><th scope="row">Griddles, grillers and fryers</th><td data-label="You set">Length and width.</td><td data-label="Follows the equipment">Working height 850&nbsp;mm. Length must suit the burners or baskets.</td></tr>
-        <tr><th scope="row">Pugon pandesal oven</th><td data-label="You set">One deck of four trays or two decks of eight.</td><td data-label="Follows the equipment">Body size follows the trays and decks.</td></tr>
-        <tr><th scope="row">Range hoods</th><td data-label="You set">Length and depth.</td><td data-label="Follows the equipment">Wall canopy at least 500&nbsp;mm deep; island canopy at least 1200&nbsp;mm long and 700&nbsp;mm deep; slim canopy no deeper than 500&nbsp;mm.</td></tr>
+        <tr><th scope="row">Dish tables</th><td data-label="You set">Length and width.</td><td data-label="Follows the equipment">Working height of about 850&nbsp;mm. Length of about 1200&nbsp;mm or more with a pre-rinse sink.</td></tr>
+        <tr><th scope="row">Wok ranges</th><td data-label="You set">Length and width.</td><td data-label="Follows the equipment">Working height of about 850&nbsp;mm. Length of about 600&nbsp;mm or more per wok hole; width of about 800&nbsp;mm or more with a rear stock burner.</td></tr>
+        <tr><th scope="row">Griddles, grillers and fryers</th><td data-label="You set">Length and width.</td><td data-label="Follows the equipment">Working height of about 850&nbsp;mm. Length must suit the burners or baskets.</td></tr>
+        <tr><th scope="row">Pandesal oven</th><td data-label="You set">The number of decks and trays.</td><td data-label="Follows the equipment">Body size follows the trays and decks.</td></tr>
+        <tr><th scope="row">Range hoods</th><td data-label="You set">Length and depth.</td><td data-label="Follows the equipment">The canopy must be longer and deeper than the cooking line below it.</td></tr>
         </tbody>
         </table>
         </div>
-        <p>Need something the options do not cover? Add it as a note on your request and we will confirm it in the quotation.</p>
+        <p>Need something a maker’s options do not cover? Describe it when you order, and ask the quotation to confirm it.</p>
       </section>
 
       <section id="mix" aria-labelledby="mix-h">
@@ -1383,7 +1384,7 @@ body{margin:0;background:#fff;color:#0E1116}
         <p>Any gap for a machine you buy in. Take its size from the maker's data sheet. See <a href="/guides/local-vs-imported-kitchen-equipment-philippines/">locally made vs imported equipment</a>.</p>
         </div>
         </div>
-        <p>As a planning rule of thumb, tables and cooking equipment sit at about 850 to 900&nbsp;mm (Occupational Health and Safety Agency for Healthcare in British Columbia, 2003). Our <a href="/guides/how-to-plan-a-commercial-kitchen-layout/">layout guide</a> shows how to check aisles.</p>
+        <p>As a planning rule of thumb, tables and cooking equipment sit at about 850 to 900&nbsp;mm (Occupational Health and Safety Agency for Healthcare in British Columbia, 2003). The <a href="/guides/how-to-plan-a-commercial-kitchen-layout/">layout guide</a> shows how to check aisles.</p>
       </section>
 
       <section id="mistakes" aria-labelledby="mistakes-h">
@@ -1392,14 +1393,8 @@ body{margin:0;background:#fff;color:#0E1116}
         <li><strong>Fixing a length before choosing the machine</strong> that must fit beside it.</li>
         <li><strong>Mixing working heights</strong> along one run, so pans must be lifted from piece to piece.</li>
         <li><strong>Asking for a custom size by habit.</strong> If a repeated size fits, it is simpler to draw, check and match later.</li>
-        <li><strong>Leaving sizes vague.</strong> Write every size in millimetres, and say whether it is overall or between walls. See our <a href="/guides/custom-stainless-steel-fabrication-guide/">custom fabrication guide</a>.</li>
+        <li><strong>Leaving sizes vague.</strong> Write every size in millimetres, and say whether it is overall or between walls. See the <a href="/guides/custom-stainless-steel-fabrication-guide/">custom fabrication guide</a>.</li>
         </ul>
-      </section>
-
-      <section id="help" aria-labelledby="help-h">
-        <h2 id="help-h">How Barro Kitchens can help</h2>
-        <p>We design, fabricate, deliver and install, from consultation and site visit to after-sales support, from Quezon City across Metro Manila and Luzon. Our configurable <a href="/products/stainless-steel-work-tables/">work tables</a>, <a href="/products/stainless-steel-sinks/">sinks</a>, <a href="/products/stainless-steel-cabinets/">cabinets</a> and <a href="/products/stainless-steel-racks/">racks</a> take your own length, width and height. For any other item, ask for a quotation built to your specifications. See our <a href="/services/stainless-steel-fabrication/">stainless-steel fabrication</a>.</p>
-        <p>Start with the <a href="/sales/clientinformationrequest/">project brief</a>: list each piece, the room measurements and any machine that must fit. Or configure an item in the <a href="/catalogue/">catalogue</a> and request a quote online: an estimated range appears, then our team sends the final quotation. We give a 12-month warranty on workmanship, and full-kitchen projects can add 12 months of preventive maintenance service (PMS) with KitchenShield™.</p>
       </section>
 
 <section id="faq" aria-labelledby="faq-h">
@@ -1407,26 +1402,29 @@ body{margin:0;background:#fff;color:#0E1116}
     <div class="faq-list">
       <div class="faq-item">
         <h3>Is custom kitchen equipment better than a standard size?</h3>
-        <p>Neither is better by default. A custom size suits an irregular room, a tight space or a piece built around a fixed item. A repeated size is simpler where many pieces are alike or the layout may change. Everything we make is made to order, so you can mix both.</p>
+        <p>Neither is better by default. A custom size suits an irregular room, a tight space or a piece built around a fixed item. A repeated size is simpler where many pieces are alike or the layout may change. Made-to-order equipment lets you mix both.</p>
       </div>
       <div class="faq-item">
         <h3>Can I order stainless steel kitchen equipment in my own size?</h3>
-        <p>Yes. Everything is made to order, built to your exact dimensions. In the catalogue, our configurable products let you set your own length, width and height, and for any other item you can ask us for a quotation built to your specifications.</p>
+        <p>Yes, when it is made to order. A fabricator builds the piece to your exact dimensions, so give it the length, width and height, and for any special item ask for a quotation built to your specifications.</p>
       </div>
       <div class="faq-item">
-        <h3>Does a custom size change the thickness of the steel?</h3>
-        <p>No. Made-to-order tables, sinks and stoves have a 1.5 mm (16 gauge) top plate, and bodies and shelving are 1.2 mm, whatever the size. Seams are welded and ground smooth.</p>
+        <h3>How do I avoid mistakes when ordering a custom size?</h3>
+        <p>Choose the machine that must fit beside a piece before you fix its length, and keep one working height along a run. Do not ask for a custom size by habit, and write every size in millimetres, saying whether it is overall or between walls.</p>
       </div>
       <div class="faq-item">
         <h3>What is a standard working height for kitchen tables and cooking equipment?</h3>
-        <p>About 850 to 900 mm is a common planning rule of thumb. Our dish tables, wok ranges, griddles, grillers and fryers use a standard working height of 850 mm, so a table beside one can match it.</p>
+        <p>About 850 to 900 mm is a common planning rule of thumb. Keep one working height along a line, so a table beside a range or fryer can match it.</p>
       </div>
       <div class="faq-item">
         <h3>Which sizes are fixed when I order made-to-order equipment?</h3>
-        <p>A few follow the equipment. A dish table keeps a working height of 850 mm, and an oven body size follows its trays and decks. The rest, such as the length of a work table, is yours to set.</p>
+        <p>A few follow the equipment. A dish table keeps a working height of about 850 mm, and an oven body size follows its trays and decks. The rest, such as the length of a work table, is yours to set.</p>
       </div>
     </div>
   </section>
+      <aside class="art-endnote" aria-label="About The Kitchen Guide">
+        <p>The Kitchen Guide is written by Barro Kitchens, a stainless-steel kitchen fabricator in Quezon City that makes <a href="/products/stainless-steel-work-tables/">work tables</a>, <a href="/products/stainless-steel-sinks/">sinks</a>, <a href="/products/stainless-steel-cabinets/">cabinets</a> and <a href="/products/stainless-steel-racks/">racks</a>. Planning a kitchen? <a href="/sales/clientinformationrequest/">Send us a brief</a>.</p>
+      </aside>
       <p class="art-copy">© 2026 Barro Industries OPC. All rights reserved. The text and designs on this page are our own work and may not be copied or reused without written permission. Photographs are credited where they appear.</p>
     </article>
   </div>
@@ -1477,21 +1475,6 @@ body{margin:0;background:#fff;color:#0E1116}
   </div>
 </section>
 
-<section class="pg-cta" id="get-a-quote" aria-labelledby="cta-h">
-  <div class="site-wrap pg-cta-in">
-    <div>
-      <p class="eyebrow">Get started</p>
-      <h2 id="cta-h">Tell us about your project</h2>
-      <p class="site-lead">Tell us what you need and we will come back with a quotation. No account needed.</p>
-    </div>
-    <div class="pg-cta-actions">
-      <a class="site-btn site-btn-primary" href="/sales/clientinformationrequest/">Send a project brief</a>
-      <a class="site-btn site-btn-outline" href="/catalogue/?quote=1">Get a quote</a>
-      <a class="site-btn site-btn-outline" href="https://m.me/barrokitchens" rel="noopener" target="_blank" data-brand><svg class="msg-ic" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>Message us</a>
-      <p class="pg-cta-or">Sales inquiries: <a href="tel:+639208018475">0920 801 8475</a><br>or call <a href="tel:+639276836300">0927 683 6300</a><br>or email <a href="mailto:hello@barroindustries.com">hello@barroindustries.com</a></p>
-    </div>
-  </div>
-</section>
 </main>
 
 <footer id="site-footer">

@@ -10,7 +10,7 @@
      from the JSON-LD data block below) and no style attribute. The scripts are the shared /js/site.js (phone menu) and /js/late-fonts.js. Not in the service
      worker's PRECACHE. Edit the text in the page, then keep the title, description, canonical, Open Graph, JSON-LD (the FAQ and the breadcrumb) and the visible
      text in step: tests/content-assets.test.mjs pins all of them. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com https://connect.facebook.net; style-src 'self' 'sha256-wr4//gmTYh2Xq32nyG30EUxCihpAEfGjaYMYaBClDr4=' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://www.google.com https://googleads.g.doubleclick.net https://www.googleadservices.com https://www.facebook.com; connect-src 'self' https://www.google.com https://googleads.g.doubleclick.net https://www.googleadservices.com https://*.google.com https://www.facebook.com https://connect.facebook.net; frame-src https://td.doubleclick.net https://www.googletagmanager.com; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com https://connect.facebook.net; style-src 'self' 'sha256-1UuzAD+DAYYJsgjZ9N6LTBkkjCLPvVuSpsx0/SUmKfY=' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://www.google.com https://googleads.g.doubleclick.net https://www.googleadservices.com https://www.facebook.com; connect-src 'self' https://www.google.com https://googleads.g.doubleclick.net https://www.googleadservices.com https://*.google.com https://www.facebook.com https://connect.facebook.net; frame-src https://td.doubleclick.net https://www.googletagmanager.com; object-src 'none'; base-uri 'self'; form-action 'self'">
 <title>Stock Pot Burner Guide for Soups and Bulalo | Barro Kitchens</title>
 <meta name="description" content="Stock pot burner guide for bulalo, lomi and big-batch soups: why it sits low, three ways to get one, pot sizing and gas. From Barro Kitchens (Barro Industries).">
 <link rel="canonical" href="https://barroindustries.com/guides/stock-pot-burner-guide/">
@@ -193,7 +193,7 @@
           "name": "How low should a stock pot stove be?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Low enough that your tallest pot can be stirred without reaching up. As a rule of thumb, the rim should sit at or just below elbow height for the people who use it. Our stoves are made to your length, width and height, so tell us."
+            "text": "Low enough that your tallest pot can be stirred without reaching up. As a rule of thumb, the rim should sit at or just below elbow height for the people who use it. Stoves can be made to a chosen length, width and height, so tell the maker."
           }
         },
         {
@@ -201,7 +201,7 @@
           "name": "Can a gas stove have a burner for stock pots?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Yes. Each burner position on our gas stoves is chosen one by one, and soup is one of the choices beside wok, high-pressure and low-pressure burners. A wok range can also add a rear stock burner, which needs a width of at least 800 mm."
+            "text": "Yes. Each burner position on a made-to-order gas stove can be chosen one by one, and soup is one of the choices beside wok, high-pressure and low-pressure burners. A wok range can also add a rear stock burner; as a planning figure, allow a width of at least 800 mm."
           }
         },
         {
@@ -214,10 +214,10 @@
         },
         {
           "@type": "Question",
-          "name": "Do you make and install stock pot burners?",
+          "name": "What should I tell the maker of a stock pot stove?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "We design, fabricate, deliver and install gas stoves with a soup burner, made to your size in food-grade SS304 stainless steel as standard. Send a project brief with your largest pot, or configure a stove in the catalogue and request a quote online."
+            "text": "Give the maker your largest pot, with its width, height and weight when full, and the height you want for the stove. Ask what pressure the burner is built for, and plan the gas line and the hood with it."
           }
         }
       ]
@@ -1039,7 +1039,7 @@ body{margin:0;background:#fff;color:#0E1116}
 #site .art p,#site .art li{color:var(--site-ink);font-size:1.0625rem;line-height:1.72}
 #site .art h2{margin-top:clamp(44px,5.4vw,64px);margin-bottom:0;font-size:clamp(1.75rem,1.5vw + 1.25rem,2.35rem);scroll-margin-top:calc(var(--site-head) + 12px)}
 #site .art h2+*{margin-top:16px}
-#site .art h3{margin-top:34px;margin-bottom:0;font-size:clamp(1.25rem,.6vw + 1.1rem,1.5rem);line-height:1.25}
+#site .art h3{margin-top:34px;margin-bottom:0;font-size:clamp(1.25rem,.6vw + 1.1rem,1.5rem);line-height:1.25}#site .art .pg-card h3{margin:0 0 8px}
 #site .art h3+*{margin-top:10px}
 #site .art a{color:var(--site-navy);text-decoration-color:var(--site-gold);text-underline-offset:3px}
 #site .art a:hover{text-decoration-thickness:2px}
@@ -1060,6 +1060,8 @@ body{margin:0;background:#fff;color:#0E1116}
 #site .art-keys li{font-size:1.0625rem}
 #site .art-note{padding:16px 20px;border-left:3px solid var(--site-gold);background:var(--site-paper);color:var(--site-muted)}
 #site .art-note p{color:var(--site-muted);font-size:1rem;line-height:1.65}
+/* the one quiet note about Barro Kitchens at the end of every guide (owner 2026-12-06: the guide informs; scripts/guide-endnote.js) */
+#site .art-endnote{margin-top:32px}#site .art-endnote p{margin:0;color:var(--site-muted);font-size:.875rem;line-height:1.6}#site .art-endnote a{color:inherit;text-decoration-color:var(--site-line-gold);text-underline-offset:2px}
 
 /* ── a table inside the article: the same stacked-card table as the service pages, set a little tighter ── */
 #site .art .pg-table-wrap{margin-top:22px}
@@ -1300,7 +1302,7 @@ body{margin:0;background:#fff;color:#0E1116}
       <p class="site-lead">Big soup pots are tall and heavy. Here is why a stock pot burner sits low, the three ways to get one, and how to plan the gas, the hood and the floor around it.</p>
       <p class="art-meta"><span>By Barro Kitchens</span><span aria-hidden="true">·</span><time datetime="2026-11-19">November 2026</time><span aria-hidden="true">·</span><span>6 min read</span></p>
       <p class="art-meta-note"><a href="/guides/editorial-standards/">How we research and cite</a></p>
-      <p class="pg-hero-cta"><a class="site-btn site-btn-primary" href="/catalogue/?quote=1">Get a quote</a><a class="site-btn site-btn-outline" href="#options">See the three ways to get one</a></p>
+      <p class="pg-hero-cta"><a class="site-btn site-btn-primary" href="#options">See the three ways to get one</a></p>
     </div>
     <figure class="pg-hero-media">
       <img src="/site/img/guides/stock-pot-burner-guide.webp" srcset="/site/img/guides/stock-pot-burner-guide-thumb.webp 600w, /site/img/guides/stock-pot-burner-guide-1000.webp 1000w, /site/img/guides/stock-pot-burner-guide.webp 1600w" sizes="(min-width:900px) 520px, 70vw" width="1600" height="1067" alt="Two large stainless steel stock pots of steaming soup on a restaurant range" fetchpriority="high" decoding="async">
@@ -1324,7 +1326,6 @@ body{margin:0;background:#fff;color:#0E1116}
           <li><a href="#gas-hood">Gas, heat and the hood</a></li>
           <li><a href="#handling">Handling a full pot safely</a></li>
           <li><a href="#station">Where it goes in the kitchen</a></li>
-          <li><a href="#help">How Barro Kitchens can help</a></li>
           <li><a href="#faq">Questions and answers</a></li>
       </ol>
     </nav>
@@ -1333,7 +1334,7 @@ body{margin:0;background:#fff;color:#0E1116}
         <p class="art-keys-title">In short</p>
         <ul>
           <li>A stock pot burner is a strong gas burner set low, so a tall, heavy pot of soup can be stirred and ladled without lifting it high.</li>
-          <li>On our stoves, soup is one of the burner choices, and a wok range can add a rear stock burner. Measure your largest pot first.</li>
+          <li>A soup burner can sit in a gas stove line, and a wok range can add a rear stock burner. Measure your largest pot first.</li>
           <li>Plan the gas line, the hood and a dry, clear floor. Boiling releases steam, and a full pot is heavy.</li>
         </ul>
       </div>
@@ -1341,28 +1342,28 @@ body{margin:0;background:#fff;color:#0E1116}
       <section id="why-low" aria-labelledby="why-low-h">
         <h2 id="why-low-h">Why the burner sits low</h2>
         <p>Bulalo, nilaga, sinigang, lomi and ramen broth are cooked in big pots, and a big pot is tall as well as heavy. As a rule of thumb, a litre of stock weighs about a kilogram, so a full pot is heavy before the pot itself is counted.</p>
-        <p>On a working-height stove, the rim of a tall pot ends up at chest height or higher. Stirring means reaching up, and ladling means lifting hot liquid over the rim. Our wok ranges, for example, stand at a standard working height of 850&nbsp;mm.</p>
+        <p>On a working-height stove, the rim of a tall pot ends up at chest height or higher. Stirring means reaching up, and ladling means lifting hot liquid over the rim. A wok range, for example, may stand at a working height of about 850&nbsp;mm.</p>
         <p>A burner for stock pots, also called a soup range, sits on a low stove. The pot sits lower, so the cook can see into it, stir it and ladle from it without lifting. Bulalo and lomi houses, ramen shops, commissaries, canteens and hospital kitchens use them.</p>
       </section>
 
       <section id="options" aria-labelledby="options-h">
         <h2 id="options-h">Three ways to get one</h2>
-        <p>Our gas stoves are built burner by burner to your layout, so there are three routes to a stock pot station.</p>
+        <p>A gas stove can be built burner by burner to a layout, so there are three routes to a stock pot station.</p>
         <div class="art-pick">
         <div>
         <h3>A soup burner in the line</h3>
-        <p>Each burner position on our <a href="/products/commercial-gas-stoves/">gas stoves</a> is chosen one by one, and soup is one of the choices beside wok, high-pressure and low-pressure.</p>
+        <p>Each burner position on a made-to-order gas stove can be chosen one by one, and soup is one of the choices beside wok, high-pressure and low-pressure.</p>
         </div>
         <div>
         <h3>A rear stock burner on a wok range</h3>
-        <p>A low burner at the back of a <a href="/products/commercial-wok-ranges/">wok range</a>, for a stock pot beside the stir-fry. It needs a width of at least 800&nbsp;mm.</p>
+        <p>A low burner at the back of a wok range, for a stock pot beside the stir-fry. As a planning figure, allow a width of at least 800&nbsp;mm.</p>
         </div>
         <div>
         <h3>A stove with one soup burner</h3>
-        <p>A stove can have from one to six burner positions, and our gas stoves page shows a stock pot range as an example. Tell us the height you want.</p>
+        <p>A stove can be built with a single soup burner. Give the maker the height you want.</p>
         </div>
         </div>
-        <p>If soup is one dish among many, a soup burner in the line is enough. If soup is the business, plan a station of its own. Our <a href="/guides/commercial-gas-stove-guide/">gas stove guide</a> compares the burner types, and our <a href="/guides/commercial-wok-stove-guide/">wok stove guide</a> explains the rear stock burner.</p>
+        <p>If soup is one dish among many, a soup burner in the line is enough. If soup is the business, plan a station of its own. The <a href="/guides/commercial-gas-stove-guide/">gas stove guide</a> compares the burner types, and the <a href="/guides/commercial-wok-stove-guide/">wok stove guide</a> explains the rear stock burner.</p>
       </section>
 
       <section id="pot" aria-labelledby="pot-h">
@@ -1380,12 +1381,12 @@ body{margin:0;background:#fff;color:#0E1116}
       <section id="gas-hood" aria-labelledby="gas-hood-h">
         <h2 id="gas-hood-h">Gas, heat and the hood</h2>
         <ul>
-        <li><strong>Burner pressure.</strong> A high-pressure burner brings a big pot to the boil quickly but burns more gas. A low-pressure burner is gentler and suits a long simmer. A burner works properly only on the pressure it is built for, so tell your maker what your line gives. See our <a href="/guides/lpg-regulator-high-vs-low-pressure/">LPG regulator guide</a>.</li>
-        <li><strong>The gas line.</strong> The pipe must serve every burner that runs at once, with a shut-off valve at each appliance. See our <a href="/guides/lpg-gas-line-for-restaurants/">LPG gas line guide</a>.</li>
-        <li><strong>Steam and heat.</strong> A station may stay lit for hours. Put it under the hood, so that steam and heat leave through the exhaust, and plan fresh air to replace what the hood removes (Frontier Energy &amp; Noresco, 2019). See our <a href="/guides/commercial-kitchen-exhaust-hood-guide/">exhaust hood guide</a>.</li>
+        <li><strong>Burner pressure.</strong> A high-pressure burner brings a big pot to the boil quickly but burns more gas. A low-pressure burner is gentler and suits a long simmer. A burner works properly only on the pressure it is built for, so tell your maker what your line gives. See the <a href="/guides/lpg-regulator-high-vs-low-pressure/">LPG regulator guide</a>.</li>
+        <li><strong>The gas line.</strong> The pipe must serve every burner that runs at once, with a shut-off valve at each appliance. See the <a href="/guides/lpg-gas-line-for-restaurants/">LPG gas line guide</a>.</li>
+        <li><strong>Steam and heat.</strong> A station may stay lit for hours. Put it under the hood, so that steam and heat leave through the exhaust, and plan fresh air to replace what the hood removes (Frontier Energy &amp; Noresco, 2019). See the <a href="/guides/commercial-kitchen-exhaust-hood-guide/">exhaust hood guide</a>.</li>
         </ul>
         <div class="art-note">
-        <p>A boil-over can put out a flame. If the burner keeps releasing gas, that is a leak. Ask what each burner does when its flame goes out, and read our <a href="/guides/gas-leak-safety-commercial-kitchen/">gas leak safety guide</a>.</p>
+        <p>A boil-over can put out a flame. If the burner keeps releasing gas, that is a leak. Ask what each burner does when its flame goes out, and read the <a href="/guides/gas-leak-safety-commercial-kitchen/">gas leak safety guide</a>.</p>
         </div>
       </section>
 
@@ -1395,7 +1396,7 @@ body{margin:0;background:#fff;color:#0E1116}
         <li>Keep the floor dry. Spilled stock is hot and slippery (Occupational Safety and Health Administration, n.d.).</li>
         <li>Use pots with two sturdy handles, and turn them away from the flame (Occupational Safety and Health Administration, n.d.).</li>
         <li>Do not carry a full pot across the kitchen. Ladle into smaller containers, or use a <a href="/guides/kitchen-trolley-guide/">trolley</a>.</li>
-        <li>Empty stock where a drain is close by. It carries fat, so see our <a href="/guides/grease-trap-guide-restaurants/">grease trap guide</a>.</li>
+        <li>Empty stock where a drain is close by. It carries fat, so see the <a href="/guides/grease-trap-guide-restaurants/">grease trap guide</a>.</li>
         <li>Cool large batches the way your city or municipal health office advises.</li>
         </ul>
       </section>
@@ -1404,20 +1405,14 @@ body{margin:0;background:#fff;color:#0E1116}
         <h2 id="station-h">Where it goes in the kitchen</h2>
         <ul>
         <li><strong>Near water.</strong> An empty pot is easier to fill where it stands, so keep a tap close.</li>
-        <li><strong>Near the pot-wash sink and a drain.</strong> See our <a href="/guides/commercial-kitchen-sink-guide/">kitchen sink guide</a>.</li>
-        <li><strong>Under the hood, in line with the cooking line.</strong> Give us the width, front to back, of the rest of your line, so that the hood covers every burner.</li>
-        <li><strong>Beside a <a href="/products/stainless-steel-work-tables/">work table</a></strong> for ladling and plating.</li>
+        <li><strong>Near the pot-wash sink and a drain.</strong> See the <a href="/guides/commercial-kitchen-sink-guide/">kitchen sink guide</a>.</li>
+        <li><strong>Under the hood, in line with the cooking line.</strong> Give the hood maker the width, front to back, of the rest of the line, so that the hood covers every burner.</li>
+        <li><strong>Beside a work table</strong> for ladling and plating.</li>
         </ul>
         <figure class="art-fig">
         <img src="/site/img/projects/ispsc/05.webp" srcset="/site/img/projects/ispsc/05-thumb.webp 600w, /site/img/projects/ispsc/05.webp 1600w" sizes="(min-width:1024px) 704px, 100vw" width="1600" height="1200" alt="ISPSC 2026 — cooking station with range oven and sink" loading="lazy" decoding="async">
         <figcaption>A cooking station with a range oven and sink at ISPSC (March 2026).</figcaption>
         </figure>
-      </section>
-
-      <section id="help" aria-labelledby="help-h">
-        <h2 id="help-h">How Barro Kitchens can help</h2>
-        <p>We design, fabricate, deliver and install gas stoves with a soup burner where you need one, each made to order and built to your exact dimensions, in food-grade SS304 stainless steel as standard or laboratory-grade SS316 on request. The top plate is 1.5&nbsp;mm (16 gauge), the body and panels are 1.2&nbsp;mm, and floor-standing pieces stand on square-tube posts with adjustable bullet feet, which help a heavy station sit level. We plan the gas line, hood and fire suppression with the stove as part of a <a href="/services/commercial-kitchen-fit-out/">kitchen fit-out</a>.</p>
-        <p>The quickest way to start is the <a href="/sales/clientinformationrequest/">project brief</a>. Give the size of your largest pot, how many pots simmer together, your fuel and the room measurements. Or configure a stove in the <a href="/catalogue/#cat-cooking">catalogue</a> and request a quote online: an estimated range appears, then our team sends the final quotation. We give a 12-month warranty on workmanship, and full-kitchen projects can add 12 months of preventive maintenance service (PMS) with KitchenShield™.</p>
       </section>
 
 <section id="faq" aria-labelledby="faq-h">
@@ -1429,22 +1424,25 @@ body{margin:0;background:#fff;color:#0E1116}
       </div>
       <div class="faq-item">
         <h3>How low should a stock pot stove be?</h3>
-        <p>Low enough that your tallest pot can be stirred without reaching up. As a rule of thumb, the rim should sit at or just below elbow height for the people who use it. Our stoves are made to your length, width and height, so tell us.</p>
+        <p>Low enough that your tallest pot can be stirred without reaching up. As a rule of thumb, the rim should sit at or just below elbow height for the people who use it. Stoves can be made to a chosen length, width and height, so tell the maker.</p>
       </div>
       <div class="faq-item">
         <h3>Can a gas stove have a burner for stock pots?</h3>
-        <p>Yes. Each burner position on our gas stoves is chosen one by one, and soup is one of the choices beside wok, high-pressure and low-pressure burners. A wok range can also add a rear stock burner, which needs a width of at least 800 mm.</p>
+        <p>Yes. Each burner position on a made-to-order gas stove can be chosen one by one, and soup is one of the choices beside wok, high-pressure and low-pressure burners. A wok range can also add a rear stock burner; as a planning figure, allow a width of at least 800 mm.</p>
       </div>
       <div class="faq-item">
         <h3>Does a stock pot burner need a hood?</h3>
         <p>Yes. Boiling releases a lot of steam, and the burner may stay lit for hours, so the heat and steam should leave through a hood and exhaust. Plan fresh air as well, so the hood can draw properly.</p>
       </div>
       <div class="faq-item">
-        <h3>Do you make and install stock pot burners?</h3>
-        <p>We design, fabricate, deliver and install gas stoves with a soup burner, made to your size in food-grade SS304 stainless steel as standard. Send a project brief with your largest pot, or configure a stove in the catalogue and request a quote online.</p>
+        <h3>What should I tell the maker of a stock pot stove?</h3>
+        <p>Give the maker your largest pot, with its width, height and weight when full, and the height you want for the stove. Ask what pressure the burner is built for, and plan the gas line and the hood with it.</p>
       </div>
     </div>
   </section>
+      <aside class="art-endnote" aria-label="About The Kitchen Guide">
+        <p>The Kitchen Guide is written by Barro Kitchens, a stainless-steel kitchen fabricator in Quezon City that makes <a href="/services/commercial-kitchen-fit-out/">complete kitchens</a>, <a href="/products/commercial-gas-stoves/">gas stoves</a>, <a href="/products/commercial-wok-ranges/">wok ranges</a> and <a href="/products/stainless-steel-work-tables/">work tables</a>. Planning a kitchen? <a href="/sales/clientinformationrequest/">Send us a brief</a>.</p>
+      </aside>
       <p class="art-copy">© 2026 Barro Industries OPC. All rights reserved. The text and designs on this page are our own work and may not be copied or reused without written permission. Photographs are credited where they appear.</p>
     </article>
   </div>
@@ -1497,21 +1495,6 @@ body{margin:0;background:#fff;color:#0E1116}
   </div>
 </section>
 
-<section class="pg-cta" id="get-a-quote" aria-labelledby="cta-h">
-  <div class="site-wrap pg-cta-in">
-    <div>
-      <p class="eyebrow">Get started</p>
-      <h2 id="cta-h">Tell us about your project</h2>
-      <p class="site-lead">Tell us what you need and we will come back with a quotation. No account needed.</p>
-    </div>
-    <div class="pg-cta-actions">
-      <a class="site-btn site-btn-primary" href="/sales/clientinformationrequest/">Send a project brief</a>
-      <a class="site-btn site-btn-outline" href="/catalogue/?quote=1">Get a quote</a>
-      <a class="site-btn site-btn-outline" href="https://m.me/barrokitchens" rel="noopener" target="_blank" data-brand><svg class="msg-ic" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>Message us</a>
-      <p class="pg-cta-or">Sales inquiries: <a href="tel:+639208018475">0920 801 8475</a><br>or call <a href="tel:+639276836300">0927 683 6300</a><br>or email <a href="mailto:hello@barroindustries.com">hello@barroindustries.com</a></p>
-    </div>
-  </div>
-</section>
 </main>
 
 <footer id="site-footer">

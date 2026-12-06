@@ -10,7 +10,7 @@
      from the JSON-LD data block below) and no style attribute. The scripts are the shared /js/site.js (phone menu) and /js/late-fonts.js. Not in the service
      worker's PRECACHE. Edit the text in the page, then keep the title, description, canonical, Open Graph, JSON-LD (the FAQ and the breadcrumb) and the visible
      text in step: tests/content-assets.test.mjs pins all of them. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com https://connect.facebook.net; style-src 'self' 'sha256-wr4//gmTYh2Xq32nyG30EUxCihpAEfGjaYMYaBClDr4=' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://www.google.com https://googleads.g.doubleclick.net https://www.googleadservices.com https://www.facebook.com; connect-src 'self' https://www.google.com https://googleads.g.doubleclick.net https://www.googleadservices.com https://*.google.com https://www.facebook.com https://connect.facebook.net; frame-src https://td.doubleclick.net https://www.googletagmanager.com; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com https://connect.facebook.net; style-src 'self' 'sha256-1UuzAD+DAYYJsgjZ9N6LTBkkjCLPvVuSpsx0/SUmKfY=' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://www.google.com https://googleads.g.doubleclick.net https://www.googleadservices.com https://www.facebook.com; connect-src 'self' https://www.google.com https://googleads.g.doubleclick.net https://www.googleadservices.com https://*.google.com https://www.facebook.com https://connect.facebook.net; frame-src https://td.doubleclick.net https://www.googletagmanager.com; object-src 'none'; base-uri 'self'; form-action 'self'">
 <title>Stainless Steel Countertops for Kitchens | Barro Kitchens</title>
 <meta name="description" content="Stainless steel countertop pros and cons, thickness, edges, backsplash, sinks and care for restaurants, labs and homes. By Barro Kitchens (Barro Industries).">
 <link rel="canonical" href="https://barroindustries.com/guides/stainless-steel-countertops/">
@@ -206,7 +206,7 @@
           "name": "How thick should a stainless steel countertop be?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Ask for the thickness in writing, and ask how the top is supported underneath, because both decide whether it stays flat and quiet. Our made-to-order tables and sinks have a 1.5 mm (16 gauge) top plate. For a counter to your own drawing, ask for the thickness on the quotation."
+            "text": "Ask for the thickness in writing, and ask how the top is supported underneath, because both decide whether it stays flat and quiet. For a counter to your own drawing, ask for the thickness on the quotation."
           }
         },
         {
@@ -222,15 +222,15 @@
           "name": "Can a stainless steel countertop have a backsplash and a sink?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Yes, you can ask for both. A backsplash is not one of the listed options on our table pages, so add it as a note, say which sides touch a wall and we will confirm it in the quotation. Our sink tables have one to four sinks, with a gooseneck or pre-rinse spray faucet."
+            "text": "Yes, you can ask for both. Say which sides of the counter touch a wall, and have the backsplash written into the quotation. A sink table can have one to four sinks, with a gooseneck or pre-rinse spray faucet."
           }
         },
         {
           "@type": "Question",
-          "name": "Do you make stainless steel countertops in the Philippines?",
+          "name": "Can a stainless steel countertop be made to my size in the Philippines?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "We make stainless-steel work tables and sink tables to your size, and can fabricate stainless-steel items to your drawing. We design, fabricate, deliver and install across Metro Manila and Luzon. For a counter over existing cabinets, send a project brief with a drawing and photos."
+            "text": "Stainless-steel work tables and sink tables can be made to your size, and other stainless-steel items to your drawing, then delivered and installed. Ask each fabricator where it works. For a counter over existing cabinets, give the fabricator a drawing and photos."
           }
         }
       ]
@@ -1052,7 +1052,7 @@ body{margin:0;background:#fff;color:#0E1116}
 #site .art p,#site .art li{color:var(--site-ink);font-size:1.0625rem;line-height:1.72}
 #site .art h2{margin-top:clamp(44px,5.4vw,64px);margin-bottom:0;font-size:clamp(1.75rem,1.5vw + 1.25rem,2.35rem);scroll-margin-top:calc(var(--site-head) + 12px)}
 #site .art h2+*{margin-top:16px}
-#site .art h3{margin-top:34px;margin-bottom:0;font-size:clamp(1.25rem,.6vw + 1.1rem,1.5rem);line-height:1.25}
+#site .art h3{margin-top:34px;margin-bottom:0;font-size:clamp(1.25rem,.6vw + 1.1rem,1.5rem);line-height:1.25}#site .art .pg-card h3{margin:0 0 8px}
 #site .art h3+*{margin-top:10px}
 #site .art a{color:var(--site-navy);text-decoration-color:var(--site-gold);text-underline-offset:3px}
 #site .art a:hover{text-decoration-thickness:2px}
@@ -1073,6 +1073,8 @@ body{margin:0;background:#fff;color:#0E1116}
 #site .art-keys li{font-size:1.0625rem}
 #site .art-note{padding:16px 20px;border-left:3px solid var(--site-gold);background:var(--site-paper);color:var(--site-muted)}
 #site .art-note p{color:var(--site-muted);font-size:1rem;line-height:1.65}
+/* the one quiet note about Barro Kitchens at the end of every guide (owner 2026-12-06: the guide informs; scripts/guide-endnote.js) */
+#site .art-endnote{margin-top:32px}#site .art-endnote p{margin:0;color:var(--site-muted);font-size:.875rem;line-height:1.6}#site .art-endnote a{color:inherit;text-decoration-color:var(--site-line-gold);text-underline-offset:2px}
 
 /* ── a table inside the article: the same stacked-card table as the service pages, set a little tighter ── */
 #site .art .pg-table-wrap{margin-top:22px}
@@ -1313,7 +1315,7 @@ body{margin:0;background:#fff;color:#0E1116}
       <p class="site-lead">Stainless steel countertops are standard in commercial kitchens and a growing choice at home. This guide weighs the pros and cons, then covers the build details to specify and how to look after one.</p>
       <p class="art-meta"><span>By Barro Kitchens</span><span aria-hidden="true">·</span><time datetime="2026-11-19">November 2026</time><span aria-hidden="true">·</span><span>5 min read</span></p>
       <p class="art-meta-note"><a href="/guides/editorial-standards/">How we research and cite</a></p>
-      <p class="pg-hero-cta"><a class="site-btn site-btn-primary" href="/catalogue/?quote=1">Get a quote</a><a class="site-btn site-btn-outline" href="#build">Build details to specify</a></p>
+      <p class="pg-hero-cta"><a class="site-btn site-btn-primary" href="#build">Build details to specify</a></p>
     </div>
     <figure class="pg-hero-media">
       <img src="/site/img/guides/stainless-steel-countertops.webp" srcset="/site/img/guides/stainless-steel-countertops-thumb.webp 600w, /site/img/guides/stainless-steel-countertops-1000.webp 1000w, /site/img/guides/stainless-steel-countertops.webp 1600w" sizes="(min-width:900px) 520px, 70vw" width="1600" height="1200" alt="A kitchen island with a metal worktop and a corrugated metal front, with bar stools, in a bright kitchen" fetchpriority="high" decoding="async">
@@ -1337,7 +1339,6 @@ body{margin:0;background:#fff;color:#0E1116}
           <li><a href="#home">Stainless steel at home</a></li>
           <li><a href="#care">Care</a></li>
           <li><a href="#choose">Table, sink table or your drawing</a></li>
-          <li><a href="#help">How we can help</a></li>
           <li><a href="#faq">Questions and answers</a></li>
       </ol>
     </nav>
@@ -1347,7 +1348,7 @@ body{margin:0;background:#fff;color:#0E1116}
         <ul>
           <li>Stainless steel is heat resistant, does not absorb stains or odours and is easy to sanitise. It shows scratches over time, and a thin top can dent or drum.</li>
           <li>Specify the thickness and the support under the top, the edge, the backsplash and how a sink joins it. Get the grade and finish in writing.</li>
-          <li>We make work tables and sink tables to your size, and can fabricate stainless-steel items to your drawing. For a counter over existing cabinets, send a drawing and photos.</li>
+          <li>A fabricator can make a table or counter to your size and drawing, including one over existing cabinets. Give the fabricator a drawing and photos.</li>
         </ul>
       </div>
 
@@ -1371,7 +1372,7 @@ body{margin:0;background:#fff;color:#0E1116}
         <caption>Four drawbacks and what helps</caption>
         <thead><tr><th scope="col">Drawback</th><th scope="col">Why</th><th scope="col">What helps</th></tr></thead>
         <tbody>
-        <tr><th scope="row">Scratches</th><td data-label="Why">Everyday use leaves fine marks over time.</td><td data-label="What helps">A hairline or brushed finish hides them better than mirror. Hairline is our standard finish.</td></tr>
+        <tr><th scope="row">Scratches</th><td data-label="Why">Everyday use leaves fine marks over time.</td><td data-label="What helps">A hairline or brushed finish hides them better than mirror.</td></tr>
         <tr><th scope="row">Dents</th><td data-label="Why">A thin top can dent from a heavy knock.</td><td data-label="What helps">A thicker top plate and support underneath. Ask for the thickness in writing.</td></tr>
         <tr><th scope="row">Noise</th><td data-label="Why">A thin top over a wide span can drum.</td><td data-label="What helps">Backing or support under the top. Ask how it is supported.</td></tr>
         <tr><th scope="row">Marks</th><td data-label="Why">Fingerprints and water spots show, most on mirror (Specialty Steel Industry of North America, n.d.).</td><td data-label="What helps">Wipe along the grain and dry. Choose hairline for a busy counter.</td></tr>
@@ -1383,13 +1384,13 @@ body{margin:0;background:#fff;color:#0E1116}
       <section id="build" aria-labelledby="build-h">
         <h2 id="build-h">Build details to specify</h2>
         <ul>
-        <li><strong>Thickness and support.</strong> Ask for the top plate thickness in writing, and for how it is stiffened underneath so it stays flat and quiet. Our made-to-order tables and sinks have a 1.5&nbsp;mm (16 gauge) top plate. See our <a href="/guides/stainless-steel-thickness-guide/">thickness guide</a>.</li>
-        <li><strong>Edges.</strong> Rounded, square, or a raised edge, often called a marine edge, that holds spills. A raised edge is not one of the listed options on our table pages: add it as a note.</li>
-        <li><strong>Backsplash.</strong> A raised back edge that closes the gap to the wall. It is not a listed option either, so add it as a note, say which sides touch a wall, and we will confirm it in the quotation.</li>
-        <li><strong>Sinks.</strong> Ask how the bowl joins the top. A welded and ground seam leaves no gap where water and dirt collect. See our <a href="/guides/sanitary-welds-food-equipment/">sanitary welds guide</a>.</li>
+        <li><strong>Thickness and support.</strong> Ask for the top plate thickness in writing, and for how it is stiffened underneath so it stays flat and quiet. See the <a href="/guides/stainless-steel-thickness-guide/">thickness guide</a>.</li>
+        <li><strong>Edges.</strong> Rounded, square, or a raised edge, often called a marine edge, that holds spills.</li>
+        <li><strong>Backsplash.</strong> A raised back edge that closes the gap to the wall. Say which sides touch a wall, and have it written into the quotation.</li>
+        <li><strong>Sinks.</strong> Ask how the bowl joins the top. A welded and ground seam leaves no gap where water and dirt collect. See the <a href="/guides/sanitary-welds-food-equipment/">sanitary welds guide</a>.</li>
         <li><strong>Joints.</strong> A long or L-shaped counter may be made in sections. Ask where the joint falls and how it is finished, and measure the doors it must pass through.</li>
-        <li><strong>Frame.</strong> A top needs a frame or cabinets under it. Our tables stand on square-tube posts with adjustable bullet feet, which help them sit level.</li>
-        <li><strong>Finish.</strong> Hairline is our standard, a fine, uniform straight-line grain. Brushed, mirror or satin are on request. Mirror shows fingerprints and fine scratches, so it suits a busy counter least (Specialty Steel Industry of North America, n.d.).</li>
+        <li><strong>Frame.</strong> A top needs a frame or cabinets under it. Square-tube posts with adjustable bullet feet help a table sit level.</li>
+        <li><strong>Finish.</strong> Hairline is a fine, uniform straight-line grain; brushed, mirror and satin are other finishes. Mirror shows fingerprints and fine scratches, so it suits a busy counter least (Specialty Steel Industry of North America, n.d.).</li>
         </ul>
         <figure class="art-fig">
         <img src="/site/img/projects/dmmmsu/01.webp" srcset="/site/img/projects/dmmmsu/01-thumb.webp 600w, /site/img/projects/dmmmsu/01.webp 1600w" sizes="(min-width:1024px) 704px, 100vw" width="1600" height="1200" alt="DMMMSU — finished commercial kitchen with range, hood and work tables" loading="lazy" decoding="async">
@@ -1399,12 +1400,12 @@ body{margin:0;background:#fff;color:#0E1116}
 
       <section id="home" aria-labelledby="home-h">
         <h2 id="home-h">Stainless steel in a home kitchen</h2>
-        <p>Stainless counters suit modern and industrial kitchens, and they pair well with timber or other materials that soften the look. At home the drawbacks show more, so choose hairline or satin rather than mirror, and ask about backing so the top stays quiet. If a hob or a sink is set into the top, take its cut-out size and clearances from the maker's data sheet, not from a catalogue photo. For a counter over existing cabinets, send photos and measurements.</p>
+        <p>Stainless counters suit modern and industrial kitchens, and they pair well with timber or other materials that soften the look. At home the drawbacks show more, so choose hairline or satin rather than mirror, and ask about backing so the top stays quiet. If a hob or a sink is set into the top, take its cut-out size and clearances from the maker's data sheet, not from a catalogue photo. For a counter over existing cabinets, give the fabricator photos and measurements.</p>
       </section>
 
       <section id="care" aria-labelledby="care-h">
         <h2 id="care-h">Care</h2>
-        <p>Wipe with warm water, mild detergent and a soft cloth along the grain, then rinse and dry. Avoid steel wool and chlorine bleach, which cause scratches and pitting (Euro Inox, 2011). Wipe up salty or acidic spills, such as brine, fish sauce, vinegar and calamansi, promptly. Cut on a board, not on the steel. Peel off the protective film once the top is installed (Euro Inox, 2011). See our <a href="/guides/how-to-clean-and-care-for-stainless-steel/">cleaning and care guide</a>.</p>
+        <p>Wipe with warm water, mild detergent and a soft cloth along the grain, then rinse and dry. Avoid steel wool and chlorine bleach, which cause scratches and pitting (Euro Inox, 2011). Wipe up salty or acidic spills, such as brine, fish sauce, vinegar and calamansi, promptly. Cut on a board, not on the steel. Peel off the protective film once the top is installed (Euro Inox, 2011). See the <a href="/guides/how-to-clean-and-care-for-stainless-steel/">cleaning and care guide</a>.</p>
       </section>
 
       <section id="choose" aria-labelledby="choose-h">
@@ -1412,23 +1413,17 @@ body{margin:0;background:#fff;color:#0E1116}
         <div class="art-pick">
         <div>
         <h3>Work table</h3>
-        <p>A table on square-tube posts, with one to three layers and up to two upper shelves, to your size. See our <a href="/products/stainless-steel-work-tables/">work tables</a>.</p>
+        <p>A table on square-tube posts, with undershelves and upper shelves as needed, to your size.</p>
         </div>
         <div>
         <h3>Sink table</h3>
-        <p>One to four sinks on a stainless frame, with a gooseneck or pre-rinse spray faucet. See our <a href="/products/stainless-steel-sinks/">sinks</a>.</p>
+        <p>One to four sinks on a stainless frame, with a gooseneck or pre-rinse spray faucet.</p>
         </div>
         <div>
         <h3>To your drawing</h3>
-        <p>A counter over existing cabinets, an L-shape or a front-of-house piece. Send a drawing and photos, and we confirm what we can build in the quotation.</p>
+        <p>A counter over existing cabinets, an L-shape or a front-of-house piece. Give the fabricator a drawing and photos, and ask for what can be built to be confirmed in the quotation.</p>
         </div>
         </div>
-      </section>
-
-      <section id="help" aria-labelledby="help-h">
-        <h2 id="help-h">How Barro Kitchens can help</h2>
-        <p>We design, fabricate, deliver and install, from consultation and site visit to after-sales support, from Quezon City across Metro Manila and Luzon. Everything is made to order in food-grade SS304 as standard, or laboratory-grade SS316 on request, with seams welded and ground smooth. Read about our <a href="/services/stainless-steel-fabrication/">stainless-steel fabrication</a>.</p>
-        <p>Start with the <a href="/sales/clientinformationrequest/">project brief</a>, or configure a table or sink in the <a href="/catalogue/">catalogue</a> and request a quote online. An estimated range appears, then our team sends the final quotation. We give a 12-month warranty on workmanship, and full-kitchen projects can add 12 months of preventive maintenance service (PMS) with KitchenShield™.</p>
       </section>
 
 <section id="faq" aria-labelledby="faq-h">
@@ -1440,7 +1435,7 @@ body{margin:0;background:#fff;color:#0E1116}
       </div>
       <div class="faq-item">
         <h3>How thick should a stainless steel countertop be?</h3>
-        <p>Ask for the thickness in writing, and ask how the top is supported underneath, because both decide whether it stays flat and quiet. Our made-to-order tables and sinks have a 1.5 mm (16 gauge) top plate. For a counter to your own drawing, ask for the thickness on the quotation.</p>
+        <p>Ask for the thickness in writing, and ask how the top is supported underneath, because both decide whether it stays flat and quiet. For a counter to your own drawing, ask for the thickness on the quotation.</p>
       </div>
       <div class="faq-item">
         <h3>How do I clean a stainless steel countertop?</h3>
@@ -1448,14 +1443,17 @@ body{margin:0;background:#fff;color:#0E1116}
       </div>
       <div class="faq-item">
         <h3>Can a stainless steel countertop have a backsplash and a sink?</h3>
-        <p>Yes, you can ask for both. A backsplash is not one of the listed options on our table pages, so add it as a note, say which sides touch a wall and we will confirm it in the quotation. Our sink tables have one to four sinks, with a gooseneck or pre-rinse spray faucet.</p>
+        <p>Yes, you can ask for both. Say which sides of the counter touch a wall, and have the backsplash written into the quotation. A sink table can have one to four sinks, with a gooseneck or pre-rinse spray faucet.</p>
       </div>
       <div class="faq-item">
-        <h3>Do you make stainless steel countertops in the Philippines?</h3>
-        <p>We make stainless-steel work tables and sink tables to your size, and can fabricate stainless-steel items to your drawing. We design, fabricate, deliver and install across Metro Manila and Luzon. For a counter over existing cabinets, send a project brief with a drawing and photos.</p>
+        <h3>Can a stainless steel countertop be made to my size in the Philippines?</h3>
+        <p>Stainless-steel work tables and sink tables can be made to your size, and other stainless-steel items to your drawing, then delivered and installed. Ask each fabricator where it works. For a counter over existing cabinets, give the fabricator a drawing and photos.</p>
       </div>
     </div>
   </section>
+      <aside class="art-endnote" aria-label="About The Kitchen Guide">
+        <p>The Kitchen Guide is written by Barro Kitchens, a stainless-steel kitchen fabricator in Quezon City that makes <a href="/services/stainless-steel-fabrication/">custom stainless work</a>, <a href="/products/stainless-steel-work-tables/">work tables</a> and <a href="/products/stainless-steel-sinks/">sinks</a>. Planning a kitchen? <a href="/sales/clientinformationrequest/">Send us a brief</a>.</p>
+      </aside>
       <p class="art-copy">© 2026 Barro Industries OPC. All rights reserved. The text and designs on this page are our own work and may not be copied or reused without written permission. Photographs are credited where they appear.</p>
     </article>
   </div>
@@ -1510,21 +1508,6 @@ body{margin:0;background:#fff;color:#0E1116}
   </div>
 </section>
 
-<section class="pg-cta" id="get-a-quote" aria-labelledby="cta-h">
-  <div class="site-wrap pg-cta-in">
-    <div>
-      <p class="eyebrow">Get started</p>
-      <h2 id="cta-h">Tell us about your project</h2>
-      <p class="site-lead">Tell us what you need and we will come back with a quotation. No account needed.</p>
-    </div>
-    <div class="pg-cta-actions">
-      <a class="site-btn site-btn-primary" href="/sales/clientinformationrequest/">Send a project brief</a>
-      <a class="site-btn site-btn-outline" href="/catalogue/?quote=1">Get a quote</a>
-      <a class="site-btn site-btn-outline" href="https://m.me/barrokitchens" rel="noopener" target="_blank" data-brand><svg class="msg-ic" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>Message us</a>
-      <p class="pg-cta-or">Sales inquiries: <a href="tel:+639208018475">0920 801 8475</a><br>or call <a href="tel:+639276836300">0927 683 6300</a><br>or email <a href="mailto:hello@barroindustries.com">hello@barroindustries.com</a></p>
-    </div>
-  </div>
-</section>
 </main>
 
 <footer id="site-footer">

@@ -1,0 +1,65 @@
+name: Years in business
+
+# Raises "N years in business" across barroindustries.com once a year, on the company's anniversary (owner, 2026-12-06).
+# The site shows only the number of years, never the anniversary itself.
+# Runs at 00:05 Manila time (UTC+8) on that day, rewrites every page with scripts/years-in-business.js, rebuilds the
+# company-profile PDF, commits through the repo's own version hook (.githooks/pre-commit, so the service-worker cache
+# version moves with the content) and starts the site deploy. Run it by hand from the Actions tab to catch up.
+
+on:
+  schedule:
+    - cron: '5 16 7 1 *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: write   # to start the "Deploy site" workflow (a push made with GITHUB_TOKEN does not start it)
+
+concurrency:
+  group: years-in-business
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: macos-latest   # the PDF build needs sips and Google Chrome (scripts/build-downloads.js)
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: master
+          fetch-depth: 0
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Rewrite the figure on every page
+        id: rewrite
+        run: |
+          node scripts/years-in-business.js
+          if git diff --quiet; then echo "changed=false" >> "$GITHUB_OUTPUT"; else echo "changed=true" >> "$GITHUB_OUTPUT"; fi
+
+      - name: Rebuild the company profile PDF
+        if: steps.rewrite.outputs.changed == 'true'
+        continue-on-error: true   # the pages still update if Chrome is unavailable; ci-invariants does not check the PDF
+        run: node scripts/build-downloads.js profile
+
+      - name: Keep the sitemap dates true
+        if: steps.rewrite.outputs.changed == 'true'
+        run: node scripts/sitemap-lastmod.js
+
+      - name: Commit through the version hook and push
+        if: steps.rewrite.outputs.changed == 'true'
+        run: |
+          git config user.name  "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add -A
+          sh .githooks/pre-commit
+          git add -A
+          git commit -m "chore(site): $(node scripts/years-in-business.js --print) years in business"
+          git push origin HEAD:master
+
+      - name: Deploy the site
+        if: steps.rewrite.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: gh workflow run pages.yml --ref master

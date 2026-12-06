@@ -10,7 +10,7 @@
      from the JSON-LD data block below) and no style attribute. The scripts are the shared /js/site.js (phone menu) and /js/late-fonts.js. Not in the service
      worker's PRECACHE. Edit the text in the page, then keep the title, description, canonical, Open Graph, JSON-LD (the FAQ and the breadcrumb) and the visible
      text in step: tests/content-assets.test.mjs pins all of them. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com https://connect.facebook.net; style-src 'self' 'sha256-wr4//gmTYh2Xq32nyG30EUxCihpAEfGjaYMYaBClDr4=' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://www.google.com https://googleads.g.doubleclick.net https://www.googleadservices.com https://www.facebook.com; connect-src 'self' https://www.google.com https://googleads.g.doubleclick.net https://www.googleadservices.com https://*.google.com https://www.facebook.com https://connect.facebook.net; frame-src https://td.doubleclick.net https://www.googletagmanager.com; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com https://connect.facebook.net; style-src 'self' 'sha256-1UuzAD+DAYYJsgjZ9N6LTBkkjCLPvVuSpsx0/SUmKfY=' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://www.google.com https://googleads.g.doubleclick.net https://www.googleadservices.com https://www.facebook.com; connect-src 'self' https://www.google.com https://googleads.g.doubleclick.net https://www.googleadservices.com https://*.google.com https://www.facebook.com https://connect.facebook.net; frame-src https://td.doubleclick.net https://www.googletagmanager.com; object-src 'none'; base-uri 'self'; form-action 'self'">
 <title>Inasal Restaurant Equipment Checklist | Barro Kitchens</title>
 <meta name="description" content="Inasal restaurant equipment, station by station: grill, marinade prep, rice, ventilation and washing. A checklist from Barro Kitchens (Barro Industries).">
 <link rel="canonical" href="https://barroindustries.com/guides/chicken-inasal-restaurant-setup/">
@@ -28,7 +28,7 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="ISPSC 2026 — cooking station with range oven and sink">
 <meta property="article:published_time" content="2026-11-19">
-<meta property="article:modified_time" content="2026-11-23">
+<meta property="article:modified_time" content="2026-12-06">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Inasal Restaurant Equipment Checklist | Barro Kitchens">
 <meta name="twitter:description" content="Inasal restaurant equipment, station by station: grill, marinade prep, rice, ventilation and washing. A checklist from Barro Kitchens (Barro Industries).">
@@ -47,7 +47,7 @@
         "https://barroindustries.com/site/img/pages/og-services.webp"
       ],
       "datePublished": "2026-11-19T08:00:00+08:00",
-      "dateModified": "2026-11-23T08:00:00+08:00",
+      "dateModified": "2026-12-06T08:00:00+08:00",
       "inLanguage": "en-PH",
       "author": {
         "@type": "Organization",
@@ -212,15 +212,15 @@
           "name": "How much rice equipment does an inasal restaurant need?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "It depends on the portions you serve in your busiest hour. Unli-rice makes the volume high, so work out rice per hour first. Our rice steamer guide explains how to size a gas rice steamer."
+            "text": "It depends on the portions you serve in your busiest hour. Unli-rice makes the volume high, so work out rice per hour first. The rice steamer guide explains how to size a gas rice steamer."
           }
         },
         {
           "@type": "Question",
-          "name": "Can you make an inasal grill and plan the whole kitchen?",
+          "name": "What should I settle before ordering an inasal grill?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Yes. We make a charcoal inasal grill, with 5/16 inch stainless grill bars and a pull-out charcoal bin, in 900, 1200 and 1500 mm lengths. We also design, fabricate, deliver and install the rest of the kitchen, with the hood and exhaust. Request a quote and tell us the grill length you need."
+            "text": "Settle how many chickens you grill per day and in your busiest hour, the grill length that fits that hour, whether you cook with charcoal or gas, indoors or outdoors, and what the landlord allows. Add the room measurements, ceiling height, doors and duct route."
           }
         }
       ]
@@ -1042,7 +1042,7 @@ body{margin:0;background:#fff;color:#0E1116}
 #site .art p,#site .art li{color:var(--site-ink);font-size:1.0625rem;line-height:1.72}
 #site .art h2{margin-top:clamp(44px,5.4vw,64px);margin-bottom:0;font-size:clamp(1.75rem,1.5vw + 1.25rem,2.35rem);scroll-margin-top:calc(var(--site-head) + 12px)}
 #site .art h2+*{margin-top:16px}
-#site .art h3{margin-top:34px;margin-bottom:0;font-size:clamp(1.25rem,.6vw + 1.1rem,1.5rem);line-height:1.25}
+#site .art h3{margin-top:34px;margin-bottom:0;font-size:clamp(1.25rem,.6vw + 1.1rem,1.5rem);line-height:1.25}#site .art .pg-card h3{margin:0 0 8px}
 #site .art h3+*{margin-top:10px}
 #site .art a{color:var(--site-navy);text-decoration-color:var(--site-gold);text-underline-offset:3px}
 #site .art a:hover{text-decoration-thickness:2px}
@@ -1063,6 +1063,8 @@ body{margin:0;background:#fff;color:#0E1116}
 #site .art-keys li{font-size:1.0625rem}
 #site .art-note{padding:16px 20px;border-left:3px solid var(--site-gold);background:var(--site-paper);color:var(--site-muted)}
 #site .art-note p{color:var(--site-muted);font-size:1rem;line-height:1.65}
+/* the one quiet note about Barro Kitchens at the end of every guide (owner 2026-12-06: the guide informs; scripts/guide-endnote.js) */
+#site .art-endnote{margin-top:32px}#site .art-endnote p{margin:0;color:var(--site-muted);font-size:.875rem;line-height:1.6}#site .art-endnote a{color:inherit;text-decoration-color:var(--site-line-gold);text-underline-offset:2px}
 
 /* ── a table inside the article: the same stacked-card table as the service pages, set a little tighter ── */
 #site .art .pg-table-wrap{margin-top:22px}
@@ -1302,8 +1304,8 @@ body{margin:0;background:#fff;color:#0E1116}
       <h1>Inasal Restaurant Equipment: A Kitchen Checklist for Starting a Chicken Inasal Restaurant</h1>
       <p class="site-lead">Inasal restaurant equipment starts with the grill, but the grill is only one of six stations. Here is the full checklist, in the order a chicken travels.</p>
       <p class="art-meta"><span>By Barro Kitchens</span><span aria-hidden="true">·</span><time datetime="2026-11-19">November 2026</time><span aria-hidden="true">·</span><span>6 min read</span></p>
-      <p class="art-meta-note"><a href="/guides/editorial-standards/">How we research and cite</a></p>
-      <p class="pg-hero-cta"><a class="site-btn site-btn-primary" href="/catalogue/?quote=1">Get a quote</a><a class="site-btn site-btn-outline" href="#grill">Start with the grill station</a></p>
+      <p class="art-meta-note">Updated <time datetime="2026-12-06">December 2026</time><span aria-hidden="true">·</span><a href="/guides/editorial-standards/">How we research and cite</a></p>
+      <p class="pg-hero-cta"><a class="site-btn site-btn-primary" href="#grill">Start with the grill station</a></p>
     </div>
     <figure class="pg-hero-media">
       <img src="/site/img/guides/chicken-inasal-restaurant-setup.webp" srcset="/site/img/guides/chicken-inasal-restaurant-setup-thumb.webp 600w, /site/img/guides/chicken-inasal-restaurant-setup-1000.webp 1000w, /site/img/guides/chicken-inasal-restaurant-setup.webp 1600w" sizes="(min-width:900px) 520px, 70vw" width="1600" height="1200" alt="Pieces of marinated chicken grilling on a wire rack over hot charcoal" fetchpriority="high" decoding="async">
@@ -1322,12 +1324,13 @@ body{margin:0;background:#fff;color:#0E1116}
       <p class="art-toc-title">In this guide</p>
       <ol>
           <li><a href="#journey">The six stations</a></li>
+          <li><a href="#equipment">Equipment at a glance</a></li>
           <li><a href="#marinade">Marinade and prep</a></li>
           <li><a href="#grill">The grill station</a></li>
           <li><a href="#rice">Rice and sides</a></li>
           <li><a href="#smoke">Smoke, hood and fresh air</a></li>
           <li><a href="#washing">Dishwashing and storage</a></li>
-          <li><a href="#help">How Barro Kitchens can help</a></li>
+          <li><a href="#before-you-buy">Before you buy</a></li>
           <li><a href="#faq">Questions and answers</a></li>
       </ol>
     </nav>
@@ -1360,41 +1363,147 @@ body{margin:0;background:#fff;color:#0E1116}
         </div>
       </section>
 
-      <section id="marinade" aria-labelledby="marinade-h">
+      <!-- EQUIPMENT-LINEUP START -->
+        <section id="equipment" aria-labelledby="equipment-h">
+          <h2 id="equipment-h">The equipment, at a glance</h2>
+          <p>Here is what an inasal kitchen usually needs, in the order a chicken travels. Each card says what the item does, what to look for, and whether it is usually made to order or bought ready-made. The photos are stock photos that show the kind of equipment; they are not Barro Kitchens projects.</p>
+          <div class="pg-cards eq-cards">
+            <div class="pg-card">
+              <div class="pg-card-media"><img src="/site/img/guides/chicken-inasal-grill-guide-thumb.webp" srcset="/site/img/guides/chicken-inasal-grill-guide-320.webp 320w, /site/img/guides/chicken-inasal-grill-guide-thumb.webp 600w" sizes="(min-width:1024px) 340px, (min-width:700px) 45vw, 90vw" width="600" height="450" alt="Marinated skewers of barbecue cooking over glowing charcoal on a grill, with smoke rising" loading="lazy" decoding="async"></div>
+              <div class="pg-card-body">
+                <p class="pg-card-tag">Made to order by a fabricator</p>
+                <h3>Charcoal inasal grill</h3>
+                <p>A long charcoal bed under stainless grill bars, where the chicken is grilled and basted to order.</p>
+                <p><strong>Look for:</strong> Grill bars thick enough not to warp, an ash tray that slides out, and a length that fits the chicken you sell in your busiest hour.</p>
+                <p><small class="art-credit"><a href="/products/inasal-charcoal-grill/">Barro Kitchens makes these</a></small></p>
+                <p><small class="art-credit">Photo: <a href="https://unsplash.com/photos/2mdRjQ6cTp4" rel="noopener nofollow" target="_blank">Alessandra Sio</a> / Unsplash</small></p>
+              </div>
+            </div>
+            <div class="pg-card">
+              <div class="pg-card-media"><img src="/site/img/guides/stainless-steel-work-table-guide-thumb.webp" srcset="/site/img/guides/stainless-steel-work-table-guide-320.webp 320w, /site/img/guides/stainless-steel-work-table-guide-thumb.webp 600w" sizes="(min-width:1024px) 340px, (min-width:700px) 45vw, 90vw" width="600" height="369" alt="A stainless steel work table with an undershelf and overshelf holding steel pans, with cooks working behind it" loading="lazy" decoding="async"></div>
+              <div class="pg-card-body">
+                <p class="pg-card-tag">Made to order by a fabricator</p>
+                <h3>Prep tables</h3>
+                <p>Where chicken is cut, skewered and put into the marinade tubs.</p>
+                <p><strong>Look for:</strong> SS304 tops, an undershelf for the tubs, and a separate table for raw chicken so it never meets cooked food.</p>
+                <p><a class="link-arrow" href="/guides/stainless-steel-work-table-guide/">Work table guide</a></p>
+                <p><small class="art-credit">Photo: <a href="https://www.pexels.com/photo/stainless-kitchen-shelves-12193823/" rel="noopener nofollow" target="_blank">Nick Souza</a> / Pexels</small></p>
+              </div>
+            </div>
+            <div class="pg-card">
+              <div class="pg-card-media"><img src="/site/img/equipment/commercial-freezer.webp" srcset="/site/img/equipment/commercial-freezer-320.webp 320w, /site/img/equipment/commercial-freezer.webp 600w" sizes="(min-width:1024px) 340px, (min-width:700px) 45vw, 90vw" width="600" height="450" alt="Frozen food stacked in the bins of a stainless-steel commercial chest freezer" loading="lazy" decoding="async"></div>
+              <div class="pg-card-body">
+                <p class="pg-card-tag">Bought ready-made</p>
+                <h3>Freezer and chiller</h3>
+                <p>Holds the frozen chicken stock and the marinated chicken until it goes on the grill.</p>
+                <p><strong>Look for:</strong> Room for a full day of marinated chicken on top of your frozen stock. Place it near prep and away from the heat of the grill.</p>
+                <p><small class="art-credit">Photo: <a href="https://unsplash.com/photos/assorted-food-in-silver-commercial-refrigerator-N6zB7z7MEvk" rel="noopener nofollow" target="_blank">Eduardo Soares</a> / Unsplash</small></p>
+              </div>
+            </div>
+            <div class="pg-card">
+              <div class="pg-card-media"><img src="/site/img/guides/commercial-rice-steamer-guide-thumb.webp" srcset="/site/img/guides/commercial-rice-steamer-guide-320.webp 320w, /site/img/guides/commercial-rice-steamer-guide-thumb.webp 600w" sizes="(min-width:1024px) 340px, (min-width:700px) 45vw, 90vw" width="600" height="450" alt="Steamed white rice heaped in a stainless-steel bowl on a wooden table" loading="lazy" decoding="async"></div>
+              <div class="pg-card-body">
+                <p class="pg-card-tag">Bought ready-made</p>
+                <h3>Gas rice steamer</h3>
+                <p>Cooks rice by the tray, so unli-rice never runs out at the peak.</p>
+                <p><strong>Look for:</strong> Size it by the cups of rice you serve in your busiest hour, and keep a covered container at the counter to hold it hot.</p>
+                <p><a class="link-arrow" href="/guides/commercial-rice-steamer-guide/">Rice steamer guide</a></p>
+                <p><small class="art-credit">Photo: <a href="https://www.pexels.com/photo/a-white-rice-on-a-stainless-bowl-8956718/" rel="noopener nofollow" target="_blank">makafood</a> / Pexels</small></p>
+              </div>
+            </div>
+            <div class="pg-card">
+              <div class="pg-card-media"><img src="/site/img/guides/stock-pot-burner-guide-thumb.webp" srcset="/site/img/guides/stock-pot-burner-guide-320.webp 320w, /site/img/guides/stock-pot-burner-guide-thumb.webp 600w" sizes="(min-width:1024px) 340px, (min-width:700px) 45vw, 90vw" width="600" height="400" alt="Two large stainless steel stock pots of steaming soup on a restaurant range" loading="lazy" decoding="async"></div>
+              <div class="pg-card-body">
+                <p class="pg-card-tag">Made to order by a fabricator</p>
+                <h3>Burner for soup and sides</h3>
+                <p>A gas burner for the sabaw, the sauces and the chicken oil.</p>
+                <p><strong>Look for:</strong> A low, sturdy stock pot burner keeps a big pot steady and easy to stir.</p>
+                <p><a class="link-arrow" href="/guides/stock-pot-burner-guide/">Stock pot burner guide</a></p>
+                <p><small class="art-credit">Photo: <a href="https://www.pexels.com/photo/man-wearing-black-apron-near-two-silver-metal-cooking-pot-66639/" rel="noopener nofollow" target="_blank">Timur Saglambilek</a> / Pexels</small></p>
+              </div>
+            </div>
+            <div class="pg-card">
+              <div class="pg-card-media"><img src="/site/img/equipment/cleaver-chopping.webp" srcset="/site/img/equipment/cleaver-chopping-320.webp 320w, /site/img/equipment/cleaver-chopping.webp 600w" sizes="(min-width:1024px) 340px, (min-width:700px) 45vw, 90vw" width="600" height="450" alt="A cook chopping roasted meat with a heavy cleaver" loading="lazy" decoding="async"></div>
+              <div class="pg-card-body">
+                <p class="pg-card-tag">Bought ready-made</p>
+                <h3>Chopping block and cleaver</h3>
+                <p>Grilled chicken is chopped to order before it is plated.</p>
+                <p><strong>Look for:</strong> A thick block on a sturdy stainless stand, beside the pass, with a hand sink within reach.</p>
+                <p><small class="art-credit">Photo: <a href="https://unsplash.com/photos/chef-chopping-roasted-meat-with-a-cleaver-hT7tF4QGizk" rel="noopener nofollow" target="_blank">James Lo</a> / Unsplash</small></p>
+              </div>
+            </div>
+            <div class="pg-card">
+              <div class="pg-card-media"><img src="/site/img/guides/commercial-kitchen-exhaust-hood-guide-thumb.webp" srcset="/site/img/guides/commercial-kitchen-exhaust-hood-guide-320.webp 320w, /site/img/guides/commercial-kitchen-exhaust-hood-guide-thumb.webp 600w" sizes="(min-width:1024px) 340px, (min-width:700px) 45vw, 90vw" width="600" height="450" alt="Steam rising from stockpots on a cooking line toward a stainless-steel exhaust hood in a dim professional kitchen" loading="lazy" decoding="async"></div>
+              <div class="pg-card-body">
+                <p class="pg-card-tag">Made to order by a fabricator</p>
+                <h3>Hood, duct and blower</h3>
+                <p>Takes the charcoal smoke, heat and sparks out of the kitchen.</p>
+                <p><strong>Look for:</strong> A hood that overhangs the grill on every open side, grease filters, a blower sized to the hood, and fresh air coming back in.</p>
+                <p><a class="link-arrow" href="/guides/commercial-kitchen-exhaust-hood-guide/">Exhaust hood guide</a></p>
+                <p><small class="art-credit">Photo: <a href="https://unsplash.com/photos/stainless-steel-cooking-pots-on-stove-0EkWTSFXwCc" rel="noopener nofollow" target="_blank">Francisco Suarez</a> / Unsplash</small></p>
+              </div>
+            </div>
+            <div class="pg-card">
+              <div class="pg-card-media"><img src="/site/img/guides/commercial-kitchen-sink-guide-thumb.webp" srcset="/site/img/guides/commercial-kitchen-sink-guide-320.webp 320w, /site/img/guides/commercial-kitchen-sink-guide-thumb.webp 600w" sizes="(min-width:1024px) 340px, (min-width:700px) 45vw, 90vw" width="600" height="450" alt="A stainless-steel prep sink and a smaller hand-wash sink with wall-mounted taps in a commercial kitchen" loading="lazy" decoding="async"></div>
+              <div class="pg-card-body">
+                <p class="pg-card-tag">Made to order by a fabricator</p>
+                <h3>Wash sinks and a hand sink</h3>
+                <p>Sinks for the tubs, trays and dishes, and one sink used only for washing hands.</p>
+                <p><strong>Look for:</strong> Two or three wash compartments with a drainboard for the dirty and the clean side, and a hand sink at prep.</p>
+                <p><a class="link-arrow" href="/guides/commercial-kitchen-sink-guide/">Kitchen sink guide</a></p>
+                <p><small class="art-credit">Photo: <a href="https://unsplash.com/photos/Kyqu9GSsV9Q" rel="noopener nofollow" target="_blank">benjamin lehman</a> / Unsplash</small></p>
+              </div>
+            </div>
+            <div class="pg-card">
+              <div class="pg-card-media"><img src="/site/img/guides/commercial-storage-rack-guide-thumb.webp" srcset="/site/img/guides/commercial-storage-rack-guide-320.webp 320w, /site/img/guides/commercial-storage-rack-guide-thumb.webp 600w" sizes="(min-width:1024px) 340px, (min-width:700px) 45vw, 90vw" width="600" height="450" alt="Tall stainless-steel rolling racks and a large stainless fridge in a bright, clean commercial kitchen" loading="lazy" decoding="async"></div>
+              <div class="pg-card-body">
+                <p class="pg-card-tag">Made to order by a fabricator</p>
+                <h3>Storage racks</h3>
+                <p>Keep rice sacks, oil, charcoal and containers off the floor.</p>
+                <p><strong>Look for:</strong> Shelves that let air through, the lowest one high enough to clean under, and charcoal kept apart from food stock.</p>
+                <p><a class="link-arrow" href="/guides/commercial-storage-rack-guide/">Storage rack guide</a></p>
+                <p><small class="art-credit">Photo: <a href="https://unsplash.com/photos/commercial-kitchen-with-stainless-steel-appliances-hG85jQJq-tw" rel="noopener nofollow" target="_blank">Ceba Solutions</a> / Unsplash</small></p>
+              </div>
+            </div>
+          </div>
+        </section>
+        <!-- EQUIPMENT-LINEUP END -->
+
+        <section id="marinade" aria-labelledby="marinade-h">
         <h2 id="marinade-h">Marinade and prep</h2>
         <p>Marinating is a wet, acidic job done in volume. Give it stainless-steel prep tables, containers on racks, a double or triple sink and chiller space for marinated chicken.</p>
         <ul>
-        <li>Choose <a href="/products/stainless-steel-work-tables/">work tables</a> with an undershelf, so containers sit within reach, and <a href="/products/stainless-steel-shelving/">wall shelving</a> above for spices.</li>
+        <li>Choose work tables with an undershelf, so containers sit within reach, and wall shelving above for spices.</li>
         <li>Keep raw chicken on its own table, with its own boards and knives, apart from cooked chicken and vegetables (U.S. Food and Drug Administration, 2024). See <a href="/guides/raw-and-cooked-food-separation/">separating raw and cooked food</a>.</li>
-        <li>Rinse marinade off the steel promptly, because acid and salt left standing mark it. See our <a href="/guides/how-to-clean-and-care-for-stainless-steel/">cleaning guide</a>.</li>
-        <li>The catalogue lists <a href="/catalogue/#cat-refrigeration">chillers and freezers</a>. Size the chiller by how many marinated chickens you hold at once.</li>
+        <li>Rinse marinade off the steel promptly, because acid and salt left standing mark it. See the <a href="/guides/how-to-clean-and-care-for-stainless-steel/">cleaning guide</a>.</li>
+        <li>Size the chiller by how many marinated chickens you hold at once.</li>
         <li>With several branches, a <a href="/guides/central-kitchen-for-restaurant-chains/">central kitchen</a> can marinate for all of them.</li>
         </ul>
       </section>
 
       <section id="grill" aria-labelledby="grill-h">
         <h2 id="grill-h">The grill station</h2>
-        <p>We make a charcoal inasal grill, built for chicken inasal, with 5/16&nbsp;inch stainless grill bars and a pull-out charcoal bin, in 900, 1200 and 1500&nbsp;mm lengths. It is part of our grilling line with the lava-rock griller. Our <a href="/guides/chicken-inasal-grill-guide/">inasal grill guide</a> covers the bars, charcoal bin, airflow and length. Here is where it sits in the kitchen.</p>
+        <p>The <a href="/guides/chicken-inasal-grill-guide/">inasal grill guide</a> covers the bars, charcoal bin, airflow and length. Here is where the grill sits in the kitchen.</p>
         <ul>
         <li><strong>Basting table.</strong> Keep the achuete (annatto) oil, brushes and containers on a table within one step of the coals, with a tray to catch drips. Annatto stains, so wipe spills at once.</li>
-        <li><strong>Holding and chopping.</strong> Grilled chicken rests before it is chopped. Give it a holding shelf close to the pass, and a chopping table with a board. The catalogue lists a three-shelf display warmer.</li>
+        <li><strong>Holding and chopping.</strong> Grilled chicken rests before it is chopped. Give it a holding shelf close to the pass, and a chopping table with a board.</li>
         <li><strong>Charcoal and ash.</strong> Keep charcoal dry in a metal bin, and put cooled ash into a metal container, never a bag (Crystal Lakes Fire Protection District, n.d.).</li>
-        <li><strong>If charcoal is not possible.</strong> The catalogue lists a gas lava-rock griller with one to three burners. See <a href="/guides/lava-rock-vs-charcoal-grill/">lava rock vs charcoal</a>.</li>
+        <li><strong>If charcoal is not possible.</strong> A gas lava-rock griller is the alternative. See <a href="/guides/lava-rock-vs-charcoal-grill/">lava rock vs charcoal</a>.</li>
         </ul>
-        <p>Our cooking and grilling modules share the same depth and height, so they line up into one clean cooking line. <a href="/catalogue/?quote=1">Request a quote</a> and tell us the grill length you need.</p>
+        <p>Ask for the grill, stove and griddle in the same depth and height, so they line up into one clean cooking line. Settle the grill length from your busiest hour.</p>
       </section>
 
       <section id="rice" aria-labelledby="rice-h">
         <h2 id="rice-h">Rice and sides</h2>
-        <p>Unli-rice makes the rice volume high at the peak. Work out the portions you serve per hour, then choose between a gas rice steamer and a bank of cookers. The catalogue lists a gas rice steamer with six trays, at 700&nbsp;×&nbsp;700&nbsp;×&nbsp;1200&nbsp;mm, so check your door and your hood. See our <a href="/guides/commercial-rice-steamer-guide/">rice steamer guide</a>.</p>
-        <p>For sides you need a stove for soups, and a fryer if you serve fried items. Our <a href="/products/commercial-gas-stoves/">gas stove</a> is built burner by burner, with up to six positions, including a soup burner. A <a href="/products/commercial-griddles-grillers-and-fryers/">fryer</a> has one to three baskets. Keep it away from the charcoal grill, because sparks and hot oil do not mix. See our <a href="/guides/commercial-deep-fryer-guide/">deep fryer guide</a>.</p>
+        <p>Unli-rice makes the rice volume high at the peak. Work out the portions you serve per hour, then choose between a gas rice steamer and a bank of cookers. As a planning figure, allow about 700&nbsp;×&nbsp;700&nbsp;×&nbsp;1200&nbsp;mm for a six-tray gas rice steamer, and check your door and your hood. See the <a href="/guides/commercial-rice-steamer-guide/">rice steamer guide</a>.</p>
+        <p>For sides you need a stove for soups, and a fryer if you serve fried items. Keep the fryer away from the charcoal grill, because sparks and hot oil do not mix. See the <a href="/guides/commercial-deep-fryer-guide/">deep fryer guide</a>.</p>
       </section>
 
       <section id="smoke" aria-labelledby="smoke-h">
         <h2 id="smoke-h">Smoke, hood and fresh air</h2>
-        <p>Charcoal grilling makes heavy smoke and throws sparks. A properly sized hood, duct and exhaust blower are essential, above all in a mall (Health and Safety Executive, 2017). The hood should cover the whole length of the grill: our <a href="/guides/commercial-kitchen-exhaust-hood-guide/">exhaust hood guide</a> explains the parts. Our <a href="/products/stainless-steel-range-hoods/">rear-pitch range hood</a> pulls smoke and grease to the back, away from the cook.</p>
+        <p>Charcoal grilling makes heavy smoke and throws sparks. A properly sized hood, duct and exhaust blower are essential, above all in a mall (Health and Safety Executive, 2017). The hood should cover the whole length of the grill: the <a href="/guides/commercial-kitchen-exhaust-hood-guide/">exhaust hood guide</a> explains the parts. A rear-pitch hood pulls smoke and grease to the back, away from the cook.</p>
         <ul>
-        <li><strong>Fresh air.</strong> The air the hood removes must be replaced, or smoke spills and flames flicker. See our <a href="/guides/kitchen-fresh-air-system-guide/">fresh air guide</a>.</li>
+        <li><strong>Fresh air.</strong> The air the hood removes must be replaced, or smoke spills and flames flicker. See the <a href="/guides/kitchen-fresh-air-system-guide/">fresh air guide</a>.</li>
         <li><strong>Your landlord.</strong> In a mall or leased space, ask the landlord or building administrator whether charcoal cooking is allowed and where the duct may leave the building.</li>
         <li><strong>The BFP.</strong> Ask the Bureau of Fire Protection (BFP) what it expects of the hood and fire suppression over a charcoal grill, because solid-fuel cooking may be treated differently from gas.</li>
         </ul>
@@ -1406,20 +1515,17 @@ body{margin:0;background:#fff;color:#0E1116}
 
       <section id="washing" aria-labelledby="washing-h">
         <h2 id="washing-h">Dishwashing and storage</h2>
-        <p>Dishes come back all service, so give them an area with dirty items in on one side and clean ones out on the other. A triple sink with drainboards washes, rinses and sanitises, and dish racks let items drain and dry (Georgia Department of Agriculture, n.d.). Our <a href="/products/stainless-steel-sinks/">sink tables</a> have one to four bowls. See the <a href="/guides/commercial-kitchen-sink-guide/">sink guide</a> and the <a href="/guides/pre-rinse-dishwashing-station/">dishwashing station guide</a>.</p>
-        <p>Keep rice sacks, oil and containers on <a href="/products/stainless-steel-racks/">racks</a> and in <a href="/products/stainless-steel-cabinets/">cabinets</a>, and add a hand-wash basin at the entrance.</p>
+        <p>Dishes come back all service, so give them an area with dirty items in on one side and clean ones out on the other. A triple sink with drainboards washes, rinses and sanitises, and dish racks let items drain and dry (Georgia Department of Agriculture, n.d.). See the <a href="/guides/commercial-kitchen-sink-guide/">sink guide</a> and the <a href="/guides/pre-rinse-dishwashing-station/">dishwashing station guide</a>.</p>
+        <p>Keep rice sacks, oil and containers on racks and in cabinets, and add a hand-wash basin at the entrance.</p>
       </section>
-
-      <section id="help" aria-labelledby="help-h">
-        <h2 id="help-h">How Barro Kitchens can help</h2>
-        <p>We design, fabricate, deliver and install, from Quezon City across Metro Manila and Luzon. Tables, sinks, racks, shelving and cabinets are made to order, built to your exact dimensions, in food-grade SS304 as standard, and the hood, exhaust, fresh-air supply, gas line and fire suppression are planned together. See our <a href="/services/commercial-kitchen-fit-out/">kitchen fit-outs</a> and <a href="/services/exhaust-and-fresh-air-systems/">exhaust and fresh-air systems</a>. Before you send a brief, settle:</p>
+      <section id="before-you-buy" aria-labelledby="before-you-buy-h">
+        <h2 id="before-you-buy-h">What to settle before you buy</h2>
         <ul class="art-check">
         <li>Chickens per day, and in your busiest hour.</li>
         <li>Charcoal or gas, indoors or outdoors, and what the landlord allows.</li>
         <li>Rice portions per hour.</li>
         <li>The room measurements, ceiling height, doors and duct route.</li>
         </ul>
-        <p>The quickest way to start is the <a href="/sales/clientinformationrequest/">project brief</a>. Or configure items in the <a href="/catalogue/">catalogue</a> and request a quote online: an estimated range appears, then our team sends the final quotation. We give a 12-month warranty on workmanship, and full-kitchen projects can add 12 months of preventive maintenance service (PMS) with KitchenShield™.</p>
       </section>
 
 <section id="faq" aria-labelledby="faq-h">
@@ -1439,14 +1545,17 @@ body{margin:0;background:#fff;color:#0E1116}
       </div>
       <div class="faq-item">
         <h3>How much rice equipment does an inasal restaurant need?</h3>
-        <p>It depends on the portions you serve in your busiest hour. Unli-rice makes the volume high, so work out rice per hour first. Our rice steamer guide explains how to size a gas rice steamer.</p>
+        <p>It depends on the portions you serve in your busiest hour. Unli-rice makes the volume high, so work out rice per hour first. The rice steamer guide explains how to size a gas rice steamer.</p>
       </div>
       <div class="faq-item">
-        <h3>Can you make an inasal grill and plan the whole kitchen?</h3>
-        <p>Yes. We make a charcoal inasal grill, with 5/16 inch stainless grill bars and a pull-out charcoal bin, in 900, 1200 and 1500 mm lengths. We also design, fabricate, deliver and install the rest of the kitchen, with the hood and exhaust. Request a quote and tell us the grill length you need.</p>
+        <h3>What should I settle before ordering an inasal grill?</h3>
+        <p>Settle how many chickens you grill per day and in your busiest hour, the grill length that fits that hour, whether you cook with charcoal or gas, indoors or outdoors, and what the landlord allows. Add the room measurements, ceiling height, doors and duct route.</p>
       </div>
     </div>
   </section>
+      <aside class="art-endnote" aria-label="About The Kitchen Guide">
+        <p>The Kitchen Guide is written by Barro Kitchens, a stainless-steel kitchen fabricator in Quezon City that makes <a href="/services/commercial-kitchen-fit-out/">complete kitchens</a>, <a href="/services/exhaust-and-fresh-air-systems/">exhaust systems</a>, <a href="/products/stainless-steel-work-tables/">work tables</a> and <a href="/products/stainless-steel-shelving/">shelving</a>. Planning a kitchen? <a href="/sales/clientinformationrequest/">Send us a brief</a>.</p>
+      </aside>
       <p class="art-copy">© 2026 Barro Industries OPC. All rights reserved. The text and designs on this page are our own work and may not be copied or reused without written permission. Photographs are credited where they appear.</p>
     </article>
   </div>
@@ -1500,21 +1609,6 @@ body{margin:0;background:#fff;color:#0E1116}
   </div>
 </section>
 
-<section class="pg-cta" id="get-a-quote" aria-labelledby="cta-h">
-  <div class="site-wrap pg-cta-in">
-    <div>
-      <p class="eyebrow">Get started</p>
-      <h2 id="cta-h">Tell us about your project</h2>
-      <p class="site-lead">Tell us what you need and we will come back with a quotation. No account needed.</p>
-    </div>
-    <div class="pg-cta-actions">
-      <a class="site-btn site-btn-primary" href="/sales/clientinformationrequest/">Send a project brief</a>
-      <a class="site-btn site-btn-outline" href="/catalogue/?quote=1">Get a quote</a>
-      <a class="site-btn site-btn-outline" href="https://m.me/barrokitchens" rel="noopener" target="_blank" data-brand><svg class="msg-ic" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>Message us</a>
-      <p class="pg-cta-or">Sales inquiries: <a href="tel:+639208018475">0920 801 8475</a><br>or call <a href="tel:+639276836300">0927 683 6300</a><br>or email <a href="mailto:hello@barroindustries.com">hello@barroindustries.com</a></p>
-    </div>
-  </div>
-</section>
 </main>
 
 <footer id="site-footer">

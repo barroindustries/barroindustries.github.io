@@ -10,7 +10,7 @@
      from the JSON-LD data block below) and no style attribute. The scripts are the shared /js/site.js (phone menu) and /js/late-fonts.js. Not in the service
      worker's PRECACHE. Edit the text in the page, then keep the title, description, canonical, Open Graph, JSON-LD (the FAQ and the breadcrumb) and the visible
      text in step: tests/content-assets.test.mjs pins all of them. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com https://connect.facebook.net; style-src 'self' 'sha256-wr4//gmTYh2Xq32nyG30EUxCihpAEfGjaYMYaBClDr4=' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://www.google.com https://googleads.g.doubleclick.net https://www.googleadservices.com https://www.facebook.com; connect-src 'self' https://www.google.com https://googleads.g.doubleclick.net https://www.googleadservices.com https://*.google.com https://www.facebook.com https://connect.facebook.net; frame-src https://td.doubleclick.net https://www.googletagmanager.com; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com https://connect.facebook.net; style-src 'self' 'sha256-1UuzAD+DAYYJsgjZ9N6LTBkkjCLPvVuSpsx0/SUmKfY=' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://www.google.com https://googleads.g.doubleclick.net https://www.googleadservices.com https://www.facebook.com; connect-src 'self' https://www.google.com https://googleads.g.doubleclick.net https://www.googleadservices.com https://*.google.com https://www.facebook.com https://connect.facebook.net; frame-src https://td.doubleclick.net https://www.googletagmanager.com; object-src 'none'; base-uri 'self'; form-action 'self'">
 <title>Bakery Kitchen Layout and Design Guide | Barro Kitchens</title>
 <meta name="description" content="Bakery kitchen design and layout from Barro Kitchens (Barro Industries): the eight zones, the flow of dough, bench sizes, the oven area, flour dust and sinks.">
 <link rel="canonical" href="https://barroindustries.com/guides/bakery-kitchen-layout/">
@@ -207,7 +207,7 @@
           "name": "How do I design a bakery kitchen layout?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Draw the path of the dough first, from storage to packing, with washing to one side. Put the oven under a hood. Check the walkways on a plan drawn to scale, and measure the doors. Send us your menu and room size and we will plan it with you."
+            "text": "Draw the path of the dough first, from storage to packing, with washing to one side. Put the oven under a hood. Check the walkways on a plan drawn to scale, and measure the doors."
           }
         },
         {
@@ -223,7 +223,7 @@
           "name": "How big should bakery benches and tables be?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "As rules of thumb, not codes: about 850 mm high (a little lower for kneading), 600 to 750 mm deep, and about 1.2 metres of bench for each baker. Our tables are made to your size."
+            "text": "As rules of thumb, not codes: about 850 mm high (a little lower for kneading), 600 to 750 mm deep, and about 1.2 metres of bench for each baker. Test each with your own bakers and a cardboard mock-up."
           }
         },
         {
@@ -236,10 +236,10 @@
         },
         {
           "@type": "Question",
-          "name": "Do you make bakery tables, racks and ovens to size?",
+          "name": "Can bakery tables and racks be made to size?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Yes. We make stainless-steel work tables, racks, shelving and sinks to your exact dimensions. We also make the Pugon pandesal oven, with one deck of four trays or two decks of eight. We install across Metro Manila and Luzon."
+            "text": "Yes. A fabricator can make stainless-steel work tables, racks, shelving and sinks to your exact dimensions, so measure the room and the doors, and fix the tray size, before you order."
           }
         }
       ]
@@ -1061,7 +1061,7 @@ body{margin:0;background:#fff;color:#0E1116}
 #site .art p,#site .art li{color:var(--site-ink);font-size:1.0625rem;line-height:1.72}
 #site .art h2{margin-top:clamp(44px,5.4vw,64px);margin-bottom:0;font-size:clamp(1.75rem,1.5vw + 1.25rem,2.35rem);scroll-margin-top:calc(var(--site-head) + 12px)}
 #site .art h2+*{margin-top:16px}
-#site .art h3{margin-top:34px;margin-bottom:0;font-size:clamp(1.25rem,.6vw + 1.1rem,1.5rem);line-height:1.25}
+#site .art h3{margin-top:34px;margin-bottom:0;font-size:clamp(1.25rem,.6vw + 1.1rem,1.5rem);line-height:1.25}#site .art .pg-card h3{margin:0 0 8px}
 #site .art h3+*{margin-top:10px}
 #site .art a{color:var(--site-navy);text-decoration-color:var(--site-gold);text-underline-offset:3px}
 #site .art a:hover{text-decoration-thickness:2px}
@@ -1082,6 +1082,8 @@ body{margin:0;background:#fff;color:#0E1116}
 #site .art-keys li{font-size:1.0625rem}
 #site .art-note{padding:16px 20px;border-left:3px solid var(--site-gold);background:var(--site-paper);color:var(--site-muted)}
 #site .art-note p{color:var(--site-muted);font-size:1rem;line-height:1.65}
+/* the one quiet note about Barro Kitchens at the end of every guide (owner 2026-12-06: the guide informs; scripts/guide-endnote.js) */
+#site .art-endnote{margin-top:32px}#site .art-endnote p{margin:0;color:var(--site-muted);font-size:.875rem;line-height:1.6}#site .art-endnote a{color:inherit;text-decoration-color:var(--site-line-gold);text-underline-offset:2px}
 
 /* ── a table inside the article: the same stacked-card table as the service pages, set a little tighter ── */
 #site .art .pg-table-wrap{margin-top:22px}
@@ -1322,7 +1324,7 @@ body{margin:0;background:#fff;color:#0E1116}
       <p class="site-lead">A good bakery kitchen lets dough move one way: from the store to the mixer, the bench, the oven and the packing table. Washing stays to one side. This guide plans that line zone by zone, with typical sizes.</p>
       <p class="art-meta"><span>By Barro Kitchens</span><span aria-hidden="true">·</span><time datetime="2026-11-23">November 2026</time><span aria-hidden="true">·</span><span>6 min read</span></p>
       <p class="art-meta-note"><a href="/guides/editorial-standards/">How we research and cite</a></p>
-      <p class="pg-hero-cta"><a class="site-btn site-btn-primary" href="/catalogue/?quote=1">Get a quote</a><a class="site-btn site-btn-outline" href="#flow">Start with the flow</a></p>
+      <p class="pg-hero-cta"><a class="site-btn site-btn-primary" href="#flow">Start with the flow</a></p>
     </div>
     <figure class="pg-hero-media">
       <img src="/site/img/guides/bakery-kitchen-layout.webp" srcset="/site/img/guides/bakery-kitchen-layout-thumb.webp 600w, /site/img/guides/bakery-kitchen-layout-1000.webp 1000w, /site/img/guides/bakery-kitchen-layout.webp 1600w" sizes="(min-width:900px) 520px, 70vw" width="1600" height="1200" alt="A bright bakery kitchen with a tall rolling rack, mixers, a long worktable and plants by the windows" fetchpriority="high" decoding="async">
@@ -1346,7 +1348,6 @@ body{margin:0;background:#fff;color:#0E1116}
           <li><a href="#oven">The oven area: heat, air and gas</a></li>
           <li><a href="#dust">Flour dust, floors and sinks</a></li>
           <li><a href="#home">A home bakery in a small room</a></li>
-          <li><a href="#help">How Barro Kitchens can help</a></li>
           <li><a href="#faq">Questions and answers</a></li>
       </ol>
     </nav>
@@ -1365,7 +1366,7 @@ body{margin:0;background:#fff;color:#0E1116}
         <h2 id="flow-h">Draw the path of the dough first</h2>
         <p>A bakery kitchen plan starts with a line on paper, not with equipment. Dough moves one way: receiving and storage, weighing and mixing, shaping, rising, baking, cooling and packing. Washing stays to one side, away from the dough.</p>
         <p>Check three things on the drawing. Finished bread never crosses the path of flour sacks and dirty trays. The oven sits between the rising cabinet and the cooling racks, so trays travel a short way. The hot side of the room is away from the dough bench and the dry store.</p>
-        <p>Our <a href="/guides/how-to-plan-a-commercial-kitchen-layout/">layout guide</a> gives the general method. Our <a href="/guides/commercial-bakery-equipment-guide/">bakery equipment guide</a> lists what each step needs.</p>
+        <p>The <a href="/guides/how-to-plan-a-commercial-kitchen-layout/">layout guide</a> gives the general method. The <a href="/guides/commercial-bakery-equipment-guide/">bakery equipment guide</a> lists what each step needs.</p>
       </section>
 
       <section id="zones" aria-labelledby="zones-h">
@@ -1375,14 +1376,14 @@ body{margin:0;background:#fff;color:#0E1116}
         <caption>The eight zones of a bakery kitchen</caption>
         <thead><tr><th scope="col">Zone</th><th scope="col">What happens</th><th scope="col">What to plan</th></tr></thead>
         <tbody>
-        <tr><th scope="row">Receiving and storage</th><td data-label="What happens">Sacks, butter and eggs arrive and wait.</td><td data-label="What to plan"><a href="/products/stainless-steel-shelving/">Shelving</a> and <a href="/products/stainless-steel-racks/">racks</a> off the floor, a <a href="/catalogue/#cat-refrigeration">chiller and freezer</a> for cold stock, and a spot for bags.</td></tr>
+        <tr><th scope="row">Receiving and storage</th><td data-label="What happens">Sacks, butter and eggs arrive and wait.</td><td data-label="What to plan">Shelving and racks off the floor, a chiller and freezer for cold stock, and a spot for bags.</td></tr>
         <tr><th scope="row">Weighing and mixing</th><td data-label="What happens">Ingredients are weighed and mixed.</td><td data-label="What to plan">A scale, a mixer on a firm floor and a table beside it. Keep the flour a few steps away.</td></tr>
-        <tr><th scope="row">Shaping bench</th><td data-label="What happens">Dough is cut, shaped and put on trays.</td><td data-label="What to plan"><a href="/products/stainless-steel-work-tables/">Work tables</a> with a shelf underneath for trays.</td></tr>
+        <tr><th scope="row">Shaping bench</th><td data-label="What happens">Dough is cut, shaped and put on trays.</td><td data-label="What to plan">Work tables with a shelf underneath for trays.</td></tr>
         <tr><th scope="row">Proofing (rising)</th><td data-label="What happens">Shaped dough rises in a warm, humid place.</td><td data-label="What to plan">An insulated proofing cabinet between the bench and the oven, with a power outlet.</td></tr>
         <tr><th scope="row">Baking</th><td data-label="What happens">The oven bakes the trays.</td><td data-label="What to plan">The oven, its hood, exhaust, fresh air and gas line, and clear floor at the door.</td></tr>
         <tr><th scope="row">Cooling</th><td data-label="What happens">Baked trays rest.</td><td data-label="What to plan">Wheeled racks away from the oven’s heat, enough for one bake.</td></tr>
         <tr><th scope="row">Packing</th><td data-label="What happens">Bread is bagged and shown.</td><td data-label="What to plan">A packing table, and a chiller or warmer to display.</td></tr>
-        <tr><th scope="row">Washing</th><td data-label="What happens">Trays, pots and hands are washed.</td><td data-label="What to plan">A tray <a href="/products/stainless-steel-sinks/">sink</a>, a hand sink and a floor drain, off the dough path.</td></tr>
+        <tr><th scope="row">Washing</th><td data-label="What happens">Trays, pots and hands are washed.</td><td data-label="What to plan">A tray sink, a hand sink and a floor drain, off the dough path.</td></tr>
         </tbody>
         </table>
         </div>
@@ -1396,7 +1397,7 @@ body{margin:0;background:#fff;color:#0E1116}
         <li><strong>Depth.</strong> About 600 mm for tray work, and 750 mm or more where dough is rolled out.</li>
         <li><strong>Length.</strong> About 1.2 metres of clear bench for each baker.</li>
         <li><strong>Walkways.</strong> About 1 metre behind a baker at the bench, and 1.2 to 1.5 metres where racks and trolleys pass.</li>
-        <li><strong>One tray size.</strong> Use one tray size for the oven, proofing cabinet, racks and benches. Our Pugon takes trays of 40 × 60 cm.</li>
+        <li><strong>One tray size.</strong> Use one tray size for the oven, proofing cabinet, racks and benches, such as 40 × 60 cm, and confirm it with the oven maker.</li>
         </ul>
         <figure class="art-fig">
         <img src="/site/img/projects/dmmmsu/03.webp" srcset="/site/img/projects/dmmmsu/03-thumb.webp 600w, /site/img/projects/dmmmsu/03.webp 1600w" sizes="(min-width:1024px) 704px, 100vw" width="1600" height="1200" alt="DMMMSU — stainless-steel tables and racks installed in the room" loading="lazy" decoding="async">
@@ -1407,14 +1408,14 @@ body{margin:0;background:#fff;color:#0E1116}
       <section id="oven" aria-labelledby="oven-h">
         <h2 id="oven-h">The oven area: heat, air and gas</h2>
         <p>The UK’s Health and Safety Executive (HSE, 2017b) says cooking gives off fumes, vapour and a lot of heat. A hood over the oven can remove them. Too little ventilation can cause heat stress. The air that leaves should also be replaced with fresh air from outside.</p>
-        <p>Show the hood, the duct (the pipe that carries air outside) and the fresh-air supply on the drawing. See our <a href="/guides/commercial-kitchen-exhaust-hood-guide/">exhaust hood guide</a> and <a href="/guides/kitchen-fresh-air-system-guide/">fresh air guide</a>. Add the oven to your <a href="/services/lpg-gas-line-installation/">LPG gas line</a> plan. Our <a href="/products/pugon-pandesal-oven/">Pugon pandesal oven</a> has one deck of four trays or two decks of eight, built by our own team.</p>
+        <p>Show the hood, the duct (the pipe that carries air outside) and the fresh-air supply on the drawing. See the <a href="/guides/commercial-kitchen-exhaust-hood-guide/">exhaust hood guide</a> and <a href="/guides/kitchen-fresh-air-system-guide/">fresh air guide</a>. Add the oven to your LPG gas line plan.</p>
         <p>Leave clear floor at the door for loading. Flour dust can explode when it hangs in the air in the right amount, says the US Occupational Safety and Health Administration (OSHA, n.d.). So keep flour away from flames and hot surfaces. Ask the Bureau of Fire Protection (BFP) and your city health office what applies.</p>
       </section>
 
       <section id="dust" aria-labelledby="dust-h">
         <h2 id="dust-h">Flour dust, floors and sinks</h2>
         <p>Breathing in traditional wheat flour dust at work is one of the main causes of baker’s asthma (HSE, n.d.-b). HSE (n.d.-a) lists these controls: work carefully to avoid dust clouds, use dust extraction (a fan that pulls dust away), and clean by vacuum or wet wiping. In your layout, keep the flour store beside the scale and mixer. Tip flour in one place, away from the main walkway. Choose smooth surfaces with no ledges where dust can settle.</p>
-        <p>Flour on the floor makes it very slippery (HSE, 2017a). Mop or vacuum instead of dry sweeping, and give wet areas a drain and a gentle slope (see our <a href="/guides/kitchen-flooring-and-drainage/">flooring and drainage guide</a>). Scrape dough off trays before washing, because dough blocks drains. Put a hand sink where bakers enter.</p>
+        <p>Flour on the floor makes it very slippery (HSE, 2017a). Mop or vacuum instead of dry sweeping, and give wet areas a drain and a gentle slope (see the <a href="/guides/kitchen-flooring-and-drainage/">flooring and drainage guide</a>). Scrape dough off trays before washing, because dough blocks drains. Put a hand sink where bakers enter.</p>
       </section>
 
       <section id="home" aria-labelledby="home-h">
@@ -1422,18 +1423,12 @@ body{margin:0;background:#fff;color:#0E1116}
         <p>For a home bakery kitchen design, shorten the line but keep every step. One table can serve for weighing and shaping if you clear it between jobs. A wheeled rack can hold rising dough, then cooling trays. Give the oven a hood or a clear path for air. Keep flour in a closed cabinet, away from the stove. If you sell from home, ask your city health office what applies.</p>
       </section>
 
-      <section id="help" aria-labelledby="help-h">
-        <h2 id="help-h">How Barro Kitchens can help</h2>
-        <p>We design, fabricate, deliver and install stainless-steel kitchens, with 23 years in business, from Quezon City across Metro Manila and Luzon. For a bakery we make the Pugon pandesal oven, work tables, racks, shelving and sinks to your exact dimensions. A <a href="/services/commercial-kitchen-fit-out/">kitchen fit-out</a> adds insulated proofing cabinets.</p>
-        <p>Start with the <a href="/sales/clientinformationrequest/">project brief</a>, or configure items in the <a href="/catalogue/">catalogue</a> and <a href="/catalogue/?quote=1">request a quote online</a>. We give a 12-month warranty on workmanship, and full-kitchen projects can add 12 months of preventive maintenance service (PMS) with KitchenShield™.</p>
-      </section>
-
 <section id="faq" aria-labelledby="faq-h">
     <h2 id="faq-h">Frequently asked questions</h2>
     <div class="faq-list">
       <div class="faq-item">
         <h3>How do I design a bakery kitchen layout?</h3>
-        <p>Draw the path of the dough first, from storage to packing, with washing to one side. Put the oven under a hood. Check the walkways on a plan drawn to scale, and measure the doors. Send us your menu and room size and we will plan it with you.</p>
+        <p>Draw the path of the dough first, from storage to packing, with washing to one side. Put the oven under a hood. Check the walkways on a plan drawn to scale, and measure the doors.</p>
       </div>
       <div class="faq-item">
         <h3>What zones does a bakery kitchen need?</h3>
@@ -1441,18 +1436,21 @@ body{margin:0;background:#fff;color:#0E1116}
       </div>
       <div class="faq-item">
         <h3>How big should bakery benches and tables be?</h3>
-        <p>As rules of thumb, not codes: about 850 mm high (a little lower for kneading), 600 to 750 mm deep, and about 1.2 metres of bench for each baker. Our tables are made to your size.</p>
+        <p>As rules of thumb, not codes: about 850 mm high (a little lower for kneading), 600 to 750 mm deep, and about 1.2 metres of bench for each baker. Test each with your own bakers and a cardboard mock-up.</p>
       </div>
       <div class="faq-item">
         <h3>How do I plan a home bakery kitchen?</h3>
         <p>Shorten the line but keep every step. Use one table for weighing and shaping, a wheeled rack for rising and cooling, and a hand sink. Give the oven a hood or a clear air path. If you sell from home, ask your city health office what applies.</p>
       </div>
       <div class="faq-item">
-        <h3>Do you make bakery tables, racks and ovens to size?</h3>
-        <p>Yes. We make stainless-steel work tables, racks, shelving and sinks to your exact dimensions. We also make the Pugon pandesal oven, with one deck of four trays or two decks of eight. We install across Metro Manila and Luzon.</p>
+        <h3>Can bakery tables and racks be made to size?</h3>
+        <p>Yes. A fabricator can make stainless-steel work tables, racks, shelving and sinks to your exact dimensions, so measure the room and the doors, and fix the tray size, before you order.</p>
       </div>
     </div>
   </section>
+      <aside class="art-endnote" aria-label="About The Kitchen Guide">
+        <p>The Kitchen Guide is written by Barro Kitchens, a stainless-steel kitchen fabricator in Quezon City that makes <a href="/services/commercial-kitchen-fit-out/">complete kitchens</a>, <a href="/products/stainless-steel-shelving/">shelving</a>, <a href="/products/stainless-steel-racks/">racks</a> and <a href="/products/stainless-steel-work-tables/">work tables</a>. Planning a kitchen? <a href="/sales/clientinformationrequest/">Send us a brief</a>.</p>
+      </aside>
       <p class="art-copy">© 2026 Barro Industries OPC. All rights reserved. The text and designs on this page are our own work and may not be copied or reused without written permission. Photographs are credited where they appear.</p>
     </article>
   </div>
@@ -1508,21 +1506,6 @@ body{margin:0;background:#fff;color:#0E1116}
   </div>
 </section>
 
-<section class="pg-cta" id="get-a-quote" aria-labelledby="cta-h">
-  <div class="site-wrap pg-cta-in">
-    <div>
-      <p class="eyebrow">Get started</p>
-      <h2 id="cta-h">Tell us about your project</h2>
-      <p class="site-lead">Tell us what you need and we will come back with a quotation. No account needed.</p>
-    </div>
-    <div class="pg-cta-actions">
-      <a class="site-btn site-btn-primary" href="/sales/clientinformationrequest/">Send a project brief</a>
-      <a class="site-btn site-btn-outline" href="/catalogue/?quote=1">Get a quote</a>
-      <a class="site-btn site-btn-outline" href="https://m.me/barrokitchens" rel="noopener" target="_blank" data-brand><svg class="msg-ic" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>Message us</a>
-      <p class="pg-cta-or">Sales inquiries: <a href="tel:+639208018475">0920 801 8475</a><br>or call <a href="tel:+639276836300">0927 683 6300</a><br>or email <a href="mailto:hello@barroindustries.com">hello@barroindustries.com</a></p>
-    </div>
-  </div>
-</section>
 </main>
 
 <footer id="site-footer">

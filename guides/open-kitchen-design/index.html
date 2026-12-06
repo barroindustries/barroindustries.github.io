@@ -10,7 +10,7 @@
      from the JSON-LD data block below) and no style attribute. The scripts are the shared /js/site.js (phone menu) and /js/late-fonts.js. Not in the service
      worker's PRECACHE. Edit the text in the page, then keep the title, description, canonical, Open Graph, JSON-LD (the FAQ and the breadcrumb) and the visible
      text in step: tests/content-assets.test.mjs pins all of them. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com https://connect.facebook.net; style-src 'self' 'sha256-wr4//gmTYh2Xq32nyG30EUxCihpAEfGjaYMYaBClDr4=' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://www.google.com https://googleads.g.doubleclick.net https://www.googleadservices.com https://www.facebook.com; connect-src 'self' https://www.google.com https://googleads.g.doubleclick.net https://www.googleadservices.com https://*.google.com https://www.facebook.com https://connect.facebook.net; frame-src https://td.doubleclick.net https://www.googletagmanager.com; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com https://connect.facebook.net; style-src 'self' 'sha256-1UuzAD+DAYYJsgjZ9N6LTBkkjCLPvVuSpsx0/SUmKfY=' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://www.google.com https://googleads.g.doubleclick.net https://www.googleadservices.com https://www.facebook.com; connect-src 'self' https://www.google.com https://googleads.g.doubleclick.net https://www.googleadservices.com https://*.google.com https://www.facebook.com https://connect.facebook.net; frame-src https://td.doubleclick.net https://www.googletagmanager.com; object-src 'none'; base-uri 'self'; form-action 'self'">
 <title>Open Kitchen Design: Smoke, Noise and Finishes | Barro Kitchens</title>
 <meta name="description" content="Open kitchen design from Barro Kitchens (Barro Industries): what to show guests, how to control smoke, heat and noise, and how to keep the steel looking clean.">
 <link rel="canonical" href="https://barroindustries.com/guides/open-kitchen-design/">
@@ -249,7 +249,7 @@
           "name": "Can a kitchen exhaust hood look good in an open kitchen?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Yes. Our hoods are welded stainless steel in a hairline finish as standard, or brushed, mirror or satin on request, with a lamp and switch. Choose a wall, island or slim canopy to suit the room, and match its finish to the equipment below."
+            "text": "Yes. A welded stainless steel hood can match the equipment below it in finish, whether hairline, brushed, mirror or satin. Choose a wall, island or slim canopy to suit the room."
           }
         },
         {
@@ -262,10 +262,10 @@
         },
         {
           "@type": "Question",
-          "name": "Can you plan an open kitchen for my restaurant?",
+          "name": "How is an open kitchen planned for a restaurant?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Yes. Our fit-out service starts with a consultation and a site visit. We plan the layout and prepare drawings, then fabricate, deliver, install and commission the cooking line, hood, ducting, fresh air, gas line and fire suppression. Send a project brief or message us to start."
+            "text": "An open kitchen is planned from a consultation and a site visit, then a layout and drawings. Ask whether the same contractor fabricates, delivers, installs and commissions the cooking line, hood, ducting, fresh air, gas line and fire suppression."
           }
         }
       ]
@@ -1087,7 +1087,7 @@ body{margin:0;background:#fff;color:#0E1116}
 #site .art p,#site .art li{color:var(--site-ink);font-size:1.0625rem;line-height:1.72}
 #site .art h2{margin-top:clamp(44px,5.4vw,64px);margin-bottom:0;font-size:clamp(1.75rem,1.5vw + 1.25rem,2.35rem);scroll-margin-top:calc(var(--site-head) + 12px)}
 #site .art h2+*{margin-top:16px}
-#site .art h3{margin-top:34px;margin-bottom:0;font-size:clamp(1.25rem,.6vw + 1.1rem,1.5rem);line-height:1.25}
+#site .art h3{margin-top:34px;margin-bottom:0;font-size:clamp(1.25rem,.6vw + 1.1rem,1.5rem);line-height:1.25}#site .art .pg-card h3{margin:0 0 8px}
 #site .art h3+*{margin-top:10px}
 #site .art a{color:var(--site-navy);text-decoration-color:var(--site-gold);text-underline-offset:3px}
 #site .art a:hover{text-decoration-thickness:2px}
@@ -1108,6 +1108,8 @@ body{margin:0;background:#fff;color:#0E1116}
 #site .art-keys li{font-size:1.0625rem}
 #site .art-note{padding:16px 20px;border-left:3px solid var(--site-gold);background:var(--site-paper);color:var(--site-muted)}
 #site .art-note p{color:var(--site-muted);font-size:1rem;line-height:1.65}
+/* the one quiet note about Barro Kitchens at the end of every guide (owner 2026-12-06: the guide informs; scripts/guide-endnote.js) */
+#site .art-endnote{margin-top:32px}#site .art-endnote p{margin:0;color:var(--site-muted);font-size:.875rem;line-height:1.6}#site .art-endnote a{color:inherit;text-decoration-color:var(--site-line-gold);text-underline-offset:2px}
 
 /* ── a table inside the article: the same stacked-card table as the service pages, set a little tighter ── */
 #site .art .pg-table-wrap{margin-top:22px}
@@ -1348,7 +1350,7 @@ body{margin:0;background:#fff;color:#0E1116}
       <p class="site-lead">An open kitchen lets guests watch the cooking, and it keeps the kitchen on show all day. This guide covers how open to make it, what to show, and how to handle smoke, noise and finishes.</p>
       <p class="art-meta"><span>By Barro Kitchens</span><span aria-hidden="true">·</span><time datetime="2026-11-19">November 2026</time><span aria-hidden="true">·</span><span>6 min read</span></p>
       <p class="art-meta-note"><a href="/guides/editorial-standards/">How we research and cite</a></p>
-      <p class="pg-hero-cta"><a class="site-btn site-btn-primary" href="/catalogue/?quote=1">Get a quote</a><a class="site-btn site-btn-outline" href="#choose">How open should it be?</a></p>
+      <p class="pg-hero-cta"><a class="site-btn site-btn-primary" href="#choose">How open should it be?</a></p>
     </div>
     <figure class="pg-hero-media">
       <img src="/site/img/guides/open-kitchen-design.webp" srcset="/site/img/guides/open-kitchen-design-thumb.webp 600w, /site/img/guides/open-kitchen-design-1000.webp 1000w, /site/img/guides/open-kitchen-design.webp 1600w" sizes="(min-width:900px) 520px, 70vw" width="1600" height="1067" alt="A restaurant dining room with a cook working at an open kitchen and oven at the far end" fetchpriority="high" decoding="async">
@@ -1372,7 +1374,6 @@ body{margin:0;background:#fff;color:#0E1116}
           <li><a href="#smoke">Smoke, heat and smell</a></li>
           <li><a href="#noise">Noise and lighting</a></li>
           <li><a href="#clean">Keeping it clean in public</a></li>
-          <li><a href="#help">How Barro Kitchens can help</a></li>
           <li><a href="#faq">Questions and answers</a></li>
       </ol>
     </nav>
@@ -1410,7 +1411,7 @@ body{margin:0;background:#fff;color:#0E1116}
         <h2 id="view-h">Plan what guests see</h2>
         <p>Show kitchen design starts from the guest’s seat. Sit where a guest will sit and look at the kitchen. That view is your design brief.</p>
         <ul>
-        <li><strong>Show the stations worth watching.</strong> A <a href="/products/commercial-wok-ranges/">wok range</a>, a griddle or a lava-rock griller (see <a href="/products/commercial-griddles-grillers-and-fryers/">griddles, grillers and fryers</a>) gives guests a flame or a hot plate to watch.</li>
+        <li><strong>Show the stations worth watching.</strong> A wok range, a griddle or a lava-rock griller gives guests a flame or a hot plate to watch.</li>
         <li><strong>Hide the back of house.</strong> Put dishwashing, bins, raw preparation, storage and deliveries at the far end or behind a partition, close enough for the cooks, with their route kept out of the dining room.</li>
         <li><strong>Keep a gap.</strong> Put a counter, a step or a screen between guests and the heat, hot oil and moving trolleys.</li>
         <li><strong>Plan the pass.</strong> Plates need a place to wait. A work table with an upper shelf can serve, and it must stay clear of clutter.</li>
@@ -1419,12 +1420,12 @@ body{margin:0;background:#fff;color:#0E1116}
 
       <section id="finishes" aria-labelledby="finishes-h">
         <h2 id="finishes-h">Finishes and a consistent look</h2>
-        <p>Visible equipment should look like one piece. Our tables, sinks and stoves are made to your length, width and height, so the whole line can share a depth and a top height. Seams are welded and ground smooth, so nothing catches the eye or the grease.</p>
+        <p>Visible equipment should look like one piece. Tables, sinks and stoves made to your length, width and height can share a depth and a top height. Seams welded and ground smooth leave nothing to catch the eye or the grease.</p>
         <ul>
-        <li><strong>One finish.</strong> Hairline is our standard, and brushed, mirror or satin are available on request. Mirror marks easily, so it needs wiping all day in public view. See our <a href="/guides/stainless-steel-finishes-guide/">finishes guide</a>.</li>
-        <li><strong>The canopy.</strong> It is the largest piece in the view: a wall canopy for a line against a wall, or an island canopy, open on all four sides, over a cooking block. Ours is welded stainless steel with a lamp and switch.</li>
+        <li><strong>One finish.</strong> Choose hairline, brushed, mirror or satin, and keep to it across the line. Mirror marks easily, so it needs wiping all day in public view. See the <a href="/guides/stainless-steel-finishes-guide/">finishes guide</a>.</li>
+        <li><strong>The canopy.</strong> It is the largest piece in the view: a wall canopy for a line against a wall, or an island canopy, open on all four sides, over a cooking block.</li>
         <li><strong>Pipes, ducts and cables.</strong> Run them in neat, straight lines. Keep the gas pipe where it can be inspected, and if you box in a duct, keep its access doors reachable.</li>
-        <li><strong>Closed storage.</strong> Keep smallwares and cleaning gear in <a href="/products/stainless-steel-cabinets/">cabinets</a> with doors.</li>
+        <li><strong>Closed storage.</strong> Keep smallwares and cleaning gear in cabinets with doors.</li>
         </ul>
       </section>
 
@@ -1432,9 +1433,9 @@ body{margin:0;background:#fff;color:#0E1116}
         <h2 id="smoke-h">Smoke, heat and smell</h2>
         <p>An open kitchen in the Philippines faces heat and humidity as well as smoke, and it has no wall to keep them in. The hood is the only barrier, so it must be right.</p>
         <ul>
-        <li><strong>Size.</strong> Make the canopy longer and deeper than the line below it, with every piece that makes smoke, steam or grease under it (Health and Safety Executive [HSE], 2017). An island canopy generally needs more extraction and overhang, because draughts reach it from every side (Sherer, 2019). See our <a href="/guides/commercial-kitchen-exhaust-hood-guide/">exhaust hood guide</a>.</li>
+        <li><strong>Size.</strong> Make the canopy longer and deeper than the line below it, with every piece that makes smoke, steam or grease under it (Health and Safety Executive [HSE], 2017). An island canopy generally needs more extraction and overhang, because draughts reach it from every side (Sherer, 2019). See the <a href="/guides/commercial-kitchen-exhaust-hood-guide/">exhaust hood guide</a>.</li>
         <li><strong>Draughts.</strong> Air-conditioning jets, doors and fans push the plume out from under the canopy, so keep them away from its edge (HSE, 2017). See <a href="/guides/kitchen-exhaust-problems/">kitchen exhaust problems</a>.</li>
-        <li><strong>Fresh air.</strong> A hood removes air, including the dining room’s cooled air. A <a href="/services/fresh-air-systems/">fresh-air supply</a> with its own blower replaces it, so the hood does not have to borrow from the dining room (HSE, 2017; U.S. Food and Drug Administration [FDA], 2026).</li>
+        <li><strong>Fresh air.</strong> A hood removes air, including the dining room’s cooled air. A fresh-air supply with its own blower replaces it, so the hood does not have to borrow from the dining room (HSE, 2017; U.S. Food and Drug Administration [FDA], 2026).</li>
         <li><strong>What you cook.</strong> Charcoal and wood make far more smoke than gas, and a wok range or a griddle makes more grease than a steamer. Tell your designer.</li>
         <li><strong>Outlet and filters.</strong> Discharge away from windows, intakes and neighbours, and wash the baffle filters on a routine (HSE, 2017; FDA, 2026). A dripping hood is a fire risk in plain view (FDA, 2026).</li>
         </ul>
@@ -1442,7 +1443,7 @@ body{margin:0;background:#fff;color:#0E1116}
         <img src="/site/img/projects/dmmmsu/01.webp" srcset="/site/img/projects/dmmmsu/01-thumb.webp 600w, /site/img/projects/dmmmsu/01.webp 1600w" sizes="(min-width:1024px) 704px, 100vw" width="1600" height="1200" alt="DMMMSU — finished commercial kitchen with range, hood and work tables" loading="lazy" decoding="async">
         <figcaption>A finished kitchen with a range, hood and work tables at DMMMSU.</figcaption>
         </figure>
-        <p>Plan <a href="/services/kitchen-fire-suppression/">fire suppression</a> with the hood, and place its manual pull on the cooks’ way out, away from guests. An open kitchen puts the cooking line close to guests, so ask the Bureau of Fire Protection (BFP) what it expects before the drawings are fixed.</p>
+        <p>Plan fire suppression with the hood, and place its manual pull on the cooks’ way out, away from guests. An open kitchen puts the cooking line close to guests, so ask the Bureau of Fire Protection (BFP) what it expects before the drawings are fixed.</p>
       </section>
 
       <section id="noise" aria-labelledby="noise-h">
@@ -1453,14 +1454,8 @@ body{margin:0;background:#fff;color:#0E1116}
 
       <section id="clean" aria-labelledby="clean-h">
         <h2 id="clean-h">Keeping it clean in public</h2>
-        <p>An open kitchen shows every spill, so make cleaning part of service. Wipe as you go, along the grain, and dry the steel (Australian Stainless Steel Development Association, n.d.). Close each shift with a full wipe-down, and empty the grease trough as it fills. Chlorine bleach and steel wool damage stainless steel (Australian Stainless Steel Development Association, n.d.; Schmidt et al., 2012): see our <a href="/guides/how-to-clean-and-care-for-stainless-steel/">care guide</a>.</p>
+        <p>An open kitchen shows every spill, so make cleaning part of service. Wipe as you go, along the grain, and dry the steel (Australian Stainless Steel Development Association, n.d.). Close each shift with a full wipe-down, and empty the grease trough as it fills. Chlorine bleach and steel wool damage stainless steel (Australian Stainless Steel Development Association, n.d.; Schmidt et al., 2012): see the <a href="/guides/how-to-clean-and-care-for-stainless-steel/">care guide</a>.</p>
         <p>Design for cleaning too. Equipment on adjustable feet, gaps closed or reachable and smooth welded seams make the line easier to keep tidy (FDA, 2026).</p>
-      </section>
-
-      <section id="help" aria-labelledby="help-h">
-        <h2 id="help-h">How Barro Kitchens can help</h2>
-        <p>Our <a href="/services/commercial-kitchen-fit-out/">commercial kitchen fit-out</a> service starts with a consultation and a site visit. We assess your space, your operational flow and your requirements, then plan the layout and prepare drawings. We then fabricate, deliver, install and commission the cooking line, the hood, the exhaust and fresh-air systems, the gas line and fire suppression.</p>
-        <p>The quickest way to start is the <a href="/sales/clientinformationrequest/">project brief</a>. For open kitchen design, tell us which stations guests will see and where the dining room sits. You can also browse the <a href="/catalogue/">catalogue</a> and request a quote online. We give a 12-month warranty on workmanship, and full-kitchen projects can add 12 months of preventive maintenance service (PMS) with KitchenShield™.</p>
       </section>
 
 <section id="faq" aria-labelledby="faq-h">
@@ -1476,18 +1471,21 @@ body{margin:0;background:#fff;color:#0E1116}
       </div>
       <div class="faq-item">
         <h3>Can a kitchen exhaust hood look good in an open kitchen?</h3>
-        <p>Yes. Our hoods are welded stainless steel in a hairline finish as standard, or brushed, mirror or satin on request, with a lamp and switch. Choose a wall, island or slim canopy to suit the room, and match its finish to the equipment below.</p>
+        <p>Yes. A welded stainless steel hood can match the equipment below it in finish, whether hairline, brushed, mirror or satin. Choose a wall, island or slim canopy to suit the room.</p>
       </div>
       <div class="faq-item">
         <h3>How do you keep an open kitchen quiet?</h3>
         <p>Site the blower away from the dining room, fit it firmly with a flexible connection to the duct, and size the duct so the air does not whistle. Put dishwashing behind a partition and use soft surfaces in the dining room.</p>
       </div>
       <div class="faq-item">
-        <h3>Can you plan an open kitchen for my restaurant?</h3>
-        <p>Yes. Our fit-out service starts with a consultation and a site visit. We plan the layout and prepare drawings, then fabricate, deliver, install and commission the cooking line, hood, ducting, fresh air, gas line and fire suppression. Send a project brief or message us to start.</p>
+        <h3>How is an open kitchen planned for a restaurant?</h3>
+        <p>An open kitchen is planned from a consultation and a site visit, then a layout and drawings. Ask whether the same contractor fabricates, delivers, installs and commissions the cooking line, hood, ducting, fresh air, gas line and fire suppression.</p>
       </div>
     </div>
   </section>
+      <aside class="art-endnote" aria-label="About The Kitchen Guide">
+        <p>The Kitchen Guide is written by Barro Kitchens, a stainless-steel kitchen fabricator in Quezon City that makes <a href="/services/commercial-kitchen-fit-out/">complete kitchens</a>, <a href="/products/commercial-wok-ranges/">wok ranges</a>, <a href="/products/commercial-griddles-grillers-and-fryers/">griddles, grillers and fryers</a> and <a href="/products/stainless-steel-cabinets/">cabinets</a>. Planning a kitchen? <a href="/sales/clientinformationrequest/">Send us a brief</a>.</p>
+      </aside>
       <p class="art-copy">© 2026 Barro Industries OPC. All rights reserved. The text and designs on this page are our own work and may not be copied or reused without written permission. Photographs are credited where they appear.</p>
     </article>
   </div>
@@ -1543,21 +1541,6 @@ body{margin:0;background:#fff;color:#0E1116}
   </div>
 </section>
 
-<section class="pg-cta" id="get-a-quote" aria-labelledby="cta-h">
-  <div class="site-wrap pg-cta-in">
-    <div>
-      <p class="eyebrow">Get started</p>
-      <h2 id="cta-h">Tell us about your project</h2>
-      <p class="site-lead">Tell us what you need and we will come back with a quotation. No account needed.</p>
-    </div>
-    <div class="pg-cta-actions">
-      <a class="site-btn site-btn-primary" href="/sales/clientinformationrequest/">Send a project brief</a>
-      <a class="site-btn site-btn-outline" href="/catalogue/?quote=1">Get a quote</a>
-      <a class="site-btn site-btn-outline" href="https://m.me/barrokitchens" rel="noopener" target="_blank" data-brand><svg class="msg-ic" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>Message us</a>
-      <p class="pg-cta-or">Sales inquiries: <a href="tel:+639208018475">0920 801 8475</a><br>or call <a href="tel:+639276836300">0927 683 6300</a><br>or email <a href="mailto:hello@barroindustries.com">hello@barroindustries.com</a></p>
-    </div>
-  </div>
-</section>
 </main>
 
 <footer id="site-footer">

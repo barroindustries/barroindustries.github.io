@@ -10,7 +10,7 @@
      from the JSON-LD data block below) and no style attribute. The scripts are the shared /js/site.js (phone menu) and /js/late-fonts.js. Not in the service
      worker's PRECACHE. Edit the text in the page, then keep the title, description, canonical, Open Graph, JSON-LD (the FAQ and the breadcrumb) and the visible
      text in step: tests/content-assets.test.mjs pins all of them. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com https://connect.facebook.net; style-src 'self' 'sha256-wr4//gmTYh2Xq32nyG30EUxCihpAEfGjaYMYaBClDr4=' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://www.google.com https://googleads.g.doubleclick.net https://www.googleadservices.com https://www.facebook.com; connect-src 'self' https://www.google.com https://googleads.g.doubleclick.net https://www.googleadservices.com https://*.google.com https://www.facebook.com https://connect.facebook.net; frame-src https://td.doubleclick.net https://www.googletagmanager.com; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com https://connect.facebook.net; style-src 'self' 'sha256-1UuzAD+DAYYJsgjZ9N6LTBkkjCLPvVuSpsx0/SUmKfY=' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://www.google.com https://googleads.g.doubleclick.net https://www.googleadservices.com https://www.facebook.com; connect-src 'self' https://www.google.com https://googleads.g.doubleclick.net https://www.googleadservices.com https://*.google.com https://www.facebook.com https://connect.facebook.net; frame-src https://td.doubleclick.net https://www.googletagmanager.com; object-src 'none'; base-uri 'self'; form-action 'self'">
 <title>Stainless Steel Thickness Guide for Kitchens | Barro Kitchens</title>
 <meta name="description" content="Stainless steel thickness for kitchen tables, sinks and shelves: gauge or millimetres, and how to check it. A guide from Barro Kitchens (Barro Industries).">
 <link rel="canonical" href="https://barroindustries.com/guides/stainless-steel-thickness-guide/">
@@ -188,7 +188,7 @@
           "name": "What thickness of stainless steel is used for a kitchen table?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "It depends on the maker, so ask for the figure in millimetres for the top, the body and the shelves. Our made-to-order tables have a 1.5 mm (16 gauge) top plate, with 1.2 mm undershelves and upper shelves. Bracing and the frame matter as much as the sheet."
+            "text": "It depends on the maker, so ask for the figure in millimetres for the top, the body and the shelves. As a planning figure, ask about a 1.5 mm (16 gauge) top plate with 1.2 mm undershelves and upper shelves, then confirm each figure with the maker. Bracing and the frame matter as much as the sheet."
           }
         },
         {
@@ -196,7 +196,7 @@
           "name": "What is the difference between stainless steel gauge and millimetres?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Both describe sheet thickness. In millimetres a bigger number is thicker, but in gauge a higher number is thinner, and the same gauge number can mean a different thickness on different metals. Ask for millimetres, as in our 1.5 mm (16 gauge) top plates."
+            "text": "Both describe sheet thickness. In millimetres a bigger number is thicker, but in gauge a higher number is thinner, and the same gauge number can mean a different thickness on different metals. Ask for millimetres; 1.5 mm, for example, is 16 gauge."
           }
         },
         {
@@ -212,7 +212,7 @@
           "name": "Does thickness change how well stainless steel resists rust?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "The grade sets corrosion resistance, not the thickness. SS304 is our standard, and SS316 suits laboratories, coastal sites and chemical exposure. Thickness decides stiffness, dent resistance and load, so ask for the grade and the thickness in writing."
+            "text": "The grade sets corrosion resistance, not the thickness. SS304 is the usual choice for food contact, and SS316 suits laboratories, coastal sites and chemical exposure. Thickness decides stiffness, dent resistance and load, so ask for the grade and the thickness in writing."
           }
         },
         {
@@ -1042,7 +1042,7 @@ body{margin:0;background:#fff;color:#0E1116}
 #site .art p,#site .art li{color:var(--site-ink);font-size:1.0625rem;line-height:1.72}
 #site .art h2{margin-top:clamp(44px,5.4vw,64px);margin-bottom:0;font-size:clamp(1.75rem,1.5vw + 1.25rem,2.35rem);scroll-margin-top:calc(var(--site-head) + 12px)}
 #site .art h2+*{margin-top:16px}
-#site .art h3{margin-top:34px;margin-bottom:0;font-size:clamp(1.25rem,.6vw + 1.1rem,1.5rem);line-height:1.25}
+#site .art h3{margin-top:34px;margin-bottom:0;font-size:clamp(1.25rem,.6vw + 1.1rem,1.5rem);line-height:1.25}#site .art .pg-card h3{margin:0 0 8px}
 #site .art h3+*{margin-top:10px}
 #site .art a{color:var(--site-navy);text-decoration-color:var(--site-gold);text-underline-offset:3px}
 #site .art a:hover{text-decoration-thickness:2px}
@@ -1063,6 +1063,8 @@ body{margin:0;background:#fff;color:#0E1116}
 #site .art-keys li{font-size:1.0625rem}
 #site .art-note{padding:16px 20px;border-left:3px solid var(--site-gold);background:var(--site-paper);color:var(--site-muted)}
 #site .art-note p{color:var(--site-muted);font-size:1rem;line-height:1.65}
+/* the one quiet note about Barro Kitchens at the end of every guide (owner 2026-12-06: the guide informs; scripts/guide-endnote.js) */
+#site .art-endnote{margin-top:32px}#site .art-endnote p{margin:0;color:var(--site-muted);font-size:.875rem;line-height:1.6}#site .art-endnote a{color:inherit;text-decoration-color:var(--site-line-gold);text-underline-offset:2px}
 
 /* ── a table inside the article: the same stacked-card table as the service pages, set a little tighter ── */
 #site .art .pg-table-wrap{margin-top:22px}
@@ -1303,7 +1305,7 @@ body{margin:0;background:#fff;color:#0E1116}
       <p class="site-lead">Most buyers compare the grade first, but thickness matters just as much. Here is how to read gauge and millimetres, which parts need the most steel, and how to check it.</p>
       <p class="art-meta"><span>By Barro Kitchens</span><span aria-hidden="true">·</span><time datetime="2026-11-19">November 2026</time><span aria-hidden="true">·</span><span>6 min read</span></p>
       <p class="art-meta-note"><a href="/guides/editorial-standards/">How we research and cite</a></p>
-      <p class="pg-hero-cta"><a class="site-btn site-btn-primary" href="/catalogue/?quote=1">Get a quote</a><a class="site-btn site-btn-outline" href="#parts">See thickness part by part</a></p>
+      <p class="pg-hero-cta"><a class="site-btn site-btn-primary" href="#parts">See thickness part by part</a></p>
     </div>
     <figure class="pg-hero-media">
       <img src="/site/img/guides/stainless-steel-thickness-guide.webp" srcset="/site/img/guides/stainless-steel-thickness-guide-thumb.webp 600w, /site/img/guides/stainless-steel-thickness-guide-1000.webp 1000w, /site/img/guides/stainless-steel-thickness-guide.webp 1600w" sizes="(min-width:900px) 520px, 70vw" width="1600" height="1069" alt="A digital micrometer clamped on the edge of a steel plate, measuring its thickness" fetchpriority="high" decoding="async">
@@ -1327,7 +1329,6 @@ body{margin:0;background:#fff;color:#0E1116}
           <li><a href="#design">Bends, bracing and frame</a></li>
           <li><a href="#measure">How to check it</a></li>
           <li><a href="#ask">What to ask and tell</a></li>
-          <li><a href="#help">How we can help</a></li>
           <li><a href="#faq">Questions and answers</a></li>
       </ol>
     </nav>
@@ -1337,7 +1338,7 @@ body{margin:0;background:#fff;color:#0E1116}
         <ul>
           <li>Ask for stainless steel thickness in millimetres. A gauge number runs backwards and changes with the metal, so on its own it can mislead.</li>
           <li>Grade and thickness do different jobs: grade resists rust, thickness resists dents, drumming and load. Get both in writing.</li>
-          <li>Match thickness to the part. Our made-to-order tables, sinks and stoves have a 1.5&nbsp;mm (16&nbsp;gauge) top plate, with 1.2&nbsp;mm bodies and shelving.</li>
+          <li>Match thickness to the part. As a planning figure, ask about a 1.5&nbsp;mm (16&nbsp;gauge) top plate with 1.2&nbsp;mm bodies and shelving, and confirm each figure with the maker.</li>
         </ul>
       </div>
 
@@ -1345,14 +1346,14 @@ body{margin:0;background:#fff;color:#0E1116}
       <section id="gauge" aria-labelledby="gauge-h">
         <h2 id="gauge-h">Gauge or millimetres?</h2>
         <p>Stainless sheet is described by its thickness, and that thickness is given in two ways. In millimetres, a bigger number is a thicker sheet. In gauge, it runs the other way: a higher gauge number means thinner steel. A gauge number also changes with the metal and the gauge table in use, so the same number is not always the same thickness (Metal Supermarkets, 2026).</p>
-        <p>So ask for stainless steel thickness in millimetres, and compare quotations in millimetres. We give both for our own tops: 1.5&nbsp;mm (16&nbsp;gauge).</p>
+        <p>So ask for stainless steel thickness in millimetres, and compare quotations in millimetres. A gauge number can sit beside it: as a planning figure, 1.5&nbsp;mm is 16&nbsp;gauge.</p>
       </section>
 
       <section id="matters" aria-labelledby="matters-h">
         <h2 id="matters-h">Why thickness matters as much as grade</h2>
         <p>Grade and thickness do different jobs:</p>
         <ul>
-        <li><strong>Grade</strong> decides how well the steel resists rust and chemicals. See our <a href="/guides/ss304-vs-ss316-stainless-steel/">SS304 vs SS316 guide</a>.</li>
+        <li><strong>Grade</strong> decides how well the steel resists rust and chemicals. See the <a href="/guides/ss304-vs-ss316-stainless-steel/">SS304 vs SS316 guide</a>.</li>
         <li><strong>Thickness</strong> decides how well a part resists dents, flexing and drumming (the hollow, booming sound of a thin top), and how much it can carry.</li>
         </ul>
         <p>Two tables can both be SS304, and the one with the thinner top will dent sooner and sound hollow when knocked. A thick sheet of a poor grade will still corrode. Other grades exist, such as SS201 and SS202, which are lower in nickel and resist corrosion less well than SS304 (Australian Stainless Steel Development Association, n.d.-a). For food contact and wet areas, the usual choice is SS304 (Euro Inox, 2006).</p>
@@ -1361,21 +1362,21 @@ body{margin:0;background:#fff;color:#0E1116}
 
       <section id="parts" aria-labelledby="parts-h">
         <h2 id="parts-h">Thickness part by part</h2>
-        <p>The top takes the knocks, the shelves take the load, and the panels mostly close the piece in. These are our made-to-order figures, from our product pages.</p>
+        <p>The top takes the knocks, the shelves take the load, and the panels mostly close the piece in. The figures below are planning figures only: confirm each one with whoever builds the piece.</p>
         <div class="pg-table-wrap">
         <table class="pg-table">
-        <caption>Our made-to-order thicknesses</caption>
-        <thead><tr><th scope="col">Part</th><th scope="col">What it has to do</th><th scope="col">Our thickness</th></tr></thead>
+        <caption>Planning figures for thickness, part by part</caption>
+        <thead><tr><th scope="col">Part</th><th scope="col">What it has to do</th><th scope="col">Planning figure</th></tr></thead>
         <tbody>
-        <tr><th scope="row">Top plate of a table, sink, dish table, stove or wok range</th><td data-label="What it has to do">Takes knocks, cutting, water and the weight of what stands on it.</td><td data-label="Our thickness">1.5&nbsp;mm (16&nbsp;gauge)</td></tr>
-        <tr><th scope="row">Undershelves and upper shelves</th><td data-label="What it has to do">Carry containers and stock.</td><td data-label="Our thickness">1.2&nbsp;mm</td></tr>
-        <tr><th scope="row">Bodies and panels of stoves, wok ranges, sinks, griddles, grillers and fryers</th><td data-label="What it has to do">Close in the piece and stiffen it. They carry little weight.</td><td data-label="Our thickness">1.2&nbsp;mm</td></tr>
-        <tr><th scope="row">Cabinet body, doors and shelves</th><td data-label="What it has to do">Hold supplies behind doors.</td><td data-label="Our thickness">1.2&nbsp;mm</td></tr>
-        <tr><th scope="row">Wall shelving and rack shelves</th><td data-label="What it has to do">Carry stored goods.</td><td data-label="Our thickness">1.2&nbsp;mm</td></tr>
+        <tr><th scope="row">Top plate of a table, sink, dish table, stove or wok range</th><td data-label="What it has to do">Takes knocks, cutting, water and the weight of what stands on it.</td><td data-label="Planning figure">1.5&nbsp;mm (16&nbsp;gauge)</td></tr>
+        <tr><th scope="row">Undershelves and upper shelves</th><td data-label="What it has to do">Carry containers and stock.</td><td data-label="Planning figure">1.2&nbsp;mm</td></tr>
+        <tr><th scope="row">Bodies and panels of stoves, wok ranges, sinks, griddles, grillers and fryers</th><td data-label="What it has to do">Close in the piece and stiffen it. They carry little weight.</td><td data-label="Planning figure">1.2&nbsp;mm</td></tr>
+        <tr><th scope="row">Cabinet body, doors and shelves</th><td data-label="What it has to do">Hold supplies behind doors.</td><td data-label="Planning figure">1.2&nbsp;mm</td></tr>
+        <tr><th scope="row">Wall shelving and rack shelves</th><td data-label="What it has to do">Carry stored goods.</td><td data-label="Planning figure">1.2&nbsp;mm</td></tr>
         </tbody>
         </table>
         </div>
-        <p>Bought-in equipment, such as refrigeration, keeps the specification shown in its catalogue notes. For anything not listed here, ask for the thickness in writing.</p>
+        <p>Bought-in equipment, such as refrigeration, has its own specification. For anything not listed here, ask for the thickness in writing.</p>
       </section>
 
       <section id="design" aria-labelledby="design-h">
@@ -1384,15 +1385,15 @@ body{margin:0;background:#fff;color:#0E1116}
         <ul>
         <li><strong>Edges and bends.</strong> A bent or turned-down edge stiffens a top far more than a flat sheet of the same thickness.</li>
         <li><strong>Bracing.</strong> Ask how a top is stiffened underneath, so that it stays flat and does not drum.</li>
-        <li><strong>Frame.</strong> A thick top on a weak frame still wobbles. Our floor-standing pieces stand on square-tube posts with adjustable bullet feet.</li>
+        <li><strong>Frame.</strong> A thick top on a weak frame still wobbles. Look for floor-standing pieces on square-tube posts with adjustable bullet feet.</li>
         <li><strong>Spans.</strong> A long shelf with few supports sags even when it is thick. A shorter span or an extra support does more than extra sheet.</li>
-        <li><strong>Seams.</strong> Ours are welded and ground smooth, so there is no joint for food and moisture to collect in.</li>
+        <li><strong>Seams.</strong> Look for seams welded and ground smooth, so there is no joint for food and moisture to collect in.</li>
         </ul>
       </section>
 
       <section id="measure" aria-labelledby="measure-h">
         <h2 id="measure-h">How to check thickness on the quotation and at delivery</h2>
-        <p>Read the quotation first. For each piece it should give the thickness of the top, the body and the shelves in millimetres, with the grade and the finish. “Heavy duty” and “stainless steel” are not thicknesses. Compare quotations only when the size, grade, thickness, finish, delivery and installation match, as our <a href="/guides/custom-stainless-steel-fabrication-guide/">custom fabrication guide</a> explains.</p>
+        <p>Read the quotation first. For each piece it should give the thickness of the top, the body and the shelves in millimetres, with the grade and the finish. “Heavy duty” and “stainless steel” are not thicknesses. Compare quotations only when the size, grade, thickness, finish, delivery and installation match, as the <a href="/guides/custom-stainless-steel-fabrication-guide/">custom fabrication guide</a> explains.</p>
         <p>On delivery, measure with a calliper or micrometer at an exposed edge, such as the edge of a cut-out, and take readings in more than one place. Peel the protective film back at that spot first, because film adds to the reading. Sheet is made to a nominal thickness with a small tolerance either side, so ask what variation your fabricator allows. Neither the eye nor a magnet is a reliable test of grade, so ask for the grade in writing too (Australian Stainless Steel Development Association, n.d.-a, n.d.-b).</p>
         <figure class="art-fig">
         <img src="/site/img/projects/ispsc/04.webp" srcset="/site/img/projects/ispsc/04-thumb.webp 600w, /site/img/projects/ispsc/04.webp 1600w" sizes="(min-width:1024px) 704px, 100vw" width="1600" height="1200" alt="ISPSC 2026 — stainless-steel work tables with the protective film still on" loading="lazy" decoding="async">
@@ -1408,14 +1409,8 @@ body{margin:0;background:#fff;color:#0E1116}
         <li>How are the top and edges stiffened, and what is the frame made of?</li>
         <li>How much is each shelf designed to carry, and how is it supported?</li>
         <li>What will stand on the top? Tell the fabricator the heaviest machine, tray or pan, and its weight.</li>
-        <li>Which finish will it have? Hairline is our standard, and mirror shows fingerprints and fine scratches.</li>
+        <li>Which finish will it have? A mirror finish shows fingerprints and fine scratches.</li>
         </ul>
-      </section>
-
-      <section id="help" aria-labelledby="help-h">
-        <h2 id="help-h">How Barro Kitchens can help</h2>
-        <p>Our made-to-order <a href="/products/stainless-steel-work-tables/">work tables</a>, <a href="/products/stainless-steel-sinks/">sinks</a> and stoves have a 1.5&nbsp;mm (16&nbsp;gauge) top plate, with 1.2&nbsp;mm bodies and shelving. Our <a href="/products/stainless-steel-cabinets/">cabinets</a>, <a href="/products/stainless-steel-shelving/">wall shelving</a> and racks use 1.2&nbsp;mm. Food-grade SS304 is our standard, and laboratory-grade SS316 is available on request. Our standard finish is hairline, with brushed, mirror or satin on request. For work the options do not cover, we fabricate stainless-steel items to your drawing: see our <a href="/services/stainless-steel-fabrication/">stainless-steel fabrication</a>.</p>
-        <p>The quickest way to start is the <a href="/sales/clientinformationrequest/">project brief</a>. Tell us what each top and shelf must carry, and ask for the grade, thickness and finish in the quotation. Or configure an item in the <a href="/catalogue/">catalogue</a> and request a quote online: an estimated range appears, then our team sends the final quotation. We design, fabricate, deliver and install across Metro Manila and Luzon. We give a 12-month warranty on workmanship, and full-kitchen projects can add 12 months of preventive maintenance service (PMS) with KitchenShield™.</p>
       </section>
 
 <section id="faq" aria-labelledby="faq-h">
@@ -1423,11 +1418,11 @@ body{margin:0;background:#fff;color:#0E1116}
     <div class="faq-list">
       <div class="faq-item">
         <h3>What thickness of stainless steel is used for a kitchen table?</h3>
-        <p>It depends on the maker, so ask for the figure in millimetres for the top, the body and the shelves. Our made-to-order tables have a 1.5 mm (16 gauge) top plate, with 1.2 mm undershelves and upper shelves. Bracing and the frame matter as much as the sheet.</p>
+        <p>It depends on the maker, so ask for the figure in millimetres for the top, the body and the shelves. As a planning figure, ask about a 1.5 mm (16 gauge) top plate with 1.2 mm undershelves and upper shelves, then confirm each figure with the maker. Bracing and the frame matter as much as the sheet.</p>
       </div>
       <div class="faq-item">
         <h3>What is the difference between stainless steel gauge and millimetres?</h3>
-        <p>Both describe sheet thickness. In millimetres a bigger number is thicker, but in gauge a higher number is thinner, and the same gauge number can mean a different thickness on different metals. Ask for millimetres, as in our 1.5 mm (16 gauge) top plates.</p>
+        <p>Both describe sheet thickness. In millimetres a bigger number is thicker, but in gauge a higher number is thinner, and the same gauge number can mean a different thickness on different metals. Ask for millimetres; 1.5 mm, for example, is 16 gauge.</p>
       </div>
       <div class="faq-item">
         <h3>Is thicker stainless steel always better?</h3>
@@ -1435,7 +1430,7 @@ body{margin:0;background:#fff;color:#0E1116}
       </div>
       <div class="faq-item">
         <h3>Does thickness change how well stainless steel resists rust?</h3>
-        <p>The grade sets corrosion resistance, not the thickness. SS304 is our standard, and SS316 suits laboratories, coastal sites and chemical exposure. Thickness decides stiffness, dent resistance and load, so ask for the grade and the thickness in writing.</p>
+        <p>The grade sets corrosion resistance, not the thickness. SS304 is the usual choice for food contact, and SS316 suits laboratories, coastal sites and chemical exposure. Thickness decides stiffness, dent resistance and load, so ask for the grade and the thickness in writing.</p>
       </div>
       <div class="faq-item">
         <h3>How can I check the thickness of stainless steel?</h3>
@@ -1443,6 +1438,9 @@ body{margin:0;background:#fff;color:#0E1116}
       </div>
     </div>
   </section>
+      <aside class="art-endnote" aria-label="About The Kitchen Guide">
+        <p>The Kitchen Guide is written by Barro Kitchens, a stainless-steel kitchen fabricator in Quezon City that makes <a href="/products/stainless-steel-work-tables/">work tables</a>, <a href="/products/stainless-steel-sinks/">sinks</a>, <a href="/products/stainless-steel-cabinets/">cabinets</a> and <a href="/products/stainless-steel-shelving/">shelving</a>. Planning a kitchen? <a href="/sales/clientinformationrequest/">Send us a brief</a>.</p>
+      </aside>
       <p class="art-copy">© 2026 Barro Industries OPC. All rights reserved. The text and designs on this page are our own work and may not be copied or reused without written permission. Photographs are credited where they appear.</p>
     </article>
   </div>
@@ -1496,21 +1494,6 @@ body{margin:0;background:#fff;color:#0E1116}
   </div>
 </section>
 
-<section class="pg-cta" id="get-a-quote" aria-labelledby="cta-h">
-  <div class="site-wrap pg-cta-in">
-    <div>
-      <p class="eyebrow">Get started</p>
-      <h2 id="cta-h">Tell us about your project</h2>
-      <p class="site-lead">Tell us what you need and we will come back with a quotation. No account needed.</p>
-    </div>
-    <div class="pg-cta-actions">
-      <a class="site-btn site-btn-primary" href="/sales/clientinformationrequest/">Send a project brief</a>
-      <a class="site-btn site-btn-outline" href="/catalogue/?quote=1">Get a quote</a>
-      <a class="site-btn site-btn-outline" href="https://m.me/barrokitchens" rel="noopener" target="_blank" data-brand><svg class="msg-ic" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>Message us</a>
-      <p class="pg-cta-or">Sales inquiries: <a href="tel:+639208018475">0920 801 8475</a><br>or call <a href="tel:+639276836300">0927 683 6300</a><br>or email <a href="mailto:hello@barroindustries.com">hello@barroindustries.com</a></p>
-    </div>
-  </div>
-</section>
 </main>
 
 <footer id="site-footer">

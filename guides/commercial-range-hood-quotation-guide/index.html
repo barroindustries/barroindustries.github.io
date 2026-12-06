@@ -10,7 +10,7 @@
      from the JSON-LD data block below) and no style attribute. The scripts are the shared /js/site.js (phone menu) and /js/late-fonts.js. Not in the service
      worker's PRECACHE. Edit the text in the page, then keep the title, description, canonical, Open Graph, JSON-LD (the FAQ and the breadcrumb) and the visible
      text in step: tests/content-assets.test.mjs pins all of them. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com https://connect.facebook.net; style-src 'self' 'sha256-wr4//gmTYh2Xq32nyG30EUxCihpAEfGjaYMYaBClDr4=' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://www.google.com https://googleads.g.doubleclick.net https://www.googleadservices.com https://www.facebook.com; connect-src 'self' https://www.google.com https://googleads.g.doubleclick.net https://www.googleadservices.com https://*.google.com https://www.facebook.com https://connect.facebook.net; frame-src https://td.doubleclick.net https://www.googletagmanager.com; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com https://connect.facebook.net; style-src 'self' 'sha256-1UuzAD+DAYYJsgjZ9N6LTBkkjCLPvVuSpsx0/SUmKfY=' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://www.google.com https://googleads.g.doubleclick.net https://www.googleadservices.com https://www.facebook.com; connect-src 'self' https://www.google.com https://googleads.g.doubleclick.net https://www.googleadservices.com https://*.google.com https://www.facebook.com https://connect.facebook.net; frame-src https://td.doubleclick.net https://www.googletagmanager.com; object-src 'none'; base-uri 'self'; form-action 'self'">
 <title>Commercial Range Hood Quotation: What Shapes It | Barro Kitchens</title>
 <meta name="description" content="What decides a commercial range hood quotation in the Philippines, and what to send for an accurate one. By Barro Kitchens (Barro Industries) in Quezon City.">
 <link rel="canonical" href="https://barroindustries.com/guides/commercial-range-hood-quotation-guide/">
@@ -185,10 +185,10 @@
         },
         {
           "@type": "Question",
-          "name": "Is the “From” figure on your range hood pages the final quotation?",
+          "name": "Is a “from” figure on a range hood page the final quotation?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "No. It is a starting point for a standard size. The online quote form gives an estimated range as you choose the type, length and options, and our team then reviews the request and sends the final quotation."
+            "text": "No. It is a starting point for a standard size. An estimated range follows once the type, length and options are chosen, and the supplier then reviews the request and sends the final quotation."
           }
         },
         {
@@ -204,7 +204,7 @@
           "name": "What should I send to get an accurate range hood quotation?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "The length and depth of the equipment line, what you cook on it, the ceiling height, where the duct can leave the building, and photos of the line and the ceiling. Add the narrowest door or lift on the route. We confirm it all at the site visit."
+            "text": "The length and depth of the equipment line, what you cook on it, the ceiling height, where the duct can leave the building, and photos of the line and the ceiling. Add the narrowest door or lift on the route. All of it is confirmed at the site visit."
           }
         },
         {
@@ -212,7 +212,7 @@
           "name": "Can the ducting, blower and fresh air be quoted with the hood?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Yes. We plan them as one system and can quote the hood, the exhaust ducting and blower, the fresh-air supply and the fire suppression together. Say in your request which parts you want included, and ask for the quotation itemised."
+            "text": "Yes. They are planned as one system and can be quoted together: the hood, the exhaust ducting and blower, the fresh-air supply and the fire suppression. Say in your request which parts you want included, and ask for the quotation itemised."
           }
         }
       ]
@@ -1034,7 +1034,7 @@ body{margin:0;background:#fff;color:#0E1116}
 #site .art p,#site .art li{color:var(--site-ink);font-size:1.0625rem;line-height:1.72}
 #site .art h2{margin-top:clamp(44px,5.4vw,64px);margin-bottom:0;font-size:clamp(1.75rem,1.5vw + 1.25rem,2.35rem);scroll-margin-top:calc(var(--site-head) + 12px)}
 #site .art h2+*{margin-top:16px}
-#site .art h3{margin-top:34px;margin-bottom:0;font-size:clamp(1.25rem,.6vw + 1.1rem,1.5rem);line-height:1.25}
+#site .art h3{margin-top:34px;margin-bottom:0;font-size:clamp(1.25rem,.6vw + 1.1rem,1.5rem);line-height:1.25}#site .art .pg-card h3{margin:0 0 8px}
 #site .art h3+*{margin-top:10px}
 #site .art a{color:var(--site-navy);text-decoration-color:var(--site-gold);text-underline-offset:3px}
 #site .art a:hover{text-decoration-thickness:2px}
@@ -1055,6 +1055,8 @@ body{margin:0;background:#fff;color:#0E1116}
 #site .art-keys li{font-size:1.0625rem}
 #site .art-note{padding:16px 20px;border-left:3px solid var(--site-gold);background:var(--site-paper);color:var(--site-muted)}
 #site .art-note p{color:var(--site-muted);font-size:1rem;line-height:1.65}
+/* the one quiet note about Barro Kitchens at the end of every guide (owner 2026-12-06: the guide informs; scripts/guide-endnote.js) */
+#site .art-endnote{margin-top:32px}#site .art-endnote p{margin:0;color:var(--site-muted);font-size:.875rem;line-height:1.6}#site .art-endnote a{color:inherit;text-decoration-color:var(--site-line-gold);text-underline-offset:2px}
 
 /* ── a table inside the article: the same stacked-card table as the service pages, set a little tighter ── */
 #site .art .pg-table-wrap{margin-top:22px}
@@ -1292,10 +1294,10 @@ body{margin:0;background:#fff;color:#0E1116}
       <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/guides/">The Kitchen Guide</a></li><li><span aria-current="page">Commercial range hood quotation</span></li></ol></nav>
       <p class="eyebrow kg-kicker"><a href="/guides/#ventilation-gas">Ventilation and gas</a></p>
       <h1>Commercial Range Hood Quotation: What Shapes the Total and What to Send for an Accurate One</h1>
-      <p class="site-lead">A hood over a cooking line is never only a canopy: the duct, the blower, the fresh air and the way it is installed all count. This guide lists what shapes a commercial range hood quotation and what to send us so that it is accurate.</p>
+      <p class="site-lead">A hood over a cooking line is never only a canopy: the duct, the blower, the fresh air and the way it is installed all count. This guide lists what shapes a commercial range hood quotation and what to send the supplier so that it is accurate.</p>
       <p class="art-meta"><span>By Barro Kitchens</span><span aria-hidden="true">·</span><time datetime="2026-11-22">November 2026</time><span aria-hidden="true">·</span><span>6 min read</span></p>
       <p class="art-meta-note"><a href="/guides/editorial-standards/">How we research and cite</a></p>
-      <p class="pg-hero-cta"><a class="site-btn site-btn-primary" href="/catalogue/?quote=1">Get a quote</a><a class="site-btn site-btn-outline" href="#drivers">See what shapes it</a></p>
+      <p class="pg-hero-cta"><a class="site-btn site-btn-primary" href="#drivers">See what shapes it</a></p>
     </div>
     <figure class="pg-hero-media">
       <img src="/site/img/guides/commercial-range-hood-quotation-guide.webp" srcset="/site/img/guides/commercial-range-hood-quotation-guide-thumb.webp 600w, /site/img/guides/commercial-range-hood-quotation-guide-1000.webp 1000w, /site/img/guides/commercial-range-hood-quotation-guide.webp 1600w" sizes="(min-width:900px) 520px, 70vw" width="1600" height="1200" alt="A galvanised spiral exhaust duct with an elbow feeding a stainless-steel hood canopy with grease filters, a pendant heat lamp hanging in front, above a white-tiled wall" fetchpriority="high" decoding="async">
@@ -1319,7 +1321,6 @@ body{margin:0;background:#fff;color:#0E1116}
           <li><a href="#access">Height, access and the building</a></li>
           <li><a href="#send">What to send for an accurate quotation</a></li>
           <li><a href="#estimate">From estimate to final quotation</a></li>
-          <li><a href="#help">How Barro Kitchens can help</a></li>
           <li><a href="#faq">Questions and answers</a></li>
       </ol>
     </nav>
@@ -1329,7 +1330,7 @@ body{margin:0;background:#fff;color:#0E1116}
         <ul>
           <li>The canopy is one part of the system. Length, type, steel grade, filters, the duct run, the blower, fresh air and site access all shape a commercial range hood quotation.</li>
           <li>Send the line’s length and depth, the ceiling height, where the duct can leave and photos.</li>
-          <li>The product pages show a starting figure marked “From”, and the quote form gives an estimated range. We then send the final quotation.</li>
+          <li>A starting figure or an estimated range is not a quotation: ask for the final quotation, itemised, once the site is known.</li>
         </ul>
       </div>
 
@@ -1337,7 +1338,7 @@ body{margin:0;background:#fff;color:#0E1116}
       <section id="system" aria-labelledby="system-h">
         <h2 id="system-h">A hood is a system, not a canopy</h2>
         <p>A hood is the first part of a path. Smoke, heat and grease rise into the canopy, pass the filters, travel along a duct and leave the building through a blower (London Fire Brigade, 2022). Air then has to come back in, which is the job of the fresh-air supply (Health and Safety Executive, 2017).</p>
-        <p>So two requests for “a 3&nbsp;m hood” can lead to different quotations. One kitchen has the duct leaving through the wall behind the line. The other has a long run across the ceiling, two turns and a roof exit. Our <a href="/guides/commercial-kitchen-exhaust-hood-guide/">exhaust hood guide</a> follows the whole path; this page deals with the quotation.</p>
+        <p>So two requests for “a 3&nbsp;m hood” can lead to different quotations. One kitchen has the duct leaving through the wall behind the line. The other has a long run across the ceiling, two turns and a roof exit. The <a href="/guides/commercial-kitchen-exhaust-hood-guide/">exhaust hood guide</a> follows the whole path; this page deals with the quotation.</p>
       </section>
 
       <section id="drivers" aria-labelledby="drivers-h">
@@ -1346,28 +1347,28 @@ body{margin:0;background:#fff;color:#0E1116}
         <div class="pg-table-wrap">
         <table class="pg-table">
         <caption>What shapes a range hood quotation</caption>
-        <thead><tr><th scope="col">Factor</th><th scope="col">What changes</th><th scope="col">What to tell us</th></tr></thead>
+        <thead><tr><th scope="col">Factor</th><th scope="col">What changes</th><th scope="col">What to tell the fabricator</th></tr></thead>
         <tbody>
-        <tr><th scope="row">Length and depth</th><td data-label="What changes">More steel, a longer duct collar and a larger blower for a longer canopy.</td><td data-label="What to tell us">The length and depth of the equipment line, and the gaps between pieces.</td></tr>
-        <tr><th scope="row">Type</th><td data-label="What changes">Wall, island, slim or rear-pitch. An island canopy is open on all sides, so it generally needs more extraction and overhang (Frontier Energy, Inc., 2019).</td><td data-label="What to tell us">How many sides of the line are open, and the nearest wall.</td></tr>
-        <tr><th scope="row">Steel grade and finish</th><td data-label="What changes">SS304 food-grade as standard, SS316 laboratory-grade on request. Hairline finish as standard.</td><td data-label="What to tell us">Sea air or harsh cleaners nearby. Our <a href="/guides/ss304-vs-ss316-stainless-steel/">SS304 and SS316 guide</a> helps you choose.</td></tr>
-        <tr><th scope="row">Filters</th><td data-label="What changes">Stainless baffle filters, or none where the filters are fitted elsewhere in the duct.</td><td data-label="What to tell us">What you cook. See the <a href="/guides/baffle-filter-vs-mesh-filter/">baffle filter guide</a>.</td></tr>
-        <tr><th scope="row">Lamp and oil cup</th><td data-label="What changes">A lamp and switch, or none. A welded canopy has a grease trough and an oil cup.</td><td data-label="What to tell us">Whether the line is already well lit.</td></tr>
+        <tr><th scope="row">Length and depth</th><td data-label="What changes">More steel, a longer duct collar and a larger blower for a longer canopy.</td><td data-label="What to tell the fabricator">The length and depth of the equipment line, and the gaps between pieces.</td></tr>
+        <tr><th scope="row">Type</th><td data-label="What changes">Wall, island, slim or rear-pitch. An island canopy is open on all sides, so it generally needs more extraction and overhang (Frontier Energy, Inc., 2019).</td><td data-label="What to tell the fabricator">How many sides of the line are open, and the nearest wall.</td></tr>
+        <tr><th scope="row">Steel grade and finish</th><td data-label="What changes">SS304 food-grade or SS316 laboratory-grade, and the finish.</td><td data-label="What to tell the fabricator">Sea air or harsh cleaners nearby. The <a href="/guides/ss304-vs-ss316-stainless-steel/">SS304 and SS316 guide</a> helps you choose.</td></tr>
+        <tr><th scope="row">Filters</th><td data-label="What changes">Stainless baffle filters, or none where the filters are fitted elsewhere in the duct.</td><td data-label="What to tell the fabricator">What you cook. See the <a href="/guides/baffle-filter-vs-mesh-filter/">baffle filter guide</a>.</td></tr>
+        <tr><th scope="row">Lamp and oil cup</th><td data-label="What changes">A lamp and switch, or none. A welded canopy has a grease trough and an oil cup.</td><td data-label="What to tell the fabricator">Whether the line is already well lit.</td></tr>
         </tbody>
         </table>
         </div>
-        <p>The rear-pitch hood pulls smoke and grease to the back, away from the cook, in lengths from 1.2&nbsp;m to 3.0&nbsp;m. Compare the shapes in our <a href="/guides/range-hood-types-compared/">range hood types guide</a>.</p>
+        <p>The rear-pitch hood pulls smoke and grease to the back, away from the cook. Compare the shapes in the <a href="/guides/range-hood-types-compared/">range hood types guide</a>.</p>
       </section>
 
       <section id="duct" aria-labelledby="duct-h">
         <h2 id="duct-h">The duct run, the blower and the fresh air</h2>
         <p>Beyond the canopy, three parts often change the quotation more than any hood option.</p>
         <h3>The ducting</h3>
-        <p>Our exhaust ducting is fully welded, with foil insulation and an access door. A long run with turns means more duct, more joints and more places for grease to settle. Read our <a href="/guides/kitchen-exhaust-ducting-guide/">exhaust ducting guide</a>.</p>
+        <p>Ducting needs an access door so that it can be inspected and cleaned. A long run with turns means more duct, more joints and more places for grease to settle. Read the <a href="/guides/kitchen-exhaust-ducting-guide/">exhaust ducting guide</a>.</p>
         <h3>The blower</h3>
         <p>The blower is sized for the whole run, not the canopy alone. A longer duct and a greasier menu call for more extraction. See the <a href="/guides/kitchen-exhaust-blower-guide/">blower guide</a>.</p>
         <h3>The fresh air</h3>
-        <p>Air that leaves must be replaced (Health and Safety Executive, 2017), or doors pull shut and smoke spills into the room. A fresh-air supply has its own ducting, its own blower and room diffusers, and it is planned with the hood: see <a href="/services/fresh-air-systems/">fresh-air systems</a> and the <a href="/guides/kitchen-fresh-air-system-guide/">fresh air guide</a>. If your project includes <a href="/services/kitchen-fire-suppression/">fire suppression</a>, which is integrated with the hood, say so too.</p>
+        <p>Air that leaves must be replaced (Health and Safety Executive, 2017), or doors pull shut and smoke spills into the room. A fresh-air supply has its own ducting, its own blower and room diffusers, and it is planned with the hood: see the <a href="/guides/kitchen-fresh-air-system-guide/">fresh air guide</a>. If your project includes fire suppression, which is integrated with the hood, say so too.</p>
       </section>
 
       <section id="access" aria-labelledby="access-h">
@@ -1387,7 +1388,7 @@ body{margin:0;background:#fff;color:#0E1116}
 
       <section id="send" aria-labelledby="send-h">
         <h2 id="send-h">What to send for an accurate quotation</h2>
-        <p>The more you send, the closer the first estimate is to the final quotation. A phone and a tape measure are enough; we confirm everything at the site visit.</p>
+        <p>The more you send, the closer the first estimate is to the final quotation. A phone and a tape measure are enough; everything is confirmed at the site visit.</p>
         <ul class="art-check">
         <li>The length and depth of every piece under the hood, and what you cook on each: wok, griddle, griller, fryer, stove or oven.</li>
         <li>The distance from the line to the nearest wall, and which sides are open.</li>
@@ -1401,15 +1402,9 @@ body{margin:0;background:#fff;color:#0E1116}
 
       <section id="estimate" aria-labelledby="estimate-h">
         <h2 id="estimate-h">From estimate to final quotation</h2>
-        <p>The product pages for <a href="/products/stainless-steel-range-hoods/">stainless steel range hoods</a> and the <a href="/products/rear-pitch-range-hood/">rear-pitch range hood</a> show a starting figure marked “From”. It is a starting point, not a quotation.</p>
-        <p>For a closer figure, <a href="/catalogue/?quote=1">request a quote online</a>. Choose the type, the length and the options, add the other items you need, and an estimated range appears as your list grows. No account is needed. Our team then reviews the request and sends the final quotation.</p>
+        <p>A figure marked “From” is a starting point, not a quotation.</p>
+        <p>For a closer figure, ask the supplier for an estimated range once you have chosen the type, the length and the options. The supplier then reviews the request and sends the final quotation.</p>
         <div class="art-note"><p>Ask for the hood, duct, blower and fresh air on one itemised quotation. A quotation for the canopy alone does not show what the system needs.</p></div>
-      </section>
-
-      <section id="help" aria-labelledby="help-h">
-        <h2 id="help-h">How Barro Kitchens can help</h2>
-        <p>We design, fabricate, deliver, install and commission the hood, ducting, blowers and fresh-air supply as one system: see <a href="/services/exhaust-and-fresh-air-systems/">exhaust and fresh-air systems</a>. We have been in business for 23 years, from Quezon City across Metro Manila and Luzon.</p>
-        <p>To begin, <a href="/catalogue/?quote=1">request a quote</a> with the details above, or send a <a href="/sales/clientinformationrequest/">project brief</a> for a full kitchen. We give a 12-month warranty on workmanship, and full-kitchen projects can add 12 months of preventive maintenance service (PMS) with KitchenShield™.</p>
       </section>
 
 <section id="faq" aria-labelledby="faq-h">
@@ -1420,8 +1415,8 @@ body{margin:0;background:#fff;color:#0E1116}
         <p>The length and depth of the canopy, its type (wall, island, slim or rear-pitch), the steel grade and finish, the filters, the lamp and oil cup, the duct run and its turns, the blower size, the fresh air and the fire suppression. The ceiling height and the way in also matter.</p>
       </div>
       <div class="faq-item">
-        <h3>Is the “From” figure on your range hood pages the final quotation?</h3>
-        <p>No. It is a starting point for a standard size. The online quote form gives an estimated range as you choose the type, length and options, and our team then reviews the request and sends the final quotation.</p>
+        <h3>Is a “from” figure on a range hood page the final quotation?</h3>
+        <p>No. It is a starting point for a standard size. An estimated range follows once the type, length and options are chosen, and the supplier then reviews the request and sends the final quotation.</p>
       </div>
       <div class="faq-item">
         <h3>Why do two hoods of the same length get different quotations?</h3>
@@ -1429,14 +1424,17 @@ body{margin:0;background:#fff;color:#0E1116}
       </div>
       <div class="faq-item">
         <h3>What should I send to get an accurate range hood quotation?</h3>
-        <p>The length and depth of the equipment line, what you cook on it, the ceiling height, where the duct can leave the building, and photos of the line and the ceiling. Add the narrowest door or lift on the route. We confirm it all at the site visit.</p>
+        <p>The length and depth of the equipment line, what you cook on it, the ceiling height, where the duct can leave the building, and photos of the line and the ceiling. Add the narrowest door or lift on the route. All of it is confirmed at the site visit.</p>
       </div>
       <div class="faq-item">
         <h3>Can the ducting, blower and fresh air be quoted with the hood?</h3>
-        <p>Yes. We plan them as one system and can quote the hood, the exhaust ducting and blower, the fresh-air supply and the fire suppression together. Say in your request which parts you want included, and ask for the quotation itemised.</p>
+        <p>Yes. They are planned as one system and can be quoted together: the hood, the exhaust ducting and blower, the fresh-air supply and the fire suppression. Say in your request which parts you want included, and ask for the quotation itemised.</p>
       </div>
     </div>
   </section>
+      <aside class="art-endnote" aria-label="About The Kitchen Guide">
+        <p>The Kitchen Guide is written by Barro Kitchens, a stainless-steel kitchen fabricator in Quezon City that makes <a href="/services/exhaust-and-fresh-air-systems/">exhaust systems</a>, <a href="/services/fresh-air-systems/">fresh-air systems</a>, <a href="/services/kitchen-fire-suppression/">fire suppression</a> and <a href="/products/stainless-steel-range-hoods/">range hoods</a>. Planning a kitchen? <a href="/sales/clientinformationrequest/">Send us a brief</a>.</p>
+      </aside>
       <p class="art-copy">© 2026 Barro Industries OPC. All rights reserved. The text and designs on this page are our own work and may not be copied or reused without written permission. Photographs are credited where they appear.</p>
     </article>
   </div>
@@ -1489,21 +1487,6 @@ body{margin:0;background:#fff;color:#0E1116}
   </div>
 </section>
 
-<section class="pg-cta" id="get-a-quote" aria-labelledby="cta-h">
-  <div class="site-wrap pg-cta-in">
-    <div>
-      <p class="eyebrow">Get started</p>
-      <h2 id="cta-h">Tell us about your project</h2>
-      <p class="site-lead">Tell us what you need and we will come back with a quotation. No account needed.</p>
-    </div>
-    <div class="pg-cta-actions">
-      <a class="site-btn site-btn-primary" href="/sales/clientinformationrequest/">Send a project brief</a>
-      <a class="site-btn site-btn-outline" href="/catalogue/?quote=1">Get a quote</a>
-      <a class="site-btn site-btn-outline" href="https://m.me/barrokitchens" rel="noopener" target="_blank" data-brand><svg class="msg-ic" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>Message us</a>
-      <p class="pg-cta-or">Sales inquiries: <a href="tel:+639208018475">0920 801 8475</a><br>or call <a href="tel:+639276836300">0927 683 6300</a><br>or email <a href="mailto:hello@barroindustries.com">hello@barroindustries.com</a></p>
-    </div>
-  </div>
-</section>
 </main>
 
 <footer id="site-footer">
