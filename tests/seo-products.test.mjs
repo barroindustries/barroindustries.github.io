@@ -221,8 +221,8 @@ const FB = 'https://www.facebook.com/barrokitchens';
 const MSGR = 'https://m.me/barrokitchens';
 const PLACE_URL = 'https://www.google.com/maps/place/Barro+Industries/@14.6852336,121.0376564,17z/data=!3m1!4b1!4m6!3m5!1s0x3397b7e5c5101e17:0x43c0f9fffeef237!8m2!3d14.6852336!4d121.0376564!16s%2Fg%2F11p24zhgfq';
 const ALT_NAMES = ['Barro Industries', 'Barro Kitchens by Barro Industries'];
-const PLACES = ['Ilocos Sur', 'La Union', 'Baguio', 'La Trinidad', 'Tarlac', 'Pampanga', 'Bulacan', 'Iba, Zambales', 'Subic', 'Manila', 'Cavite', 'Laguna', 'Batangas'];
-const ADDRESS = '21 Capricorn St., Tandang Sora, Quezon City, 1116 Metro Manila, Philippines';
+const PLACES = ['Ilocos Sur', 'La Union', 'Baguio', 'La Trinidad', 'Tarlac', 'Pampanga', 'Bulacan', 'Iba, Zambales', 'Subic', 'Manila', 'Cavite', 'Laguna', 'Batangas', 'Cebu'];   // Cebu: owner 2026-12-06, our first project in the Visayas
+const ADDRESS = 'Valenzuela City, Metro Manila, Philippines';
 const MSG_ICON = '<svg class="msg-ic" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>';
 const msgLink = (cls, text) => `<a ${cls ? `class="${cls}" ` : ''}href="${MSGR}" rel="noopener" target="_blank" data-brand>${MSG_ICON}${text}</a>`;
 const PRICE_EL_RE = /<p class="cat-from[ "][^>]*>.*?<\/p>/g;           // the exact starting-price element (the catalogue's own, scripts/build-catalogue.js FROM_LINE_RE)
@@ -524,7 +524,7 @@ describe('JSON-LD: LocalBusiness, BreadcrumbList, WebPage / CollectionPage, Serv
       assert.deepEqual(lb[0].alternateName, ALT_NAMES);
       assert.equal(lb[0]['@id'], BASE + '/#business');
       assert.deepEqual(lb[0].areaServed, PLACES.map((name) => ({ '@type': 'Place', name })));
-      assert.deepEqual(lb[0].sameAs, [FB, PLACE_URL]);
+      assert.deepEqual(lb[0].sameAs, [FB]);   // no Google Maps place since the 2026-12-06 move to Valenzuela City
     });
   });
 
@@ -683,9 +683,9 @@ describe('the owner\'s content rules (every page: text, alt text, meta, JSON-LD,
       const emails = [...new Set([...p.html.matchAll(/[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[a-z]{2,}/g)].map((m) => m[0].toLowerCase()))];
       assert.deepEqual(emails, ['hello@barroindustries.com'], `${p.path}: email addresses`);
       assert.ok(!/San\s*Fernando|purok|carlatan/i.test(p.html), `${p.path}: an old address`);
-      assert.equal((p.body.match(/Capricorn/g) || []).length, 1, `${p.path}: the street address appears once (the footer)`);
+      assert.equal((p.body.match(/Valenzuela City/g) || []).length, 1, `${p.path}: the street address appears once (the footer)`);
       assert.ok(p.footer.includes(`<p>by Barro Industries OPC<br>${ADDRESS}</p>`), `${p.path}: the footer address`);
-      assert.ok(!/\b(Barangay|Brgy|Poblacion|Sampaloc|Makati|Pasig|Taguig|Mandaluyong|Cebu|Davao|Marikina|Paranaque)\b/.test(p.body), `${p.path}: another address or town`);
+      assert.ok(!/\b(Barangay|Brgy|Poblacion|Sampaloc|Makati|Pasig|Taguig|Mandaluyong|Davao|Marikina|Paranaque)\b/.test(p.body), `${p.path}: another address or town`);
     });
   });
 

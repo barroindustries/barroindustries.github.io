@@ -75,7 +75,7 @@ if (typeof window === 'undefined') { globalThis.window = globalThis; }
   //  this file, so it is a hand-synced mirror like config.js's BRAND.companies; tests/forms-core.test.mjs fails if either drifts.
   //  `logo` is the builder's per-company mark ('' for Brilliant Steel); a FORM's header does not use it (see HEADER below).
   // ═════════════════════════════════════════════════════════════════════════════════════════════════════════
-  const ADDR = '21 Capricorn St., Tandang Sora, Quezon City, 1116 Metro Manila';
+  const ADDR = 'Valenzuela City, Metro Manila';
   const CONTACT = '09276836300  |  hello@barroindustries.com';
   const CREDS = 'Barro Industries OPC  •  SEC Registered  •  hello@barroindustries.com  •  09276836300  •  ' + ADDR;
   const SIG_NEIL = Object.freeze({ name: 'NEIL BARRO', title: 'President, Barro Industries OPC' });
@@ -118,11 +118,11 @@ if (typeof window === 'undefined') { globalThis.window = globalThis; }
   //  Signatures, the creds footer and other legal lines keep Barro Industries OPC on both.
   // ═════════════════════════════════════════════════════════════════════════════════════════════════════════
   FC.HEADER_LOGO = 'icons/barro-industries-horizontal.png';
-  FC.HEADER_PARTS = Object.freeze(['Barro Industries OPC', '21 Capricorn St., Tandang Sora, Quezon City', 'hello@barroindustries.com', 'barroindustries@gmail.com', '0927 683 6300']);
+  FC.HEADER_PARTS = Object.freeze(['Barro Industries OPC', 'Valenzuela City, Metro Manila', 'hello@barroindustries.com', 'barroindustries@gmail.com', '0927 683 6300']);
   FC.HEADER_LINE = FC.HEADER_PARTS.join(' · ');
   FC.BRAND = Object.freeze({
     BK: Object.freeze({ mark: 'icons/barro-kitchens.png', name: 'BARRO KITCHENS', legal: 'By Barro Industries OPC',
-      parts: Object.freeze(['21 Capricorn St., Tandang Sora, Quezon City', '0927 683 6300', 'hello@barroindustries.com', 'barroindustries@gmail.com']) }),
+      parts: Object.freeze(['Valenzuela City, Metro Manila', '0927 683 6300', 'hello@barroindustries.com', 'barroindustries@gmail.com']) }),
   });
   // a site-relative asset URL that also resolves inside html2canvas's clone and the off-screen export host
   const asset = (path) => { try { return W().location.origin + W().location.pathname.replace(/[^/]*$/, '') + path; } catch (_) { return path; } };

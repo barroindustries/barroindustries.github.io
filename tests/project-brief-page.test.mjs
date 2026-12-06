@@ -219,8 +219,8 @@ describe('uniform with the website: the same header and the same footer as /serv
   it('footer: the address, the three registrations, the link row with a muted "Team portal" last, the copyright', () => {
     const f = footer(html);
     assert.match(f, /<p class="foot-name">Barro Kitchens<\/p>/);
-    assert.ok(f.includes('<p>by Barro Industries OPC<br>21 Capricorn St.'));
-    assert.ok(f.includes('21 Capricorn St., Tandang Sora, Quezon City, 1116 Metro Manila, Philippines'));
+    assert.ok(f.includes('<p>by Barro Industries OPC<br>Valenzuela City, Metro Manila'));
+    assert.ok(f.includes('Valenzuela City, Metro Manila, Philippines'));
     assert.deepEqual([...f.matchAll(/<\/svg>(PhilGEPS-registered|SEC-registered|VAT-registered)<\/li>/g)].map((m) => m[1]), ['PhilGEPS-registered', 'SEC-registered', 'VAT-registered']);
     const row = f.match(/<p class="foot-links">[\s\S]*?<\/p>/)[0];
     assert.deepEqual([...row.matchAll(/<a\b[^>]*>(?:<svg[\s\S]*?<\/svg>)?([^<]+)<\/a>/g)].map((m) => m[1]), ['Home', 'Services', 'Products', 'Our work', 'Areas we serve', 'FAQ', 'After-sales', 'The Kitchen Guide', 'Facebook', 'Message us', 'Get a quote', 'Team portal']);
@@ -391,12 +391,12 @@ describe('the page copy: the same wording as the form definition, general, and i
 
   it('shows the office and sales phones, ONE e-mail and the Quezon City address — never Gmail, the 0960 number or an old address', () => {
     const text = visible(html) + ' ' + js + ' ' + JSON.stringify(def);
-    assert.ok(!/gmail|0960|san\s*fernando|valenzuela|purok|carlatan|la union/i.test(text), 'a disallowed contact detail');
+    assert.ok(!/gmail|0960|san\s*fernando|purok|carlatan|la union/i.test(text), 'a disallowed contact detail');
     const phones = new Set([...text.matchAll(/(?:\+63|0)\s?9\d{2}\s?\d{3}\s?\d{4}/g)].map((m) => m[0].replace(/\s/g, '').replace(/^\+63/, '0')));
     assert.deepEqual([...phones].sort(), ['09208018475', '09276836300']);   // office + sales line (owner, 2026-11-20)
     const emails = new Set([...text.matchAll(/[\w.+-]+@[\w-]+\.[\w.]+/g)].map((m) => m[0]));
     assert.deepEqual([...emails], ['hello@barroindustries.com']);
-    assert.ok(visible(footer(html)).includes('21 Capricorn St., Tandang Sora, Quezon City, 1116 Metro Manila'));
+    assert.ok(visible(footer(html)).includes('Valenzuela City, Metro Manila'));
   });
 
   it('is written in British English (organisation, programme, sanitise, licence…) — the page, every string of the definition and the notice, and the script\'s own messages', () => {

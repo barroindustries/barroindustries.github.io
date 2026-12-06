@@ -643,7 +643,7 @@ function buildOutboxBody(portalDoc, acceptance) {
     'Neil Barro',
     'President, Barro Industries OPC · Barro Kitchens',
     '0927 683 6300 · hello@barroindustries.com',
-    '21 Capricorn St., Tandang Sora, Quezon City, 1116 Metro Manila',
+    'Valenzuela City, Metro Manila',
   ].join('\n');
 }
 

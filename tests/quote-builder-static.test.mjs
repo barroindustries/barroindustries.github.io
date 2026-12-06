@@ -408,7 +408,7 @@ describe('static — the script tags, the tutorial, the letterhead', () => {
   it('A5 — Barro Kitchens and Barro Industries carry the domain e-mail and the Quezon City address; no Gmail address anywhere in a code line', () => {
     const co = makeEnv().plain('CO');
     for (const code of ['BK', 'BI']) {
-      assert.equal(co[code].addr, '21 Capricorn St., Tandang Sora, Quezon City, 1116 Metro Manila');
+      assert.equal(co[code].addr, 'Valenzuela City, Metro Manila');
       assert.equal(co[code].contact, '09276836300  |  hello@barroindustries.com');
     }
     assert.equal(HTML.includes('barroindustries@gmail.com'), false);
@@ -3545,11 +3545,11 @@ describe('SELLING QUOTE — "Our standard", the summary strip and the dimension 
     assert.deepEqual([...html.matchAll(/<li><strong>([^<]*)<\/strong> — ([^<]*)<\/li>/g)].map((m) => m[1]), ['Preparation table', 'Sink', 'Stove', 'Range hood', 'Rack'], 'five distinct families, in line order — the catalogue lines add none');
     assert.ok(html.includes('<li><strong>Rack</strong> — SS304 stainless steel · 1.2 mm shelves · square-tube frame · on wheels</li>'));
     assert.ok(html.includes(`<p>${WARRANTY_SERVICE}</p>`) && !html.includes('KitchenShield'));
-    assert.ok(html.includes('<ol><li>Site measurement and design</li><li>Fabrication in our Quezon City shop</li><li>Delivery</li><li>Installation and commissioning</li><li>Turnover and after-sales service</li></ol>'));
+    assert.ok(html.includes('<ol><li>Site measurement and design</li><li>Fabrication in our shop</li><li>Delivery</li><li>Installation and commissioning</li><li>Turnover and after-sales service</li></ol>'));
     assert.ok(html.includes('<p>Institutional clients include DMMMSU and ISPSC.</p>') && html.includes('<p>Barro Industries OPC is SEC-registered, VAT-registered and PhilGEPS-registered.</p>'));
     assert.equal(html.includes('std-contact'), false, 'the contact line is the thank-you block that closes the page (layoutDocTail()), not a second copy inside it');
     b.run(`setCompany('BK')`);
-    assert.equal(b.el('pfCreds').textContent, 'Barro Industries OPC  •  SEC Registered  •  hello@barroindustries.com  •  09276836300  •  21 Capricorn St., Tandang Sora, Quezon City, 1116 Metro Manila');
+    assert.equal(b.el('pfCreds').textContent, 'Barro Industries OPC  •  SEC Registered  •  hello@barroindustries.com  •  09276836300  •  Valenzuela City, Metro Manila');
     assert.equal(/PREP_WASHING|COOKING_LINE|prep_washing|cooking_line|undefined|\[object/.test(html), false, 'a heading is a human label, never an id');
     assert.equal(/<img|<svg|<picture|<canvas|url\(/i.test(html), false, 'text only: no logo, no agency mark');
   });

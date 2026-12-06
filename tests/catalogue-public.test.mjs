@@ -1372,11 +1372,10 @@ describe('the committed homepage (index.html): a business feature first, NO prod
   it('JSON-LD parses, carries the verified address and the public email, and claims nothing unverified', () => {
     const ld = JSON.parse(homeHead.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]);
     assert.equal(ld['@type'], 'LocalBusiness');
-    assert.deepEqual(ld.address, { '@type': 'PostalAddress', streetAddress: '21 Capricorn St., Tandang Sora', addressLocality: 'Quezon City', postalCode: '1116', addressRegion: 'Metro Manila', addressCountry: 'PH' });
-    // geo is allowed since 2026-10-21: the owner supplied the verified Google Maps coordinates (pinned in tests/site-luzon-map.test.mjs)
-    for (const k of ['priceRange', 'aggregateRating', 'openingHours']) assert.ok(!(k in ld), `${k} must not be claimed`);
-    assert.deepEqual(ld.sameAs, ['https://www.facebook.com/barrokitchens', ld.hasMap]);
-    assert.ok(/^https:\/\/www\.google\.com\/maps\/place\//.test(ld.hasMap));
+    assert.deepEqual(ld.address, { '@type': 'PostalAddress', addressLocality: 'Valenzuela City', addressRegion: 'Metro Manila', addressCountry: 'PH' });
+    // owner 2026-12-06: the office moved to a temporary facility in Valenzuela City, so no Google Maps place, coordinates or directions link until the listing is moved
+    for (const k of ['priceRange', 'aggregateRating', 'openingHours', 'geo', 'hasMap']) assert.ok(!(k in ld), `${k} must not be claimed`);
+    assert.deepEqual(ld.sameAs, ['https://www.facebook.com/barrokitchens']);
     assert.equal(ld.email, 'hello@barroindustries.com');
     assert.equal(ld.telephone, '+63 927 683 6300');
   });
@@ -1543,7 +1542,7 @@ describe('the public contact details (owner ruling: hello@ and ONE address and n
   });
 
   it('shows ONLY the Quezon City address; La Union is a project location (the map section, the DMMMSU project entry and areaServed), never an address, and San Fernando is never named', () => {
-    const ADDRESS = '21 Capricorn St., Tandang Sora, Quezon City, 1116 Metro Manila';
+    const ADDRESS = 'Valenzuela City, Metro Manila';
     assert.ok(homeSite.includes(`<address>${ADDRESS}, Philippines</address>`));
     assert.ok(homeSite.includes(`<p>by Barro Industries OPC<br>${ADDRESS}, Philippines</p>`));
     assert.ok(cat.includes(`<p>by Barro Industries OPC<br>${ADDRESS}, Philippines</p>`));

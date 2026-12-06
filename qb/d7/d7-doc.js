@@ -425,7 +425,7 @@
     name: 'Barro Industries OPC',
     brand: 'BARRO KITCHENS',                           // the public brand (owner 2026-11-20)
     by: 'By Barro Industries OPC',                     // the legal company line under it
-    lines: Object.freeze(['21 Capricorn St., Tandang Sora, Quezon City', '0927 683 6300 · hello@barroindustries.com · barroindustries@gmail.com']),
+    lines: Object.freeze(['Valenzuela City, Metro Manila', '0927 683 6300 · hello@barroindustries.com · barroindustries@gmail.com']),
     title: 'QUOTATION',
     prepared: 'Prepared by',
     preparedRole: 'Sales',

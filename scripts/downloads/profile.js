@@ -13,7 +13,7 @@ const SHOW_LEADERSHIP = true;
 const META = {
   title: `Company profile | ${CO.brand}`,
   subject: `${CO.brand} by ${CO.name}: company profile, 2026 edition.`,
-  keywords: `${CO.name}, ${CO.brand}, stainless-steel kitchens, commercial kitchens, company profile, Quezon City, Philippines`,
+  keywords: `${CO.name}, ${CO.brand}, stainless-steel kitchens, commercial kitchens, company profile, Metro Manila, Philippines`,
 };
 
 // the order of the numbered sections; the contents list and the page numbers are both taken from it (cover = 1, at a glance = 2)
@@ -64,7 +64,7 @@ function build() {
   pages.push(L.page({ doc: DOC, label: 'Who we are', body: `
     <p class="eyebrow">01 · Who we are</p>
     <h1 class="h1">Who we are</h1>
-    <p class="lead">${CO.brand}, by ${CO.legal}, designs, builds, delivers and installs stainless-steel kitchens from its base in Quezon City, Metro Manila.</p>
+    <p class="lead">${CO.brand}, by ${CO.legal}, designs, builds, delivers and installs stainless-steel kitchens from its base in Metro Manila.</p>
     <div class="cols ${SHOW_LEADERSHIP ? 'c32' : ''} gap8 mt3 top">
       <div>
         <p>The company began as a family business in Baguio City and La Union and has been in business for 23 years. Our kitchens have long been known as ${CO.brand}.</p>
@@ -79,8 +79,8 @@ function build() {
     <p class="h4 mt4">Our story</p>
     <div class="cols c3 gap4 mt1">
       <div class="card"><div class="icb gold">${ic('home')}</div><div class="h3">Where we began</div><p>Baguio City and La Union: the company began as a family business.</p></div>
-      <div class="card"><div class="icb gold">${ic('pin')}</div><div class="h3">Where we are</div><p>Quezon City: our office and base at 21 Capricorn St., Tandang Sora.</p></div>
-      <div class="card"><div class="icb gold">${ic('globe')}</div><div class="h3">Where we build</div><p>Across Luzon: completed projects from Ilocos Sur in the north to Batangas in the south.</p></div>
+      <div class="card"><div class="icb gold">${ic('pin')}</div><div class="h3">Where we are</div><p>Valenzuela City, Metro Manila: our office and base.</p></div>
+      <div class="card"><div class="icb gold">${ic('globe')}</div><div class="h3">Where we build</div><p>Completed projects across the Philippines, from Ilocos Sur in the north to Cebu in the Visayas.</p></div>
     </div>
     <div class="fill">${fig('ispsc-03.jpg', 'Rows of fabricated stainless-steel work tables', 'Rows of fabricated stainless-steel work tables.', 'fill')}</div>` }));
 
@@ -93,7 +93,7 @@ function build() {
       <div class="card"><div class="num">01</div><div class="h3">Excellence</div><p>Every piece is built to order. Seams are welded and ground smooth, and surfaces are polished to a professional finish.</p></div>
       <div class="card"><div class="num">02</div><div class="h3">Integrity</div><p>We build to your specifications and tell you plainly what we will deliver: your equipment, your sizes, your grade and finish, and a 12-month warranty on workmanship.</p></div>
       <div class="card"><div class="num">03</div><div class="h3">People first</div><p>One team carries your project from the first consultation and site visit to after-sales support. Full-kitchen projects can add 12 months of preventive maintenance service with KitchenShield™.</p></div>
-      <div class="card"><div class="num">04</div><div class="h3">Growth</div><p>A family business that began in Baguio City and La Union, now a Quezon City manufacturer with projects across Luzon, built on a commitment to long-term growth.</p></div>
+      <div class="card"><div class="num">04</div><div class="h3">Growth</div><p>A family business that began in Baguio City and La Union, now a Metro Manila manufacturer with projects across the Philippines, built on a commitment to long-term growth.</p></div>
     </div>
     <div class="band mt4"><p class="eyebrow">Our promise</p><p class="h1" style="color:#fff;margin-top:3mm">${CO.tagline}</p></div>
     <div class="fill">${fig('dmmmsu-01.jpg', 'Finished commercial kitchen with a range, hood and stainless-steel work tables', 'A finished commercial kitchen with a range, hood and stainless-steel work tables.', 'fill')}</div>` }));
@@ -219,13 +219,13 @@ function build() {
   // 11 — areas we serve
   pages.push(L.page({ doc: DOC, label: 'Areas we serve', body: `
     <p class="eyebrow">09 · Areas we serve</p>
-    <h1 class="h1">Projects across Luzon</h1>
-    <p class="lead">From Ilocos Sur in the north to Batangas in the south, we have projects across Luzon. Our office is in Tandang Sora, Quezon City.</p>
+    <h1 class="h1">Projects across the Philippines</h1>
+    <p class="lead">From Ilocos Sur in the north to Cebu in the Visayas, we have projects across the Philippines. Our base is in Metro Manila.</p>
     <div class="cols c32 gap8 mt3 top">
       <figure class="fig"><div class="ph-box" style="height:auto;background:#FAF8F4;padding:5mm;border:.25mm solid var(--line)">${L.luzonMap()}</div><figcaption class="c">Schematic map, not to scale</figcaption></figure>
       <div>
-        <div class="stat-big">13</div><div class="stat-lbl">locations across Luzon</div>
-        ${L.LUZON.map(([g, ps]) => `<p class="h4 mt3">${g}</p><div class="lz-places mt1"><ul>${ps.map((p) => `<li>${p}</li>`).join('')}</ul></div>`).join('')}
+        <div class="stat-big">14</div><div class="stat-lbl">locations across the Philippines</div>
+        ${L.LUZON.map(([g, ps]) => `<p class="h4 mt2">${g}</p><div class="lz-places mt1"><ul>${ps.map((p) => `<li style="padding:1.2mm 0">${p}</li>`).join('')}</ul></div>`).join('')}
       </div>
     </div>
     <div class="fill">${fig('dmmmsu-04.jpg', 'DMMMSU — stainless-steel shelving and work tables after installation', 'Stainless-steel shelving and work tables after installation on a campus.', 'fill')}</div>

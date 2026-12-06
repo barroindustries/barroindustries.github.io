@@ -2,7 +2,7 @@
 // (QUOTE-BUILDER-CONFIGURATOR-SPEC §1 + §9, "A5" / work chunk WS-4).
 //
 // Owner ruling (2026-10-28, STATUS open ruling #11): the Barro Kitchens (BK) and Barro Industries (BI) documents carry the domain e-mail
-// hello@barroindustries.com and the registered office address "21 Capricorn St., Tandang Sora, Quezon City, 1116 Metro Manila" — not the
+// hello@barroindustries.com and the registered office address "Valenzuela City, Metro Manila" — not the
 // old Gmail address and not the bare "Metro Manila". Copies of the same strings live in four places that cannot read each other, so they are
 // pinned together here:
 //   · js/config.js            — BRAND.legal (+ brandEntity(), what the letterhead engine prints) and BRAND.companies.BK / .BI
@@ -42,7 +42,7 @@ const read = (rel) => fs.readFileSync(path.join(ROOT, rel), 'utf8');
 
 const DOMAIN = 'hello@barroindustries.com';
 const GMAIL = 'barroindustries@gmail.com';
-const ADDRESS = '21 Capricorn St., Tandang Sora, Quezon City, 1116 Metro Manila';
+const ADDRESS = 'Valenzuela City, Metro Manila';
 const PHONE = '09276836300';
 // the letterhead splits `contact` on "|" into [phone, e-mail] (quote-builder-v2.html applyLetterheadHeader) — the separator is part of the format
 const CONTACT = `${PHONE}  |  ${DOMAIN}`;

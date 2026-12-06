@@ -102,7 +102,7 @@ function render(ctx) {
   <div class="site-wrap pg-hero-in">
     <div class="pg-hero-copy">
       <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><span aria-current="page">The Kitchen Guide</span></li></ol></nav>
-      <p class="kg-dateline"><span>Quezon City, Philippines</span><span>Updated <time datetime="${newest}">${monthYear(newest)}</time></span></p>
+      <p class="kg-dateline"><span>Metro Manila, Philippines</span><span>Updated <time datetime="${newest}">${monthYear(newest)}</time></span></p>
       <h1>The Kitchen Guide</h1>
       <p class="kg-by">by Barro Kitchens</p>
       <p class="kg-tagline">${esc(cfg.tagline)}</p>

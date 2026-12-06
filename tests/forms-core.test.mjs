@@ -109,11 +109,11 @@ describe('2. header, companies, logo', () => {
   it('BRAND (owner 2026-11-20): a Barro Kitchens document leads with the Barro Kitchens mark and BARRO KITCHENS, "By Barro Industries OPC" under it, then address, phone, both emails — and no Barro Industries logo', () => {
     const { raw, text } = leftOf(headerOf('BK').html);
     assert.match(raw, /^<div class="fh-header"><div class="fh-id"><div class="fh-brand"><img class="fh-mark" src="icons\/barro-kitchens\.png"[^>]*><div><div class="fh-name">BARRO KITCHENS<\/div><div class="fh-legal">By Barro Industries OPC<\/div>/);
-    assert.equal(text, 'BARRO KITCHENS By Barro Industries OPC 21 Capricorn St., Tandang Sora, Quezon City · 0927 683 6300 · hello@barroindustries.com · barroindustries@gmail.com');
+    assert.equal(text, 'BARRO KITCHENS By Barro Industries OPC Valenzuela City, Metro Manila · 0927 683 6300 · hello@barroindustries.com · barroindustries@gmail.com');
     assert.ok(!headerOf('BK').html.includes('barro-industries-horizontal'), 'no horizontal BI logo on a Barro Kitchens document');
   });
   it('Barro Industries documents (and Brilliant Steel orders, whose form company is BI) keep the horizontal logo and the owner\'s company line, with no Barro Kitchens mark', () => {
-    assert.equal(FC.HEADER_LINE, 'Barro Industries OPC · 21 Capricorn St., Tandang Sora, Quezon City · hello@barroindustries.com · barroindustries@gmail.com · 0927 683 6300');
+    assert.equal(FC.HEADER_LINE, 'Barro Industries OPC · Valenzuela City, Metro Manila · hello@barroindustries.com · barroindustries@gmail.com · 0927 683 6300');
     for (const co of ['BI', 'BS', 'ZZ']) {
       const { html } = headerOf(co); const { raw, text } = leftOf(html);
       assert.match(raw, /src="icons\/barro-industries-horizontal\.png"/, co);

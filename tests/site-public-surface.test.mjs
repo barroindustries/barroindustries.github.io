@@ -374,7 +374,7 @@ describe('3 · SEO: titles, descriptions, canonical, social cards, icons, sitema
       assert.ok(maxRepeat(d) <= 2, `${p.file}: a word is repeated in the description`);
       assert.ok(/\.$/.test(d), 'the description is a finished sentence');
     }
-    assert.ok(/^Commercial kitchen equipment and stainless steel fabrication in SS304 or SS316, built to order in Quezon City by Barro Kitchens, and installed across Luzon\.$/.test(hd));   // owner ruling 2026-10-28: 156 characters, so Google shows all of it
+    assert.ok(/^Commercial kitchen equipment and stainless steel fabrication in SS304 or SS316, built to order in Metro Manila by Barro Kitchens, and installed across Luzon\.$/.test(hd));   // owner ruling 2026-10-28: 156 characters, so Google shows all of it
     assert.ok(hd.includes('stainless steel fabrication'), 'the homepage description names the fabrication (SEO build 2026-10-22)');
     assert.ok(/^Commercial kitchen equipment in SS304 or SS316 stainless steel, built to order by Barro Kitchens: sinks, work tables, gas stoves, range hoods and shelving\.$/.test(cd));   // owner ruling 2026-10-28: 155 characters (was 227), so Google shows all of it; the products it names are checked in the next test
     // the permanent name, once, in each (owner ruling 2026-10-22)
@@ -495,8 +495,8 @@ describe('3b · structured data (JSON-LD): LocalBusiness + WebSite on "/", the p
     assert.equal(lb.legalName, 'Barro Industries OPC');
     assert.deepEqual(lb.alternateName, ['Barro Industries', 'Barro Kitchens by Barro Industries'], 'Barro Industries stays as an alternate name (owner 2026-11-20)');
     assert.deepEqual(lb.brand, { '@type': 'Brand', name: 'Barro Kitchens' });
-    assert.deepEqual(lb.sameAs, ['https://www.facebook.com/barrokitchens', lb.hasMap]);
-    assert.ok(lb.hasMap.startsWith('https://www.google.com/maps/place/'));
+    assert.deepEqual(lb.sameAs, ['https://www.facebook.com/barrokitchens']);   // no Google Maps place since the 2026-12-06 move to Valenzuela City
+    assert.ok(!('hasMap' in lb) && !('geo' in lb));
     assert.equal(lb.url, home.url);
     assert.deepEqual(ws, { '@context': 'https://schema.org', '@type': 'WebSite', name: 'Barro Kitchens', alternateName: ['Barro Industries', 'Barro Kitchens by Barro Industries'], url: 'https://barroindustries.com/', copyrightHolder: { '@id': 'https://barroindustries.com/#business' }, copyrightYear: 2026 });
     // the copyright block: every project photograph the page shows, each an ImageObject with its creator, credit, notice, holder and the usage-terms page (#copyright = the footer notice)
@@ -569,7 +569,7 @@ describe('4 · the brand (owner ruling 2026-11-20): "Barro Kitchens" is the publ
   it('leads the header with "Barro Kitchens" and a small "by Barro Industries OPC" (BK mark, alt "Barro Kitchens", no wrapper span, no ™) and the footer with "Barro Kitchens" then "by Barro Industries OPC", the address, the phone and the email, on the homepage and the catalogue', () => {
     for (const p of [home, catalogue]) {
       assert.ok(/<a href="\/" id="site-brand"><img src="\/?site\/img\/barro-kitchens-96\.webp" width="36" height="36" alt="Barro Kitchens"><span class="site-brand-text"><span class="site-brand-name">Barro Kitchens<\/span><span class="site-brand-sub">by Barro Industries OPC<\/span><\/span><\/a>/.test(p.html), `${p.file}: the header lockup`);
-      assert.ok(p.footer.includes('<p class="foot-name">Barro Kitchens</p>\n      <p>by Barro Industries OPC<br>21 Capricorn St.'), `${p.file}: the footer lead`);
+      assert.ok(p.footer.includes('<p class="foot-name">Barro Kitchens</p>\n      <p>by Barro Industries OPC<br>Valenzuela City, Metro Manila'), `${p.file}: the footer lead`);
       assert.ok(p.footer.includes('<a href="tel:+639276836300">0927 683 6300</a> · <a href="mailto:hello@barroindustries.com">hello@barroindustries.com</a>'));
       assert.ok(p.footer.includes('Barro Industries OPC (<span data-brand-legacy>Barro Kitchens</span>). Unless credited otherwise, all photos, designs and content on this site are our own work and may not be copied or reused without written permission.'), `${p.file}: the copyright notice in the footer`);
     }

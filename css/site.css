@@ -235,6 +235,7 @@ html[data-view="site"]::-webkit-scrollbar-thumb:hover,html[data-view="site"] ::-
 #site .lz-core{fill:var(--site-gold);stroke:var(--site-navy);stroke-width:1.5;transform-box:fill-box;transform-origin:center;transition:transform .2s}
 #site .lz-glow{fill:var(--site-gold);opacity:0;transition:opacity .2s}
 #site .lz-label{fill:var(--site-navy);font:600 13px/1 var(--site-sans);paint-order:stroke;stroke:var(--site-tint);stroke-width:3;stroke-linejoin:round;transition:fill .2s}
+#site .lz-regions text{fill:var(--site-navy);font:600 8px/1 var(--site-sans);letter-spacing:.14em;opacity:.5}
 #site .lz-north path{fill:none;stroke:var(--site-navy);stroke-width:1;opacity:.55}
 #site .lz-north text{fill:var(--site-navy);font:600 9px/1 var(--site-sans);letter-spacing:.1em;opacity:.7}
 /* linked highlight: the same data-pin on the list item, leader, pin and label */

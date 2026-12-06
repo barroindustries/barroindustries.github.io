@@ -1314,7 +1314,7 @@ describe('Forms Standard: the header, the Prepared by box, the file name', () =>
     assert.match(h, /<img class="d7-lh-logo" src="icons\/barro-industries-horizontal\.png" alt="Barro Industries OPC"/);
     assert.ok(h.indexOf('d7-lh-id') < h.indexOf('d7-lh-logo') && h.indexOf('d7-lh-logo') < h.indexOf('d7-lh-co') && h.indexOf('d7-lh-co') < h.indexOf('d7-lh-doc'), 'logo, then the company lines under it, then the document block');
     const lines = [...h.matchAll(/<div class="d7-lh-(?:name|line)">([^<]*)<\/div>/g)].map(m => m[1]);
-    assert.deepEqual(lines, ['Barro Industries OPC', '21 Capricorn St., Tandang Sora, Quezon City', '0927 683 6300 · hello@barroindustries.com · barroindustries@gmail.com'], 'the company lines and both emails');
+    assert.deepEqual(lines, ['Barro Industries OPC', 'Valenzuela City, Metro Manila', '0927 683 6300 · hello@barroindustries.com · barroindustries@gmail.com'], 'the company lines and both emails');
     assert.match(h, /<div class="d7-lh-title">QUOTATION<\/div><div class="d7-lh-no">BKMLFB261118-002R2<\/div><div class="d7-lh-date">November 18, 2026<\/div><div class="lh-docmeta">WORKFORCE COPY — NO PRICES<\/div>/);
     assert.doesNotMatch(h, /Rev\.|d7-lh-rev/, 'the number is printed as it is: there is no separate Rev. label');
     assert.doesNotMatch(doc.headerHtml({ no: '<b>x</b>R1', tags: ['<i>t</i>'] }), /<b>x|<i>t/);
@@ -1325,7 +1325,7 @@ describe('Forms Standard: the header, the Prepared by box, the file name', () =>
     assert.match(bk, /^<div class="d7-lh d7-lh--bk"><div class="d7-lh-id"><div class="d7-lh-brand"><img class="d7-lh-bkmark" src="icons\/barro-kitchens\.png" alt="Barro Kitchens"/);
     assert.match(bk, /<div class="d7-lh-brandname">BARRO KITCHENS<\/div><div class="d7-lh-legal">By Barro Industries OPC<\/div>/);
     assert.ok(bk.indexOf('d7-lh-brand') < bk.indexOf('d7-lh-co') && bk.indexOf('d7-lh-co') < bk.indexOf('d7-lh-doc'), 'brand, then the company lines, then the document block');
-    assert.match(bk, /21 Capricorn St\., Tandang Sora, Quezon City/); assert.match(bk, /hello@barroindustries\.com · barroindustries@gmail\.com/);
+    assert.match(bk, /Valenzuela City, Metro Manila/); assert.match(bk, /hello@barroindustries\.com · barroindustries@gmail\.com/);
     assert.doesNotMatch(bk, /barro-industries-horizontal|d7-lh-tile|d7-lh-logo|d7-lh-name/, 'no Barro Industries logo, no tile, no separate company name line');
     const bi = doc.headerHtml({ no: 'BIX-1R1', co: 'BI' });
     assert.match(bi, /d7-lh-logo" src="icons\/barro-industries-horizontal\.png"/); assert.doesNotMatch(bi, /d7-lh--bk|d7-lh-brand|BARRO KITCHENS/, 'Barro Industries: its own mark only');

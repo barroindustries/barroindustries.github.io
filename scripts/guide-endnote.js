@@ -68,7 +68,7 @@ const MAX = 4;   // the note names at most four things we make: it stays a footn
 
 function noteHtml(hrefs) {
   const made = hrefs.filter((h) => LABEL[h]).slice(0, MAX).map((h) => `<a href="${h}">${LABEL[h]}</a>`);
-  let p = 'The Kitchen Guide is written by Barro Kitchens, a stainless-steel kitchen fabricator in Quezon City';
+  let p = 'The Kitchen Guide is written by Barro Kitchens, a stainless-steel kitchen fabricator in Metro Manila';
   p += made.length ? ` that makes ${list(made)}.` : '.';
   p += ` Planning a kitchen? <a href="${BRIEF}">Send us a brief</a>.`;
   return `\n      <aside class="art-endnote" aria-label="About The Kitchen Guide">\n        <p>${p}</p>\n      </aside>`;

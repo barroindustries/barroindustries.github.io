@@ -660,7 +660,7 @@ fi
 # The public CONTENT pages (2026-10-21): /services/ + its six service pages, /work/ + its two project pages, /areas-we-serve/ and /faq/. Static,
 # standalone HTML like /catalogue/ (their own shared stylesheet, css/pages.css, and the shared js/site.js — never an app script). The same
 # rulings apply: R1 NO PRICES (the whole file, head and body, plus the plain words price / pricing / cost), R5 no partner company (checked below
-# with the other public surfaces), ONE phone / ONE email / the Quezon City address (no Gmail, no 0960, no San Fernando address), and none of
+# with the other public surfaces), ONE phone / ONE email / the office address (no Gmail, no 0960, no San Fernando address), and none of
 # them in the service worker's PRECACHE. FAIL output carries line numbers only. tests/seo-pages.test.mjs pins the rest of their content.
 # Since 2026-10-28 their stylesheets are inline in the head too (the generated PAGE-CSS block: css text, not page content), so the head scan below goes through page_head(),
 # which blanks that block first (the numbering stays true) — like the homepage, whose check scans #site, not its inline stylesheet. The css files themselves are scanned for
@@ -725,7 +725,7 @@ fi
 
 # The PRODUCT pages and the FRESH-AIR page (SEO build, 2026-10-22; five more product pages 2026-10-28, CONFIGURATOR-FAMILIES-2-SPEC §6.3): /products/ + its eleven product pages, and /services/fresh-air-systems/. Static pages in
 # the same design as the content pages above, so the same rulings apply: R1 NO PRICES (the whole file; the plain words price / pricing / cost too), ONE
-# phone / ONE email / the Quezon City address, no app script, never precached — with ONE allowance: the owner's own sentence "Prices depend on size and
+# phone / ONE email / the office address, no app script, never precached — with ONE allowance: the owner's own sentence "Prices depend on size and
 # options." (the hub and the eleven product pages carry it in their estimate block and in their first FAQ answer) is taken out of the body before the plain
 # words are scanned, so the word appears nowhere else on them; the fresh-air page has no allowance at all. The head (JSON-LD included) is scanned with the
 # full token list. FAIL output carries line numbers only. tests/seo-products.test.mjs pins the rest of their content.

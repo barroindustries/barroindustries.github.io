@@ -10,7 +10,7 @@
      data block below) and no style attribute. The scripts are the shared /js/site.js (phone menu, project photo lightbox, map highlight) and /js/late-fonts.js.
      Not in the service worker's PRECACHE. Edit the text in the page, then keep the title, description, canonical, Open Graph, JSON-LD and visible breadcrumb
      in step: tests/seo-pages.test.mjs pins all of them. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com https://connect.facebook.net; style-src 'self' 'sha256-CU1APgWkq931Q79RoaCfZaEeXDfNgKzz7l4tuekqkPo=' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://www.google.com https://googleads.g.doubleclick.net https://www.googleadservices.com https://www.facebook.com; connect-src 'self' https://www.google.com https://googleads.g.doubleclick.net https://www.googleadservices.com https://*.google.com https://www.facebook.com https://connect.facebook.net; frame-src https://td.doubleclick.net https://www.googletagmanager.com; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com https://connect.facebook.net; style-src 'self' 'sha256-/ILpTfuEvEtZQxL8up1e0y5TFdbqanfmnAFPcTqn9jc=' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://www.google.com https://googleads.g.doubleclick.net https://www.googleadservices.com https://www.facebook.com; connect-src 'self' https://www.google.com https://googleads.g.doubleclick.net https://www.googleadservices.com https://*.google.com https://www.facebook.com https://connect.facebook.net; frame-src https://td.doubleclick.net https://www.googletagmanager.com; object-src 'none'; base-uri 'self'; form-action 'self'">
 <title>Kitchen Exhaust &amp; Ventilation Systems, Manila | Barro Kitchens</title>
 <meta name="description" content="Kitchen exhaust and ventilation systems in Metro Manila and Luzon: stainless range hoods, ducting, blowers and fresh air by Barro Kitchens.">
 <link rel="canonical" href="https://barroindustries.com/services/exhaust-and-fresh-air-systems/">
@@ -47,9 +47,7 @@
       "email": "hello@barroindustries.com",
       "address": {
         "@type": "PostalAddress",
-        "streetAddress": "21 Capricorn St., Tandang Sora",
-        "addressLocality": "Quezon City",
-        "postalCode": "1116",
+        "addressLocality": "Valenzuela City",
         "addressRegion": "Metro Manila",
         "addressCountry": "PH"
       },
@@ -61,15 +59,8 @@
           "closes": "17:00"
         }
       ],
-      "geo": {
-        "@type": "GeoCoordinates",
-        "latitude": 14.6852336,
-        "longitude": 121.0376564
-      },
-      "hasMap": "https://www.google.com/maps/place/Barro+Industries/@14.6852336,121.0376564,17z/data=!3m1!4b1!4m6!3m5!1s0x3397b7e5c5101e17:0x43c0f9fffeef237!8m2!3d14.6852336!4d121.0376564!16s%2Fg%2F11p24zhgfq",
       "sameAs": [
-        "https://www.facebook.com/barrokitchens",
-        "https://www.google.com/maps/place/Barro+Industries/@14.6852336,121.0376564,17z/data=!3m1!4b1!4m6!3m5!1s0x3397b7e5c5101e17:0x43c0f9fffeef237!8m2!3d14.6852336!4d121.0376564!16s%2Fg%2F11p24zhgfq"
+        "https://www.facebook.com/barrokitchens"
       ],
       "brand": {
         "@type": "Brand",
@@ -88,7 +79,8 @@
         { "@type": "Place", "name": "Manila" },
         { "@type": "Place", "name": "Cavite" },
         { "@type": "Place", "name": "Laguna" },
-        { "@type": "Place", "name": "Batangas" }
+        { "@type": "Place", "name": "Batangas" },
+        { "@type": "Place", "name": "Cebu" }
       ]
     },
     {
@@ -154,7 +146,8 @@
         { "@type": "Place", "name": "Manila" },
         { "@type": "Place", "name": "Cavite" },
         { "@type": "Place", "name": "Laguna" },
-        { "@type": "Place", "name": "Batangas" }
+        { "@type": "Place", "name": "Batangas" },
+        { "@type": "Place", "name": "Cebu" }
       ],
       "mainEntityOfPage": {
         "@id": "https://barroindustries.com/services/exhaust-and-fresh-air-systems/#webpage"
@@ -420,6 +413,7 @@ html[data-view="site"]::-webkit-scrollbar-thumb:hover,html[data-view="site"] ::-
 #site .lz-core{fill:var(--site-gold);stroke:var(--site-navy);stroke-width:1.5;transform-box:fill-box;transform-origin:center;transition:transform .2s}
 #site .lz-glow{fill:var(--site-gold);opacity:0;transition:opacity .2s}
 #site .lz-label{fill:var(--site-navy);font:600 13px/1 var(--site-sans);paint-order:stroke;stroke:var(--site-tint);stroke-width:3;stroke-linejoin:round;transition:fill .2s}
+#site .lz-regions text{fill:var(--site-navy);font:600 8px/1 var(--site-sans);letter-spacing:.14em;opacity:.5}
 #site .lz-north path{fill:none;stroke:var(--site-navy);stroke-width:1;opacity:.55}
 #site .lz-north text{fill:var(--site-navy);font:600 9px/1 var(--site-sans);letter-spacing:.1em;opacity:.7}
 /* linked highlight: the same data-pin on the list item, leader, pin and label */
@@ -1256,7 +1250,7 @@ body{margin:0;background:#fff;color:#0E1116}
   <div class="site-wrap foot-in">
     <div class="foot-brand">
       <p class="foot-name">Barro Kitchens</p>
-      <p>by Barro Industries OPC<br>21 Capricorn St., Tandang Sora, Quezon City, 1116 Metro Manila, Philippines</p>
+      <p>by Barro Industries OPC<br>Valenzuela City, Metro Manila, Philippines</p>
       <p>Sales <a href="tel:+639208018475">0920 801 8475</a> · Office <a href="tel:+639276836300">0927 683 6300</a> · <a href="mailto:hello@barroindustries.com">hello@barroindustries.com</a></p>
       <ul class="regs regs-foot" aria-label="Registrations">
         <li><svg class="regs-ic" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 5 6v5.2c0 4.3 2.9 7.7 7 9.8 4.1-2.1 7-5.5 7-9.8V6l-7-3Z"/><path d="m9 12 2.2 2.2L15.5 10"/></svg>PhilGEPS-registered</li>

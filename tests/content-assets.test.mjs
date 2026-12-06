@@ -63,7 +63,7 @@ const exists = (rel) => fs.existsSync(path.join(ROOT, rel));
 const BASE = 'https://barroindustries.com';
 
 // ── the facts every asset repeats ────────────────────────────────────────────────────────────────────────────────────────────────────
-const ADDRESS = '21 Capricorn St., Tandang Sora, Quezon City, 1116 Metro Manila, Philippines';
+const ADDRESS = 'Valenzuela City, Metro Manila, Philippines';
 const PHONE = '0927 683 6300';
 const EMAIL = 'hello@barroindustries.com';
 const MSGR = 'https://m.me/barrokitchens';
@@ -72,7 +72,7 @@ const MSGR = 'https://m.me/barrokitchens';
 const HUB_CONSTRUCTION = 'Made-to-order tables, sinks and stoves have a 1.5 mm (16 gauge) top plate; bodies and shelving are 1.2 mm; floor-standing pieces stand on square-tube posts with adjustable bullet feet.';
 const LLMS_CONSTRUCTION = '- Construction: made-to-order tables, sinks and stoves have a 1.5 mm (16 gauge) top plate; bodies and shelving 1.2 mm; square-tube posts with adjustable bullet feet.';
 const FB = 'https://www.facebook.com/barrokitchens';
-const PLACES = ['Ilocos Sur', 'La Union', 'Baguio', 'La Trinidad', 'Tarlac', 'Pampanga', 'Bulacan', 'Iba', 'Subic', 'Manila', 'Cavite', 'Laguna', 'Batangas'];
+const PLACES = ['Ilocos Sur', 'La Union', 'Baguio', 'La Trinidad', 'Tarlac', 'Pampanga', 'Bulacan', 'Iba', 'Subic', 'Manila', 'Cavite', 'Laguna', 'Batangas', 'Cebu'];   // Cebu: owner 2026-12-06
 // pages another agent is building now (2026-10-22): they may not exist yet, but links to them are intended
 const PLANNED = new Set(['/products/', '/products/stainless-steel-sinks/', '/products/stainless-steel-work-tables/', '/products/commercial-gas-stoves/', '/products/stainless-steel-cabinets/', '/products/stainless-steel-shelving/', '/products/stainless-steel-racks/', '/services/fresh-air-systems/']);
 
@@ -219,7 +219,7 @@ describe('llms.txt: what an AI assistant should know about the business', () => 
     for (const p of PLACES) assert.ok(txt.includes(p), `llms.txt lacks ${p}`);
     assert.deepEqual([...new Set([...txt.matchAll(/[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[a-z]{2,}/g)].map((m) => m[0].toLowerCase()))], [EMAIL]);
     assert.deepEqual([...new Set([...txt.matchAll(/(?:\+?63[\s-]?|0)9\d{2}[\s-]?\d{3}[\s-]?\d{4}/g)].map((m) => m[0].replace(/\D/g, '').replace(/^63/, '0')))], ['09276836300']);
-    assert.ok(!/\b(Barangay|Brgy|Makati|Pasig|Taguig|Cebu|Davao)\b/.test(txt.replace(/Makati and BGC/g, '').replace(/\bPasig\b/g, '')), 'another address');   // llms.txt lists the "Pasig and Ortigas" area guide (2026-11-22): a place name, never an address   // "Makati and BGC" is the name of an area guide (2026-11-19), not an address
+    assert.ok(!/\b(Barangay|Brgy|Makati|Pasig|Taguig|Davao)\b/.test(txt.replace(/Makati and BGC/g, '').replace(/\bPasig\b/g, '')), 'another address');   // llms.txt lists the "Pasig and Ortigas" area guide (2026-11-22): a place name, never an address   // "Makati and BGC" is the name of an area guide (2026-11-19), not an address
   });
 
   it('states the standard construction as a key fact, right after Materials: made-to-order tables, sinks and stoves have a 1.5 mm (16 gauge) top plate; bodies and shelving 1.2 mm; square-tube posts with adjustable bullet feet — scoped to made-to-order pieces, as on the website', () => {
@@ -887,8 +887,8 @@ describe('guides: the owner\'s content rules (text, alt text, meta, JSON-LD, com
       const digits = [...p.html.matchAll(/(?:\+?63[\s-]?|0)9\d{2}[\s-]?\d{3}[\s-]?\d{4}/g)].map((m) => m[0].replace(/\D/g, '').replace(/^63/, '0'));
       assert.ok(digits.length >= 1 && digits.every((d) => d === '09276836300' || d === '09208018475'), `${p.path}: phone numbers ${digits}`);
       assert.deepEqual([...new Set([...p.html.matchAll(/[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[a-z]{2,}/g)].map((m) => m[0].toLowerCase()))], [EMAIL]);
-      assert.equal((p.body.match(/Capricorn/g) || []).length, 1, `${p.path}: the street address appears once (the footer)`);
-      assert.ok(!/\b(Barangay|Brgy|Poblacion|Makati|Pasig|Taguig|Cebu|Davao)\b/.test((p.path === '/guides/commercial-kitchen-makati-bgc/' ? p.body.replace(/\bMakati\b/g, '') : ['/guides/', '/guides/commercial-kitchen-pasig-ortigas/'].includes(p.path) ? p.body.replace(/\bPasig\b/g, '') : p.body).replace(/Makati and BGC/g, '')), `${p.path}: another address`);   // the Pasig/Ortigas area guide (2026-11-22) and the hub that lists it name the place, never an address there   // the Makati/BGC area guide (owner's 100-guide plan, 2026-11-19) names the place, never an address there
+      assert.equal((p.body.match(/Valenzuela City/g) || []).length, 1, `${p.path}: the street address appears once (the footer)`);
+      assert.ok(!/\b(Barangay|Brgy|Poblacion|Makati|Pasig|Taguig|Davao)\b/.test((p.path === '/guides/commercial-kitchen-makati-bgc/' ? p.body.replace(/\bMakati\b/g, '') : ['/guides/', '/guides/commercial-kitchen-pasig-ortigas/'].includes(p.path) ? p.body.replace(/\bPasig\b/g, '') : p.body).replace(/Makati and BGC/g, '')), `${p.path}: another address`);   // the Pasig/Ortigas area guide (2026-11-22) and the hub that lists it name the place, never an address there   // the Makati/BGC area guide (owner's 100-guide plan, 2026-11-19) names the place, never an address there
       assert.ok(!/La\s*Union/i.test(p.footer + p.header), `${p.path}: La Union in the header or footer`);
     });
   });
@@ -1636,7 +1636,7 @@ describe('guides: the journal — registry, hub structure, photographs and credi
     assert.ok(mast.includes(`<p class="kg-count">${arts.length} articles · 10 topics · <a href="${STANDARDS}">How we research and cite</a></p>`), 'the masthead count line');
     const newest = arts.reduce((m, a) => (a.modified > m ? a.modified : a.published > m ? a.published : m), '0000-00-00');
     assert.ok(mast.includes(`<span>Updated <time datetime="${newest}">${monthYear(newest)}</time></span>`), 'the dateline date (the month and year shown, the newest exact date in datetime)');
-    assert.ok(mast.includes('<span>Quezon City, Philippines</span>'));
+    assert.ok(mast.includes('<span>Metro Manila, Philippines</span>'));
     assert.equal(mast.match(/<h1>The Kitchen Guide<\/h1>/g).length, 1);
     const nav = [...hub.html.match(/<nav class="kg-nav" aria-label="Topics">[\s\S]*?<\/nav>/)[0].matchAll(/<li><a href="#([^"]+)">([^<]*?)(?: <span>(\d+)<\/span>)?<\/a><\/li>/g)].map((m) => [m[1], m[2], m[3] ? Number(m[3]) : null]);
     assert.deepEqual(nav, [['start-here', 'Start here', null], ['latest', 'Latest', null], ...renderedSections.map((s) => [s.id, s.title, arts.filter((a) => a.cfg.section === s.id).length])]);
@@ -2250,7 +2250,7 @@ describe('the PDF text extractor reads what Chrome writes', () => {
 const MAX_BYTES = 8 * 1024 * 1024;
 const DOCS = [
   { key: 'company profile', file: 'downloads/barro-industries-company-profile.pdf', pages: [10, 14], title: 'Company profile | Barro Kitchens',
-    must: ['Stainless-steel kitchens, built to order by our own team.', 'Barro Industries OPC', 'Barro Kitchens, by Barro Industries OPC', `${YEARS} years`, 'began as a family business in Baguio City and La Union', 'Quezon City', 'Excellence', 'Integrity', 'People first', 'Growth', 'Building the Future, Brick by Brick.', 'Exhaust & fresh-air systems', 'LPG gas line installation', 'Kitchen fire suppression', 'Consultation & site visit', 'After-sales support', 'SS304', 'SS316', 'hairline', 'brushed', 'mirror', 'satin', 'welded and ground smooth', 'Restaurants', 'Cafés', 'Hotels', 'Hospitals', 'Schools and laboratories', 'Commissaries', 'Government and LGUs', 'Homes', 'Ilocos Sur Polytechnic State College (ISPSC)', 'Don Mariano Marcos Memorial State University (DMMMSU)', 'PhilGEPS-registered', 'SEC-registered', 'VAT-registered', '12-month warranty on workmanship', '12 months of preventive maintenance service (PMS) with KitchenShield™', 'm.me/barrokitchens'] },
+    must: ['Stainless-steel kitchens, built to order by our own team.', 'Barro Industries OPC', 'Barro Kitchens, by Barro Industries OPC', `${YEARS} years`, 'began as a family business in Baguio City and La Union', 'Valenzuela City', 'Excellence', 'Integrity', 'People first', 'Growth', 'Building the Future, Brick by Brick.', 'Exhaust & fresh-air systems', 'LPG gas line installation', 'Kitchen fire suppression', 'Consultation & site visit', 'After-sales support', 'SS304', 'SS316', 'hairline', 'brushed', 'mirror', 'satin', 'welded and ground smooth', 'Restaurants', 'Cafés', 'Hotels', 'Hospitals', 'Schools and laboratories', 'Commissaries', 'Government and LGUs', 'Homes', 'Ilocos Sur Polytechnic State College (ISPSC)', 'Don Mariano Marcos Memorial State University (DMMMSU)', 'PhilGEPS-registered', 'SEC-registered', 'VAT-registered', '12-month warranty on workmanship', '12 months of preventive maintenance service (PMS) with KitchenShield™', 'm.me/barrokitchens'] },
   { key: 'catalogue', file: 'downloads/barro-industries-catalogue.pdf', pages: [10, 14], title: 'Product catalogue | Barro Kitchens',
     must: ['Stainless-steel kitchen equipment, built to your sizes.', '32 products in 8 groups', 'Featured', 'Standard size', 'Options', 'Exhaust and fresh-air systems', 'LPG gas line installation', 'Kitchen fire suppression', 'A standard example', 'A 4-metre SS304 stainless-steel range hood with filters, lighting and integrated switch controls', 'A 10-metre rectangular duct of fully welded BI sheet, powered by a 3HP centrifugal blower', 'A 15-metre GI (galvanised iron) duct system with a 3HP blower', 'A secured cage designed to hold four 50 kg gas tanks', 'A 16 L wet chemical tank', 'These dimensions and specifications are standard examples and are not exhaustive', 'Online quote request', 'Project brief', 'Message us', 'No account is needed', 'Sizes are in millimetres', 'We serve Luzon', 'food-grade SS304', 'laboratory-grade SS316', 'Our standard finish is hairline', '12-month warranty on workmanship', '12 months of preventive maintenance service (PMS) with KitchenShield™', `${YEARS} years`, 'Built by our own team', 'SS304 food grade'] },
   { key: 'portfolio', file: 'downloads/barro-industries-portfolio.pdf', pages: [8, 12], title: 'Portfolio | Barro Kitchens',
@@ -2328,7 +2328,7 @@ for (const d of DOCS) {
       assert.ok(compact(pages[pages.length - 1]).split(compact(ADDRESS)).length - 1 >= 2, 'the contact page shows the Quezon City address in its contact list AND in its legal line');
       assert.deepEqual([...new Set([...flat.replace(/ @ /g, '@').matchAll(/[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[a-z]{2,}/g)].map((m) => m[0].toLowerCase()))], [EMAIL]);
       assert.deepEqual([...new Set([...flat.matchAll(/(?:\+?63[\s-]?|0)9\d{2}[\s-]?\d{3}[\s-]?\d{4}/g)].map((m) => m[0].replace(/\D/g, '').replace(/^63/, '0')))], ['09276836300']);
-      assert.ok(!/\b(Barangay|Brgy|Poblacion|Makati|Pasig|Taguig|Cebu|Davao)\b/.test(flat), 'another address');
+      assert.ok(!/\b(Barangay|Brgy|Poblacion|Makati|Pasig|Taguig|Davao)\b/.test(flat), 'another address');
       assert.ok(!/La\s*Union[^.]{0,40}(Street|St\.|Avenue|Ave\.|Road|Rd\.)/i.test(flat), 'a La Union address');
     });
 
@@ -2476,10 +2476,11 @@ describe('the three PDFs follow the owner\'s wording rules', () => {
       for (const t of [text, src]) {
         assert.ok(!/\b(premium|world[- ]class|top[- ]quality|best[- ]in[- ]class|finest)\b|high[- ]quality/i.test(t), `a hype word: ${(t.match(/\bpremium\b|world[- ]class|top[- ]quality|best[- ]in[- ]class|finest|high[- ]quality/i) || [])[0]}`);
         assert.ok(!/\bour (?:own )?shop\b|made in our own shop|in-?house (?:fabrication|made)/i.test(t), 'a shop / in-house phrase');
-        assert.ok(!/service warranty|nationwide|across the Philippines|throughout the Philippines/i.test(t), 'an old warranty or area wording');
+        // owner 2026-12-06: "projects across the Philippines" (Cebu) is a fact about where our projects are; a nationwide SERVICE claim is still banned
+        assert.ok(!/service warranty|nationwide|throughout the Philippines/i.test(t) && !/across the Philippines/i.test(t.replace(/(?:projects|locations) across the Philippines/gi, '')), 'an old warranty or area wording');
         assert.ok(!/brilliant\s*steel/i.test(t));
       }
-      assert.ok(/Luzon/.test(text) || f === 'portfolio');
+      assert.ok(/Luzon/i.test(text) || f === 'portfolio');   // the profile's area groups print in capitals (NORTH LUZON) since the 2026-12-06 Philippines wording
     });
   }
 });

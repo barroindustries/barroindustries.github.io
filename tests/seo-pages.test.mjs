@@ -194,9 +194,9 @@ const MSGR = 'https://m.me/barrokitchens';   // the Messenger chat (owner 2026-1
 // the link exactly as it is written everywhere: an inline chat-bubble icon (one <path>, no image, no external file), target + rel, data-brand (the handle is the brand's)
 const MSG_ICON = '<svg class="msg-ic" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>';
 const msgLink = (cls, text) => `<a ${cls ? `class="${cls}" ` : ''}href="${MSGR}" rel="noopener" target="_blank" data-brand>${MSG_ICON}${text}</a>`;
-const ADDRESS ='21 Capricorn St., Tandang Sora, Quezon City, 1116 Metro Manila, Philippines';
-const PLACES = ['Ilocos Sur', 'La Union', 'Baguio', 'La Trinidad', 'Tarlac', 'Pampanga', 'Bulacan', 'Iba, Zambales', 'Subic', 'Manila', 'Cavite', 'Laguna', 'Batangas'];
-const GROUPS = [['North Luzon', ['ilocos-sur', 'la-union', 'baguio', 'la-trinidad']], ['Central Luzon', ['tarlac', 'pampanga', 'bulacan', 'iba-zambales', 'subic']], ['Metro Manila & South', ['manila', 'cavite', 'laguna', 'batangas']]];
+const ADDRESS ='Valenzuela City, Metro Manila, Philippines';
+const PLACES = ['Ilocos Sur', 'La Union', 'Baguio', 'La Trinidad', 'Tarlac', 'Pampanga', 'Bulacan', 'Iba, Zambales', 'Subic', 'Manila', 'Cavite', 'Laguna', 'Batangas', 'Cebu'];   // Cebu: owner 2026-12-06, our first project in the Visayas
+const GROUPS = [['North Luzon', ['ilocos-sur', 'la-union', 'baguio', 'la-trinidad']], ['Central Luzon', ['tarlac', 'pampanga', 'bulacan', 'iba-zambales', 'subic']], ['Metro Manila & South', ['manila', 'cavite', 'laguna', 'batangas']], ['Visayas', ['cebu']]];
 const BADGES = ['PhilGEPS-registered', 'SEC-registered', 'VAT-registered'];
 const STEP3_NEW = 'Built to order in SS304 or SS316, finished hairline as standard, with seams welded and ground smooth.';
 const REG_ICON = '<svg class="regs-ic" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 5 6v5.2c0 4.3 2.9 7.7 7 9.8 4.1-2.1 7-5.5 7-9.8V6l-7-3Z"/><path d="m9 12 2.2 2.2L15.5 10"/></svg>';
@@ -439,7 +439,7 @@ describe('JSON-LD: LocalBusiness, BreadcrumbList, Service / CreativeWork / ItemL
       const lb = p.node('LocalBusiness');
       assert.equal(lb.length, 1, `${p.path}: LocalBusiness count`);
       const b = lb[0];
-      assert.deepEqual(Object.keys(b).sort(), ['@id', '@type', 'address', 'alternateName', 'areaServed', 'brand', 'email', 'geo', 'hasMap', 'image', 'legalName', 'logo', 'name', 'openingHoursSpecification', 'sameAs', 'telephone', 'url']);
+      assert.deepEqual(Object.keys(b).sort(), ['@id', '@type', 'address', 'alternateName', 'areaServed', 'brand', 'email', 'image', 'legalName', 'logo', 'name', 'openingHoursSpecification', 'sameAs', 'telephone', 'url']);
       assert.equal(b['@id'], BASE + '/#business');
       // Hours (owner ruling 2026-10-29, as on the Google Business Profile): Monday to Saturday 07:00-17:00, Sunday closed.
       assert.deepEqual(b.openingHoursSpecification, [{ '@type': 'OpeningHoursSpecification', dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'], opens: '07:00', closes: '17:00' }], `${p.path}: opening hours`);
@@ -449,10 +449,9 @@ describe('JSON-LD: LocalBusiness, BreadcrumbList, Service / CreativeWork / ItemL
       assert.equal(b.url, BASE + '/');
       assert.equal(b.telephone, '+63 927 683 6300');
       assert.equal(b.email, 'hello@barroindustries.com');
-      assert.deepEqual(b.address, { '@type': 'PostalAddress', streetAddress: '21 Capricorn St., Tandang Sora', addressLocality: 'Quezon City', postalCode: '1116', addressRegion: 'Metro Manila', addressCountry: 'PH' });
-      assert.deepEqual(b.geo, { '@type': 'GeoCoordinates', latitude: 14.6852336, longitude: 121.0376564 });
-      assert.equal(b.hasMap, PLACE_URL);
-      assert.deepEqual(b.sameAs, [FB, PLACE_URL]);
+      assert.deepEqual(b.address, { '@type': 'PostalAddress', addressLocality: 'Valenzuela City', addressRegion: 'Metro Manila', addressCountry: 'PH' });
+      // owner 2026-12-06: the office moved to a temporary facility in Valenzuela City, so no Google Maps place, coordinates or directions link until the listing is moved
+      assert.deepEqual(b.sameAs, [FB]);
       assert.deepEqual(b.brand, { '@type': 'Brand', name: 'Barro Kitchens' });
       assert.deepEqual(b.areaServed, PLACES.map((name) => ({ '@type': 'Place', name })));
       assert.ok(exists(b.logo.replace(BASE + '/', '')) && exists(b.image.replace(BASE + '/', '')));
@@ -557,7 +556,7 @@ describe('the FAQ: the owner\'s questions, answered only with confirmed facts, a
     ['Do you supply government agencies and schools?', ['PhilGEPS-registered', 'Don Mariano Marcos Memorial State University (DMMMSU)', 'Ilocos Sur Polytechnic State College (ISPSC)', 'procurement rules']],
     ['How do I get a quote?', ['online', 'estimated range', 'final quotation', 'No account is needed']],
     ['Do you install?', ['design, fabricate, deliver and install']],
-    ['Which areas do you serve?', ['across Luzon', 'Ilocos Sur', 'Batangas', 'Quezon City']],
+    ['Which areas do you serve?', ['across the Philippines', 'Ilocos Sur', 'Cebu', 'Metro Manila']],
     ['Are you VAT- and SEC-registered?', ['Yes', 'SEC-registered', 'VAT-registered']],
     ['Where are you located?', [ADDRESS]],
   ];
@@ -621,7 +620,7 @@ describe('the owner\'s content rules (every page: text, alt text, meta, JSON-LD,
     assert.ok(!/brilliant[\s\-_.]*steel/i.test(pagesCss));
   });
 
-  it('uses the one phone number, the one email address and the one Quezon City address — never Gmail, 0960, La Union or San Fernando as an address', () => {
+  it('uses the one phone number, the one email address and the one office address (Valenzuela City since 2026-12-06) — never Gmail, 0960, La Union or San Fernando as an address', () => {
     each((p) => {
       const digits = [...p.html.matchAll(/(?:\+?63[\s-]?|0)9\d{2}[\s-]?\d{3}[\s-]?\d{4}/g)].map((m) => m[0].replace(/\D/g, '').replace(/^63/, '0'));
       assert.ok(digits.length >= 1 && digits.every((d) => d === '09276836300' || d === '09208018475'), `${p.path}: phone numbers ${digits}`);
@@ -630,9 +629,9 @@ describe('the owner\'s content rules (every page: text, alt text, meta, JSON-LD,
       assert.deepEqual(emails, ['hello@barroindustries.com'], `${p.path}: email addresses`);
       assert.ok(!/gmail/i.test(p.html));
       assert.ok(!/San\s*Fernando|purok|carlatan/i.test(p.html), `${p.path}: an old address`);
-      assert.equal((p.body.match(/Capricorn/g) || []).length, p.kind === 'areas' || p.kind === 'faq' ? 2 : 1, `${p.path}: the street address appears the expected number of times`);
+      assert.equal((p.body.match(/Valenzuela City/g) || []).length, p.kind === 'areas' || p.kind === 'faq' ? 2 : 1, `${p.path}: the street address appears the expected number of times`);
       assert.ok(p.footer.includes(`<p>by Barro Industries OPC<br>${ADDRESS}</p>`), `${p.path}: the footer address`);
-      assert.ok(!/\b(Barangay|Brgy|Poblacion|Sampaloc|Makati|Pasig|Taguig|Mandaluyong|Cebu|Davao)\b/.test((p.path === '/areas-we-serve/' ? p.body.replace(/\b(Pasig|Sampaloc)\b/g, '') : p.body).replace(/Makati and BGC/g, '')), `${p.path}: another address`);   // the areas page links the Manila and Pasig/Ortigas area guides (2026-11-22): place names, not addresses   // the link to the "Makati and BGC" area guide is a name, not an address
+      assert.ok(!/\b(Barangay|Brgy|Poblacion|Sampaloc|Makati|Pasig|Taguig|Mandaluyong|Davao)\b/.test((p.path === '/areas-we-serve/' ? p.body.replace(/\b(Pasig|Sampaloc)\b/g, '') : p.body).replace(/Makati and BGC/g, '')), `${p.path}: another address`);   // the areas page links the Manila and Pasig/Ortigas area guides (2026-11-22): place names, not addresses   // the link to the "Makati and BGC" area guide is a name, not an address
     });
   });
 
@@ -1223,21 +1222,21 @@ describe('the homepage\'s own words, kept: the projects, the process, the warran
     assert.deepEqual(PAGES.filter((x) => x.html.includes('id="process"')).map((x) => x.path), ['/services/', ...SERVICE_SLUGS.map((x) => `/services/${x}/`)]);
   });
 
-  it('copies the Luzon map and the 13 places from the homepage byte for byte (same projection, same pins, same labels) and groups them North / Central / Metro Manila & South', () => {
+  it('copies the Philippines map and the 14 places from the homepage byte for byte (same projection, same pins, same labels) and groups them North / Central / Metro Manila & South / Visayas', () => {
     const svg = (h) => h.match(/<svg class="lz-svg"[\s\S]*?<\/svg>/)[0];
     const areas = byPath('/areas-we-serve/');
     assert.equal(svg(areas.html), svg(home), 'the map differs from the homepage\'s');
     const groups = [...areas.html.matchAll(/<div class="luzon-group">\s*<h3>([^<]+)<\/h3>\s*<ul>([\s\S]*?)<\/ul>\s*<p>([\s\S]*?)<\/p>\s*<\/div>/g)];
-    assert.equal(groups.length, 3);
+    assert.equal(groups.length, 4);
     groups.forEach((g, i) => {
       assert.equal(decode(g[1]), GROUPS[i][0]);
       assert.deepEqual([...g[2].matchAll(/<li data-pin="([^"]+)">([^<]+)<\/li>/g)].map((m) => m[1]), GROUPS[i][1]);
-      assert.ok(visibleText(g[3]).length > 60 && /^We have completed projects|^Our Central Luzon projects/.test(visibleText(g[3])), `the paragraph of ${GROUPS[i][0]}`);
+      assert.ok(visibleText(g[3]).length > 60 && /^We have completed projects|^Our Central Luzon projects|^Our first project in the Visayas/.test(visibleText(g[3])), `the paragraph of ${GROUPS[i][0]}`);
     });
     const homeList = [...home.matchAll(/<li data-pin="([^"]+)">([^<]+)<\/li>/g)].map((m) => [m[1], decode(m[2])]);
     assert.deepEqual([...areas.html.matchAll(/<li data-pin="([^"]+)">([^<]+)<\/li>/g)].map((m) => [m[1], decode(m[2])]), homeList);
-    assert.deepEqual(homeList.map((x) => x[1]), GROUPS.flatMap((g) => g[1]).map((id) => PLACES[['ilocos-sur', 'la-union', 'baguio', 'la-trinidad', 'tarlac', 'pampanga', 'bulacan', 'iba-zambales', 'subic', 'manila', 'cavite', 'laguna', 'batangas'].indexOf(id)]));
-    assert.ok(areas.body.includes('13 locations across Luzon') && areas.body.includes('Schematic map, not to scale'));
+    assert.deepEqual(homeList.map((x) => x[1]), GROUPS.flatMap((g) => g[1]).map((id) => PLACES[['ilocos-sur', 'la-union', 'baguio', 'la-trinidad', 'tarlac', 'pampanga', 'bulacan', 'iba-zambales', 'subic', 'manila', 'cavite', 'laguna', 'batangas', 'cebu'].indexOf(id)]));
+    assert.ok(areas.body.includes('14 locations, four regions') && areas.body.includes('Schematic map, not to scale'));
     const claims = visibleText(areas.main);
     assert.ok(/we have completed projects/i.test(claims));
     assert.ok(!/\b(offices?|branch(?:es)?|showrooms?|warehouses?|branches|stores?|dealers?|resellers?|distributors?)\b/i.test(claims.replace('Our office is in Tandang Sora', '').replace('Our office:', '')), 'a claim beyond "we have completed projects in these areas"');

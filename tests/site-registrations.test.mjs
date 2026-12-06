@@ -75,7 +75,7 @@ describe('the homepage shows the three registrations where a visitor sees them w
   });
 
   it('has the badges in the footer, under the address, in the brand block', () => {
-    assert.match(homeFooter, /<div class="foot-brand">\s*<p class="foot-name">Barro Kitchens<\/p>\s*<p>by Barro Industries OPC<br>21 Capricorn St\.[^<]*<\/p>\s*<p>[\s\S]*?<\/p>\s*<ul class="regs regs-foot" aria-label="Registrations">/);
+    assert.match(homeFooter, /<div class="foot-brand">\s*<p class="foot-name">Barro Kitchens<\/p>\s*<p>by Barro Industries OPC<br>Valenzuela City, Metro Manila[^<]*<\/p>\s*<p>[\s\S]*?<\/p>\s*<ul class="regs regs-foot" aria-label="Registrations">/);
     assert.equal(visibleText(homeLists[2].whole), BADGES.join(' '));
   });
 
@@ -89,7 +89,7 @@ describe('the /catalogue/ footer carries the same three badges — and only the 
   it('has one list, in the footer\'s brand block, identical to the homepage footer\'s', () => {
     assert.equal(catLists.length, 1);
     assert.equal(catLists[0].cls, 'regs regs-foot');
-    assert.match(catFooter, /<div class="foot-brand">\s*<p class="foot-name">Barro Kitchens<\/p>\s*<p>by Barro Industries OPC<br>21 Capricorn St\.[^<]*<\/p>\s*<p>[\s\S]*?<\/p>\s*<ul class="regs regs-foot" aria-label="Registrations">/);
+    assert.match(catFooter, /<div class="foot-brand">\s*<p class="foot-name">Barro Kitchens<\/p>\s*<p>by Barro Industries OPC<br>Valenzuela City, Metro Manila[^<]*<\/p>\s*<p>[\s\S]*?<\/p>\s*<ul class="regs regs-foot" aria-label="Registrations">/);
     assert.equal(catLists[0].whole, homeLists[2].whole, 'the two footers differ');
     assert.equal(visibleText(catLists[0].whole), BADGES.join(' '));
   });
@@ -200,7 +200,7 @@ describe('JSON-LD is unchanged: no registration fields (schema.org\'s vatID / ta
   const ld = JSON.parse(homeHead.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]);
 
   it('keeps exactly the keys it had, and none that claims or numbers a registration', () => {
-    assert.deepEqual(Object.keys(ld), ['@context', '@type', '@id', 'name', 'legalName', 'alternateName', 'url', 'logo', 'image', 'telephone', 'email', 'address', 'founder', 'brand', 'sameAs', 'knowsAbout', 'openingHoursSpecification', 'geo', 'hasMap', 'areaServed']);
+    assert.deepEqual(Object.keys(ld), ['@context', '@type', '@id', 'name', 'legalName', 'alternateName', 'url', 'logo', 'image', 'telephone', 'email', 'address', 'founder', 'brand', 'sameAs', 'knowsAbout', 'openingHoursSpecification', 'areaServed']);   // geo and hasMap left with the Quezon City place (2026-12-06)
     assert.equal(ld['@id'], 'https://barroindustries.com/#business', 'the content pages\' Service.provider references resolve to this id');
     for (const k of ['vatID', 'taxID', 'hasCredential', 'award', 'memberOf', 'iso6523Code', 'leiCode', 'duns', 'naics', 'isicV4', 'globalLocationNumber', 'hasOfferCatalog', 'slogan']) assert.ok(!(k in ld), `${k} was added to the JSON-LD`);
     assert.ok(!/registered|PhilGEPS|accredit|certif|licen/i.test(JSON.stringify(ld)));

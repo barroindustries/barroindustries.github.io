@@ -973,7 +973,7 @@ describe('locationCodeFor — the builder\'s quote-number location from an addre
   it('the spec\'s examples', () => {
     assert.equal(L('Quezon City, Metro Manila'), 'ML');
     assert.equal(L('San Fernando, La Union'), 'LU');
-    assert.equal(L('21 Capricorn St., Tandang Sora, Quezon City, 1116 Metro Manila'), 'ML');
+    assert.equal(L('Valenzuela City, Metro Manila'), 'ML');
   });
   it('every place name of the table maps to its code, case-insensitively', () => {
     const table = {

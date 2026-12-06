@@ -138,7 +138,7 @@ describe('QB_STANDARD_PAGE — the text of the "Our standard" page', () => {
   it('the headings are human labels, never an id; "How we work" is the five steps, NO durations; the references name DMMMSU and ISPSC and nothing else (no project count)', () => {
     assert.deepEqual({ ...builderStd.headings }, { materials: 'Materials & finishes', construction: 'Standard construction', warranty: 'Warranty & after-sales', process: 'How we work', references: 'References', registrations: 'Registrations' });
     for (const h of Object.values(builderStd.headings)) assert.equal(/[_]|^[a-z]+$|PREP_WASHING|COOKING_LINE/.test(h), false, h);
-    assert.deepEqual([...builderStd.process], ['Site measurement and design', 'Fabrication in our Quezon City shop', 'Delivery', 'Installation and commissioning', 'Turnover and after-sales service']);
+    assert.deepEqual([...builderStd.process], ['Site measurement and design', 'Fabrication in our shop', 'Delivery', 'Installation and commissioning', 'Turnover and after-sales service']);
     for (const step of builderStd.process) assert.equal(/\d|\bdays?\b|\bweeks?\b|\bmonths?\b|working/i.test(step), false, `a process step states a duration: ${step}`);
     const clients = builderStd.references.match(/\b[A-Z]{3,}\b/g);
     assert.deepEqual(clients, ['DMMMSU', 'ISPSC'], 'exactly the two clients the owner allows');

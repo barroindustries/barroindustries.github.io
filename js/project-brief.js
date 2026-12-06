@@ -970,7 +970,7 @@
       el('span', null, ' or call ', el('a', { href: 'tel:+639276836300', text: PHONE }))));
     doneEl.appendChild(summaryNode());
     // on paper the page chrome is gone, so the receipt carries who to call (hidden on screen, shown by the print rules)
-    doneEl.appendChild(el('p', { class: 'brief-print-contact', text: 'Barro Industries OPC · 21 Capricorn St., Tandang Sora, Quezon City, 1116 Metro Manila · ' + PHONE + ' · hello@barroindustries.com' }));
+    doneEl.appendChild(el('p', { class: 'brief-print-contact', text: 'Barro Industries OPC · Valenzuela City, Metro Manila · ' + PHONE + ' · hello@barroindustries.com' }));
     return heading; // focus lands here once the receipt is shown (the screen-reader announcement; no id lookup needed)
   }
   function onSent(res) {

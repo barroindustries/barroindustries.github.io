@@ -18,7 +18,7 @@ const CO = {
   name: 'Barro Industries',
   legal: 'Barro Industries OPC',
   brand: 'Barro Kitchens',
-  address: '21 Capricorn St., Tandang Sora, Quezon City, 1116 Metro Manila, Philippines',
+  address: 'Valenzuela City, Metro Manila, Philippines',
   phone: '0927 683 6300',
   tel: '+639276836300',
   email: 'hello@barroindustries.com',
@@ -129,6 +129,7 @@ const LUZON = [
   ['North Luzon', ['Ilocos Sur', 'La Union', 'Baguio', 'La Trinidad']],
   ['Central Luzon', ['Tarlac', 'Pampanga', 'Bulacan', 'Iba, Zambales', 'Subic']],
   ['Metro Manila & South', ['Manila', 'Cavite', 'Laguna', 'Batangas']],
+  ['Visayas', ['Cebu']],
 ];
 
 // ───────────────────────────── shared pieces of copy and markup ─────────────────────────────

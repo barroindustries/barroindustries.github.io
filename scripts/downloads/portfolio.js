@@ -45,7 +45,7 @@ function build() {
   pages.push(L.page({ doc: DOC, label: 'Overview', body: `
     <p class="eyebrow">Our work</p>
     <h1 class="h1">Selected projects</h1>
-    <p class="lead">A selection of completed projects across Luzon, from school rooms and campuses to a restaurant kitchen, with photographs of each.</p>
+    <p class="lead">A selection of completed projects across the Philippines, from school rooms and campuses to a restaurant kitchen, with photographs of each.</p>
     <table class="tb mt3">
       <colgroup><col style="width:31%"><col style="width:13%"><col style="width:21%"><col style="width:35%"></colgroup>
       <thead><tr><th>Project</th><th>Where</th><th>Completed</th><th>Work</th></tr></thead>

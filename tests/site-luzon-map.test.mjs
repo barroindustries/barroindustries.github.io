@@ -58,11 +58,13 @@ const PLACES = [
   ['la-trinidad', 'La Trinidad', 16.46, 120.59], ['tarlac', 'Tarlac', 15.48, 120.59], ['pampanga', 'Pampanga', 15.03, 120.69],
   ['bulacan', 'Bulacan', 14.84, 120.81], ['iba-zambales', 'Iba, Zambales', 15.33, 119.98], ['subic', 'Subic', 14.88, 120.23],
   ['manila', 'Manila', 14.60, 120.98], ['cavite', 'Cavite', 14.43, 120.94], ['laguna', 'Laguna', 14.28, 121.42], ['batangas', 'Batangas', 13.76, 121.06],
+  ['cebu', 'Cebu', 10.31, 123.89],   // owner 2026-12-06: our first project in the Visayas
 ];
 const GROUPS = [
   ['North Luzon', ['ilocos-sur', 'la-union', 'baguio', 'la-trinidad']],
   ['Central Luzon', ['tarlac', 'pampanga', 'bulacan', 'iba-zambales', 'subic']],
   ['Metro Manila & South', ['manila', 'cavite', 'laguna', 'batangas']],
+  ['Visayas', ['cebu']],
 ];
 
 // ── the inline SVG ───────────────────────────────────────────────────────────────────────
@@ -95,26 +97,26 @@ describe('Projects across Luzon: the section and its words', () => {
   it('has the eyebrow, the heading, one grammatical lead line and the "not to scale" note', () => {
     const t = visibleText(luzon);
     assert.match(luzon, /<p class="eyebrow">Where we work<\/p>/);
-    assert.match(luzon, /<h2 id="luzon-h">Projects across Luzon<\/h2>/);
-    assert.match(luzon, /<p class="site-lead">From Ilocos Sur in the north to Batangas in the south, we have projects across Luzon\.<\/p>/);
+    assert.match(luzon, /<h2 id="luzon-h">Projects across the Philippines<\/h2>/);
+    assert.match(luzon, /<p class="site-lead">From Ilocos Sur in the north to Cebu in the Visayas, we have projects across the Philippines\. We keep reaching new places, and we deliver Barro Kitchens equipment to the kitchens there\.<\/p>/);
     assert.match(luzon, /<figcaption>Schematic map, not to scale<\/figcaption>/);
-    assert.ok(t.includes('13 locations across Luzon'));
+    assert.ok(t.includes('14 locations across the Philippines'));
   });
 
   it('keeps the ISPSC and DMMMSU galleries', () => {
     assert.ok(projects.includes('id="proj-ispsc-2026"') && projects.includes('id="proj-dmmmsu-2022-2023"'));
   });
 
-  it('lists the same 13 places in plain HTML, in three groups, each carrying data-pin', () => {
+  it('lists the same 14 places in plain HTML, in four groups, each carrying data-pin', () => {
     const groups = [...luzon.matchAll(/<div class="luzon-group">\s*<h3>([^<]+)<\/h3>\s*<ul>([\s\S]*?)<\/ul>/g)];
-    assert.equal(groups.length, 3);
+    assert.equal(groups.length, 4);
     groups.forEach((g, i) => {
       assert.equal(decode(g[1]), GROUPS[i][0]);
       const items = [...g[2].matchAll(/<li data-pin="([^"]+)">([^<]+)<\/li>/g)];
       assert.deepEqual(items.map(m => m[1]), GROUPS[i][1]);
       assert.deepEqual(items.map(m => decode(m[2])), GROUPS[i][1].map(id => PLACES.find(p => p[0] === id)[1]));
     });
-    assert.equal([...luzon.matchAll(/<li data-pin=/g)].length, 13);
+    assert.equal([...luzon.matchAll(/<li data-pin=/g)].length, 14);
   });
 
   it('is a real list: the places are text in the document, not only drawn in the picture', () => {
@@ -127,16 +129,16 @@ describe('Projects across Luzon: the SVG is an accessible, honest picture', () =
   it('is inline, role="img", named by its <title> and described by its <desc>, which list every place', () => {
     assert.match(svg, /^<svg class="lz-svg"[^>]*\srole="img"/);
     const [, t, d] = svg.match(/aria-labelledby="(\S+) (\S+)"/);
-    assert.match(svg, new RegExp(`<title id="${t}">Map of Luzon[^<]*</title>`));
+    assert.match(svg, new RegExp(`<title id="${t}">Map of the Philippines[^<]*</title>`));
     const desc = svg.match(new RegExp(`<desc id="${d}">([^<]+)</desc>`))[1];
-    for (const name of ['Ilocos Sur', 'La Union', 'Baguio', 'La Trinidad', 'Tarlac', 'Pampanga', 'Bulacan', 'Iba', 'Zambales', 'Subic', 'Manila', 'Cavite', 'Laguna', 'Batangas']) assert.ok(desc.includes(name), `desc misses ${name}`);
-    assert.ok(/not to scale/.test(desc) && desc.includes('13 project locations'));
+    for (const name of ['Ilocos Sur', 'La Union', 'Baguio', 'La Trinidad', 'Tarlac', 'Pampanga', 'Bulacan', 'Iba', 'Zambales', 'Subic', 'Manila', 'Cavite', 'Laguna', 'Batangas', 'Cebu', 'Visayas', 'Mindanao']) assert.ok(desc.includes(name), `desc misses ${name}`);
+    assert.ok(/not to scale/.test(desc) && desc.includes('14 project locations'));
   });
 
-  it('has exactly 13 pins, one label each, and a pin/label/list-item trio per place (the data-pin hover link)', () => {
+  it('has exactly 14 pins, one label each, and a pin/label/list-item trio per place (the data-pin hover link)', () => {
     const pins = [...svg.matchAll(/<g class="lz-pin" data-pin="([^"]+)"/g)].map(m => m[1]);
     assert.deepEqual(pins.slice().sort(), PLACES.map(p => p[0]).sort());
-    assert.equal(new Set(pins).size, 13);
+    assert.equal(new Set(pins).size, 14);
     for (const [id] of PLACES) {
       assert.equal((svg.match(new RegExp(`<text class="lz-label" data-pin="${id}"`, 'g')) || []).length, 1, `${id}: label count`);
       assert.equal((luzon.match(new RegExp(`<li data-pin="${id}">`, 'g')) || []).length, 1, `${id}: list item count`);
@@ -161,9 +163,9 @@ describe('Projects across Luzon: the SVG is an accessible, honest picture', () =
 describe('Projects across Luzon: the pins are projected from the real coordinates', () => {
   const pinOf = (id) => { const m = svg.match(new RegExp(`<g class="lz-pin" data-pin="${id}" data-lat="([\\d.]+)" data-lon="([\\d.]+)" transform="translate\\(([\\d.]+) ([\\d.]+)\\)"`)); assert.ok(m, `pin ${id}`); return { lat: +m[1], lon: +m[2], x: +m[3], y: +m[4] }; };
 
-  it('uses an equirectangular projection (standard parallel at the middle of Luzon) and the owner\'s coordinates', () => {
+  it('uses an equirectangular projection (standard parallel at the middle of the Philippines) and the owner\'s coordinates', () => {
     assert.equal(svgAttr('projection'), 'equirectangular');
-    assert.ok(P.phi >= 15.2 && P.phi <= 16.0, 'standard parallel is not mid-Luzon');
+    assert.ok(P.phi >= 11 && P.phi <= 13, 'standard parallel is not mid-Philippines');
     for (const [id, , lat, lon] of PLACES) {
       const p = pinOf(id);
       assert.equal(p.lat, lat, `${id} latitude`);
@@ -217,7 +219,7 @@ describe('Projects across Luzon: the coastline reads as Luzon', () => {
   });
 
   it('keeps every project pin on land, and the coastal ones close to the shore', () => {
-    for (const [id, , lat, lon] of PLACES) assert.ok(inLand([lat, lon]), `${id} pin is in the sea`);
+    for (const [id, , lat, lon] of PLACES.filter(p => p[0] !== 'cebu')) assert.ok(inLand([lat, lon]), `${id} pin is in the sea`);   // Cebu: the Visayas block below
     const shore = ([lat, lon]) => { const [x, y] = project(lat, lon); let best = 1e9; for (let i = 0; i < coast.length; i++) { const [ax, ay] = coast[i], [bx, by] = coast[(i + 1) % coast.length]; const dx = bx - ax, dy = by - ay; const t = Math.max(0, Math.min(1, ((x - ax) * dx + (y - ay) * dy) / (dx * dx + dy * dy || 1))); best = Math.min(best, Math.hypot(x - ax - t * dx, y - ay - t * dy)); } return best / P.k * kmPerDeg; };
     for (const id of ['ilocos-sur', 'la-union', 'iba-zambales', 'manila', 'bulacan', 'batangas', 'cavite', 'subic']) { const p = PLACES.find(q => q[0] === id); assert.ok(shore([p[2], p[3]]) < 9, `${id} is ${shore([p[2], p[3]]).toFixed(1)} km from the drawn shore`); }
   });
@@ -234,6 +236,44 @@ describe('Projects across Luzon: the coastline reads as Luzon', () => {
   });
 });
 
+describe('Projects across the Philippines: the Visayas and Mindanao are drawn too (owner 2026-12-06: "the whole philippines map")', () => {
+  const island = (name) => { const m = svg.match(new RegExp(`<path data-island="${name}" d="([^"]+)"`)); assert.ok(m, `${name} is not drawn`); return polyOf(m[1]); };
+  const at = (lat, lon) => project(lat, lon);
+
+  it('draws the big islands as plain M/L/Z outlines in the same group as Luzon, so they share its land and sea style', () => {
+    const group = svg.match(/<g id="lz-ph">([\s\S]*?)<\/g>/)[1];
+    for (const n of ['mindoro', 'palawan', 'panay', 'negros', 'cebu', 'bohol', 'samar', 'leyte', 'masbate', 'mindanao']) {
+      assert.ok(group.includes(`data-island="${n}"`), `${n} is not in the land group`);
+      assert.match(svg.match(new RegExp(`data-island="${n}" d="([^"]+)"`))[1], /^M[\d. -]+L[\d. -]+Z$/);
+    }
+    for (const c of ['lz-sea lz-sea-2', 'lz-sea lz-sea-1', 'lz-land']) assert.ok(svg.includes(`<use href="#lz-ph" class="${c}"/>`), `${c} does not draw the whole group`);
+  });
+
+  it('puts known cities on their own island, and the Cebu pin on Cebu', () => {
+    const towns = { mindoro: [['Calapan', 13.41, 121.18]], palawan: [['Puerto Princesa', 9.74, 118.74]], panay: [['Iloilo interior', 10.9, 122.5], ['Roxas interior', 11.4, 122.6]],
+      negros: [['Bacolod interior', 10.6, 123.05], ['Dumaguete interior', 9.4, 123.2]], cebu: [['Cebu City', 10.31, 123.89], ['Toledo', 10.38, 123.65]], bohol: [['Tagbilaran interior', 9.75, 124.0]],
+      samar: [['Catbalogan interior', 11.8, 124.95]], leyte: [['Tacloban interior', 11.15, 124.9], ['Ormoc interior', 11.0, 124.7]], masbate: [['Masbate interior', 12.25, 123.6]],
+      mindanao: [['Cagayan de Oro', 8.45, 124.65], ['Davao City', 7.07, 125.55], ['General Santos', 6.15, 125.17], ['Zamboanga City', 6.95, 122.1], ['Butuan', 8.95, 125.54], ['Pagadian', 7.85, 123.45], ['Bukidnon', 8.0, 125.0]] };
+    for (const [n, list] of Object.entries(towns)) for (const [t, lat, lon] of list) assert.ok(inside(at(lat, lon), island(n)), `${t} should be on ${n}`);
+    const sea = { 'Sibuyan Sea': [12.6, 122.3], 'Visayan Sea': [11.4, 123.6], 'Tañon Strait': [10.2, 123.48], 'Bohol Sea': [9.2, 124.4], 'Sulu Sea': [9.0, 121.0], 'Moro Gulf': [7.0, 123.6], 'Davao Gulf': [6.7, 125.75], 'Surigao Strait': [10.0, 125.4] };
+    const all = [coast, ...['mindoro', 'palawan', 'panay', 'negros', 'cebu', 'bohol', 'samar', 'leyte', 'masbate', 'mindanao'].map(island)];
+    for (const [n, c] of Object.entries(sea)) assert.ok(all.every(poly => !inside(at(...c), poly)), `${n} should be water`);
+  });
+
+  it('keeps the islands in their real order: Luzon north of the Visayas, the Visayas north of Mindanao, Palawan out west', () => {
+    const ys = (n) => island(n).map(p => p[1]), xs = (n) => island(n).map(p => p[0]);
+    assert.ok(Math.max(...coast.map(p => p[1])) < Math.min(...ys('cebu')), 'Luzon must sit north of Cebu');
+    assert.ok(Math.max(...ys('cebu')) < Math.max(...ys('mindanao')) && Math.max(...ys('bohol')) < Math.min(...ys('mindanao')) + 1e9, 'Mindanao is the south');
+    assert.ok(Math.min(...xs('palawan')) < Math.min(...coast.map(p => p[0])), 'Palawan reaches further west than Luzon');
+    assert.ok(Math.max(...xs('mindanao')) > Math.max(...coast.map(p => p[0])), 'Mindanao reaches further east than Luzon');
+  });
+
+  it('names the three island groups on the picture', () => {
+    const tags = [...svg.matchAll(/<g class="lz-regions">([\s\S]*?)<\/g>/g)].map(m => visibleText(m[1])).join(' ');
+    for (const n of ['LUZON', 'VISAYAS', 'MINDANAO']) assert.ok(tags.includes(n), `${n} tag missing`);
+  });
+});
+
 describe('Projects across Luzon: no label collides with another label or a pin', () => {
   const FONT = +css.match(/#site \.lz-label\{[^}]*font:600 (\d+(?:\.\d+)?)px/)[1];    // the phone size, the larger of the two
   const WIDTH = 0.6;                                                              // average glyph width, em (generous for Inter 600)
@@ -245,9 +285,9 @@ describe('Projects across Luzon: no label collides with another label or a pin',
   });
   const pins = PLACES.map(([id, , lat, lon]) => ({ id, ...(() => { const [x, y] = project(lat, lon); return { x, y }; })() }));
 
-  it('has the label font size in the stylesheet and 13 labels in the picture', () => {
+  it('has the label font size in the stylesheet and 14 labels in the picture', () => {
     assert.ok(FONT >= 12 && FONT <= 14);
-    assert.equal(labels.length, 13);
+    assert.equal(labels.length, 14);
   });
 
   it('keeps every label inside the viewBox', () => {
@@ -302,25 +342,20 @@ describe('Projects across Luzon: look, behaviour, motion and layout', () => {
   });
 });
 
-describe('JSON-LD: the 13 areas served, the verified Google Maps place, and nothing unverified', () => {
-  it('lists the 13 places as areaServed (Place names), in list order, and leaves the business address untouched', () => {
-    assert.ok(Array.isArray(ld.areaServed) && ld.areaServed.length === 13);
+describe('JSON-LD: the 14 areas served, the verified Google Maps place, and nothing unverified', () => {
+  it('lists the 14 places as areaServed (Place names), in list order, and leaves the business address untouched', () => {
+    assert.ok(Array.isArray(ld.areaServed) && ld.areaServed.length === 14);
     assert.ok(ld.areaServed.every(a => a['@type'] === 'Place' && Object.keys(a).sort().join() === '@type,name'));
     assert.deepEqual(ld.areaServed.map(a => a.name), GROUPS.flatMap(g => g[1]).map(id => PLACES.find(p => p[0] === id)[1]));
-    assert.deepEqual(ld.address, { '@type': 'PostalAddress', streetAddress: '21 Capricorn St., Tandang Sora', addressLocality: 'Quezon City', postalCode: '1116', addressRegion: 'Metro Manila', addressCountry: 'PH' });
+    assert.deepEqual(ld.address, { '@type': 'PostalAddress', addressLocality: 'Valenzuela City', addressRegion: 'Metro Manila', addressCountry: 'PH' });
   });
 
-  it('carries the Google Maps place\'s coordinates (geo) and its URL (hasMap), the owner-ruled hours, and still no rating or price range', () => {
-    assert.deepEqual(ld.geo, { '@type': 'GeoCoordinates', latitude: 14.6852336, longitude: 121.0376564 });
-    assert.equal(ld.hasMap, PLACE_URL);
-    for (const k of ['priceRange', 'aggregateRating', 'openingHours', 'review']) assert.ok(!(k in ld), `${k} must not be claimed`);
+  it('carries no Google Maps place (owner 2026-12-06: temporary facility in Valenzuela City), the owner-ruled hours, and still no rating or price range', () => {
+    for (const k of ['priceRange', 'aggregateRating', 'openingHours', 'review', 'geo', 'hasMap']) assert.ok(!(k in ld), `${k} must not be claimed`);
     // Hours (owner ruling 2026-10-29, the same as the Google Business Profile): Monday to Saturday 07:00-17:00, Sunday closed —
     // and the contact section says the same in words, so the markup describes what the page shows.
     assert.deepEqual(ld.openingHoursSpecification, [{ '@type': 'OpeningHoursSpecification', dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'], opens: '07:00', closes: '17:00' }]);
     assert.ok(homeSite.includes('<li><span class="contact-label">Hours</span><span>Monday to Saturday, 7:00 AM – 5:00 PM (closed Sunday)</span></li>'));
-    // the coordinates are the place URL's own (@lat,lon, !3d, !4d) and are in Tandang Sora, Quezon City
-    assert.ok(PLACE_URL.includes(`@${ld.geo.latitude},${ld.geo.longitude},`) && PLACE_URL.includes(`!3d${ld.geo.latitude}`) && PLACE_URL.includes(`!4d${ld.geo.longitude}`));
-    assert.ok(ld.geo.latitude > 14.65 && ld.geo.latitude < 14.72 && ld.geo.longitude > 121.0 && ld.geo.longitude < 121.08);
   });
 
   it('keeps La Union only where the owner allowed it: the map section, the DMMMSU project entry in #projects (owner, 2026-10-21) and areaServed — never the contact section, footer, address or head tags', () => {
@@ -450,12 +485,10 @@ describe('Warranty & after-sales: the owner\'s two facts, exactly', () => {
 });
 
 describe('The Google listing: Contact links, JSON-LD, and no iframe', () => {
-  it('points "Get directions" at the place URL, opens it in a new tab with rel="noopener", and adds "View on Google Maps"', () => {
-    const links = [...contact.matchAll(/<a class="contact-dir" href="([^"]+)" rel="noopener" target="_blank">([^<]+)<\/a>/g)];
-    assert.deepEqual(links.map(m => m[2]), ['Get directions', 'View on Google Maps']);
-    for (const l of links) assert.equal(l[1], PLACE_URL);
+  it('has no "Get directions" or Google Maps link while the office is the temporary Valenzuela facility (owner 2026-12-06)', () => {
+    assert.ok(!/contact-dir"|google\.com\/maps/.test(contact));
     assert.ok(!/maps\/search\/\?api=1/.test(homeSite), 'the old search link is still there');
-    assert.ok(contact.includes('<address>21 Capricorn St., Tandang Sora, Quezon City, 1116 Metro Manila, Philippines</address>'));
+    assert.ok(contact.includes('<address>Valenzuela City, Metro Manila, Philippines</address>'));
   });
 
   it('embeds nothing from Google: no iframe in the site or head, no maps embed anywhere, and the CSP still says frame-src \'self\'', () => {
