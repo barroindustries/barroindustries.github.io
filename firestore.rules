@@ -1549,7 +1549,7 @@ service cloud.firestore {
           ||
           (!isPresident() && request.resource.data.authorRole == 'sales'
             && request.resource.data.submitterUid == request.auth.uid
-            && request.resource.data.kind in ['comment', 'submitted', 'applied']
+            && request.resource.data.kind in ['comment', 'submitted', 'applied', 'withdrawn']
             && get(/databases/$(database)/documents/$(request.resource.data.coll)/$(request.resource.data.quoteId)).data.get('createdBy', '') == request.auth.uid)
         );
       allow update: if false;
@@ -1591,7 +1591,8 @@ service cloud.firestore {
     }
 
     match /approval_requests/{docId} {
-      allow read: if isAuth() && hasProfile() && isOfficeStaff();   // office staff only (2026-11-20)
+      allow read: if isAuth() && hasProfile() && (isOfficeStaff()   // office staff only (2026-11-20)
+        || resource.data.get('agentId', '') == request.auth.uid);  // 2026-12-07: a sender reads their own requests (to withdraw one; the query filters agentId)
       // [RN-94] v13 Phase 21: the ONLY two client write sites into this co -> docs/firestore-rules-notes.md#rn-94
       allow create: if isAuth() &&
         (request.resource.data.get('userId', '') == request.auth.uid ||
@@ -1607,6 +1608,16 @@ service cloud.firestore {
       // [RN-95] v12 WS19: the client's APPROVAL_CAPS table already hides m -> docs/firestore-rules-notes.md#rn-95
       // Owner ruling 2026-11-25: filing a newer revision supersedes the older one's PENDING request. Whoever filed the newer quote may close it,
       // and only that way: pending -> superseded, naming that newer quote (it must exist in the request's own quote collection and be theirs).
+      // Owner 2026-12-07: the person who SENT a quote for approval may take the request back while it still waits (then edit and send the
+      // same quote again). Only pending -> withdrawn, only their own request (agentId), stamped with their own uid.
+      function withdrawByFilerOk() {
+        return resource.data.get('type', '') == 'bs_quote'
+          && resource.data.get('status', '') == 'pending'
+          && resource.data.get('agentId', '') == request.auth.uid
+          && request.resource.data.get('status', '') == 'withdrawn'
+          && request.resource.data.get('withdrawnBy', '') == request.auth.uid
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status', 'withdrawnAt', 'withdrawnBy']);
+      }
       function supersedeByFilerOk() {
         let coll = resource.data.get('quoteColl', 'bs_quotes');
         let by = request.resource.data.get('supersededBy', '');
@@ -1624,6 +1635,7 @@ service cloud.firestore {
         (isAdmin() && resource.data.get('type', '') in
           ['signup', 'attendance', 'submission', 'review-task', 'leave'])
         || supersedeByFilerOk()
+        || withdrawByFilerOk()
       );
       allow delete: if isAuth() && isAdmin();
     }

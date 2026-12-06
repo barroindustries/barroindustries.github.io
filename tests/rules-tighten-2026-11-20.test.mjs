@@ -51,11 +51,14 @@ describe('client and quote data: office staff only', () => {
     assert.match(body, /u\.get\('hrManagedAccount', false\) != true/);
   });
   for (const head of ['match /clients/{docId}', 'match /client_info_requests/{ref}', 'match /client_info_requests/{ref}/notes/{nid}',
-    'match /quote_requests/{ref}', 'match /quote_requests/{ref}/notes/{nid}', 'match /approval_requests/{docId}']) {
+    'match /quote_requests/{ref}', 'match /quote_requests/{ref}/notes/{nid}']) {
     it(`${head}: read is office staff only`, () => {
       assert.equal(readRule(block(head + ' {')), 'if isAuth() && hasProfile() && isOfficeStaff()');
     });
   }
+  it('approval_requests: office staff, plus a sender reading their OWN requests (owner 2026-12-07, to withdraw one)', () => {
+    assert.equal(readRule(block('match /approval_requests/{docId} {')), "if isAuth() && hasProfile() && (isOfficeStaff() || resource.data.get('agentId', '') == request.auth.uid)");
+  });
   it('bs_quotes: an agent still reads their OWN quotes (createdBy arm), everyone else\'s only as office staff', () => {
     assert.equal(readRule(block('match /bs_quotes/{docId} {')),
       "if isAuth() && ( resource.data.createdBy == request.auth.uid || (hasProfile() && isOfficeStaff()) || docId == 'draft_' + request.auth.uid )");

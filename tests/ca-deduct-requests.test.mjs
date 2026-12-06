@@ -61,7 +61,7 @@ describe('ca_deduct_requests rules', () => {
     const A = block('match /approval_requests/{docId}');
     assert.ok(!/ca_deduct/.test(A));
     assert.match(rule(A, 'create'), /request\.resource\.data\.get\('type', ''\) in \['bs_quote'\]/);
-    assert.equal(rule(A, 'read'), 'if isAuth() && hasProfile() && isOfficeStaff()');
+    assert.equal(rule(A, 'read'), "if isAuth() && hasProfile() && (isOfficeStaff() || resource.data.get('agentId', '') == request.auth.uid)");   // owner 2026-12-07: a sender also reads their own requests (to withdraw one)
   });
 });
 

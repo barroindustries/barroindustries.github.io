@@ -438,4 +438,46 @@ if (typeof window === 'undefined') globalThis.window = globalThis;
   };
 })();
 
+// ─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+//  window.QuoteWithdraw — Sales takes back a request for approval, edits, and sends the SAME quote again (owner 2026-12-07:
+//  "cancel request for approval, then edit, then submit for approval"). Pure: no DOM, no Firestore, no clock.
+//  Rulings 2026-12-07: only the person who sent it may withdraw it; the resubmission keeps the same number (no R bump: it never
+//  reached the client); the President gets a "no action" notice.
+// ─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+(function () {
+  'use strict';
+  const str = function (x) { return x === null || x === undefined ? '' : String(x).trim(); };
+  function isWithdrawn(q) { return !!q && (q.status === 'withdrawn' || q.approvalStatus === 'withdrawn'); }
+  function isPending(q) {
+    const QS = window.QuoteSupersede;
+    return !!q && (QS ? QS.isPendingApproval(q) : (q.approvalStatus === 'pending_review' || q.status === 'pending_approval'));
+  }
+  // Only its sender, only while it still waits for the President (not decided, not superseded, not withdrawn already).
+  function canWithdraw(q, uid) { return !!q && !!str(uid) && str(q.createdBy) === str(uid) && isPending(q) && !isWithdrawn(q); }
+  // A withdrawn quote of this user can be edited and sent again in place.
+  function canResubmit(q, uid) { return !!q && !!str(uid) && str(q.createdBy) === str(uid) && isWithdrawn(q) && !q.salesOrderId; }
+  function quotePatch(at, uid) { return { status: 'withdrawn', approvalStatus: 'withdrawn', withdrawnAt: at, withdrawnBy: str(uid) }; }
+  function requestPatch(at, uid) { return { status: 'withdrawn', withdrawnAt: at, withdrawnBy: str(uid) }; }
+  // The requests the withdrawal closes: this quote's PENDING approval requests (same collection; an old request without quoteColl counts).
+  function requestsToClose(quoteId, coll, requests) {
+    return (requests || []).filter(function (r) {
+      return r && r.id && r.quoteId === quoteId && r.status === 'pending' && r.type === 'bs_quote' && (!r.quoteColl || r.quoteColl === coll);
+    });
+  }
+  // The fields an in-place resubmission keeps from the withdrawn doc, so the record stays the same quote: its creation, chain, number version and
+  // the fields only the President may write (rules: presidentFigures / lostPrevApprovalStatus must not change on a Sales write).
+  const KEEP = ['createdAt', 'createdBy', 'rootQuoteId', 'parentQuoteId', 'version', 'fileName', 'presidentFigures', 'lostPrevApprovalStatus', 'approvalThread', 'shareToken', 'sentAt'];
+  function resubmitData(src, fresh) {
+    const out = Object.assign({}, fresh);
+    KEEP.forEach(function (k) { if (src && Object.prototype.hasOwnProperty.call(src, k) && src[k] !== undefined) out[k] = src[k]; });
+    if (src && src.quoteNumber) out.quoteNumber = src.quoteNumber;   // the same number, always
+    out.withdrawnCount = (Number(src && src.withdrawnCount) || 0) + 1;
+    return out;
+  }
+  window.QuoteWithdraw = {
+    isWithdrawn: isWithdrawn, canWithdraw: canWithdraw, canResubmit: canResubmit, quotePatch: quotePatch, requestPatch: requestPatch,
+    requestsToClose: requestsToClose, resubmitData: resubmitData, KEEP: KEEP,
+  };
+})();
+
 if (typeof module !== 'undefined' && module.exports) module.exports = window.SalesFlow;

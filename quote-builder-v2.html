@@ -2644,6 +2644,9 @@ let filedAt=''; // ISO timestamp set when the quote is filed/reviewed
 // Lets the File flow offer "update original" vs "file as new revision", and lets
 // every QUOTE_FILED write carry its place in the revision chain.
 let reopenSourceDocId=null, reopenSourceCollection=null, reopenRootQuoteId=null, reopenAsRevisionFlag=false;
+// Owner 2026-12-07 — this quote is a request for approval its sender WITHDREW to edit (the app stamps sourceWithdrawn, or tells us with QUOTE_WITHDRAWN):
+// Verify & File sends it for approval again as the SAME quote — same doc, same number (no R bump), the approval tick locked on.
+let reopenWithdrawn=false;
 // QB-DRAFTS-SPEC-2026-09-11 — set once 💾 Save draft (or a resumed draft) has
 // named a real Firestore doc; every later autosave/File post rides this id so
 // they all keep updating the SAME doc instead of scattering new ones.
@@ -9133,7 +9136,7 @@ function clearForm(){
   sourceRef=null; estimateReason=''; renderHandoffBar();   // CONFIGURATOR — a brand-new quote answers no website request
   // Wave 3 Q4 — a brand new quote has no reopen lineage; don't carry a stale
   // "update original" choice over from whatever was open before.
-  reopenSourceDocId=null; reopenSourceCollection=null; reopenRootQuoteId=null; reopenAsRevisionFlag=false; fileMode='revision';
+  reopenSourceDocId=null; reopenSourceCollection=null; reopenRootQuoteId=null; reopenAsRevisionFlag=false; fileMode='revision'; reopenWithdrawn=false;
   // QB-DRAFTS-SPEC-2026-09-11 — a brand new quote has no named draft doc either.
   setSavedDraft(null);
   hideDraftResumeBanner();
@@ -9382,7 +9385,14 @@ function buildVerifyModal(){
   // Wave 3 Q4 — this quote was reopened from an existing filed doc (not a "new
   // revision" open, which already commits to a fresh copy): let the user choose
   // right here, inline, instead of a popup-on-popup after File is tapped.
-  if(reopenSourceDocId && !reopenAsRevisionFlag){
+  if(reopenWithdrawn){
+    // owner 2026-12-07 — a withdrawn request goes back as the same quote: no revision / update choice to make
+    html += `<div class="verify-item" style="border-bottom:none;padding-top:14px;border-top:1px solid #eee;margin-top:6px">
+      <div class="verify-icon">↩️</div>
+      <div class="verify-info"><div class="verify-label" style="font-size:13px;font-weight:700">You withdrew this request to edit it</div>
+        <div class="verify-val" style="margin-top:4px">It goes back to the President as the same quote (${txtEsc(document.getElementById('quoteNo')?.value||'same number')}).</div></div>
+    </div>`;
+  } else if(reopenSourceDocId && !reopenAsRevisionFlag){
     html += `<div class="verify-item" style="border-bottom:none;padding-top:14px;border-top:1px solid #eee;margin-top:6px">
       <div class="verify-icon">🔀</div>
       <div class="verify-info">
@@ -9511,15 +9521,15 @@ function buildVerifyModal(){
   // the tick the review block FORCED is not the preparer's choice: once the block is gone (Mark all reviewed) the box starts unticked again
   const _prevTick = (_d7ApprovalForced && !reviewReason) ? false : document.getElementById('reqApprovalCheck')?.checked;
   _d7ApprovalForced = !!reviewReason;
-  const reqApproval = _prevTick || belowFloorAtOpen || !!reviewReason || false;
+  const reqApproval = _prevTick || belowFloorAtOpen || !!reviewReason || reopenWithdrawn || false;   // owner 2026-12-07: a withdrawn request is always sent for approval again
   html += `<div class="verify-item" style="border-bottom:none;padding-top:14px;border-top:1px solid #eee;margin-top:6px">
     <div class="verify-icon">📋</div>
     <div class="verify-info">
       <div class="verify-label" style="font-size:13px;font-weight:700">Request Approval Before Filing?</div>
       <div class="verify-val" style="margin-top:4px">
         <label style="display:flex;align-items:flex-start;gap:8px;cursor:${reviewReason?'default':'pointer'};font-size:13px">
-          <input type="checkbox" id="reqApprovalCheck" ${reqApproval?'checked':''}${reviewReason?' disabled':''} style="accent-color:var(--accent);margin-top:1px;">
-          <span>${reviewReason ? "Needs the President's approval: "+txtEsc(reviewReason) : 'Send to president for review first — they can edit and return before filing'}</span>
+          <input type="checkbox" id="reqApprovalCheck" ${reqApproval?'checked':''}${(reviewReason||reopenWithdrawn)?' disabled':''} style="accent-color:var(--accent);margin-top:1px;">
+          <span>${reviewReason ? "Needs the President's approval: "+txtEsc(reviewReason) : (reopenWithdrawn ? 'Send it to the President for approval again' : 'Send to president for review first — they can edit and return before filing')}</span>
         </label>
         ${canMarkAll ? `<button type="button" class="btn btn-outline btn-sm no-print" id="markAllReviewedBtn" style="margin-top:8px;background:var(--mid-blue);" onclick="D7.h('flow.markAllReviewed');buildVerifyModal();renderItems();">Mark all reviewed</button>` : ''}
       </div>
@@ -9647,11 +9657,11 @@ async function fileQuotation(){
   await reserveAtomicQnoSeq();
   // Owner Q65 (2026-11-19) + live test 2026-11-20: a quote reopened from a filing and filed "as a new revision" kept the SAME number (…R1 again), which is how one
   // quote number ended up on several filings. It now takes the next revision number (R1 → R2) before the payload is built; the flag stops a second bump if File is tapped again.
-  if(reopenSourceDocId && !reopenAsRevisionFlag && fileMode!=='update'){
+  if(reopenSourceDocId && !reopenAsRevisionFlag && fileMode!=='update' && !reopenWithdrawn){   // owner 2026-12-07: a withdrawn request keeps its number
     const _rq=document.getElementById('quoteNo'); if(_rq && _rq.value){ _rq.value=bumpRevisionNo(_rq.value); }
     reopenAsRevisionFlag=true;
   }
-  const reqApproval = !!reviewBlockReason() || document.getElementById('reqApprovalCheck')?.checked || false;   // D7:E19 — a line in review can never reach the QUOTE_FILED branch below
+  const reqApproval = !!reviewBlockReason() || reopenWithdrawn || document.getElementById('reqApprovalCheck')?.checked || false;   // D7:E19 — a line in review can never reach the QUOTE_FILED branch below
   // QUOTE-APPROVAL-LINK-SPEC-2026-11-20 §3.1 — why this quote goes to the President, in the builder's own words: the reason codes the layer gives (KC mode), the sentence the Verify & File row shows,
   // and whether the preparer ticked "send for approval" himself. Rides the ENVELOPE (like costSidecar), never the payload; the app bridge sanitises it and keeps it on the quote for the review page.
   const approvalWhy = { reasons: d7On() ? (((D7.h('flow.approvalRequired') || {}).reasons) || []) : [],
@@ -9665,7 +9675,9 @@ async function fileQuotation(){
     quoteStatus='pending_approval';
     document.getElementById('verifyModal').style.display='none';
     saveToStorage();
-    window.parent.postMessage({ type:'QUOTE_APPROVAL_REQUESTED', payload: quotePayload, draftDocId: savedDraftDocId, costSidecar: quoteCostSidecar, approvalWhy }, window.location.origin);
+    // owner 2026-12-07: a withdrawn request names its own doc, so the app sends THAT quote again (same number) instead of filing a new one
+    window.parent.postMessage({ type:'QUOTE_APPROVAL_REQUESTED', payload: quotePayload, draftDocId: savedDraftDocId, costSidecar: quoteCostSidecar, approvalWhy,
+      ...(reopenWithdrawn && reopenSourceDocId ? { resubmitDocId: reopenSourceDocId, resubmitColl: reopenSourceCollection } : {}) }, window.location.origin);
     // the approval LINK is the app shell's window now (js/app.js showQuoteApprovalLink: it knows the new doc id, serves both companies and both modes, and runs navigator.share in the top window) — nothing to show from here
     setSavedDraft(null); // QB-DRAFTS-SPEC-2026-09-11 — filing cleans up its own named draft doc
     // Show feedback
@@ -9996,6 +10008,7 @@ function loadEditableState(state, opts){
     reopenSourceCollection=state.sourceCollection||null;
     reopenRootQuoteId=state.rootQuoteId||null;
     reopenAsRevisionFlag=!!opts.asRevision;
+    reopenWithdrawn=!!(state.sourceWithdrawn && state.sourceDocId && !opts.asRevision);   // owner 2026-12-07 — reset every load like the lineage above
     // QB-DRAFTS-SPEC-2026-09-11 — same reset-every-load posture as the
     // reopen-lineage fields just above, so a previously-open named draft
     // can't leak its doc id onto an unrelated quote.
@@ -10079,6 +10092,21 @@ function qbOnMessage(d){
     const fbtn=document.getElementById('fileBtn'); if(fbtn){ fbtn.disabled=false; fbtn.style.opacity=''; }
     saveToStorage();
     showToast((d.kind==='QUOTE_APPROVAL_REQUESTED'?'Not sent for approval':'Not filed')+' — '+(d.message||'the save failed')+'. Your quote is still here; try again.','error');
+  }
+  // Owner 2026-12-07 — the app withdrew this quote's request for approval (from the Approval link window, or the Quotes list while this page is open on it): it can be
+  // edited again and Verify & File will send it back as the same quote. Only the quote this page holds (its doc, or the number it just sent) is touched.
+  if(d.type==='QUOTE_WITHDRAWN' && d.docId){
+    const sameDoc = reopenSourceDocId && reopenSourceDocId===d.docId;
+    const sameNo = quoteStatus==='pending_approval' && d.quoteNumber && (document.getElementById('quoteNo')?.value||'')===d.quoteNumber;
+    if(sameDoc || sameNo){
+      reopenSourceDocId=String(d.docId); reopenSourceCollection=d.collection||reopenSourceCollection; reopenAsRevisionFlag=false; reopenWithdrawn=true;
+      quoteStatus='draft'; filedAt=''; _isFiling=false;
+      try{ updateFiledSig(); }catch(e){}
+      const fb=document.getElementById('filedBadge'); if(fb){ fb.classList.remove('show'); fb.textContent='✓ FILED'; fb.style.background=''; fb.style.cursor=''; }
+      const fbtn=document.getElementById('fileBtn'); if(fbtn){ fbtn.disabled=false; fbtn.style.opacity=''; }
+      saveToStorage();
+      showToast('Request withdrawn. Edit the quote, then Verify & File sends it to the President again (same number).');
+    }
   }
   // Host (president review mode) asks for the current edited state to save it back
   // to the original quote without going through the File flow. The cost record rides the envelope (QUOTE-PRESIDENT-FIGURES-SPEC 6.4: "Save edits & Approve" stores it with the prices it saves).
@@ -10561,12 +10589,16 @@ function getEmbeddedDB(){
 // TUTORIAL_VERSION + prepend a WHATS_NEW entry on every user-visible
 // quote-builder change): .claude/skills/quote-builder-tutorial/SKILL.md
 
-const TUTORIAL_VERSION = 55;   // integer; bump on every user-visible quote-builder change
+const TUTORIAL_VERSION = 56;   // integer; bump on every user-visible quote-builder change
 // CONFIGURATOR §7 — what the Verify & File modal does when the quote's total sits outside the estimate range the client saw online.
 // 'warn' (the owner's default, 2026-10-28) shows the difference and never blocks; 'reason' asks for at least 10 characters on why, files
 // them in estimateCheck.reason, and holds File until they are typed. One word to change, no other code.
 const ESTIMATE_RANGE_MODE = 'warn';
 const WHATS_NEW = [           // newest first; plain user language, no dev jargon. An entry with kc:true is the configurators' own and is shown only while they are on for this person (kcWhatsNewOn(), Addendum 2 B5).
+  { ver:56, date:'2026-12-07', kc:true, items:[
+    'Withdraw a request for approval: changed your mind after sending a quote to the President? Tap Withdraw request in the Approval link window (the Pending Approval badge opens it) or on the Quotes list. It leaves his list at once.',
+    'Then edit and send again: the quote opens here, and Verify & File sends it back to the President as the same quote, with the same number. On the Quotes list it shows as Withdrawn, with Edit & send again.'
+  ]},
   { ver:55, date:'2026-12-06', kc:true, items:[
     'Photos print in the PDF: Print now waits a moment for attached photos to finish loading (a “Preparing photos…” note shows) instead of printing blank boxes.',
     'Fewer pages, nothing left out: Terms & Conditions, “Our standard” and the photo annex no longer each start a new page — they follow on, so pages are not left half empty. No part is ever split across two pages.',
@@ -10833,8 +10865,8 @@ const TOUR_STEPS = [
    kcBody:'The calculator — one surface, two cards. The build: materials + labor (30 / 50 / 70 %) + 10 % misc = the PROJECT COST, the floor a discount never goes below. The President sets one Markup for this quote (blank = the standard, times 2) and every cost-based line, custom items included, is priced at project cost times that number (a Chef Mode line keeps its list-price offset); the OH and MK dials are gone. The per-line table shows each line with its computed price and an editable price. It all lands on the quote, live. Only the President sees the costs; clients never do.',
    body:'The calculator — one surface, two cards. The build: materials + 6% waste + 80% labor + 10% consumables = DIRECT, then the OH and MK dials (always 150% together) price it, plus misc at cost + 25% OH. The experiment table: every line with its computed sell and an editable price — type anything and the MK column shows what your price really gives. It all lands on the quote, live. Clients never see this.' },
  { target:'#btnVerify', title:'Verify & File',
-   kcBody:'When the quote is ready, Verify & File runs a completeness checklist (waive anything genuinely N/A), lists the lines that still lack specs or a finish (a warning — you can file anyway), blocks a made-to-order line that has no size, and files the quote — that is what makes it official. 💾 Save draft, in the same modal, parks an unfinished quote any time — no amounts needed — and shows up under Quotes → Drafts. Drafts are per client — a different client always saves as its own new draft — and once named, 💾 becomes Update draft with a 🆕 Save as new draft beside it, so one client can keep several drafts (e.g. Option A / Option B). It also warns when the total is outside the estimate the client saw online, and waits for any line still marked "needs a price". A line that needs review, or a quote priced below the standard, cannot be filed by Sales: Verify & File says why, and "Send for approval" then gives you a link to the quote itself, to pass to the President by Messenger or Viber: he opens it, sees every line, and approves, returns or comments. The Pending Approval badge and the Approval link button on the Quotes list show the link again. When the President returns a quote with his own prices, they show beside each line: tap Apply President\'s figures and send again.',
-   body:'When the quote is ready, Verify & File runs a completeness checklist (waive anything genuinely N/A), lists the lines that still lack specs or a finish (a warning — you can file anyway), blocks a made-to-order line that has no size, and files the quote — that is what makes it official. 💾 Save draft, in the same modal, parks an unfinished quote any time — no amounts needed — and shows up under Quotes → Drafts. Drafts are per client — a different client always saves as its own new draft — and once named, 💾 becomes Update draft with a 🆕 Save as new draft beside it, so one client can keep several drafts (e.g. Option A / Option B). It also warns when the total is outside the estimate the client saw online, and waits for any line still marked "needs a price".' },
+   kcBody:'When the quote is ready, Verify & File runs a completeness checklist (waive anything genuinely N/A), lists the lines that still lack specs or a finish (a warning — you can file anyway), blocks a made-to-order line that has no size, and files the quote — that is what makes it official. 💾 Save draft, in the same modal, parks an unfinished quote any time — no amounts needed — and shows up under Quotes → Drafts. Drafts are per client — a different client always saves as its own new draft — and once named, 💾 becomes Update draft with a 🆕 Save as new draft beside it, so one client can keep several drafts (e.g. Option A / Option B). It also warns when the total is outside the estimate the client saw online, and waits for any line still marked "needs a price". A line that needs review, or a quote priced below the standard, cannot be filed by Sales: Verify & File says why, and "Send for approval" then gives you a link to the quote itself, to pass to the President by Messenger or Viber: he opens it, sees every line, and approves, returns or comments. The Pending Approval badge and the Approval link button on the Quotes list show the link again. When the President returns a quote with his own prices, they show beside each line: tap Apply President\'s figures and send again. Need to change a quote that is waiting for the President? Withdraw request (in the Approval link window, or on the Quotes list) takes it back; edit it, and Verify & File sends it again under the same number.',
+   body:'When the quote is ready, Verify & File runs a completeness checklist (waive anything genuinely N/A), lists the lines that still lack specs or a finish (a warning — you can file anyway), blocks a made-to-order line that has no size, and files the quote — that is what makes it official. 💾 Save draft, in the same modal, parks an unfinished quote any time — no amounts needed — and shows up under Quotes → Drafts. Drafts are per client — a different client always saves as its own new draft — and once named, 💾 becomes Update draft with a 🆕 Save as new draft beside it, so one client can keep several drafts (e.g. Option A / Option B). It also warns when the total is outside the estimate the client saw online, and waits for any line still marked "needs a price". Need to change a quote that is waiting for the President? Withdraw request (in the Approval link window, or on the Quotes list) takes it back; edit it, and Verify & File sends it again under the same number.' },
  { target:'#btnPrint', kcTarget:'#btnPdfMenu', title:'Save PDF, Agent & Workforce copies',
    kcBody:'The 📄 PDF button opens a small menu. Download PDF saves the client document as an A4 PDF named by its quote number and nothing else (the R number at the end of it is the revision) — the ONLY way a quotation is shared. Agent Copy prints a confidential internal version with commission details. 🛠 Workforce Copy prints the crew version: the drawing and the build detail of each line, with quantity and unit — no prices anywhere.',
    body:'📄 Save PDF saves the client document as a PDF — the ONLY way a quotation is shared. The file name is filled in automatically: the client name plus the quote number\'s last segment (e.g. "Juan Dela Cruz - 001R1"). Agent Copy prints a confidential internal version with commission details. 🛠 Workforce Copy prints the crew version: item details, qty and unit only — no prices anywhere.' },

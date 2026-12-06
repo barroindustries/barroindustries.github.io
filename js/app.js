@@ -2478,6 +2478,8 @@ window.qbStateForDoc = async function(collection, id, q){
   // base number is always frozen/correct, never builder-regenerated.
   const qNo = q.editableState.quoteNo || q.quoteNumber || '';
   const state = { ...q.editableState, quoteNo: qNo, sourceDocId: id, sourceCollection: collection, rootQuoteId: q.rootQuoteId || id };
+  // Owner 2026-12-07: a request for approval its sender WITHDREW reopens to be edited and sent again as the SAME quote (same doc, same number). The builder reads the flag.
+  if (window.QuoteWithdraw && window.QuoteWithdraw.isWithdrawn(q)) state.sourceWithdrawn = true; else delete state.sourceWithdrawn;
   // Owner 2026-11-20 ("make the approved quote PDF one tap"): the saved snapshot never carries the filing time (it is built before the quote is stamped filed),
   // so a reopened filed / approved quote came back as a draft and Download PDF asked to file it again. A quote whose record is filed — and not waiting for or
   // refused approval — reopens as filed. The builder still asks to re-file if anything is changed after the reopen (filedChangedSinceFiling in the builder).
@@ -5263,6 +5265,20 @@ async function _qbSupersedeOlder(coll, fresh) {
 // Owner ruling 2026-11-25 — a quote sent for approval and its approval_requests doc are written in ONE batch, so a quote can never sit in pending_review without the
 // request that puts it on the President's Approvals screen (BKLUFB261120-007R1: the request used to be the LAST of six awaited steps after the quote was saved).
 // `data` gets the new doc's id as rootQuoteId when it starts a chain. -> the new quote's ref.
+// Owner 2026-12-07 — a WITHDRAWN request sent again: the same doc (same number, chain, creation) goes back to pending_review with the edited lines, and a fresh
+// approval_requests doc opens in the SAME batch (never a pending quote without its request). `data` is updated with what was kept, for the steps after it. -> the quote's ref.
+async function _qbResubmitForApproval(coll, resub, data, request) {
+  const qRef = db.collection(coll).doc(resub.id);
+  const rRef = db.collection('approval_requests').doc();
+  const full = window.QuoteWithdraw.resubmitData(resub.src, data);
+  Object.keys(data).forEach(k => { delete data[k]; });
+  Object.assign(data, full);
+  const b = db.batch();
+  b.set(qRef, full);
+  b.set(rRef, Object.assign({}, request, { quoteId: qRef.id, quoteNumber: full.quoteNumber }));
+  await b.commit();
+  return qRef;
+}
 async function _qbFileForApproval(coll, data, request) {
   const qRef = db.collection(coll).doc();
   const rRef = db.collection('approval_requests').doc();
@@ -5899,9 +5915,20 @@ window.addEventListener('message', async (e) => {
       data.approvalWhy = _qbCleanApprovalWhy(e.data.approvalWhy);
       // the gate's reasons join the builder's sentence (§6.6): the review page and the notification say WHY it came back to Neil
       if (gateText) data.approvalWhy = _qbCleanApprovalWhy(Object.assign({ reasons: [], text: '', ticked: false }, data.approvalWhy, { text: [data.approvalWhy && data.approvalWhy.text, gateText].filter(Boolean).join(' ') }));
+      // Owner 2026-12-07 — sent again after its sender withdrew it: the builder names the withdrawn doc. It must still be this user's withdrawn quote in this collection,
+      // else nothing is written (the catch below tells the builder, which goes back to editable).
+      let resub = null;
+      if (e.data.resubmitDocId) {
+        const rid = String(e.data.resubmitDocId);
+        if (e.data.resubmitColl && e.data.resubmitColl !== coll) throw new Error('this quote belongs to the other company list — reopen it from the Quotes list');
+        const sn = await db.collection(coll).doc(rid).get();
+        const src = sn && sn.exists ? sn.data() : null;
+        if (!window.QuoteWithdraw.canResubmit(src, currentUser.uid)) throw new Error('this quote is no longer a withdrawn request — reopen it from the Quotes list');
+        resub = { id: rid, src };
+      }
       data.clientId = await upsertClient();        // FK stamped BEFORE the quote is written
       // Owner 2026-11-25: the quote and its approval request are ONE batch (_qbFileForApproval) — never a pending quote without its request.
-      const docRef = await _qbFileForApproval(coll, data, {
+      const docRef = await (resub ? _qbResubmitForApproval.bind(null, coll, resub, data) : _qbFileForApproval.bind(null, coll, data))({
         type: 'bs_quote',            // legacy type value kept — readers filter on it
         quoteColl: coll,             // NEW (WS31 decision 14) — 'bk_quotes' | 'bs_quotes'
         quoteNumber: data.quoteNumber,
@@ -5930,8 +5957,8 @@ window.addEventListener('message', async (e) => {
       // QUOTE-PRESIDENT-FIGURES-SPEC §9: a re-send his figures were on offer for says how many lines are below the prices he set, never an amount (approvalWhy.text keeps the detailed reasons for the page)
       const figOffered = gate.mode === 'approve' && gate.offered === true;
       await Notifs.sendToOwner({
-        title: '📤 Quote Awaiting Approval',
-        body: (figOffered
+        title: resub ? '📤 Quote sent again for approval' : '📤 Quote Awaiting Approval',
+        body: (resub ? `${agentName} edited and sent "${data.quoteNumber}" again for ${data.clientName} — ₱${window.fmtN2(data.total||0)} — please review.` : figOffered
           ? `${agentName} submitted "${payload.quoteNumber}" for ${payload.clientName} — please review.${gate.figures ? _qbFiguresNote(gate) : ''}`
           : `${agentName} submitted "${payload.quoteNumber}" for ${payload.clientName} — ₱${window.fmtN2(payload.total||0)} — please review.${gateText ? ' ' + gateText : ''}`).slice(0, 2000),
         icon: '📤', type: 'quote_review_request', link: approvalRef ? 'quote-approval/' + approvalRef : 'approvals'
@@ -5957,6 +5984,63 @@ window.addEventListener('message', async (e) => {
 // one window serves both companies and both builder modes, and navigator.share runs in the top window. Every id is looked up inside the modal's own node.
 // "Open review page" does NOT call closeModal() first: closeModal() is history.back(), which would land after navigateTo's own history write and take the user back
 // to the builder; navigateTo tears the open overlays down itself (Overlay.clearAll).
+// Owner 2026-12-07 ("cancel request for approval, then edit, then submit for approval") — the sender takes a request back while it still waits. ONE transaction: the quote
+// must still be theirs and pending (window.QuoteWithdraw.canWithdraw), then the quote and its pending approval_requests become 'withdrawn' (it leaves the President's
+// list at once). Then, best-effort: a 'withdrawn' thread entry, a "no action" note to the President, and the builder (if open on it) is told it can be edited again.
+// opts.edit: open it in the builder afterwards. -> true when withdrawn.
+window.withdrawQuoteApproval = async function (coll, id, opts) {
+  opts = opts || {};
+  const QW = window.QuoteWithdraw;
+  if (!QW || !id || !window.QUOTE_COLLECTIONS.includes(coll) || !currentUser) return false;
+  const ok = await window.confirmDialog({ title: 'Withdraw the request for approval?',
+    message: 'It leaves the President\'s list. You can then edit the quote and send it again. It keeps the same number.', confirmLabel: 'Withdraw request' });
+  if (!ok) return false;
+  const uid = currentUser.uid, agentName = userProfile?.displayName || currentUser.email || '';
+  const FV = firebase.firestore.FieldValue;
+  const qRef = db.collection(coll).doc(String(id));
+  let q = null;
+  try {
+    // this quote's pending requests (a sender reads only their own, so the query names agentId); read before the transaction, re-read inside it
+    let reqs = [];
+    try {
+      const rs = await db.collection('approval_requests').where('quoteId', '==', String(id)).where('agentId', '==', uid).get();
+      reqs = QW.requestsToClose(String(id), coll, rs.docs.map(d => ({ id: d.id, ...d.data() })));
+    } catch (rqErr) { console.warn('[withdraw] could not read the approval requests (the quote is still withdrawn)', rqErr); }
+    q = await db.runTransaction(async t => {
+      const sn = await t.get(qRef);
+      const cur = sn.exists ? sn.data() : null;
+      if (!QW.canWithdraw(cur, uid)) { const er = new Error('not pending'); er.code = 'not-pending'; throw er; }
+      const rsn = await Promise.all(reqs.map(r => t.get(db.collection('approval_requests').doc(r.id))));
+      t.update(qRef, QW.quotePatch(FV.serverTimestamp(), uid));
+      rsn.forEach(r => { if (r.exists && (r.data() || {}).status === 'pending') t.update(r.ref, QW.requestPatch(FV.serverTimestamp(), uid)); });
+      return cur;
+    });
+  } catch (err) {
+    if (err && err.code === 'not-pending') Notifs.showToast('This quote is no longer waiting for approval (or it is not yours), so there is nothing to withdraw.', 'error');
+    else Notifs.showToast('Could not withdraw: ' + ((err && (err.message || err.code)) || 'unknown error'), 'error');
+    return false;
+  }
+  if (typeof dbCacheInvalidate === 'function') { dbCacheInvalidate('approvals-pending:approval_requests-pending'); dbCacheInvalidate('all-quotes'); }
+  if (window._qbLastApproval && window._qbLastApproval.id === String(id)) window._qbLastApproval = null;
+  const no = String(q.fileName || q.quoteNumber || ''), client = String(q.clientName || '');
+  try {
+    const sent = await window.QuoteThread.add({ coll, quoteId: String(id), q: { ...q, rootQuoteId: q.rootQuoteId || String(id) }, kind: 'withdrawn',
+      text: 'Withdrew the request to edit the quote.', uid, name: agentName, role: currentRole });
+    if (sent && sent.ok === false) console.warn('[withdraw] thread entry not saved (non-blocking)', sent.error);
+  } catch (thErr) { console.warn('[withdraw] thread entry failed (non-blocking)', thErr); }
+  try {
+    const aref = window.quoteApprovalRefOf(coll, String(id));
+    await Notifs.sendToOwner({ title: '↩️ Approval request withdrawn (no action)',
+      body: `${agentName} withdrew "${no}"${client ? ' for ' + client : ''} to edit it. It comes back to you when it is sent again. No action needed.`.slice(0, 2000),
+      icon: '↩️', type: 'quote_withdrawn', link: aref ? 'quote-approval/' + aref : 'approvals' });
+  } catch (nErr) { console.warn('[withdraw] the note to the President failed (non-blocking)', nErr); }
+  // a builder open on this quote (it was just sent from it, or reopened) becomes editable again and will send it back as the same quote
+  try { document.getElementById('qb-frame')?.contentWindow?.postMessage({ type: 'QUOTE_WITHDRAWN', docId: String(id), collection: coll, quoteNumber: String(q.quoteNumber || '') }, window.location.origin); } catch (_) {}
+  Notifs.showToast('Request withdrawn. Edit the quote, then send it for approval again.', 'success');
+  if (opts.edit) await window.reopenQuoteFromDoc(coll, String(id), coll === 'bk_quotes' ? 'bk-quote-builder' : 'bs-quote-builder');
+  else if (typeof opts.onDone === 'function') opts.onDone();
+  return true;
+};
 window.showQuoteApprovalLink = function (info) {
   info = info || {};
   const url = window.quoteApprovalUrl(info.coll, info.id);
@@ -5978,7 +6062,8 @@ window.showQuoteApprovalLink = function (info) {
     <textarea id="qal-msg" readonly rows="3" style="${fld};resize:vertical" onclick="this.select()">${escHtml(msg)}</textarea>
     <div style="margin-top:8px"><button type="button" class="btn-secondary btn-sm" id="qal-copy-msg">Copy message</button></div>
     <p style="font-size:11px;color:var(--text-muted);margin-top:14px">Send this link to the President by Messenger or Viber. He opens it, sees the whole quote, and can approve, return or comment.</p>
-  `, `<button type="button" class="btn-primary" id="qal-open">Open review page</button><button type="button" class="btn-secondary" id="qal-done">Done</button>`);
+    <p style="font-size:11px;color:var(--text-muted);margin-top:8px">Need to change something first? <strong>Withdraw request</strong> takes it back from the President; edit the quote, then send it again (same number).</p>
+  `, `<button type="button" class="btn-primary" id="qal-open">Open review page</button><button type="button" class="btn-secondary" id="qal-withdraw">Withdraw request</button><button type="button" class="btn-secondary" id="qal-done">Done</button>`);
   const root = document.getElementById('modal-box') || document;
   const copy = async (inp, btn, label) => {
     try { await navigator.clipboard.writeText(inp.value); } catch (_) { try { inp.select(); document.execCommand('copy'); } catch (__) {} }
@@ -5992,6 +6077,8 @@ window.showQuoteApprovalLink = function (info) {
   });
   root.querySelector('#qal-open')?.addEventListener('click', () => { navigateTo('quote-approval', { subtab: ref }); });
   root.querySelector('#qal-done')?.addEventListener('click', () => { closeModal(); });
+  // owner 2026-12-07: take it back to edit. The modal closes first; withdrawQuoteApproval asks, checks it is still yours and pending, and tells an open builder.
+  root.querySelector('#qal-withdraw')?.addEventListener('click', () => { closeModal(); setTimeout(() => { window.withdrawQuoteApproval(info.coll, info.id, { onDone: info.onDone }); }, 0); });
 };
 
 // QUOTE-TEMPLATES-SPEC.md — native picker for the Sales quote-template

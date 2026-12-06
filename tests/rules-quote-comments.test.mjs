@@ -114,7 +114,7 @@ describe('quote_comments: create', () => {
     // the President: his own role and any of the four kinds
     assert.equal(pres, "isPresident() && request.resource.data.authorRole == 'president' && request.resource.data.kind in ['comment', 'returned', 'approved', 'submitted', 'figures']");
     // everyone else: role 'sales', the entry's submitter is himself, the two kinds Sales may write, and the QUOTE named in the entry was created by him
-    assert.equal(sales, "!isPresident() && request.resource.data.authorRole == 'sales' && request.resource.data.submitterUid == request.auth.uid && request.resource.data.kind in ['comment', 'submitted', 'applied'] && get(/databases/$(database)/documents/$(request.resource.data.coll)/$(request.resource.data.quoteId)).data.get('createdBy', '') == request.auth.uid");
+    assert.equal(sales, "!isPresident() && request.resource.data.authorRole == 'sales' && request.resource.data.submitterUid == request.auth.uid && request.resource.data.kind in ['comment', 'submitted', 'applied', 'withdrawn'] && get(/databases/$(database)/documents/$(request.resource.data.coll)/$(request.resource.data.quoteId)).data.get('createdBy', '') == request.auth.uid");
   });
   it('a Sales entry can never be "returned" or "approved": those two kinds exist only in the President\'s branch', () => {
     const m = /\(!isPresident\(\)[\s\S]*$/.exec(CREATE);

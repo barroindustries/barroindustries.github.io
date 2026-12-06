@@ -79,6 +79,7 @@
   function stateOf(q) {
     const ap = str(q.approvalStatus), st = str(q.status);
     if (st === 'superseded' || ap === 'superseded' || q.supersededBy) return 'superseded';   // owner 2026-11-25: a newer revision was filed; history only
+    if (st === 'withdrawn' || ap === 'withdrawn') return 'withdrawn';   // owner 2026-12-07: its sender took the request back to edit it
     if (ap === 'pending_review' || st === 'pending_approval') return 'pending';
     if (ap === 'approved') return 'approved';
     if (ap === 'needs_revision' || st === 'needs_revision') return 'returned';
@@ -88,6 +89,7 @@
     if (state === 'pending') return { label: 'Pending approval', cls: 'badge-orange' };
     if (state === 'approved') return { label: 'Approved', cls: 'badge-green' };
     if (state === 'returned') return { label: 'Returned', cls: 'badge-orange' };
+    if (state === 'withdrawn') return { label: 'Withdrawn by Sales', cls: 'badge-gray' };
     if (state === 'superseded') return { label: 'Superseded' + (str(q.supersededByNumber) ? ' by ' + str(q.supersededByNumber) : ''), cls: 'badge-gray' };
     const st = str(q.approvalStatus || q.status);
     if (st === 'filed') return { label: 'Filed', cls: 'badge-blue' };
@@ -260,7 +262,7 @@
   }
 
   // ── the comment thread ─────────────────────────────────────────────────────────────────────────────────────────────
-  const KIND_LABEL = { submitted: 'Sent for approval', returned: 'Returned', approved: 'Approved', figures: 'Prices and notes', applied: "Applied the President's prices" };
+  const KIND_LABEL = { submitted: 'Sent for approval', returned: 'Returned', approved: 'Approved', figures: 'Prices and notes', applied: "Applied the President's prices", withdrawn: 'Withdrew the request' };
   // entries: QuoteThread.list rows (oldest first). The President's note on a quote that predates the thread is shown as a synthetic first entry (view-only: never written).
   function threadModel(q, entries, ctx) {
     ctx = isObj(ctx) ? ctx : {};
@@ -451,6 +453,9 @@
     } else if (state === 'returned') {
       const at = fmtTs(q.returnedAt);
       banners.push({ kind: 'state', text: 'Returned' + (at ? ' on ' + at : '') + '. Waiting for Sales to revise.' });
+    } else if (state === 'withdrawn') {
+      const at = fmtTs(q.withdrawnAt);
+      banners.push({ kind: 'state', text: 'Withdrawn by Sales' + (at ? ' on ' + at : '') + ' to edit the quote. It comes back to you when it is sent again. Nothing to do now.' });
     } else if (state === 'superseded') {
       banners.push({ kind: 'state', text: 'Superseded: a newer revision' + (trim(q.supersededByNumber) ? ' (' + trim(q.supersededByNumber) + ')' : '') + ' was filed. This one is kept for history and is not waiting for approval.' });
     } else if (state === 'other') {

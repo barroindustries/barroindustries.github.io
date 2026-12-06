@@ -898,6 +898,7 @@ window.quoteApprovalBadge = function (q) {
     pending:        { cls: 'badge-orange', label: 'Pending approval' },
     needs_revision: { cls: 'badge-orange', label: 'Returned' },
     rejected:       { cls: 'badge-red',    label: 'Rejected' },
+    withdrawn:      { cls: 'badge-gray',   label: 'Withdrawn', title: 'You took the request back to edit it; send it for approval again when ready' },   // owner 2026-12-07
   })[q.approvalStatus] || null;
 };
 // QUOTE-APPROVAL-LINK-SPEC-2026-11-20 §5.2 — the approval buttons of the Quotes list (Barro Kitchens cards and the Brilliant Steel rows). A quote "went through approval" when it
@@ -910,8 +911,13 @@ window.quoteApprovalButtonsHtml = function (q, coll) {
   const count = Number(q.approvalThread && q.approvalThread.count) || 0;
   // QUOTE-PRESIDENT-FIGURES-SPEC §10: a quote returned with the President's prices (and still reopenable) offers the one-tap "Apply President's figures" before the review button
   const applyFig = q.approvalStatus === 'needs_revision' && q.editableState && q.presidentFigures && Number(q.presidentFigures.changed) > 0;
+  // owner 2026-12-07: the sender may take a waiting request back (Withdraw), then edit and send the same quote again (Edit & send again)
+  const QW = window.QuoteWithdraw, me = (typeof currentUser !== 'undefined' && currentUser) ? currentUser.uid : '';
+  const canW = !!(QW && QW.canWithdraw(q, me)), canR = !!(QW && q.editableState && QW.canResubmit(q, me));
   return (q.approvalStatus === 'pending_review'
       ? '<button type="button" class="btn-secondary btn-sm q-approval-link-btn"' + a + ' data-qno="' + escHtml(q.fileName || q.quoteNumber || '') + '" data-client="' + escHtml(q.clientName || '') + '">Approval link</button>' : '')
+    + (canW ? '<button type="button" class="btn-secondary btn-sm q-approval-withdraw-btn"' + a + ' title="Take the request back from the President to edit the quote">Withdraw request</button>' : '')
+    + (canR ? '<button type="button" class="btn-primary btn-sm q-approval-resubmit-btn"' + a + ' title="Open it in the builder, edit, then send it for approval again (same number)">Edit &amp; send again</button>' : '')
     + (applyFig ? '<button type="button" class="btn-primary btn-sm q-approval-apply-btn"' + a + '>Apply President\'s figures</button>' : '')
     + (q.reviewRequestedAt
       ? '<button type="button" class="btn-secondary btn-sm q-approval-open-btn"' + a + '>Review &amp; comments' + (count ? ' (' + count + ')' : '') + '</button>' : '');
@@ -925,6 +931,8 @@ window.quoteReturnedNoteHtml = function (q) {
 };
 window.bindQuoteApprovalButtons = function (container) {
   container.querySelectorAll('.q-approval-link-btn').forEach(b => b.addEventListener('click', e => { const d = e.currentTarget.dataset; window.showQuoteApprovalLink({ coll: d.coll, id: d.id, quoteNumber: d.qno, clientName: d.client }); }));
+  container.querySelectorAll('.q-approval-withdraw-btn').forEach(b => b.addEventListener('click', e => { const d = e.currentTarget.dataset; window.withdrawQuoteApproval(d.coll, d.id, { onDone: () => { try { if (typeof dbCacheInvalidate === 'function') dbCacheInvalidate('all-quotes'); navigateTo(window.currentPage || 'sales'); } catch (_) {} } }); }));
+  container.querySelectorAll('.q-approval-resubmit-btn').forEach(b => b.addEventListener('click', e => { const d = e.currentTarget.dataset; window.reopenQuoteFromDoc(d.coll, d.id, d.coll === 'bk_quotes' ? 'bk-quote-builder' : 'bs-quote-builder'); }));
   container.querySelectorAll('.q-approval-open-btn').forEach(b => b.addEventListener('click', e => { const d = e.currentTarget.dataset; navigateTo('quote-approval', { subtab: window.quoteApprovalRefOf(d.coll, d.id) }); }));
   // the same two lines as the review page's button: open the builder on the returned quote and apply his figures once it has loaded (the builder shows Undo)
   container.querySelectorAll('.q-approval-apply-btn').forEach(b => b.addEventListener('click', e => { const d = e.currentTarget.dataset; window._qbFiguresAutoApply = true; window.reopenQuoteFromDoc(d.coll, d.id, d.coll === 'bk_quotes' ? 'bk-quote-builder' : 'bs-quote-builder'); }));
@@ -2440,7 +2448,8 @@ async function renderBSQuotationsSummary(container, currentUser, currentRole) {
     const forApproval   = all.filter(q=>q.status==='pending_approval'||q.approvalStatus==='pending_review'||q.status==='sent');
     const filed         = all.filter(q=>q.status==='filed'||q.approvalStatus==='approved');
     const drafts        = all.filter(q=>!q.status||q.status==='draft');
-    const needsRevision = all.filter(q=>q.status==='needs_revision'||q.approvalStatus==='needs_revision');
+    // owner 2026-12-07: a request its sender withdrew waits on Sales too (edit, then send again), so it sits with the returned ones
+    const needsRevision = all.filter(q=>q.status==='needs_revision'||q.approvalStatus==='needs_revision'||q.status==='withdrawn');
     const rejected      = all.filter(q=>q.approvalStatus==='rejected'||q.status==='rejected');
     // v12 WS31 Spec 10 — "filed but no Sales Order yet" staleness, pure client-side
     // over rows this screen already fetched. Zero new reads.

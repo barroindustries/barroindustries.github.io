@@ -1547,7 +1547,7 @@ describe('8 · static pins', () => {
   const code = (src) => src.replace(/\/\*[\s\S]*?\*\//g, '').replace(/(^|[^:\\'"])\/\/[^\n]*/g, '$1');
   it('the builder: no approval-link panel hook any more, approvalWhy rides the approval ENVELOPE (not the payload), the badge posts QB_SHOW_APPROVAL_LINK, the badge is clickable in both modes', () => {
     assert.equal(/flow\.showApprovalLink/.test(BUILDER), false);
-    assert.match(BUILDER, /window\.parent\.postMessage\(\{ type:'QUOTE_APPROVAL_REQUESTED', payload: quotePayload, draftDocId: savedDraftDocId, costSidecar: quoteCostSidecar, approvalWhy \}, window\.location\.origin\);/);
+    assert.match(BUILDER, /window\.parent\.postMessage\(\{ type:'QUOTE_APPROVAL_REQUESTED', payload: quotePayload, draftDocId: savedDraftDocId, costSidecar: quoteCostSidecar, approvalWhy,\n\s*\.\.\.\(reopenWithdrawn && reopenSourceDocId \? \{ resubmitDocId: reopenSourceDocId, resubmitColl: reopenSourceCollection \} : \{\}\) \}, window\.location\.origin\);/);   // 2026-12-07: a withdrawn request names its doc
     assert.match(BUILDER, /const approvalWhy = \{ reasons: d7On\(\) \? \(\(\(D7\.h\('flow\.approvalRequired'\) \|\| \{\}\)\.reasons\) \|\| \[\]\) : \[\],\s*text: String\(reviewBlockReason\(\) \|\| ''\),\s*ticked: !!document\.getElementById\('reqApprovalCheck'\)\?\.checked \};/);
     assert.equal((BUILDER.match(/approvalWhy/g) || []).length, 2, 'built once, posted once');
     assert.equal(/function buildQuotePayload[\s\S]{0,12000}approvalWhy/.test(BUILDER.slice(BUILDER.indexOf('function buildQuotePayload'), BUILDER.indexOf('function buildQuotePayload') + 9000)), false, 'never part of buildQuotePayload()');

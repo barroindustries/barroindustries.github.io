@@ -338,7 +338,7 @@ window.QuoteThread = {
     o = (o && typeof o === 'object') ? o : {};
     const q = (o.q && typeof o.q === 'object') ? o.q : {};
     const quoteId = String(o.quoteId == null ? '' : o.quoteId);
-    const KINDS = ['comment', 'returned', 'approved', 'submitted', 'figures', 'applied'];
+    const KINDS = ['comment', 'returned', 'approved', 'submitted', 'figures', 'applied', 'withdrawn'];
     const rows = o.role === 'president' ? window.QuoteThread.lines(o.lines) : [];
     const out = {
       threadKey: window.QuoteThread.keyOf(o.coll, q, quoteId),

@@ -43,6 +43,7 @@
     { id: 'lost',              label: 'Lost',              badge: 'badge-gray'   },
     { id: 'expired',           label: 'Expired',           badge: 'badge-red'    },
     { id: 'superseded',        label: 'Superseded',        badge: 'badge-gray'   },   // owner 2026-11-25: a newer revision was filed
+    { id: 'withdrawn',         label: 'Withdrawn',         badge: 'badge-gray'   },   // owner 2026-12-07: its sender took the request back to edit it
   ];
 
   // ── IT domains ──────────────────────────────────────────────────────

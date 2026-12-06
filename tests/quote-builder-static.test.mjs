@@ -255,8 +255,13 @@ describe('static — the script tags, the tutorial, the letterhead', () => {
 
   it('TUTORIAL_VERSION is 52: the newest What\'s New entry is version 52 (the approval link to the quote itself, QUOTE-APPROVAL-LINK-SPEC-2026-11-20), then 51 (the Barro Kitchens configurators in the live builder, dated the day they open), then 50 (Preview\'s Back to the form stays on screen, owner Q70); entry 49 (the timeline rule, quotations "as issued", the printed page tail), 48 (the selling document) and 47 (the 316 percentage), 46 (the line titles and the staff-only Material row), 45 (five more configurable products), 44 (the partner portal is retired) and 43 stay as history', () => {
     const b = makeEnv();
-    assert.equal(b.run('TUTORIAL_VERSION'), 55);
+    assert.equal(b.run('TUTORIAL_VERSION'), 56);
     const wn52 = b.plain('WHATS_NEW');
+    // 56 — 2026-12-07: withdraw a request for approval, edit, send the same quote again. Plain language, no figure.
+    assert.equal(wn52[0].ver, 56); assert.equal(wn52[0].date, '2026-12-07'); assert.equal(wn52[0].kc, true);
+    for (const must of ['Withdraw request', 'same number', 'Edit & send again']) assert.ok(wn52[0].items.join(' ').includes(must), `What's New 56 does not say: ${must}`);
+    assert.equal(/₱\s*\d|PHP\s*\d|\bpesos?\b|Firestore|rules|CSS/i.test(wn52[0].items.join(' ')), false, 'What\'s New 56: plain user language, no figure');
+    wn52.shift();
     // 55 — 2026-12-06: photos print, fewer pages with nothing left out, approval submit fixes. Plain language, no figure.
     assert.equal(wn52[0].ver, 55); assert.equal(wn52[0].date, '2026-12-06'); assert.equal(wn52[0].items.length, 3);
     for (const must of ['Photos print in the PDF', 'Fewer pages, nothing left out', 'No part is ever split across two pages', 'can no longer be submitted twice']) assert.ok(wn52[0].items.join(' ').includes(must), `What's New 55 does not say: ${must}`);

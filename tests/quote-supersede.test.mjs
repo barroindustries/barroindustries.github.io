@@ -290,7 +290,7 @@ describe('3 · a superseded quote drops out of the pending lists and cannot be d
   });
   it('the quote review page shows a superseded quote as "Superseded", never as pending', () => {
     const QA = read('js/screens/quote-approval.js');
-    assert.match(QA, /if \(st === 'superseded' \|\| ap === 'superseded' \|\| q\.supersededBy\) return 'superseded';[^\n]*\n\s*if \(ap === 'pending_review'/);
+    assert.match(QA, /if \(st === 'superseded' \|\| ap === 'superseded' \|\| q\.supersededBy\) return 'superseded';[^\n]*\n\s*if \(st === 'withdrawn' \|\| ap === 'withdrawn'\) return 'withdrawn';[^\n]*\n\s*if \(ap === 'pending_review'/);   // 2026-12-07: withdrawn sits between them
     assert.match(read('js/ui-status-meta.js'), /\{ id: 'superseded',\s+label: 'Superseded'/);
   });
 });
@@ -347,7 +347,7 @@ describe('5 · firestore.rules — the filer may close the older revision\'s req
       /exists\(\/databases\/\$\(database\)\/documents\/\$\(coll\)\/\$\(by\)\)/, /get\(\/databases\/\$\(database\)\/documents\/\$\(coll\)\/\$\(by\)\)\.data\.get\('createdBy', ''\) == request\.auth\.uid/]) assert.match(fn, re);
   });
   it('is OR-ed into update beside the admin arms, which are unchanged; create and delete are unchanged', () => {
-    assert.match(BLOCK, /allow update: if isAuth\(\) && \( isSeniorAdmin\(\) \|\| \(isAdmin\(\) && resource\.data\.get\('type', ''\) in \['signup', 'attendance', 'submission', 'review-task', 'leave'\]\) \|\| supersedeByFilerOk\(\) \);/);
+    assert.match(BLOCK, /allow update: if isAuth\(\) && \( isSeniorAdmin\(\) \|\| \(isAdmin\(\) && resource\.data\.get\('type', ''\) in \['signup', 'attendance', 'submission', 'review-task', 'leave'\]\) \|\| supersedeByFilerOk\(\) \|\| withdrawByFilerOk\(\) \);/);   // 2026-12-07: the sender's withdraw arm beside it
     assert.match(BLOCK, /allow delete: if isAuth\(\) && isAdmin\(\);/);
     assert.match(BLOCK, /request\.resource\.data\.get\('status', ''\) == 'pending' && request\.resource\.data\.get\('type', ''\) in \['bs_quote'\]/);
   });
