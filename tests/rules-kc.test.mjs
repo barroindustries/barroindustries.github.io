@@ -178,7 +178,8 @@ describe('the blocks the build leans on did not move (sha256 of the block text a
   // material_prices: the old BOM type-ahead list, untouched. If one of these changes on purpose, re-pin it here and say why in the commit.
   const PIN = {
     'match /material_prices/{docId}': '16285b573bc55a56922299e2b2c69517c3484c7fb7f8abc6cf45bbf3d693070a',
-    'match /quote_costs/{id}': '2426758c526b0b6ff08f90b27635a402e065e5b6783ef6fbca441e8de951b233',
+    // re-pinned 2026-12-06 (security review): agent-only arm became isOfficeStaff() — worker logins see only their own sidecars.
+    'match /quote_costs/{id}': 'fb54a2c93756093da96afada6b6d75d93547dedf545e0a7d3abc86db622cdec6',
     'match /settings/{docId}': '9e15d4fb4c33b496788707b55c38e48c04ac2841538639ae599050bd31408077',
   };
   for (const [head, want] of Object.entries(PIN)) {

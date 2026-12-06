@@ -52,7 +52,7 @@ function salesAllowList() {
 describe('WP0 sales_orders create', () => {
   it('create requires createdBy == the caller AND a pending status', () => {
     const create = norm(SO.match(/allow create:([\s\S]*?);/)[1]);
-    assert.match(create, /^if isAuth\(\) && request\.resource\.data\.createdBy == request\.auth\.uid && request\.resource\.data\.get\('status', 'pending'\) == 'pending'$/);
+    assert.match(create, /^if isAuth\(\) && hasProfile\(\) && request\.resource\.data\.createdBy == request\.auth\.uid && request\.resource\.data\.get\('status', 'pending'\) == 'pending'$/);
   });
   it('read and delete are unchanged (any staff with a profile reads; only the President deletes)', () => {
     assert.match(norm(SO), /allow read: if isAuth\(\) && \( resource\.data\.createdBy == request\.auth\.uid \|\| hasProfile\(\) \);/);
@@ -169,7 +169,7 @@ describe('WP0 job_projects money keys', () => {
   it('the other job_projects rules are untouched (read, create, delete)', () => {
     const t = norm(JP);
     assert.match(t, /allow read: if isAuth\(\) && \(resource\.data\.createdBy == request\.auth\.uid \|\| hasProfile\(\)\);/);
-    assert.match(t, /allow create: if isAuth\(\) && request\.resource\.data\.createdBy == request\.auth\.uid;/);
+    assert.match(t, /allow create: if isAuth\(\) && hasProfile\(\) && request\.resource\.data\.createdBy == request\.auth\.uid;/);   // + hasProfile() 2026-12-06
     assert.match(t, /allow delete: if isAuth\(\) && isAdmin\(\);/);
   });
   it('no client code updates job_projects.contractAmount (the rule would deny a non-finance writer)', () => {

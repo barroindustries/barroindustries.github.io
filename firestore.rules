@@ -262,11 +262,11 @@ service cloud.firestore {
     match /_counters/{docId} {
       allow read:  if isAuth();
       // [RN-34] v14 re-audit fix — monotonic-only: the new count may never -> docs/firestore-rules-notes.md#rn-34
-      allow write: if isAuth() && hasProfile()
-        && (request.resource == null || (
-          isNonNegNumber(request.resource.data.get('count', 0))
-          && (resource == null || request.resource.data.get('count', 0) >= resource.data.get('count', 0))
-        ));
+      // SEC-2026-12-06: create/update only, never delete (a delete reset employee/worker numbering).
+      allow create, update: if isAuth() && hasProfile()
+        && isNonNegNumber(request.resource.data.get('count', 0))
+        && (resource == null || request.resource.data.get('count', 0) >= resource.data.get('count', 0));
+      allow delete: if false;
     }
 
     // ── Posts ─
@@ -493,7 +493,8 @@ service cloud.firestore {
     match /notifications/{uid}/{document=**} {
       allow read, update, delete: if isAuth() && isOwner(uid);
       // [RN-41] Cross-user create stays open (broadcast helpers deliver in -> docs/firestore-rules-notes.md#rn-41
-      allow create: if isAuth()
+      // SEC-2026-12-06: the sender must be a staff profile (an account with no profile could push to anyone).
+      allow create: if isAuth() && hasProfile()
         // [RN-42] PAYSLIP-OVERHAUL-SPEC.md §5 — `month` (YYYY-MM) lets a pay -> docs/firestore-rules-notes.md#rn-42
         && request.resource.data.keys().hasOnly(['title','body','icon','type','link','read','createdAt','dedupKey','taskId','chatId','senderUid','month','meetingId'])
         && request.resource.data.read == false
@@ -831,7 +832,7 @@ service cloud.firestore {
       }
       match /comments/{commentId} {
         allow read:   if isAuth() && (hasProfile() || taskAssignee());
-        allow create: if isAuth() && request.resource.data.authorId == request.auth.uid;
+        allow create: if isAuth() && hasProfile() && request.resource.data.authorId == request.auth.uid;
         allow update, delete: if isAuth() && (
           resource.data.authorId == request.auth.uid || isAdmin()
         );
@@ -1339,7 +1340,7 @@ service cloud.firestore {
       allow read: if isAuth() && (
         resource.data.createdBy == request.auth.uid || isMoneyAdmin()
       );
-      allow create: if isAuth() && request.resource.data.createdBy == request.auth.uid;
+      allow create: if isAuth() && hasProfile() && request.resource.data.createdBy == request.auth.uid;
       // [RN-90] Owners may edit their own expense details but not approve -> docs/firestore-rules-notes.md#rn-90
       allow update: if isAuth() && (
         isMoneyAdmin() ||
@@ -1356,7 +1357,7 @@ service cloud.firestore {
       allow read: if isAuth() && (
         resource.data.createdBy == request.auth.uid || isAdmin()
       );
-      allow create: if isAuth() && request.resource.data.createdBy == request.auth.uid;
+      allow create: if isAuth() && hasProfile() && request.resource.data.createdBy == request.auth.uid;
       allow update: if isAuth() && isAdmin();
       allow delete: if isAuth() && isAdmin();
 
@@ -1508,12 +1509,14 @@ service cloud.firestore {
     // the sidecars of quotes they saved themselves (createdBy, stamped by the
     // QB bridge in js/app.js); every other profile keeps company-wide access.
     match /quote_costs/{id} {
+      // SEC-2026-12-06: worker (hrManagedAccount) logins are held to their own sidecars too —
+      // cost build-ups are quote data, office staff only (owner ruling 2026-11-20).
       allow read, delete: if isAuth() && hasProfile()
-        && (getRole() != 'agent' || resource.data.get('createdBy', '') == request.auth.uid);
+        && (isOfficeStaff() || resource.data.get('createdBy', '') == request.auth.uid);
       allow create: if isAuth() && hasProfile()
-        && (getRole() != 'agent' || request.resource.data.get('createdBy', '') == request.auth.uid);
+        && (isOfficeStaff() || request.resource.data.get('createdBy', '') == request.auth.uid);
       allow update: if isAuth() && hasProfile()
-        && (getRole() != 'agent'
+        && (isOfficeStaff()
             || (resource.data.get('createdBy', '') == request.auth.uid
                 && request.resource.data.get('createdBy', '') == request.auth.uid));
     }
@@ -1742,7 +1745,7 @@ service cloud.firestore {
     // [RN-101] Projects ─ -> docs/firestore-rules-notes.md#rn-101
     match /projects/{docId} {
       allow read: if isAuth() && hasProfile();
-      allow create: if isAuth();
+      allow create: if isAuth() && hasProfile();
       // [RN-102] Creator/admin can edit anything; finance (role or Finance- -> docs/firestore-rules-notes.md#rn-102
       allow update: if isAuth() && (
         resource.data.get('createdBy', '') == request.auth.uid || isAdmin() || canFinance() || canDesign()
@@ -1803,7 +1806,7 @@ service cloud.firestore {
     // [RN-105] IT collections ─ -> docs/firestore-rules-notes.md#rn-105
     match /it_tickets/{docId} {
       allow read: if isAuth() && hasProfile();
-      allow create: if isAuth();
+      allow create: if isAuth() && hasProfile();
       allow update: if isAuth() && (
         resource.data.get('createdBy', '') == request.auth.uid || canIt()
       );
@@ -2449,7 +2452,7 @@ service cloud.firestore {
       allow read:   if isAuth() && (
         resource.data.createdBy == request.auth.uid || hasProfile()
       );
-      allow create: if isAuth() && request.resource.data.createdBy == request.auth.uid
+      allow create: if isAuth() && hasProfile() && request.resource.data.createdBy == request.auth.uid
         && request.resource.data.get('status', 'pending') == 'pending';
       // Sales (creator or Sales dept): payment fields until confirmed, hand-off fields after. Never money totals.
       function soDiff() { return request.resource.data.diff(resource.data).affectedKeys(); }
@@ -2512,7 +2515,7 @@ service cloud.firestore {
     // Internal staff read + manage all.
     match /job_projects/{docId} {
       allow read:   if isAuth() && (resource.data.createdBy == request.auth.uid || hasProfile());
-      allow create: if isAuth() && request.resource.data.createdBy == request.auth.uid;
+      allow create: if isAuth() && hasProfile() && request.resource.data.createdBy == request.auth.uid;
       // v12 WS36 — money keys need books access; stage/timeline/documents/tracking
       // edits stay open to internal staff exactly as before (affectedKeys diff, so
       // writes not touching money keys are unaffected).
@@ -2545,7 +2548,14 @@ service cloud.firestore {
           && get(/databases/$(database)/documents/sales_orders/$(request.resource.data.get('orderId', ''))).data.get('createdBy', '') == request.auth.uid
         )
       );
-      allow update: if isAuth() && hasProfile();
+      // SEC-2026-12-06: staff move the status (syncOrderTracking); only an admin rewrites the rest of the
+      // public page (client name, scope, note). Worker logins: status + stage stamps only (no pesos).
+      allow update: if isAuth() && hasProfile() && (
+        isAdmin()
+        || ( isOfficeStaff()
+             && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status', 'stageStamps', 'paid', 'balance', 'updatedAt']) )
+        || request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status', 'stageStamps', 'updatedAt'])
+      ) && isBoundedString(request.resource.data.get('status', ''), 40);
       allow delete: if isAuth() && isAdmin();
     }
 
@@ -2649,16 +2659,21 @@ service cloud.firestore {
     // ── Suggestions ─
     match /suggestions/{docId} {
       allow read: if isAuth() && isAdmin();
-      allow create: if isAuth();
+      allow create: if isAuth() && hasProfile();
       allow update, delete: if isAuth() && isAdmin();
     }
 
     // [RN-154] Client CRM — UNIFIED (v12 WS32) ─ -> docs/firestore-rules-notes.md#rn-154
     match /clients/{docId} {
       allow read:   if isAuth() && hasProfile() && isOfficeStaff();   // office staff only (2026-11-20)
-      allow create, update: if isAuth() && hasProfile()
+      // SEC-2026-12-06: office staff only (read was already office-only). Any other profile may only
+      // stamp stage 'won' (production.js / departments.js mark a client Won when a job is created).
+      allow create, update: if isAuth() && hasProfile() && isOfficeStaff()
         && request.resource.data.get('name', '') is string
         && request.resource.data.get('name', '') != '';
+      allow update: if isAuth() && hasProfile()
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['stage', 'updatedAt'])
+        && request.resource.data.get('stage', '') == 'won';
       allow delete: if isAuth() && isAdmin();
     }
     // Legacy archives (records-forever directive): staff read, admin-only write

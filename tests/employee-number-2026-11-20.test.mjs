@@ -40,7 +40,9 @@ describe('nextEmployeeNumber', () => {
 describe('both allocation paths use it', () => {
   it('no raw "count + 1" employee allocation is left in functions/index.js', () => {
     assert.ok(!/const next = \((?:c|counter)\.exists \? (?:c|counter)\.data\(\)\.count : 0\) \+ 1;/.test(INDEX));
-    assert.equal((INDEX.match(/staff\.nextEmployeeNumber\(/g) || []).length, 2);
-    assert.equal((INDEX.match(/t\.get\(db\.collection\('users'\)\.select\('employeeId'\)\)/g) || []).length, 2);
+    // 2026-12-06 security review: the Auth trigger's Path B no longer mints a profile (an account nobody
+    // approved is disabled instead), so createStaffAccount is the one server allocation left.
+    assert.equal((INDEX.match(/staff\.nextEmployeeNumber\(/g) || []).length, 1);
+    assert.equal((INDEX.match(/t\.get\(db\.collection\('users'\)\.select\('employeeId'\)\)/g) || []).length, 1);
   });
 });

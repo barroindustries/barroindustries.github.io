@@ -54,11 +54,12 @@ describe('D1 quote_costs: a Sales Agent reaches only their own cost sidecars', (
   it('there is no blanket read/write statement any more', () => {
     assert.ok(!/allow read, write:/.test(blk), 'the any-profile read,write statement is back');
   });
+  // 2026-12-06: isOfficeStaff() replaces getRole() != 'agent' — worker (hrManagedAccount) logins are held to their own too.
   it('read and delete: an agent only where createdBy is them', () => {
-    assert.match(allow(blk, 'read, delete'), /getRole\(\) != 'agent' \|\| resource\.data\.get\('createdBy', ''\) == request\.auth\.uid/);
+    assert.match(allow(blk, 'read, delete'), /isOfficeStaff\(\) \|\| resource\.data\.get\('createdBy', ''\) == request\.auth\.uid/);
   });
   it('create: an agent must stamp themselves as createdBy', () => {
-    assert.match(allow(blk, 'create'), /getRole\(\) != 'agent' \|\| request\.resource\.data\.get\('createdBy', ''\) == request\.auth\.uid/);
+    assert.match(allow(blk, 'create'), /isOfficeStaff\(\) \|\| request\.resource\.data\.get\('createdBy', ''\) == request\.auth\.uid/);
   });
   it('update: an agent may neither take over nor give away a sidecar', () => {
     const u = allow(blk, 'update');

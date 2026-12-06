@@ -334,7 +334,7 @@ function buildAdoptedUserDoc(p, uid, email, FieldValue) {
 exports.createUserDocOnAuthCreate = functions.auth.user().onCreate(async (user) => {
   const db = admin.firestore();
   const userRef    = db.collection('users').doc(user.uid);
-  const counterRef = db.collection('_counters').doc('employees');
+  let pathB = false;   // set inside the transaction: no approved profile for this account
   const email = (user.email || '').trim();
 
   try {
@@ -381,6 +381,7 @@ exports.createUserDocOnAuthCreate = functions.auth.user().onCreate(async (user) 
     }
 
     await db.runTransaction(async (t) => {
+      pathB = false;   // a retried transaction starts clean
       const existing = await t.get(userRef);
       if (existing.exists) {
         // Real doc already created by an in-app flow. If a stale pending
@@ -418,27 +419,23 @@ exports.createUserDocOnAuthCreate = functions.auth.user().onCreate(async (user) 
           '. Falling back to a default profile and leaving it in place.');
       }
 
-      // Path B — brand-new account (e.g. added straight in the Auth console):
-      // mint a default employee profile with a fresh employee id.
-      const counter = await t.get(counterRef);
-      const inUse = await t.get(db.collection('users').select('employeeId'));
-      const { next, employeeId: empId } = staff.nextEmployeeNumber(counter.exists ? counter.data().count : 0,
-        inUse.docs.map((d) => d.get('employeeId')), new Date().getFullYear());
-      t.set(counterRef, { count: next }, { merge: true });
-      t.set(userRef, {
-        uid: user.uid,
-        email,
-        displayName: user.displayName || (email ? email.split('@')[0] : 'New Employee'),
-        role: 'employee',
-        departments: [],
-        title: '',
-        employeeId: empId,
-        photoUrl: '',
-        startDate: new Date().toISOString().slice(0, 10),
-        createdAt: admin.firestore.FieldValue.serverTimestamp(),
-        createdVia: 'auth-trigger'
-      });
+      // Path B — an Auth account nobody approved (SEC-2026-12-06). It used to get
+      // a default 'employee' profile here, which meant that if the project's
+      // email sign-up was ever switched on, ANY stranger holding the public web
+      // API key could create an account and read every hasProfile()-gated
+      // collection (clients, orders, projects, tasks). Every legitimate route
+      // writes users/{uid} BEFORE the Auth account exists (createStaffAccount,
+      // the approved-signup placeholder → Path A), so nothing real lands here.
+      // Now: no profile, and the account is disabled below. Staff are added in
+      // the app, never straight in the Auth console.
+      pathB = true;
     });
+    if (pathB) {
+      console.error('[createUserDocOnAuthCreate] SEC: Auth account ' + user.uid + ' (' + (email || 'no email') +
+        ') has no approved profile — NOT creating one, disabling the account. Add staff from the app.');
+      try { await admin.auth().updateUser(user.uid, { disabled: true }); }
+      catch (e) { console.error('[createUserDocOnAuthCreate] could not disable ' + user.uid, (e && (e.code || e.message)) || e); }
+    }
   } catch (err) {
     console.error('[createUserDocOnAuthCreate] failed for', user.uid, err);
   }
