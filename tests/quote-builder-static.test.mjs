@@ -255,9 +255,10 @@ describe('static — the script tags, the tutorial, the letterhead', () => {
 
   it('TUTORIAL_VERSION is 52: the newest What\'s New entry is version 52 (the approval link to the quote itself, QUOTE-APPROVAL-LINK-SPEC-2026-11-20), then 51 (the Barro Kitchens configurators in the live builder, dated the day they open), then 50 (Preview\'s Back to the form stays on screen, owner Q70); entry 49 (the timeline rule, quotations "as issued", the printed page tail), 48 (the selling document) and 47 (the 316 percentage), 46 (the line titles and the staff-only Material row), 45 (five more configurable products), 44 (the partner portal is retired) and 43 stay as history', () => {
     const b = makeEnv();
-    assert.equal(b.run('TUTORIAL_VERSION'), 57);
+    assert.equal(b.run('TUTORIAL_VERSION'), 58);
     const wn52 = b.plain('WHATS_NEW');
     // 56 — 2026-12-07: withdraw a request for approval, edit, send the same quote again. Plain language, no figure.
+    assert.equal(wn52[0].ver, 58); assert.equal(wn52[0].date, '2026-12-17'); assert.equal(wn52[0].kc, true); assert.match(wn52[0].items.join(' '), /stated once, in the Warranty term/); wn52.shift();
     assert.equal(wn52[0].ver, 57); assert.equal(wn52[0].date, '2026-12-17'); assert.equal(wn52[0].kc, true); assert.match(wn52[0].items.join(' '), /attached photos now always show/); wn52.shift();
     assert.equal(wn52[0].ver, 56); assert.equal(wn52[0].date, '2026-12-07'); assert.equal(wn52[0].kc, true);
     for (const must of ['Withdraw request', 'same number', 'Edit & send again']) assert.ok(wn52[0].items.join(' ').includes(must), `What's New 56 does not say: ${must}`);
@@ -3552,12 +3553,12 @@ describe('SELLING QUOTE — "Our standard", the summary strip and the dimension 
     const b = sellBuilder();
     const html = stdOf(b);
     assert.equal(b.el('standardPage').classList.contains('has-std'), true);
-    assert.deepEqual(headings(html), ['Materials &amp; finishes', 'Standard construction', 'Warranty &amp; after-sales', 'How we work', 'References', 'Registrations']);
+    assert.deepEqual(headings(html), ['Materials &amp; finishes', 'Standard construction', 'How we work', 'References', 'Registrations'], 'no warranty block since 2026-12-17: the Warranty term states it');
     assert.ok(html.includes('<div class="std-title">Our standard</div><div class="std-meta">Barro Kitchens, by Barro Industries OPC</div>'));
     assert.ok(html.includes('<p>Our standard material is SS304 food-grade stainless steel. SS316 laboratory grade is available on request. Standard finish: hairline. Brushed, mirror or satin on request.</p>'));
     assert.deepEqual([...html.matchAll(/<li><strong>([^<]*)<\/strong> — ([^<]*)<\/li>/g)].map((m) => m[1]), ['Preparation table', 'Sink', 'Stove', 'Range hood', 'Rack'], 'five distinct families, in line order — the catalogue lines add none');
     assert.ok(html.includes('<li><strong>Rack</strong> — SS304 stainless steel · 1.2 mm shelves · square-tube frame · on wheels</li>'));
-    assert.ok(html.includes(`<p>${WARRANTY_SERVICE}</p>`) && !html.includes('KitchenShield'));
+    assert.ok(!html.includes(WARRANTY_SERVICE) && !html.includes('KitchenShield'), 'the warranty is stated once, in the Warranty term');
     assert.ok(html.includes('<ol><li>Site measurement and design</li><li>Fabrication in our shop</li><li>Delivery</li><li>Installation and commissioning</li><li>Turnover and after-sales service</li></ol>'));
     assert.ok(html.includes('<p>Institutional clients include DMMMSU and ISPSC.</p>') && html.includes('<p>Barro Industries OPC is SEC-registered, VAT-registered and PhilGEPS-registered.</p>'));
     assert.equal(html.includes('std-contact'), false, 'the contact line is the thank-you block that closes the page (layoutDocTail()), not a second copy inside it');
@@ -3569,8 +3570,10 @@ describe('SELLING QUOTE — "Our standard", the summary strip and the dimension 
 
   it('the full-kitchen plan adds the KitchenShield paragraph to the warranty block — on that plan only; Barro Industries names itself "Barro Industries"', () => {
     const ks = sellBuilder(sampleItems(), { plan: 'kitchenshield12' });
-    assert.ok(stdOf(ks).includes(`<p>${WARRANTY_SERVICE}</p><p>KitchenShield™ preventive maintenance service (PMS) for 12 months is offered with this project at a discounted rate.</p>`));
-    assert.equal(stdOf(sellBuilder(sampleItems(), { plan: 'service6' })).includes('KitchenShield'), false);
+    // since 2026-12-17 the page has no warranty block: the Warranty TERM carries the service warranty and, on the full-kitchen plan only, the KitchenShield sentence
+    assert.equal(stdOf(ks).includes('KitchenShield') || stdOf(ks).includes(WARRANTY_SERVICE), false);
+    assert.equal(ks.run('warrantyTermText()'), `${WARRANTY_SERVICE} KitchenShield™ preventive maintenance service (PMS) for 12 months is offered with this project at a discounted rate.`);
+    assert.equal(sellBuilder(sampleItems(), { plan: 'service6' }).run('warrantyTermText()'), WARRANTY_SERVICE);
     const bi = sellBuilder(sampleItems(), { co: 'BI' });
     assert.ok(stdOf(bi).includes('<div class="std-meta">Barro Industries</div>'));
   });
@@ -4030,7 +4033,8 @@ describe('TIMELINE — lead = max(25, 12 + 3 × ⌊materials ÷ ₱20,000⌋) wo
   });
 
   it('EXACTLY which totals move: none while the typed lead is not a shortening (blank, the auto days, longer) — and, when it is, ONLY the priority surcharge (+2% of the net, charged before VAT): ₱433,300 → +₱8,666, grand ₱485,296 → ₱495,001.92', () => {
-    const pack = (b) => JSON.stringify({ totals: money(b), totalsTbl: b.el('totalsTbl').innerHTML, paymentSummary: b.el('paymentSummary').innerHTML.replace(/\([A-Z][a-z]+ \d+, \d{4}\)|estimated [A-Z][a-z]+ \d+, \d{4}/g, ''), prices: priceFields(b) });
+    // (the folded Payment Terms sentence, 2026-12-17, prints on the new rule and not "as issued": wording, not money — stripped below)
+    const pack = (b) => JSON.stringify({ totals: money(b), totalsTbl: b.el('totalsTbl').innerHTML, paymentSummary: b.el('paymentSummary').innerHTML.replace(/\([A-Z][a-z]+ \d+, \d{4}\)|estimated [A-Z][a-z]+ \d+, \d{4}/g, '').replace(' All payments are non-refundable once fabrication has commenced.', ''), prices: priceFields(b) });
     const run = (o, lead) => { const b = timelineBuilder(0, { ...o, lead }); b.el('showVat').checked = true; b.run('renderItems(); renderTimeline(); renderTotals();'); return b; };
     // no shortening: the same JSON under the new rule, the earlier rule and "as issued" (only the completion DATE in the payment note differs — it is blanked out above)
     for (const lead of ['', 29, 30, 60]) {                    // (14 IS a shortening under the new rule: below)
@@ -4457,5 +4461,49 @@ describe('QUOTE-PRESIDENT-FIGURES-SPEC 7 · the builder: engine mode and the Pre
     const c = mk('', [line({ priceBy: { role: 'president' } })]); c.run('resetPricesToComputed()'); assert.equal(c.plain('"priceBy" in items[0]'), false);
     const src = fs.readFileSync(path.join(ROOT, 'qb/d7/d7-pricing.js'), 'utf8'); assert.equal((src.match(/delete i\.priceBy/g) || []).length, 2, 'the D7 "back to the formula" paths drop it too');
     assert.match(fnText('applyCostBasedToAll'), /delete i\.priceBy/);
+  });
+});
+
+describe('SELLING QUOTE — no repeated text (owner 2026-12-17: "lessen the page count")', () => {
+  const CLAUSE = 'All payments are non-refundable once fabrication has commenced.';
+  const payNote = (b) => (b.el('paymentSummary').innerHTML.match(/<div class="pay-note">([^<]*)<\/div>\s*$/) || [])[1] || '';
+  const folded = (b) => (b.el('termsGrid').innerHTML.match(/<div class="terms-block[^"]*term-folded">[\s\S]*?<\/label>/g) || []).map((x) => x.replace(/<[^>]+>/g, '').trim());
+  const tot = (b) => b.run('renderTotals()');
+
+  it('Barro Kitchens: the Payment Terms term does not print; its one sentence not in the schedule ends the schedule\'s note', () => {
+    const b = sellBuilder(sampleItems()); b.run('renderTerms()'); tot(b);
+    assert.equal(b.run('paymentTermFolds()'), true);
+    assert.ok(payNote(b).endsWith(' ' + CLAUSE), payNote(b));
+    assert.deepEqual(folded(b), ['Payment Terms'], 'only the Payment Terms block is marked');
+    assert.match(HTML, /\.qb-doc-sheet \.term-off,\.qb-doc-sheet \.term-folded\{display:none!important;\}/, 'the document views hide it');
+    assert.match(HTML, /\.term-off,\.term-folded\{display:none!important;\}/, 'the Print button hides it');
+  });
+
+  it('Brilliant Steel, an "as issued" quote, a rewritten or a switched-off term: everything as before (the term prints as it is; no sentence is added)', () => {
+    for (const [name, o, setup] of [['BS', { co: 'BS' }, ''], ['as issued', { plan: '' }, ''], ['rewritten', {}, "termsContent.tc_payment = 'Our own payment wording.';"], ['off', {}, 'termsEnabled.tc_payment = false;']]) {
+      const b = sellBuilder(sampleItems(), o); b.run(setup + ' renderTerms();'); tot(b);
+      if (name === 'as issued') assert.equal(b.run('isLegacyDoc()'), true, 'the fixture is "as issued"');
+      assert.equal(b.run('paymentTermFolds()'), false, name);
+      assert.equal(payNote(b).includes(CLAUSE), false, name);
+      assert.deepEqual(folded(b), [], name);
+    }
+  });
+
+  it('a DRAFT milestone schedule keeps its warning alone; an exact one carries the sentence', () => {
+    const src = HTML;
+    assert.match(src, /if\(m\.exact\) note=withPayClause\(note\);/);
+    assert.match(src, /note=withPayClause\(note\);\n  if\(note\) html\+=`<div class="pay-note">\$\{note\}<\/div>`;/);
+  });
+
+  it('switching the term on/off or rewriting it repaints the schedule (the sentence follows the term)', () => {
+    assert.match(HTML, /function toggleTerm\(id,cb\)\{termsEnabled\[id\]=cb\.checked;renderTerms\(\);if\(id==='tc_payment'\)renderTotals\(\);/);
+    assert.match(HTML, /if\(id==='tc_payment'\)\{ renderTerms\(\); renderTotals\(\); \}/);
+  });
+
+  it('the Print button lays "Our standard" out in two columns, as Download PDF does; Brilliant Steel\'s annex photos keep their size', () => {
+    const print = HTML.slice(HTML.indexOf('#standardPage.has-std{display:block!important;margin-top:14px;}'));
+    assert.match(print.slice(0, 900), /#standardPage\.has-std\{column-count:2;column-gap:22px;\}/);
+    assert.match(print.slice(0, 900), /#standardPage \.std-hdr\{column-span:all;\}/);
+    assert.match(print.slice(0, 900), /body:not\(\.co-bs\) #photoAnnex \.photo-annex-card img\{max-height:62mm;\}/);
   });
 });

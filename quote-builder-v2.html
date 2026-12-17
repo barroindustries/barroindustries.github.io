@@ -595,6 +595,8 @@ tr:hover td{background:#fafbff;}
 .terms-block p,.terms-block li{font-size:12px;color:var(--text);line-height:1.35;}
 .terms-block.full{grid-column:1/-1;}
 .term-off{opacity:.35;}
+.term-folded{opacity:.6;}
+.term-fold-note{font-size:11px;color:var(--gray-dark);margin-top:4px;font-style:italic;}
 /* `input.term-cb`, not `.term-cb`: the checkbox carve-out at the top of this
    file is `input[type=checkbox]` (0,1,1), so a bare class (0,1,0) would lose
    and this control's deliberate mobile size (22px, below) would silently stop
@@ -842,7 +844,7 @@ body.body-agent .lh-docmeta{font-size:8.5pt;font-weight:800;letter-spacing:1px;c
   body{background:white;font-size:9pt;color:#000;-webkit-print-color-adjust:exact;print-color-adjust:exact;}
   .topbar,.add-panel,.no-print,.del-btn,.int-panel,.calc-panel,
   .qno-builder-section,.totals-controls,.status-bar,.cat-tabs,.pricing-controls{display:none!important;}
-  .term-off{display:none!important;}
+  .term-off,.term-folded{display:none!important;}
   .print-only{display:block!important;}
   /* Sections default to avoid-break (keep-together) — Delivery & Installation,
      Timeline, Payment, Terms, etc. are short blocks that must never split
@@ -947,6 +949,11 @@ body.body-agent .lh-docmeta{font-size:8.5pt;font-weight:800;letter-spacing:1px;c
   #standardPage{display:none!important;}
   #standardPage.has-std{display:block!important;margin-top:14px;}
   #standardPage .std-hdr,.photo-annex-hdr{page-break-after:avoid;break-after:avoid;}
+  /* Owner 2026-12-17: the Print button lays "Our standard" out in two columns, as Download PDF does (d7-doc.css .d7-std-grid); a block never splits */
+  #standardPage.has-std{column-count:2;column-gap:22px;}
+  #standardPage .std-hdr{column-span:all;}
+  #standardPage .std-block{margin:0 0 7px;}
+  body:not(.co-bs) #photoAnnex .photo-annex-card img{max-height:62mm;}   /* Brilliant Steel keeps its annex as it was */
   .print-run-footer{display:block!important;position:fixed;bottom:2mm;left:10mm;right:10mm;
     font-size:7pt;color:#888;text-align:center;border-top:.5px solid #ddd;padding-top:1.5mm;}
   @page{size:A4 portrait;margin:11mm 10mm 7mm;}
@@ -1217,7 +1224,7 @@ body:not(.co-bs) .qb-doc-sheet .items-table th:nth-child(3),
 body:not(.co-bs) .qb-doc-sheet .items-table th:nth-child(4){width:7%!important;}
 body:not(.co-bs) .qb-doc-sheet .items-table th:nth-child(5){width:12%!important;}
 body:not(.co-bs) .qb-doc-sheet .items-table th:nth-child(6){width:16%!important;}
-.qb-doc-sheet .term-off{display:none!important;}
+.qb-doc-sheet .term-off,.qb-doc-sheet .term-folded{display:none!important;}
 .qb-doc-sheet .term-cb{display:none!important;}
 .qb-doc-sheet .agent-only{display:none!important;}
 .qb-doc-sheet .agent-box{display:none!important;}
@@ -1990,7 +1997,7 @@ body.d7-on #verifyModal .verify-val label{text-transform:none;letter-spacing:nor
       <div class="fg full">
         <label class="pc-check" style="padding-top:0;">
           <input type="checkbox" id="showStandardPage" checked onchange="onShowStandardPageChange()">
-          Print the “Our standard” page after the terms (materials &amp; finishes, standard construction, warranty, how we work, references, registrations)
+          Print the “Our standard” page after the terms (materials &amp; finishes, standard construction, how we work, references, registrations)
         </label>
       </div>
     </div>
@@ -2190,7 +2197,7 @@ body.d7-on #verifyModal .verify-val label{text-transform:none;letter-spacing:nor
         <li><strong>Details ▸ on each line</strong> <em>(Estimator)</em> — every line prints on the quotation as a <strong>spec sheet</strong> (not a run-on sentence): the size first, then the material and options, the construction, the finish, what is included and not included, and the lead time. Under each line, <em>Details ▸</em> opens its editor: the <em>finish</em> (hairline is the standard — or brushed, mirror, satin, or not stated), <em>Includes</em> and <em>Not included</em> (one per line) and your own <em>extra rows</em>. A configured line starts with the standard finish, includes and a lead time of 25 working days minimum, from downpayment and approved drawings; ⚙ configure regenerates its includes, not-included and lead time from the new options (your finish stays). Small chips on a line — <em>no size</em>, <em>no specs</em>, <em>no finish</em>, <em>no photo</em> — show what the sheet still lacks, and <em>Quote strength n/10</em> beside the Quote Items title scores the whole quote. A line whose specs you typed yourself shows <em>custom wording</em> with a <em>↺ regenerate</em> link. A dimension legend prints under the items table, and a one-line summary (validity, payment, lead time, delivery, warranty) under the grand total. Brilliance Steel quotes are not changed by any of this.</li>
         <li><strong>Pricing is automatic</strong> <em>(Estimator)</em> — direct cost = materials + 6% waste + 80% labor (real crew-days override it) + 10% consumables, and every costed line sells at direct × 2.50 — of each selling peso, 40¢ is direct cost, 30¢ overhead, 30¢ markup — rounded to the nearest ₱100 so prices end in two zeros. Type a price to override — it sticks, and the cost panel shows the markup your price really gives. A configured line (and a line from a website request) keeps the <strong>website price</strong> instead — the calculator shows the cost-based price beside it, and <em>Use cost-based</em> / <em>Use website</em> / <em>Apply cost-based to all</em> switch it. A line ticked <strong>pass-through</strong> skips all of it: the supplier price is the client price (no OH, no MK), counted at cost in the calculator — and discounts never touch it. VAT 12%, discount (percent or ₱), agent commission and Options mode sit below the items.</li>
         <li><strong>Miscellaneous costs</strong> <em>(Estimator)</em> — delivery, permits, subcontractors go in the misc table. No markup on pass-through costs: each quotes at cost + 25% OH, rounded to ₱100. Tick <em>On quote?</em> to show it as its own line, or untick and → distribute it into the item prices you choose.</li>
-        <li><strong>Details</strong> <em>(Client Data)</em> — delivery &amp; installation, timeline, payment schedule, remarks, terms. In the <em>Terms</em> tab, the <strong>Warranty plan</strong> is the standard 12-month service warranty, or <em>Full kitchen</em> — the same 12-month warranty, with 12 months of KitchenShield™ preventive maintenance service (PMS) offered at a discount (no PMS price prints; Sales quotes it) — and a tick prints the <strong>“Our standard” page</strong> after the terms (materials &amp; finishes, the standard construction of the products on this quote, warranty, how we work, references, registrations). A quotation filed before the plan existed shows <em>As issued</em>: reopened or revised, it keeps the warranty and site wording and the timeline it was issued with until you pick a plan. The <strong>project timeline</strong> is 25 working days minimum (or 12 working days + 3 per ₱20,000 of materials, if longer; Sundays never counted) on Barro Kitchens and Barro Industries quotations; Brilliance Steel keeps minimum 2 weeks + 3 per ₱20,000.</li>
+        <li><strong>Details</strong> <em>(Client Data)</em> — delivery &amp; installation, timeline, payment schedule, remarks, terms. In the <em>Terms</em> tab, the <strong>Warranty plan</strong> is the standard 12-month service warranty, or <em>Full kitchen</em> — the same 12-month warranty, with 12 months of KitchenShield™ preventive maintenance service (PMS) offered at a discount (no PMS price prints; Sales quotes it) — and a tick prints the <strong>“Our standard” page</strong> after the terms (materials &amp; finishes, the standard construction of the products on this quote, how we work, references, registrations; the warranty is stated once, in the Warranty term). The <strong>Payment Terms</strong> term does not print on its own: its sentence on non-refundable payments ends the payment schedule's note, unless you rewrite the term. A quotation filed before the plan existed shows <em>As issued</em>: reopened or revised, it keeps the warranty and site wording and the timeline it was issued with until you pick a plan. The <strong>project timeline</strong> is 25 working days minimum (or 12 working days + 3 per ₱20,000 of materials, if longer; Sundays never counted) on Barro Kitchens and Barro Industries quotations; Brilliance Steel keeps minimum 2 weeks + 3 per ₱20,000.</li>
         <li><strong>Verify &amp; File</strong> — completeness checklist (it also warns when the total is outside the estimate the client saw online, and waits for any line marked <em>needs a price</em>); filing makes the quote official. A made-to-order line with no size blocks filing; lines still missing specs or a finish are only listed (you can file anyway). 💾 Save draft (same modal) parks the quote as-is any time — no amounts needed — and it shows up under Quotes → Drafts. Drafts are per client: starting a different client's quote saves as its own new draft automatically, and once a quote is a named draft the button becomes 💾 Update draft with a 🆕 Save as new draft beside it, so one client can keep several drafts (e.g. Option A / Option B). When the President returns a quote with his own prices they show beside each line with his notes: tap <em>Apply President's figures</em>, then send again — a quote sent at his prices is filed as approved, and a quote he approved at his own prices opens with those prices, ready to send as a PDF.</li>
         <li><strong>Save PDF</strong> — saves the client document as a PDF named "&lt;client&gt; - &lt;quote no. last segment&gt;". Agent Copy (confidential, with commission) prints separately, and 🛠 Workforce Copy prints the crew version with no prices — item details, qty and unit only. A quotation is always shared as the PDF.</li>
       </ol>
@@ -6374,7 +6381,7 @@ function renderStandardPage(){
   const box=document.getElementById('standardPage'); if(!box) return;
   const on=docSheetOn() && items.some(i=>i && i.id!=='MISCFEE') && document.getElementById('showStandardPage')?.checked!==false;
   if(!on){ box.innerHTML=''; box.classList.remove('has-std'); layoutDocTail(); return; }
-  const P=QB_STANDARD_PAGE, co=(currentCo==='BI')?'BI':'BK', plan=getWarrantyPlan(), warrantyOn=warrantyIsDefault();
+  const P=QB_STANDARD_PAGE, co=(currentCo==='BI')?'BI':'BK';
   let bullets=[];
   try{ bullets=window.QBSpecSheet.constructionBullets(items,it=>{ const f=cfgFamily(it.familyId); return f?f.label:''; }); }catch(e){}
   if(d7On()){ const _b=D7.h('doc.standardBullets'); if(Array.isArray(_b)) bullets=bullets.concat(_b); }   // D7:E21 (M8) — chunk D adds one "Standard construction" bullet: the kc products' construction sentences, once each
@@ -6382,7 +6389,8 @@ function renderStandardPage(){
   let h=`<div class="std-hdr"><div class="std-title">${txtEsc(P.title)}</div><div class="std-meta">${txtEsc(P.brand[co])}</div></div>`;
   h+=block('materials',`<p>${txtEsc(P.materials)}</p>`);
   if(bullets.length) h+=block('construction','<ul>'+bullets.map(b=>`<li><strong>${txtEsc(b.title)}</strong> — ${txtEsc(b.text)}</li>`).join('')+'</ul>');
-  if(warrantyOn) h+=block('warranty',`<p>${txtEsc(P.warranty.service6)}</p>`+(plan==='kitchenshield12'?`<p>${txtEsc(P.warranty.kitchenshield12)}</p>`:''));
+  // Owner 2026-12-17 ("lessen the page count"): no "Warranty & after-sales" block here any more — the Warranty term prints the very same words (warrantyTermText(): the service
+  // warranty, plus the KitchenShield sentence on the full-kitchen plan) a few lines above, so the document states the warranty once.
   h+=block('process','<ol>'+P.process.map(x=>`<li>${txtEsc(x)}</li>`).join('')+'</ol>');
   h+=block('references',`<p>${txtEsc(P.references)}</p>`);
   h+=block('registrations',`<p>${txtEsc(P.registrations)}</p>`);
@@ -6972,6 +6980,7 @@ function renderPaymentSchedule(grand){
   }
 
   let html=optNote+`<table class="pay-tbl"><tbody>${rows}</tbody></table>`;
+  note=withPayClause(note);
   if(note) html+=`<div class="pay-note">${note}</div>`;
   box.innerHTML=html;
 }
@@ -7263,6 +7272,7 @@ function milestoneSummaryHtml(grand){
   } else {
     note=`⚠️ DRAFT — milestones are over-allocated by ${fmtPct(m.pctSum-100)}% (${formatPeso(Math.abs(m.unassigned))} more than the contract price). Milestones must total exactly 100% before this quote can be filed.`;
   }
+  if(m.exact) note=withPayClause(note);   // a DRAFT schedule's warning stays a warning
   return `<table class="pay-tbl"><tbody>${rows}</tbody></table><div class="pay-note">${note}</div>`;
 }
 
@@ -8518,6 +8528,15 @@ const TERMS_DEF=[
   {id:'tc_acceptance',title:'Acceptance',content:'By signing this quotation, the client accepts all terms and conditions stated herein.'},
 ];
 
+// Owner 2026-12-17 ("lessen the page count"): the Payment Terms term repeats the payment schedule printed just above it, all but its last sentence. On a Barro Kitchens /
+// Barro Industries quote whose term is on and in its default wording, that sentence prints at the end of the schedule's note and the term itself does not print (the
+// Terms tab still shows it, marked). Brilliant Steel and an "as issued" quote keep the term exactly as before; a rewritten term prints as written; a switched-off term
+// adds nothing.
+function paymentTermFolds(){ return currentCo!=='BS' && !isLegacyDoc() && termsEnabled.tc_payment!==false && !termsContent.tc_payment; }
+function withPayClause(note){
+  if(!note || !paymentTermFolds()) return note;
+  return String(note).replace(/\s+$/,'')+' All payments are non-refundable once fabrication has commenced.';
+}
 function renderTerms(){
   const grid=document.getElementById('termsGrid');
   let html='';
@@ -8527,20 +8546,22 @@ function renderTerms(){
     // selected "Valid For" days — resolve it here so the default text always
     // matches the header's Valid-Until date until the rep manually edits it.
     const defaultContent=typeof t.content==='function' ? t.content(getValidDays()) : t.content;
-    html+=`<div class="terms-block ${enabled?'':'term-off'}">
+    const folded=t.id==='tc_payment' && paymentTermFolds();
+    html+=`<div class="terms-block ${enabled?'':'term-off'}${folded?' term-folded':''}">
       <h4>
         <label class="term-toggle">
           <input type="checkbox" class="term-cb" ${enabled?'checked':''} onchange="toggleTerm('${t.id}',this)">
           ${t.title}
         </label>
       </h4>
-      <div class="term-content" contenteditable="true" onblur="saveTerm('${t.id}',this)">${termsContent[t.id]||defaultContent}</div>
+      <div class="term-content" contenteditable="true" onblur="saveTerm('${t.id}',this)">${termsContent[t.id]||defaultContent}</div>${folded?`
+      <div class="term-fold-note no-print">Not printed as its own term: its last sentence prints under the payment schedule. Edit it to print your wording here instead.</div>`:''}
     </div>`;
   });
   grid.innerHTML=html;
 }
 
-function toggleTerm(id,cb){termsEnabled[id]=cb.checked;renderTerms();renderDocExtras();saveToStorage();}
+function toggleTerm(id,cb){termsEnabled[id]=cb.checked;renderTerms();if(id==='tc_payment')renderTotals();renderDocExtras();saveToStorage();}
 // The default wording of a term, as renderTerms() would print it right now ('' for an unknown id)
 function termDefaultText(id){
   const t=TERMS_DEF.find(x=>x.id===id);
@@ -8554,6 +8575,7 @@ function saveTerm(id,el){
   const def=termDefaultText(id);
   if(def && norm(el.innerHTML)===norm(def)) delete termsContent[id];
   else termsContent[id]=el.innerHTML;
+  if(id==='tc_payment'){ renderTerms(); renderTotals(); }   // the term folds into the schedule only in its default wording (paymentTermFolds())
   renderDocExtras();   // a rewritten Warranty term is no longer stated as "12-month service warranty" by the summary strip / Our standard page
   saveToStorage();
 }
@@ -10589,12 +10611,16 @@ function getEmbeddedDB(){
 // TUTORIAL_VERSION + prepend a WHATS_NEW entry on every user-visible
 // quote-builder change): .claude/skills/quote-builder-tutorial/SKILL.md
 
-const TUTORIAL_VERSION = 57;   // integer; bump on every user-visible quote-builder change
+const TUTORIAL_VERSION = 58;   // integer; bump on every user-visible quote-builder change
 // CONFIGURATOR §7 — what the Verify & File modal does when the quote's total sits outside the estimate range the client saw online.
 // 'warn' (the owner's default, 2026-10-28) shows the difference and never blocks; 'reason' asks for at least 10 characters on why, files
 // them in estimateCheck.reason, and holds File until they are typed. One word to change, no other code.
 const ESTIMATE_RANGE_MODE = 'warn';
 const WHATS_NEW = [           // newest first; plain user language, no dev jargon. An entry with kc:true is the configurators' own and is shown only while they are on for this person (kcWhatsNewOn(), Addendum 2 B5).
+  { ver:58, date:'2026-12-17', kc:true, items:[
+    'The quote no longer says the same thing twice: the warranty is stated once, in the Warranty term, and the separate “Payment Terms” term is gone. Its one sentence of its own (payments are non-refundable once fabrication has commenced) now prints under the payment schedule. If you rewrite the Payment Terms term, your wording prints as its own term again.',
+    'The Print button now lays “Our standard” out in two columns, as Download PDF already does.'
+  ]},
   { ver:57, date:'2026-12-17', kc:true, items:[
     'Download PDF: attached photos now always show. The PDF waits for every photo (a “Preparing photos…” note shows); if a photo still cannot load, no PDF is made and you are told which photo, so a PDF with a blank photo never reaches the client. Tap Download PDF again once you are back online.',
     'Download PDF has fewer pages too: “Our standard” and the photo annex now follow on in the downloaded file as they already did in Print, and “Our standard” is laid out in two columns there. Nothing is left out.'
