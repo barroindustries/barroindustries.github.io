@@ -1474,6 +1474,21 @@ describe('Download PDF: D7.doc.downloadPdf()', () => {
     assert.equal(a.attrs.src, 'data:image/jpeg;base64,AAAA', 'the offline copy went in'); assert.ok(!fetched.some(u => /a\.jpg/.test(u)), 'and nothing was downloaded for it');
     assert.deepEqual(kids, [cardA], 'the missing photo\'s card is out of the pages: no blank box');
   });
+  it('owner 2026-12-17 option A: a photo linked to a line prints in that line\'s Photo column (number and caption), not in the annex; Reference-only photos go beside the line only on a one-line quote; the Photo column off keeps every photo in the annex', () => {
+    const env = live(makeEnv());
+    const S = 'https://firebasestorage.googleapis.com/v0/b/x/o/';
+    env.run(`items = [{ id: 'A', name: 'Sink' }, { id: 'B', name: 'Table' }]; quotePhotos = [{ url: '${S}1.jpg', caption: 'Front <b>', itemIndex: 1 }, { url: '${S}2.jpg', caption: '', itemIndex: null }, { url: 'https://evil.test/3.jpg', caption: '', itemIndex: 1 }, { url: '${S}4.jpg', caption: '', itemIndex: 1 }];`);
+    const line = i => env.run(`D7.doc.photoLine(quotePhotos[${i}])`);
+    assert.equal(line(0), 1, 'linked to line 2: beside it'); assert.equal(line(1), -1, 'Reference only on a two-line quote: the annex'); assert.equal(line(2), -1, 'a foreign host never prints'); assert.equal(line(3), 1);
+    const cell = env.run('D7.doc.photoCell(items[1], 1)');
+    assert.equal((cell.match(/<img /g) || []).length, 2, 'both photos of the line, stacked'); assert.match(cell, /alt="Photo 1"/); assert.match(cell, /alt="Photo 4"/, 'the numbers of the Photos section');
+    assert.match(cell, /<b>Photo 1<\/b> — Front &lt;b&gt;/, 'the caption, escaped'); assert.doesNotMatch(cell, /evil\.test/);
+    assert.match(cell, /class="d7-thumb d7-thumb-photo d7-ph-fig"/, 'each photo is a .d7-thumb: the PDF gets it in, and a missing one is dropped whole');
+    env.run(`items = [{ id: 'A', name: 'Sink' }, { id: 'MISCFEE', name: 'Delivery' }]`);
+    assert.equal(line(1), 0, 'one line (a fee is not a line): a Reference-only photo goes beside it');
+    env.els.set('d7PhotoCol', { checked: false });
+    assert.equal(line(1), -1, 'Photo column off: the annex'); assert.equal(env.run(`D7.doc.photoLine({ url: '${S}9.jpg', itemIndex: 0 })`), -1);
+  });
   it('the PDF photos: buildA4 gets every photo in itself (offline copy, CORS download with one retry, a fresh Storage address, the image loader) BEFORE anything is measured, two at a time; a photo left out does not stop the build', () => {
     const SRC = fs.readFileSync(new URL('../qb/d7/d7-doc.js', import.meta.url), 'utf8');
     const b = SRC.slice(SRC.indexOf('async function buildA4'));

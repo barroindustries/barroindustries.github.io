@@ -129,10 +129,26 @@ html body.d7-on .items-table.d7-cols td.c-qty > .print-only{font-weight:600;whit
 .d7-thumb{box-sizing:border-box;max-width:100%;color:var(--dark-blue,#1E3A5F);background:#fff;border:1px solid var(--gray-mid,#DDE2EC);border-radius:5px;padding:3px;overflow:hidden;}
 .d7-thumb svg,.d7-thumb img{display:block;width:100%;height:auto;max-height:132px;max-width:100%;}
 .d7-thumb img{object-fit:contain;}
+.d7-ph-stack{display:flex;flex-direction:column;gap:5px;}
+.d7-ph-cap{font-size:10px;line-height:1.25;color:#444;margin-top:2px;overflow-wrap:anywhere;}
+.d7-ph-cap b{color:var(--dark-blue,#1E3A5F);}
 .d7-nodraw{display:grid;place-items:center;min-height:56px;font-size:11px;font-weight:700;color:var(--gray-dark,#6B7280);background:var(--gray-light,#F5F6FA);border:1px dashed var(--gray-mid,#DDE2EC);text-align:center;}
 @media print{
   .d7-thumb{border:none;padding:0;border-radius:0;color:#1E3A5F;}
   .d7-thumb svg,.d7-thumb img{max-height:30mm;}
+  .d7-ph-cap{font-size:6.8pt;}
+}
+/* a line with photos beside it (option A, owner 2026-12-17): the Photo column is wider, the Description gives up the same 8 % */
+html body.d7-on .items-table.d7-cols.d7-phwide:not(.d7-noph) th.c-ph{width:22%!important;}
+html body.d7-on .items-table.d7-cols.d7-phwide:not(.d7-noph) th.c-desc{width:32%!important;}
+html body.d7-on .qb-doc-sheet .items-table.d7-cols.d7-phwide:not(.d7-noph) th.c-ph{width:22%!important;}
+html body.d7-on .qb-doc-sheet .items-table.d7-cols.d7-phwide:not(.d7-noph) th.c-desc{width:37%!important;}
+html body.d7-on.body-workforce .items-table.d7-cols.d7-phwide:not(.d7-noph) th.c-ph{width:22%!important;}
+html body.d7-on.body-workforce .items-table.d7-cols.d7-phwide:not(.d7-noph) th.c-desc{width:64%!important;}
+@media print{
+  html body.d7-on .items-table.d7-cols.d7-phwide:not(.d7-noph) th.c-ph{width:22%!important;}
+  html body.d7-on .items-table.d7-cols.d7-phwide:not(.d7-noph) th.c-desc{width:37%!important;}
+  html body.d7-on.body-workforce .items-table.d7-cols.d7-phwide:not(.d7-noph) th.c-desc{width:64%!important;}
 }
 
 /* ───────── 5. the Workforce Copy detail ───────── */
@@ -412,6 +428,7 @@ html body.d7-on .d7-a4-body .d7-blk .kc-d-row > b{color:#1F3A5F;}
 html body.d7-on .d7-a4-body .d7-thumb{border:none;padding:0;border-radius:0;color:#1F3A5F;}
 html body.d7-on .d7-a4-body .d7-thumb svg,
 html body.d7-on .d7-a4-body .d7-thumb img{max-height:30mm;}
+html body.d7-on .d7-a4-body .d7-ph-cap{font-size:6.8pt;}
 
 /* the totals: a block of the document (the phone's sticky bar is for the editing table), the print sizes */
 html body.d7-on .d7-a4-body .totals-box{display:flex;justify-content:flex-end;position:static;box-shadow:none;padding:0;margin-top:10px;background:transparent;}

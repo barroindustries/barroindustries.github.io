@@ -14,7 +14,8 @@
      lines(parts, {print})          -> the same block as an array of plain-text lines (for the Checks screen and the approval view)
      printBlock(item, idx, {view})  -> the block for the .sheet-slot of EVERY D7 line (print and the Client preview).  Also repaints that row's screen block.
      screenBlock(item, idx)         -> the same block for the description cell of a kc line on screen (class no-print: it never prints, the slot does)
-     photoCell(item, idx)           -> the Photo cell: the linked quote photo, else the drawing (thumbnail, no labels), else item.photoUrl, else nothing
+     photoCell(item, idx)           -> the Photo cell: every quote photo that prints beside this line (photoLine), stacked with "Photo N — caption"; else the drawing (thumbnail, no labels), else item.photoUrl, else nothing
+     photoLine(photo)               -> the index of the line a quote photo prints beside, or -1 (it prints in the annex).  Owner 2026-12-17 "option A".
      workforceBlock(item, idx)      -> the .wf-only detail of a kc line: full drawing with labels + one table per build part, quantities only, no prices
      standardBullets()              -> [{ title:'Standard construction', text }]   the std sentence of each kc product on the quote, once each, product order
      summaryStrip(text, state)      -> the strip with the owner wording "65% downpayment, 35% upon delivery" (or '' to keep the text as it is)
@@ -276,16 +277,32 @@
     if (/^[a-z][a-z0-9+.-]*:/i.test(u) || u.slice(0, 2) === '//') return '';
     return u;
   }
-  function linkedPhoto(idx) {
+  /* Owner 2026-12-17 (photos beside each item, option A): a photo linked to a line prints in that line's Photo column, not in the annex.  On a quote with ONE line, a "Reference only" photo
+     goes beside that line too.  With the Photo column switched off every photo stays in the annex, as before. */
+  function photoColOn() { try { const pc = document.getElementById('d7PhotoCol'); return !pc || pc.checked !== false; } catch (e) { return true; } }
+  function soleLine() {
     try {
-      if (typeof quotePhotos === 'undefined') return '';
-      for (let i = 0; i < quotePhotos.length; i++) {
-        const p = quotePhotos[i];
-        if (p && p.itemIndex === idx) { const s = safeSrc(p.url || p.dataUrl); if (s) return s; }
-      }
-    } catch (e) { /* no photos */ }
-    return '';
+      if (typeof items === 'undefined' || !Array.isArray(items)) return -1;
+      let at = -1, n = 0;
+      items.forEach((it, i) => { if (isObj(it) && it.id !== 'MISCFEE') { n++; at = i; } });
+      return n === 1 ? at : -1;
+    } catch (e) { return -1; }
   }
+  function photoLine(p) {
+    if (!isObj(p) || !d7on() || !photoColOn()) return -1;
+    if (!safeSrc(p.url || p.dataUrl)) return -1;
+    if (p.itemIndex != null) { const i = Number(p.itemIndex); return (typeof items !== 'undefined' && isObj(items[i]) && items[i].id !== 'MISCFEE') ? i : -1; }
+    return soleLine();
+  }
+  function besidePhotos(idx) {
+    const out = [];
+    try {
+      if (typeof quotePhotos === 'undefined' || !Array.isArray(quotePhotos)) return out;
+      quotePhotos.forEach((p, i) => { if (photoLine(p) === idx) out.push({ src: safeSrc(p.url || p.dataUrl), n: i + 1, caption: trim(p && p.caption) }); });
+    } catch (e) { /* no photos */ }
+    return out;
+  }
+
   /* the line's drawing.  A small one (a thumbnail) carries no text labels at all (owner Q38); the full one keeps every label. */
   function drawing(item, o) {
     try {
@@ -304,8 +321,12 @@
     if (!isObj(item)) return '';
     const alt = 'Photo of ' + (trim(item.name) || 'the item');
     const img = src => '<div class="d7-thumb d7-thumb-photo"><img src="' + esc(src) + '" alt="' + esc(alt) + '" decoding="async" onerror="this.parentNode.style.display=\'none\'"></div>';   // a photo whose file is gone: no broken-image box on screen or paper
-    let src = linkedPhoto(idx);
-    if (src) return img(src);
+    const beside = besidePhotos(idx);
+    if (beside.length) {
+      return '<div class="d7-ph-stack">' + beside.map(b => '<div class="d7-thumb d7-thumb-photo d7-ph-fig"><img src="' + esc(b.src) + '" alt="Photo ' + b.n + '" decoding="async" onerror="this.parentNode.style.display=\'none\'">'
+        + '<div class="d7-ph-cap"><b>Photo ' + b.n + '</b>' + (b.caption ? ' — ' + esc(b.caption) : '') + '</div></div>').join('') + '</div>';
+    }
+    let src = '';
     const svg = drawing(item, { noTop: true, small: true });
     if (svg) return '<div class="d7-thumb d7-thumb-draw">' + svg + '</div>';
     src = safeSrc(item.photoUrl);
@@ -1045,6 +1066,6 @@
   /* the page's own functions exist once its inline script has run, which is before the deferred scripts and before DOMContentLoaded */
   try { if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', install); else install(); } catch (err) { warn('install', err); }
 
-  Object.assign(D7.doc, { photoProblem, inlinePhotos, parts, blockHtml, lines, printBlock, screenBlock, photoCell, workforceBlock, standardBullets, summaryStrip, setUse, drawing, safeSrc,
+  Object.assign(D7.doc, { photoLine, photoProblem, inlinePhotos, parts, blockHtml, lines, printBlock, screenBlock, photoCell, workforceBlock, standardBullets, summaryStrip, setUse, drawing, safeSrc,
     header, headerHtml, fileName, pdfName, print: printPdf, sync: syncChrome, downloadPdf, buildA4, paginate });
 })();

@@ -323,6 +323,7 @@ describe('the banned words — in every string this phase adds, and in the whole
   it('the What\'s New entry of this phase is clean (the old warranty sentence is not quoted back, even to say it is gone)', () => {
     const wn = new Function(`${sliceBetween(BUILDER, 'const WHATS_NEW = [', '\n];', 'quote-builder-v2.html')}\nreturn WHATS_NEW;`)();
     // 52 (the approval link, 2026-11-20), 51 (the configurators) and 50 (owner Q70, Back to the form) sit on top; this phase's entries are 49 and 48
+    assert.equal(wn[0].ver, 61); assertClean('What\'s New 61', wn[0].items.join(' | ')); wn.shift();   // 61: photos beside their item
     assert.equal(wn[0].ver, 60); assertClean('What\'s New 60', wn[0].items.join(' | ')); wn.shift();   // 60: 2026-12-17, a missing photo no longer stops the PDF
     assert.equal(wn[0].ver, 59); assertClean('What\'s New 59', wn[0].items.join(' | ')); wn.shift();   // 59: 2026-12-17, commission on the equipment and fabrication price
     assert.equal(wn[0].ver, 58); assertClean('What\'s New 58', wn[0].items.join(' | ')); wn.shift();   // 58: 2026-12-17, no repeated text, Print in two columns
