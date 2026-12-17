@@ -5,7 +5,28 @@
 > History lives in [ROADMAP.md](ROADMAP.md) (frozen), plans in [docs/plans/](docs/plans/), audits in
 > [docs/reviews/](docs/reviews/), feature specs in [specs/](specs/).
 
-_Last updated: **2026-12-06**_
+_Last updated: **2026-12-17**_
+
+> **2026-12-17 — Commission = 3% of net profit; net profit FIXED at ¼ of the EQUIPMENT AND FABRICATION price (SHIPPED from a clean worktree, rebased onto origin/master 22f92342; previews sent; all three gates pass).**
+> - **Owner rulings (Neil, 2026-12-17):**
+>   - "these are actual profit already, estimates of actual profit": the ¼ IS the net profit. Commission = 3% × ¼ = 0.75% of the base. There is no close-out recalculation and no backjob deduction.
+>   - **"equipment and fabrication only":** the base leaves out VAT, delivery, installation, labor, service lines and the ⚡ priority +2%.
+>   - **"Drop the quota":** Uriel gets the same rule as everyone, from the first peso, with no threshold and no ₱5k bonus. This replaces the Nov quota rulings; the app never had quota code.
+>   - Internally: materials and labor ½, the backjob/variability buffer ¼, net profit ¼. None of this split is shown to salespeople.
+> - **Built (quote-builder-v2.html only):**
+>   - `commissionEligible(line)` excludes: every additional-cost line (MISCFEE: delivery, installation, add'l labor, other); the service SKUs EX-015, FA-007, MS-005/006/007 (D+I+L), MS-009 (piping works), MS-010 (labor only), MS-011/013 (repair) and MS-012 (PMS); and a CUSTOM or imported line whose name says installation, delivery, labor only, additional labor, labor charge, rush fee, repair, reconditioning, preventive maintenance or commissioning (so "Rush Fee/ Additional Labor Charge" and "Delivery & Installation" lines are out). The D&I field and VAT are never lines.
+>   - Base = the eligible lines less their volume breaks and their pro-rata share of the discount. Pass-through equipment is in at its price.
+>   - `commissionFor(price)` gives 0.75%. `commissionSplit` drives the picker ("3/5/10% of net profit").
+>   - **Display (owner, 2026-12-17: "no dont show the computation of 1/2 and 1/4", "only show 3% of net profit"):** the commission control and the Agent copy show only the equipment and fabrication price and "Commission (3% of net profit)". The Agent copy footnote is "Payable upon full client settlement. CONFIDENTIAL …". No ½/¼ wording appears in the hint, Help or What's New; the maths is unchanged.
+>   - Agents (`users.role == 'agent'`) no longer see the cost calculator. This only hides it on screen.
+>   - Tutorial v58.
+> - **Pinned:** ₱633,500 equipment + ₱63,000 delivery and installation → ₱4,751 (not ₱5,224); ₱200,000 + VAT + ₱5,000 delivery → ₱1,500; ₱100,000 → ₱750. That is 24 tests in `tests/quote-builder-static.test.mjs` § COMMISSION-ON-PROFIT. 48 mutants were run in a scratch copy and every one is killed.
+> - **Gates:** all three gates pass in the clean worktree (tests, ci-invariants, ui-wiring).
+> - **Grey areas (owner to confirm):**
+>   - Counted IN: CUSTOM lines not named as a service (for example a showglass job's "additional labor" typed as an item called "Labor table" stays in, while "Labor only" is out); GL-002/GL-003 gas-line works (labor and materials); MS-008 water pipeline extension; FS-003 fire suppression "complete w/ install"; pass-through (bought-in) equipment.
+>   - Counted OUT: every Additional-costs row, including "Other".
+>   - Should the 5% and 10% referral choices also be "of net profit"? They are now.
+>   - Reopening a filed quote recomputes its commission.
 
 > **2026-12-06 — Sign Out wipes the offline copy (security batch 2; branch `sec/batch-2`, NOT pushed).** When a session that ran ends (Sign Out, inactivity, admin force-logout, photo-gate sign-out) the app stops Firestore, clears its IndexedDB offline copy and reloads; the inactivity / force-logout notice rides across the reload (sessionStorage `bi-signout-notice`, shown by showLogin). Never on a signed-out page load or the wrong-portal gate. `window.wipeOfflineCache` in js/firebase-config.js; tests/offline-wipe-2026-12-06.test.mjs (11; 6/6 mutants). Verified in a real browser: a marker record in the offline DB was gone after the wipe. **Held:** storage folder tightening waits on a role-claims coverage check; username lookup left as is (worker logins use derived addresses).
 

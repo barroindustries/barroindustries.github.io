@@ -255,8 +255,10 @@ describe('static — the script tags, the tutorial, the letterhead', () => {
 
   it('TUTORIAL_VERSION is 52: the newest What\'s New entry is version 52 (the approval link to the quote itself, QUOTE-APPROVAL-LINK-SPEC-2026-11-20), then 51 (the Barro Kitchens configurators in the live builder, dated the day they open), then 50 (Preview\'s Back to the form stays on screen, owner Q70); entry 49 (the timeline rule, quotations "as issued", the printed page tail), 48 (the selling document) and 47 (the 316 percentage), 46 (the line titles and the staff-only Material row), 45 (five more configurable products), 44 (the partner portal is retired) and 43 stay as history', () => {
     const b = makeEnv();
-    assert.equal(b.run('TUTORIAL_VERSION'), 58);
+    assert.equal(b.run('TUTORIAL_VERSION'), 59);
     const wn52 = b.plain('WHATS_NEW');
+    // 59 — 2026-12-17: commission on a fixed ¼ net profit, equipment and fabrication only (pinned in COMMISSION-ON-PROFIT at the end of the file)
+    assert.equal(wn52[0].ver, 59); assert.equal(wn52[0].date, '2026-12-17'); assert.equal(wn52[0].kc, true, 'held with the other entries since 52 while the configurators are off'); wn52.shift();
     // 56 — 2026-12-07: withdraw a request for approval, edit, send the same quote again. Plain language, no figure.
     assert.equal(wn52[0].ver, 58); assert.equal(wn52[0].date, '2026-12-17'); assert.equal(wn52[0].kc, true); assert.match(wn52[0].items.join(' '), /stated once, in the Warranty term/); wn52.shift();
     assert.equal(wn52[0].ver, 57); assert.equal(wn52[0].date, '2026-12-17'); assert.equal(wn52[0].kc, true); assert.match(wn52[0].items.join(' '), /attached photos now always show/); wn52.shift();
@@ -4046,7 +4048,9 @@ describe('TIMELINE — lead = max(25, 12 + 3 × ⌊materials ÷ ₱20,000⌋) wo
     assert.deepEqual([rushed.subtotal, rushed.rushActive, rushed.rushFee, rushed.vatAmt, +rushed.grand.toFixed(2)], [433300, true, 8666, +(441966 * 0.12).toFixed(2), 495001.92]);
     assert.deepEqual([issued.rushActive, issued.grand], [false, 485296], 'the same stored lead on a quotation "as issued": not a rush, nothing moves');
     // every other field of the totals is identical between the rushed and the unrushed quote
+    // (the commission base — owner ruling 2026-12-17, "equipment and fabrication only" — leaves the +2% surcharge out, so it does not move either)
     for (const k of Object.keys(none)) if (!['rushActive', 'rushFee', 'rushCharged', 'vatAmt', 'grand', 'grandNoDisc'].includes(k)) assert.deepEqual(rushed[k], none[k], `totals.${k} moved`);
+    assert.deepEqual([none.commBase, rushed.commBase], [433300, 433300], 'the commission base: equipment and fabrication only, the priority surcharge left out');
     // …and no line price moved
     assert.deepEqual(priceFields(run({}, 14)), priceFields(run({}, '')));
     // the FOC switch still gives the +2% back as a discount (the rule's own behaviour, unchanged)
@@ -4505,5 +4509,295 @@ describe('SELLING QUOTE — no repeated text (owner 2026-12-17: "lessen the page
     assert.match(print.slice(0, 900), /#standardPage\.has-std\{column-count:2;column-gap:22px;\}/);
     assert.match(print.slice(0, 900), /#standardPage \.std-hdr\{column-span:all;\}/);
     assert.match(print.slice(0, 900), /body:not\(\.co-bs\) #photoAnnex \.photo-annex-card img\{max-height:62mm;\}/);
+  });
+});
+
+// ═══════════════════════════════════════ COMMISSION-ON-PROFIT (owner ruling 2026-12-17) ═══════════════════════════════════════
+// Neil: "each project were only profits 1/4 or less, so we take 3% from that profit for their commission" and "show materials and labor as 1/2, backjobs on the 1/4".
+// "these are actual profit already, estimates of actual profit" and "equipment and fabrication only" (all 2026-12-17): the base is the commission-eligible
+// lines only (no VAT, delivery, installation, labor or service lines, no priority +2%); it splits as materials and labor 1/2, a backjob / variability buffer 1/4 (not shown)
+// and a net profit 1/4; the commission is pct% of that net profit (3% → 0.75% of the base). The flat peso mode is untouched, Brilliance Steel never pays one.
+// A Sales Agent's builder hides the cost calculator (body.qb-role-agent). Mutation-tested in a scratch copy (never the shared tree) — each of these must fail here:
+// the old base (grand) back; VAT left in the base; delivery left in the base; the profit share 1/2 or 1/3 instead of 1/4; the pct applied to the base not the profit;
+// the buffer computed as base/4 without the remainder rounding; the commission taken from the ROUNDED profit; no clamp at zero; the priority +2% added back to the base; the MISCFEE / service-SKU / custom-name exclusions dropped (each SKU, each name term); the discount share wrong or skipped; volume breaks ignored; the flat mode run through the split; BS paying a commission; the agent box still printing
+// "Grand Total (basis)"; the split rows missing from the agent copy or the screen; the role class never set / set for every role; the CSS rule removed.
+describe('COMMISSION-ON-PROFIT — every job counts as 1/4 profit of its price before VAT and delivery; commission = pct% of that profit (owner ruling 2026-12-17)', () => {
+  const r2 = (n) => Math.round((n + Number.EPSILON) * 100) / 100;
+  const split = (b, base, pct) => b.plain(`commissionSplit(${JSON.stringify(base)}, ${JSON.stringify(pct)})`);
+
+  it('commissionSplit: 1/2 materials and labor, 1/4 backjobs and variability, 1/4 profit; 3% of the profit = 0.75% of the price', () => {
+    const b = makeEnv();
+    assert.deepEqual(split(b, 100000, 3), { base: 100000, materialsLabor: 50000, buffer: 25000, profit: 25000, pct: 3, commission: 750 });
+    assert.deepEqual(split(b, 433300, 3), { base: 433300, materialsLabor: 216650, buffer: 108325, profit: 108325, pct: 3, commission: 3249.75 });
+    assert.deepEqual(split(b, 100000, 5), { base: 100000, materialsLabor: 50000, buffer: 25000, profit: 25000, pct: 5, commission: 1250 });
+    assert.deepEqual(split(b, 100000, 0).commission, 0);
+  });
+
+  it('commissionFor(price) — the owner\'s FIXED rule (2026-12-17, final): 3% × (price × ¼) = 0.75% of the price before VAT and delivery; ₱100,000 → ₱750', () => {
+    const b = makeEnv();
+    const cf = (p) => b.run(`commissionFor(${JSON.stringify(p)})`);
+    assert.equal(cf(100000), 750);
+    assert.equal(cf(433300), 3249.75);
+    assert.equal(cf(1000000), 7500);
+    // the Hannah Trisha quote (owner preview, 2026-12-17): equipment and fabrication ₱209,800 → ₱1,573.50, printed ₱1,574
+    assert.equal(cf(209800), 1573.5);
+    assert.equal(b.run('formatPeso(1573.5)'), b.run('formatPeso(1574)'));
+    for (const p of [0.66, 1.98, 4.66, 12345.67, 2718281.83]) assert.equal(cf(p), r2(p * 0.25 * 0.03), String(p));
+    for (const p of [0, -100000, null, 'abc', undefined]) assert.equal(cf(p), 0, String(p));
+    // the fixed rule takes no actual-cost argument: a backjob never changes it
+    assert.equal(cf(100000), b.run('commissionFor(100000, 18000)'));
+  });
+
+  it('commissionSplit: odd centavo bases — the three parts always add back to the base, and the commission is rounded once from the unrounded base', () => {
+    const b = makeEnv();
+    // 1.98 / 4.66: rounding the profit FIRST and then taking 3% of it gives a centavo more — the commission comes from the unrounded base
+    assert.deepEqual([split(b, 1.98, 3).commission, split(b, 4.66, 3).commission], [0.01, 0.03]);
+    for (const base of [0.01, 0.03, 0.66, 1, 1.98, 4.66, 7, 99.99, 12345.67, 433301.37, 1000000.01, 2718281.83]) {
+      const s = split(b, base, 3);
+      assert.equal(r2(s.materialsLabor + s.buffer + s.profit), r2(base), `parts of ${base}`);
+      assert.equal(s.materialsLabor, r2(base / 2), `materials and labor of ${base}`);
+      assert.equal(s.profit, r2(base / 4), `profit of ${base}`);
+      assert.equal(s.commission, r2(base * 0.0075), `commission of ${base}`);
+    }
+  });
+
+  it('commissionSplit: a negative, blank or junk base or pct pays nothing and never goes below zero', () => {
+    const b = makeEnv();
+    for (const [base, pct] of [[-5000, 3], [null, 3], ['abc', 3], [100000, -3], [100000, null], [undefined, undefined]]) {
+      const s = split(b, base, pct);
+      assert.ok(s.commission === 0 && s.base >= 0 && s.profit >= 0, JSON.stringify([base, pct, s]));
+    }
+  });
+
+  it('computeTotals: VAT is NOT in the base — the sample quote (₱433,300 + 12% VAT = ₱485,296) pays 3% of 1/4 of ₱433,300 = ₱3,249.75, not 3% of the grand total', () => {
+    const b = sellBuilder(sampleItems());
+    b.el('showVat').checked = true; b.el('commissionPct').value = '3';
+    const t = money(b);
+    assert.equal(t.grand, 485296);
+    assert.equal(t.commBase, 433300);
+    assert.equal(t.commissionAmt, 3249.75);
+    assert.notEqual(t.commissionAmt, r2(485296 * 0.03), 'the old rule (3% of the grand total) is gone');
+    assert.deepEqual(t.commSplit, { base: 433300, materialsLabor: 216650, buffer: 108325, profit: 108325, pct: 3, commission: 3249.75 });
+  });
+
+  it('computeTotals: delivery is NOT in the base — a ₱5,000 delivery added to the quote (and taxed) leaves the commission where it was', () => {
+    const b = sellBuilder(sampleItems());
+    b.el('showVat').checked = true; b.el('commissionPct').value = '3';
+    b.el('diAmount').value = '5000'; b.el('diInclude').value = 'yes';
+    const t = money(b);
+    assert.equal(t.diAdded, 5000);
+    assert.equal(t.grand, r2((433300 + 5000) * 1.12));
+    assert.equal(t.commBase, 433300);
+    assert.equal(t.commissionAmt, 3249.75);
+  });
+
+  it('computeTotals: without VAT and with a percent discount, the base is the discounted price — commission = 0.75% of grand − VAT − delivery', () => {
+    const b = sellBuilder(sampleItems());
+    b.el('commissionPct').value = '3'; b.el('discountPct').value = '10';
+    const t = money(b);
+    assert.ok(t.discountAmt > 0);
+    assert.equal(t.vatAmt, 0);
+    assert.equal(t.commBase, t.grand);
+    assert.ok(t.commBase < 433300);
+    assert.equal(t.commissionAmt, r2(t.commBase * 0.0075));
+  });
+
+  it('computeTotals: the flat peso mode is unchanged (the typed amount, no split), Brilliant Steel never pays a commission, and None pays nothing', () => {
+    const flat = sellBuilder(sampleItems());
+    flat.el('commissionMode').value = 'amount'; flat.el('commissionAmtCustom').value = '2000';
+    assert.equal(money(flat).commissionAmt, 2000);
+    const bs = sellBuilder(sampleItems(), { co: 'BS' });
+    bs.el('commissionPct').value = '3';
+    assert.equal(money(bs).commissionAmt, 0);
+    const none = sellBuilder(sampleItems());
+    none.el('commissionPct').value = '0';
+    assert.equal(money(none).commissionAmt, 0);
+  });
+
+  it('an options quote: each option pays 3% of 1/4 of its OWN price before VAT and delivery', () => {
+    const b = sellBuilder(sampleItems());
+    b.el('optionsMode').checked = true; b.el('showVat').checked = true; b.el('commissionPct').value = '3';
+    b.run('renderItems()');
+    const opts = b.plain('computeOptions().map(o => o.totals)');
+    assert.ok(opts.length >= 1);
+    for (const t of opts) {
+      assert.equal(t.commBase, r2(t.grand - t.vatAmt - t.diAdded));
+      assert.equal(t.commissionAmt, r2(t.commBase * 0.0075));
+    }
+  });
+
+  // Owner rulings 2026-12-17: "no dont show the computation of 1/2 and 1/4", "only show 3% of net profit" — the Agent copy and the commission control
+  // show the equipment and fabrication price and "Commission (3% of net profit)" only; the ½ / ¼ split stays internal (pinned by the money tests above).
+  it('the Agent copy prints only the agent, the equipment and fabrication price and "Commission (3% of net profit)" — no ½ / ¼ split, no formula, no grand total basis', () => {
+    const b = sellBuilder(sampleItems());
+    b.el('showVat').checked = true; b.el('commissionPct').value = '3'; b.el('salesperson').value = 'Agent <b>X</b>';
+    b.run('renderTotals(); buildAgentBox()');
+    const html = b.el('agentBox').innerHTML;
+    const peso = (n) => b.run(`formatPeso(${n})`);
+    for (const [label, v] of [['Equipment and fabrication price', 433300], ['Commission (3% of net profit)', 3249.75]]) {
+      assert.ok(html.includes(`<td>${label}</td><td>${peso(v)}</td>`), `${label} ${v}`);
+    }
+    assert.equal((html.match(/<tr/g) || []).length, 3, 'three rows: agent, price, commission');
+    assert.equal(/½|¼|Materials and labor|Net profit \(|Backjob|0\.75|counted as/i.test(html), false, 'no ½ / ¼ split and no formula on the Agent copy');
+    assert.ok(!html.includes('Grand Total (basis)'));
+    assert.ok(!html.includes('<b>X</b>'), 'the salesperson name is escaped');
+    assert.match(html, /<div class="pay-note">Payable upon full client settlement\. CONFIDENTIAL — for the agent only; do not give this copy to the client\.<\/div>/);
+  });
+
+  it('the Hannah Trisha quote on the Agent copy: equipment and fabrication ₱209,800 → Commission (3% of net profit) ₱1,574', () => {
+    const b = sellBuilder([{ id: 'CUSTOM', category: 'prep_washing', name: 'SS equipment', dims: '', specs: [], specStr: '', qty: 1, unit: 'lot', unitPrice: 209800, amount: 209800, priceManual: true, leadTime: '—', laborHours: null, formulaType: 'fixed' }]);
+    b.el('showVat').checked = true; b.el('commissionPct').value = '3'; b.el('salesperson').value = 'Uriel';
+    b.run('renderTotals(); buildAgentBox()');
+    assert.equal(money(b).commissionAmt, 1573.5);
+    const html = b.el('agentBox').innerHTML;
+    assert.ok(html.includes(`<td>Equipment and fabrication price</td><td>${b.run('formatPeso(209800)')}</td>`));
+    assert.ok(html.includes(`<td>Commission (3% of net profit)</td><td>${b.run('formatPeso(1573.5)')}</td>`));
+    assert.equal(b.run('formatPeso(1573.5)'), b.run('formatPeso(1574)'));
+  });
+
+  it('the commission control shows the same two figures on screen, and nothing when there is no commission', () => {
+    const b = sellBuilder(sampleItems());
+    b.el('showVat').checked = true; b.el('commissionPct').value = '3';
+    b.run('renderTotals()');
+    const html = b.el('commSplit').innerHTML;
+    for (const label of ['Equipment and fabrication price', 'Commission (3% of net profit)']) assert.ok(html.includes(label), label);
+    assert.equal((html.match(/<tr/g) || []).length, 2);
+    assert.equal(/½|¼|Materials and labor|Net profit \(|Backjob|0\.75|counted as/i.test(html), false, 'no ½ / ¼ split on screen');
+    assert.ok(html.includes(b.run('formatPeso(3249.75)')));
+    b.el('commissionPct').value = '0';
+    b.run('renderTotals()');
+    assert.equal(b.el('commSplit').innerHTML, '');
+    assert.equal(b.el('commSplit').style.display, 'none');
+  });
+
+  it('a Sales Agent sees no cost calculator: the role class is set for role agent only, and the stylesheet hides #costMarginWrap under it', () => {
+    const b = makeEnv();
+    b.run(`setQbRole('agent')`);
+    assert.equal(b.ctx.document.body.classList.contains('qb-role-agent'), true);
+    for (const r of ['employee', 'manager', 'president', 'finance', '', undefined]) {
+      b.run(`setQbRole(${JSON.stringify(r)})`);
+      assert.equal(b.ctx.document.body.classList.contains('qb-role-agent'), false, String(r));
+    }
+    assert.match(HTML, /body\.qb-role-agent #costMarginWrap\{display:none!important;\}/);
+    assert.match(HTML, /auth\.onAuthStateChanged\(u=>\{ if\(u\)\{[^}]*applyQbRole\(u\);/);
+  });
+
+  it('the labels say "3% of net profit"; the hint, the totals row, Help and What\'s New 59 carry no ½ / ¼ split or formula', () => {
+    for (const p of [3, 5, 10]) assert.ok(HTML.includes(`<option value="${p}">${p}% of net profit</option>`));
+    const hint = (HTML.match(/<div class="pc-row" id="commissionRow">[\s\S]*?<span class="pc-hint">([\s\S]*?)<\/span>/) || [])[1] || '';
+    assert.match(hint, /on the equipment and fabrication price only \(no VAT, delivery, installation, labor or service lines\)/);
+    assert.equal(/½|¼|Materials and labor|Net profit \(|Backjob|0\.75|counted as/i.test(hint), false, 'the hint');
+    const b = sellBuilder(sampleItems()); b.el('commissionPct').value = '3'; b.run('renderTotals()');
+    assert.ok(b.el('totalsTbl').innerHTML.includes('Referral/Agent Commission (3% of net profit)'));
+    assert.equal(/½|¼|Materials and labor|Net profit \(|Backjob|0\.75|counted as/i.test(b.el('totalsTbl').innerHTML), false, 'the totals row');
+    const helpPricing = (HTML.match(/<li><strong>Pricing is automatic<\/strong>[\s\S]*?<\/li>/) || [''])[0];
+    assert.ok(helpPricing.includes('The commission is 3% of net profit, on the equipment and fabrication price only — VAT, delivery, installation, labor and service lines are left out.'));
+    assert.equal(/¼|½|counted as/.test(helpPricing.slice(helpPricing.indexOf('The commission'))), false, 'Help');
+    const wn = makeEnv().plain('WHATS_NEW');
+    assert.equal(wn[0].ver, 59);
+    assert.equal(wn[0].date, '2026-12-17');
+    const t = wn[0].items.join(' ');
+    for (const must of ['3% of net profit', 'equipment and fabrication price only', 'VAT, delivery, installation, labor and service lines are left out', 'no longer see the cost calculator']) assert.ok(t.includes(must), must);
+    assert.equal(/½|¼|Materials and labor|Net profit \(|Backjob|0\.75|counted as/i.test(t), false, 'What\'s New');
+    assert.equal(/₱\s*\d/.test(t), false);
+  });
+
+  // ── "equipment and fabrication only" (owner ruling 2026-12-17) ──
+  const eqLine = (id, name, amount, extra = {}) => ({ id, category: 'prep_washing', name, dims: '', specs: [], specStr: '', qty: 1, unit: 'lot', unitPrice: amount, amount, priceManual: true, leadTime: '—', laborHours: null, formulaType: 'fixed', ...extra });
+  const feeLine = (name, amount) => ({ id: 'MISCFEE', _miscId: 'm-' + name, category: 'miscellaneous', name, dims: '', specs: [], qty: 1, unit: 'lot', unitPrice: amount, amount, priceManual: true, leadTime: '', laborHours: null, formulaType: 'fixed' });
+
+  it('the owner\'s example: equipment ₱633,500 + delivery and installation ₱63,000 → commission ₱4,751 (0.75% of ₱633,500), not ₱5,224', () => {
+    const b = sellBuilder([eqLine('CUSTOM', 'SS Kitchen Equipment Package', 633500), feeLine('Delivery & Installation', 63000)]);
+    b.el('commissionPct').value = '3';
+    const t = money(b);
+    assert.equal(t.commBase, 633500);
+    assert.equal(t.commissionAmt, 4751.25);
+    assert.equal(b.run('formatPeso(4751.25)'), b.run('formatPeso(4751)'));
+    assert.notEqual(r2(t.commissionAmt), r2((633500 + 63000) * 0.0075), 'not ₱5,224 (delivery and installation in the base)');
+  });
+
+  it('the owner\'s example: ₱200,000 equipment + 12% VAT + ₱5,000 delivery → ₱1,500', () => {
+    const b = sellBuilder([eqLine('CUSTOM', 'SS Prep Tables', 200000)]);
+    b.el('commissionPct').value = '3'; b.el('showVat').checked = true; b.el('diAmount').value = '5000'; b.el('diInclude').value = 'yes';
+    const t = money(b);
+    assert.ok(t.vatAmt > 0 && t.diAdded === 5000);
+    assert.equal(t.commBase, 200000);
+    assert.equal(t.commissionAmt, 1500);
+  });
+
+  it('every additional-cost line is out (delivery, installation, add\'l labor, other), and so is every catalogue SERVICE SKU', () => {
+    const svc = ['EX-015', 'FA-007', 'MS-005', 'MS-006', 'MS-007', 'MS-009', 'MS-010', 'MS-011', 'MS-012', 'MS-013'];
+    const b = sellBuilder([eqLine('PW-001', 'SS Table', 100000), ...svc.map((id) => eqLine(id, id, 10000)), feeLine('Additional labor', 7000), feeLine('Other', 3000)]);
+    b.el('commissionPct').value = '3';
+    const t = money(b);
+    assert.equal(t.subtotal, 100000 + svc.length * 10000);
+    assert.equal(t.commBase, 100000);
+    assert.equal(t.commissionAmt, 750);
+    for (const id of svc) assert.equal(b.run(`commissionEligible({id:${JSON.stringify(id)},name:'x'})`), false, id);
+  });
+
+  it('equipment and fabrication SKUs stay in — the grease traps, fryer baskets, GI fabrication, fire suppression, gas line, blowers, a window frame', () => {
+    const b = makeEnv();
+    for (const id of ['MS-001', 'MS-002', 'MS-003', 'MS-004', 'MS-014', 'MS-015', 'FS-001', 'FS-003', 'GL-001', 'GL-003', 'FA-001', 'FA-003', 'EX-001', 'PW-028', 'PW-040']) {
+      assert.equal(b.run(`commissionEligible({id:${JSON.stringify(id)},name:'x'})`), true, id);
+    }
+  });
+
+  it('a custom line named as installation, delivery, labor only, repair, reconditioning, preventive maintenance or commissioning is out; any other custom line is in', () => {
+    const b = makeEnv();
+    const ok = (n) => b.run(`commissionEligible({id:'CUSTOM',name:${JSON.stringify(n)}})`);
+    for (const n of ['Rush Fee/ Additional Labor Charge', 'Delivery & Installation', 'Additional labour', 'Labor charge', 'Rush charge', 'Installation', 'Hood installation', 'Delivery to site', 'Wall cladding (labor only)', 'Labour only', 'Oven repair', 'Rotary oven reconditioning', 'Preventive maintenance (4 visits)', 'Testing and commissioning']) assert.equal(ok(n), false, n);
+    for (const n of ['SS Preparation Table w/ Service Sink', 'SS Showglass', 'Custom range hood', 'Labor table', 'SS Exhaust Hood 3m']) assert.equal(ok(n), true, n);
+  });
+
+  it('a discount reaches the base only through the equipment lines\' share of it; pass-through equipment is in the base at its price, never discounted', () => {
+    const b = sellBuilder([eqLine('CUSTOM', 'SS Table', 80000), eqLine('CUSTOM', 'Supplier chiller', 20000, { passThrough: true }), feeLine('Installation', 10000)]);
+    b.el('commissionPct').value = '3'; b.el('discountPct').value = '10';
+    const t = money(b);
+    assert.equal(t.discountAmt, 8000, '10% of the discountable items (the pass-through and the fee are not discounted)');
+    assert.equal(t.commBase, 92000, '80,000 − 8,000 + 20,000');
+    assert.equal(t.commissionAmt, 690);
+  });
+
+  it('a flat-peso discount is shared pro rata between the equipment and the rest of the quote', () => {
+    const b = sellBuilder([eqLine('CUSTOM', 'SS Table', 90000), feeLine('Installation', 10000)]);
+    b.el('commissionPct').value = '3'; b.el('discountMode').value = 'amount'; b.el('discountAmtCustom').value = '5000';
+    const t = money(b);
+    assert.equal(t.discountAmt, 5000);
+    assert.equal(t.commBase, 85500, '90,000 − 5,000 × 90%');
+  });
+
+  it('commissionEligible on its own: an additional-cost line (MISCFEE) is never eligible, and the name rule applies to CUSTOM lines only (a catalogue line keeps its SKU\'s verdict)', () => {
+    const b = makeEnv();
+    assert.equal(b.run(`commissionEligible({id:'MISCFEE',name:'SS Table'})`), false);
+    assert.equal(b.run(`commissionEligible(null)`), false);
+    assert.equal(b.run(`commissionEligible({id:'PW-001',name:'SS Table for the installation area'})`), true);
+    assert.equal(b.run(`commissionEligible({id:'MS-001',name:'Grease trap (delivery included)'})`), true);
+  });
+
+  it('the JP-2611-024 shape: equipment + a "Rush Fee/ Additional Labor Charge" line + a "Delivery & Installation" line + the ⚡ priority +2% → only the equipment is the base', () => {
+    const b = sellBuilder([eqLine('CUSTOM', 'SS Showglass Counter', 150000), eqLine('CUSTOM', 'Rush Fee/ Additional Labor Charge', 12000), eqLine('CUSTOM', 'Delivery & Installation', 9000)]);
+    b.el('commissionPct').value = '3'; b.el('showVat').checked = true;
+    const t = money(b);
+    assert.equal(t.subtotal, 171000);
+    assert.equal(t.commBase, 150000);
+    assert.equal(t.commissionAmt, 1125);
+  });
+
+  it('a percent discount on a quote with a service line: the equipment takes only its own share of the discount (a pass-through line is never part of that share)', () => {
+    const b = sellBuilder([eqLine('CUSTOM', 'SS Table', 80000), eqLine('CUSTOM', 'Supplier chiller', 20000, { passThrough: true }), eqLine('MS-010', 'SS Wall Cladding Installation (Labor Only)', 20000)]);
+    b.el('commissionPct').value = '3'; b.el('discountPct').value = '10';
+    const t = money(b);
+    assert.equal(t.discountAmt, 10000, '10% of the table and the labor line');
+    assert.equal(t.commBase, 92000, '80,000 − 8,000 (the table\'s share) + 20,000 pass-through');
+  });
+
+  it('a volume break (when the owner configures tiers) comes off the equipment base too', () => {
+    const b = sellBuilder([eqLine('CUSTOM', 'SS Table', 10000, { qty: 10, unitPrice: 1000 })]);
+    b.run(`VOLUME_TIERS = normalizeVolumeTiers([{ minQty: 5, discountPct: 10 }])`);
+    b.el('commissionPct').value = '3';
+    const t = money(b);
+    assert.equal(t.volumeBreakTotal, 1000);
+    assert.equal(t.commBase, 9000);
   });
 });

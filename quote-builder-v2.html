@@ -521,6 +521,11 @@ tr:hover td{background:#fafbff;}
 .fg.full > .pc-check input{margin-top:1px;}
 .pricing-controls select{width:auto;min-width:110px;font-size:12px;padding:5px 7px;font-weight:600;}
 .pc-hint{font-size:10px;color:var(--gray-dark);font-style:italic;}
+.comm-split{flex-basis:100%;margin-top:4px;}
+.comm-split-tbl{border-collapse:collapse;font-size:11.5px;min-width:260px;max-width:420px;width:100%;}
+.comm-split-tbl td{padding:2px 6px;border-bottom:1px solid #eee;}
+.comm-split-tbl td:last-child{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap;}
+.comm-split-tbl tr.pay-head td{font-weight:800;color:var(--purple);border-bottom:none;}
 
 /* ── PAYMENT SUMMARY ── */
 .payment-summary{margin-top:8px;}
@@ -628,6 +633,7 @@ input.term-cb{cursor:pointer;accent-color:var(--mid-blue);flex-shrink:0;}
 /* ── BRILLIANT STEEL company (owner 2026-09-01): no internal calculator,
       no BOM, no commission — BS prices by its own model ── */
 body.co-bs #costMarginWrap{display:none!important;}
+body.qb-role-agent #costMarginWrap{display:none!important;}
 body.co-bs #commissionRow{display:none!important;}
 /* the warranty plan and the "Our standard" page are Barro Kitchens / Barro Industries only (owner ruling 2026-11-05 #6) */
 body.co-bs #termsOptionsBox{display:none!important;}
@@ -1803,12 +1809,13 @@ body.d7-on #verifyModal .verify-val label{text-transform:none;letter-spacing:nor
       </select>
       <select id="commissionPct" onchange="_commAuto=false;renderTotals()">
         <option value="0">None</option>
-        <option value="3">3%</option>
-        <option value="5">5%</option>
-        <option value="10">10%</option>
+        <option value="3">3% of net profit</option>
+        <option value="5">5% of net profit</option>
+        <option value="10">10% of net profit</option>
       </select>
       <input type="number" id="commissionAmtCustom" min="0" step="100" placeholder="0" style="display:none;width:130px;" oninput="_commAuto=false;renderTotals()">
-      <span class="pc-hint">computed on the quote total — on an options quote, on each option's own total. Auto-sets to 3% when the salesperson isn't Neil Barro (never on Brilliance Steel); your manual choice wins.</span>
+      <span class="pc-hint">on the equipment and fabrication price only (no VAT, delivery, installation, labor or service lines) — on an options quote, on each option's own price. Auto-sets to 3% of net profit when the salesperson isn't Neil Barro (never on Brilliance Steel); your manual choice wins.</span>
+      <div id="commSplit" class="comm-split"></div>
     </div>
     <div class="pc-row" id="rushFocRow" style="display:none;">
       <label class="pc-check"><input type="checkbox" id="rushFoc" onchange="renderTotals()"> ⚡ Make the Priority Order Charge FOC — printed with its amount, given back in the consolidated FOC discount</label>
@@ -2195,7 +2202,7 @@ body.d7-on #verifyModal .verify-val label{text-transform:none;letter-spacing:nor
         <li><strong>Add items</strong> <em>(Estimator)</em> — filter by category or search; a calculator opens per product (dimensions, unit, qty). ➕ Custom item for non-catalog work — the 🧮 BOM &amp; computation popup on its line takes the bill of materials and labor days, and the item prices itself; tick <em>no costing</em> beside it for a line that genuinely has none. ＋ Section for Option A / Option B quotes. 📥 Import brings in a whole list at once — hand Claude any list and the 📋 button inside copies the exact format brief to give it.</li>
         <li><strong>Configure a product</strong> <em>(Estimator)</em> — the ⚙ chips above the search box (Preparation table, Sink, Dish table, Stove, Wok range, Griddle / griller / fryer, Gas deck oven, Range hood, Cabinet, Wall shelving, Rack) open the configurator: pick the options, set the size in mm, and the price shown is the <strong>website price</strong> — the catalogue base at that size plus the option amounts Finance approved, the same figure the website estimate is built from. An option nobody has priced yet shows <em>Priced after review</em> and asks for your price; a line left without one cannot be filed. Some choices only show when they apply — fry baskets for a fryer, a pre-rinse sink on the soiled side of a dish table — and a size an option does not allow is flagged under the box with a <em>Use N mm</em> shortcut (a slim hood is at most 500 mm deep; a deck oven's width follows its trays per deck). Tables, sinks, dish tables, stoves and wok ranges are built with a 1.5 mm (16 ga) top as standard and the quote prints their construction; the <em>Top plate</em> option (marked <em>staff</em> — it is never offered on the website) switches it to a lighter 1.2 mm top, which reads <em>Priced after review</em> until Finance has entered its amount. Every product opens with a <em>Material</em> option — Stainless Steel 304 Food Grade as standard, or the <em>staff</em> choice Stainless Steel 316 Laboratory Grade (the website never offers it), which reads <em>Priced after review</em> until Finance has entered the 316 percentage for that product in Inventory › Family pricing — and each configured line is named for what it is on the quote (<em>SS Sink</em>, <em>SS Range Stove Combination (Griller, Fryer)</em>, <em>Gas Deck Oven</em>…). <em>⚙ configure</em> on a line changes it later, and <em>⚙ convert to configured</em> turns an older sink, table, stove… line into one without touching its price. A quote that starts from a website request or project brief opens with the client's details filled in and a bar showing what they told us.</li>
         <li><strong>Details ▸ on each line</strong> <em>(Estimator)</em> — every line prints on the quotation as a <strong>spec sheet</strong> (not a run-on sentence): the size first, then the material and options, the construction, the finish, what is included and not included, and the lead time. Under each line, <em>Details ▸</em> opens its editor: the <em>finish</em> (hairline is the standard — or brushed, mirror, satin, or not stated), <em>Includes</em> and <em>Not included</em> (one per line) and your own <em>extra rows</em>. A configured line starts with the standard finish, includes and a lead time of 25 working days minimum, from downpayment and approved drawings; ⚙ configure regenerates its includes, not-included and lead time from the new options (your finish stays). Small chips on a line — <em>no size</em>, <em>no specs</em>, <em>no finish</em>, <em>no photo</em> — show what the sheet still lacks, and <em>Quote strength n/10</em> beside the Quote Items title scores the whole quote. A line whose specs you typed yourself shows <em>custom wording</em> with a <em>↺ regenerate</em> link. A dimension legend prints under the items table, and a one-line summary (validity, payment, lead time, delivery, warranty) under the grand total. Brilliance Steel quotes are not changed by any of this.</li>
-        <li><strong>Pricing is automatic</strong> <em>(Estimator)</em> — direct cost = materials + 6% waste + 80% labor (real crew-days override it) + 10% consumables, and every costed line sells at direct × 2.50 — of each selling peso, 40¢ is direct cost, 30¢ overhead, 30¢ markup — rounded to the nearest ₱100 so prices end in two zeros. Type a price to override — it sticks, and the cost panel shows the markup your price really gives. A configured line (and a line from a website request) keeps the <strong>website price</strong> instead — the calculator shows the cost-based price beside it, and <em>Use cost-based</em> / <em>Use website</em> / <em>Apply cost-based to all</em> switch it. A line ticked <strong>pass-through</strong> skips all of it: the supplier price is the client price (no OH, no MK), counted at cost in the calculator — and discounts never touch it. VAT 12%, discount (percent or ₱), agent commission and Options mode sit below the items.</li>
+        <li><strong>Pricing is automatic</strong> <em>(Estimator)</em> — direct cost = materials + 6% waste + 80% labor (real crew-days override it) + 10% consumables, and every costed line sells at direct × 2.50 — of each selling peso, 40¢ is direct cost, 30¢ overhead, 30¢ markup — rounded to the nearest ₱100 so prices end in two zeros. Type a price to override — it sticks, and the cost panel shows the markup your price really gives. A configured line (and a line from a website request) keeps the <strong>website price</strong> instead — the calculator shows the cost-based price beside it, and <em>Use cost-based</em> / <em>Use website</em> / <em>Apply cost-based to all</em> switch it. A line ticked <strong>pass-through</strong> skips all of it: the supplier price is the client price (no OH, no MK), counted at cost in the calculator — and discounts never touch it. VAT 12%, discount (percent or ₱), agent commission and Options mode sit below the items. The commission is 3% of net profit, on the equipment and fabrication price only — VAT, delivery, installation, labor and service lines are left out.</li>
         <li><strong>Miscellaneous costs</strong> <em>(Estimator)</em> — delivery, permits, subcontractors go in the misc table. No markup on pass-through costs: each quotes at cost + 25% OH, rounded to ₱100. Tick <em>On quote?</em> to show it as its own line, or untick and → distribute it into the item prices you choose.</li>
         <li><strong>Details</strong> <em>(Client Data)</em> — delivery &amp; installation, timeline, payment schedule, remarks, terms. In the <em>Terms</em> tab, the <strong>Warranty plan</strong> is the standard 12-month service warranty, or <em>Full kitchen</em> — the same 12-month warranty, with 12 months of KitchenShield™ preventive maintenance service (PMS) offered at a discount (no PMS price prints; Sales quotes it) — and a tick prints the <strong>“Our standard” page</strong> after the terms (materials &amp; finishes, the standard construction of the products on this quote, how we work, references, registrations; the warranty is stated once, in the Warranty term). The <strong>Payment Terms</strong> term does not print on its own: its sentence on non-refundable payments ends the payment schedule's note, unless you rewrite the term. A quotation filed before the plan existed shows <em>As issued</em>: reopened or revised, it keeps the warranty and site wording and the timeline it was issued with until you pick a plan. The <strong>project timeline</strong> is 25 working days minimum (or 12 working days + 3 per ₱20,000 of materials, if longer; Sundays never counted) on Barro Kitchens and Barro Industries quotations; Brilliance Steel keeps minimum 2 weeks + 3 per ₱20,000.</li>
         <li><strong>Verify &amp; File</strong> — completeness checklist (it also warns when the total is outside the estimate the client saw online, and waits for any line marked <em>needs a price</em>); filing makes the quote official. A made-to-order line with no size blocks filing; lines still missing specs or a finish are only listed (you can file anyway). 💾 Save draft (same modal) parks the quote as-is any time — no amounts needed — and it shows up under Quotes → Drafts. Drafts are per client: starting a different client's quote saves as its own new draft automatically, and once a quote is a named draft the button becomes 💾 Update draft with a 🆕 Save as new draft beside it, so one client can keep several drafts (e.g. Option A / Option B). When the President returns a quote with his own prices they show beside each line with his notes: tap <em>Apply President's figures</em>, then send again — a quote sent at his prices is filed as approved, and a quote he approved at his own prices opens with those prices, ready to send as a PDF.</li>
@@ -3090,7 +3097,7 @@ document.addEventListener('DOMContentLoaded', ()=>{
   });
   // Client # auto-suggestion: mark manual edits, then suggest once auth is ready.
   document.getElementById('qnoSeq')?.addEventListener('input',()=>{_seqTouched=true;});
-  if(typeof auth!=='undefined'&&auth.onAuthStateChanged) auth.onAuthStateChanged(u=>{ if(u){ autoClientSeq(); populateClientDatalist(); } });
+  if(typeof auth!=='undefined'&&auth.onAuthStateChanged) auth.onAuthStateChanged(u=>{ if(u){ autoClientSeq(); populateClientDatalist(); applyQbRole(u); } });
   // QB-TUTORIAL-SPEC-2026-08-31 — Help/tutorial boot (banner + gold dot +
   // What's New render). initTutorial() is defined at the JS marker near the
   // end of this <script>; function declarations are hoisted, and this
@@ -6712,12 +6719,22 @@ function computeTotals(subset){
     const vatND=showVat?(preDiscount-focFees+rushND)*vatRate:0;
     grandNoDisc=preDiscount-focFees+rushND+vatND;
   }
-  // Commission computed on the grand total — same position for both modes.
+  // Owner rulings 2026-12-17: commission is a percent of the NET PROFIT, fixed at 1/4 of the price, and the
+  // price is "equipment and fabrication only" — no VAT, no delivery, no installation, no labor or service
+  // add-on, no ⚡ priority surcharge. So the base is the commission-eligible goods lines (commissionEligible),
+  // less their volume breaks and their pro-rata share of the quote discount. commissionSplit() below is the
+  // one place the split is computed. The flat peso mode is unchanged. Was (to 2026-12-17): grand*(commPct/100).
+  const commLines=goodsItems.filter(commissionEligible);
+  const commGross=commLines.reduce((s,i)=>{ const b=volumeBreakFor(i); return s+(+i.amount||0)-(b?b.amt:0); },0);
+  const commDiscountable=commLines.reduce((s,i)=>{ if(i.passThrough) return s; const b=volumeBreakFor(i); return s+(+i.amount||0)-(b?b.amt:0); },0);
+  const commDiscShare=discMode==='amount' ? (preDiscount>0?Math.min(1,commGross/preDiscount):0) : (discBase>0?Math.min(1,commDiscountable/discBase):0);
+  const commBase=Math.max(0,commGross-discountAmt*commDiscShare);
+  const commSplit=commissionSplit(commBase,commPct);
   const commissionAmt=(typeof currentCo!=='undefined' && currentCo==='BS') ? 0
-    : (commMode==='amount' ? Math.max(0,commAmtCustom) : grand*(commPct/100));
+    : (commMode==='amount' ? Math.max(0,commAmtCustom) : commSplit.commission);
 
   _inComputeTotals=_prevIn;
-  return {subtotal,ptQuoted,miscFeeTotal,miscLines,discBase,volumeBreakTotal,diAmount,diAdded,diInclude,discMode,discPct,discountAmt,preDiscount,discountCapped,net,rushActive,rushFee,rushFoc,rushCharged,focFees,focRush,focTotal,showVat,vatAmt,grand,grandNoDisc,commMode,commPct,commissionAmt};
+  return {subtotal,ptQuoted,miscFeeTotal,miscLines,discBase,volumeBreakTotal,diAmount,diAdded,diInclude,discMode,discPct,discountAmt,preDiscount,discountCapped,net,rushActive,rushFee,rushFoc,rushCharged,focFees,focRush,focTotal,showVat,vatAmt,grand,grandNoDisc,commMode,commPct,commissionAmt,commBase,commSplit};
 }
 
 // ═══════════════════════════════════════════════════════════════════
@@ -6755,6 +6772,25 @@ function basisTotals(){
   return b?b.totals:computeTotals();
 }
 function setOptionsBasis(v){ optionsBasisKey=v; renderTotals(); }
+// Owner rulings 2026-12-17 ("no dont show the computation of 1/2 and 1/4", "only show 3% of net profit") — under the commission control and on the
+// Agent copy: the equipment and fabrication price and the commission, nothing else. (Earlier draft comment follows.) It showed only the
+// fixed split of the price (materials and labor ½, net profit ¼; the other ¼ is the backjob buffer and is not shown), never the real costs, so an agent sees how the commission is reached without
+// seeing what the job really costs. On an options quote it follows the option the commission basis points at.
+function commSplitRowsHtml(t){
+  const s=t.commSplit||commissionSplit(t.commBase,t.commPct);
+  const row=(l,v,cls)=>`<tr${cls?` class="${cls}"`:''}><td>${l}</td><td>${formatPeso(v)}</td></tr>`;
+  return row('Equipment and fabrication price',s.base)
+    +(t.commMode==='amount'
+      ? row('Commission (flat amount)',t.commissionAmt,'pay-head')
+      : row(`Commission (${s.pct}% of net profit)`,t.commissionAmt,'pay-head'));
+}
+function renderCommSplit(){
+  const el=document.getElementById('commSplit'); if(!el) return;
+  const t=basisTotals();
+  if(currentCo==='BS'||!(t.commissionAmt>0)){ el.innerHTML=''; el.style.display='none'; return; }
+  el.style.display='';
+  el.innerHTML=`<table class="comm-split-tbl"><tbody>${commSplitRowsHtml(t)}</tbody></table>`;
+}
 // renderItems(), not renderTotals(): the numbering restart and each option's
 // inline totals ladder both live in the ITEMS table, so toggling the mode has
 // to repaint that table too. renderItems() ends in renderTotals().
@@ -6843,7 +6879,7 @@ function renderTotals(){
   }
   html+=`<tr class="qty-line"><td colspan="2" style="font-size:10px;color:var(--gray-dark);font-weight:400;text-align:right;padding-top:1px;">${_goods.length} line item${_goods.length===1?'':'s'} · ${_iq} total unit${_iq===1?'':'s'}${useOpts?` across ${opts.length} option${opts.length===1?'':'s'}`:''}</td></tr>`;
   html+=`<tr class="cur-note"><td colspan="2" style="font-size:10px;color:var(--gray-dark);font-weight:400;text-align:right;">All amounts in Philippine Peso (₱), VAT ${t.showVat?'included':'exclusive'}. All fabricated dimensions ±5mm tolerance.</td></tr>`;
-  const commLabel=t.commMode==='amount' ? 'Referral/Agent Commission (flat)' : `Referral/Agent Commission (${t.commPct}%)`;
+  const commLabel=t.commMode==='amount' ? 'Referral/Agent Commission (flat)' : `Referral/Agent Commission (${t.commPct}% of net profit)`;
   if(useOpts){
     opts.forEach(o=>{
       if(o.totals.commissionAmt>0) html+=`<tr class="commission agent-only"><td>${commLabel} — ${txtEsc(o.label)}</td><td>${formatPeso(o.totals.commissionAmt)}</td></tr>`;
@@ -6853,6 +6889,7 @@ function renderTotals(){
   // The rush-FOC toggle only means something while a rush is actually active.
   const _rfr=document.getElementById('rushFocRow'); if(_rfr) _rfr.style.display=t.rushActive?'':'none';
   renderOptionsBasisPicker(opts);
+  renderCommSplit();
   renderTimeline();
   renderPaymentSchedule(t.grand);
   // Deliberately its OWN line, AFTER renderPaymentSchedule — that function
@@ -7294,6 +7331,46 @@ function onDiscountModeChange(){
 // an UNTOUCHED control (0% percent mode, or a value it set itself): any
 // manual change clears _commAuto and wins from then on.
 let _commAuto=false;
+// Owner ruling 2026-12-17 (Neil): "each project were only profits 1/4 or less, so we take 3% from that profit for their
+// commission". The price before VAT and delivery is shown as three parts: materials and labor = 1/2, a backjob /
+// variability buffer = 1/4 (real costs may run past the 1/2 without changing the commission), profit = 1/4. Commission =
+// pct% of that profit (3% → 0.75% of the price). Pure: no DOM, no state. Each figure is rounded to centavos once, from
+// the unrounded base, so the parts always add back to the base. (Literals, not a top-level const: a function declaration
+// is hoisted, a const is not, and computeTotals may run before this line is reached.)
+function commissionSplit(base,pct){
+  const ML=0.5, PROFIT=0.25;   // the buffer is what is left: 1 − 1/2 − 1/4 = 1/4
+  const b=Math.max(0,+base||0), p=Math.max(0,+pct||0);
+  const r2=n=>Math.round((n+Number.EPSILON)*100)/100;
+  const baseR=r2(b), materialsLabor=r2(b*ML), profit=r2(b*PROFIT);
+  return {base:baseR,materialsLabor,buffer:r2(baseR-materialsLabor-profit),profit,pct:p,commission:r2(b*PROFIT*p/100)};
+}
+// Owner ruling 2026-12-17 (final): "these are actual profit already, estimates of actual profit" — the ¼ IS the net profit, so the
+// standard commission is FIXED: 3% × (price × ¼) = 0.75% of the price before VAT and delivery. No close-out recalculation, no
+// backjob deduction. commissionFor is that rule by name; the quote's own percent picker goes through commissionSplit.
+function commissionFor(price){ return commissionSplit(price,3).commission; }
+// Owner ruling 2026-12-17: the commission base is "equipment and fabrication only". A quote line counts unless it is
+// (a) an additional-cost line (MISCFEE: delivery, installation, add'l labor, other), (b) a catalogue SKU that is a service,
+// not equipment or fabrication, or (c) a custom or imported line whose name says it is installation, delivery, labor-only, additional
+// labor, a labor charge, a rush fee, repair or maintenance. The D&I field and VAT are never quote lines, so they are out already.
+// (Literals inside the function, not top-level consts: computeTotals may run before this line is reached.)
+function commissionServiceSkus(){ return ['EX-015','FA-007','MS-005','MS-006','MS-007','MS-009','MS-010','MS-011','MS-012','MS-013']; }
+function commissionEligible(it){
+  if(!it||it.id==='MISCFEE') return false;
+  if(commissionServiceSkus().includes(it.id)) return false;
+  if(it.id==='CUSTOM' && /\b(install(ation|ing)?|deliver(y|ies)|labou?r only|additional labou?r|labou?r charge|rush( fee| charge)?|repair|recondition(ing)?|preventive maintenance|commissioning)\b/i.test(String(it.name||''))) return false;
+  return true;
+}
+// Owner ruling 2026-12-17: a Sales Agent sees no real costs — the cost calculator (materials, labor, overhead, margin,
+// floors) is hidden (body.qb-role-agent), and the commission breakdown shows only the fixed ½ · ¼ · ¼ split. This is a screen rule: the agent's
+// own quote_costs sidecars stay readable under firestore.rules, as before.
+function setQbRole(role){ document.body.classList.toggle('qb-role-agent', role==='agent'); }
+async function applyQbRole(u){
+  try{
+    if(typeof db==='undefined'||!u) return;
+    const snap=await db.collection('users').doc(u.uid).get();
+    setQbRole(snap.exists?(snap.data()||{}).role:'');
+  }catch(e){ /* unreadable profile: leave the view as it is */ }
+}
 function isNeilName(n){ n=(n||'').toLowerCase(); return n.includes('neil')&&n.includes('barro'); }
 function autoCommissionSync(){
   const spEl=document.getElementById('salesperson');
@@ -10374,19 +10451,19 @@ function buildAgentBox(){
   const agent=document.getElementById('salesperson')?.value?.trim()||'—';
   if(!t.commissionAmt){
     box.innerHTML=`<div style="font-weight:800;color:#8E44AD;letter-spacing:.5px;">AGENT / SALES COPY</div>
-      <div style="font-size:9pt;margin-top:3px;">Agent: <strong>${agent}</strong> — no referral commission was set on this quotation.</div>`;
+      <div style="font-size:9pt;margin-top:3px;">Agent: <strong>${txtEsc(agent)}</strong> — no referral commission was set on this quotation.</div>`;
     return;
   }
-  const commLabel=t.commMode==='amount' ? 'Referral / Agent Commission (flat)' : `Referral / Agent Commission (${t.commPct}%)`;
+  // Owner ruling 2026-12-17: the agent copy shows the price, materials and labor (½), the net profit (¼) and the commission
+  // on that net profit — the fixed split only, never the real costs (the other ¼, the backjob buffer, is not shown).
   box.innerHTML=`<div style="font-weight:800;color:#8E44AD;letter-spacing:.5px;">AGENT / SALES COPY — COMMISSION</div>
     <table class="pay-tbl" style="margin-top:5px;"><tbody>
-      <tr><td>Agent / Salesperson</td><td>${agent}</td></tr>
+      <tr><td>Agent / Salesperson</td><td>${txtEsc(agent)}</td></tr>
       ${optionsOn()
-        ? computeOptions().map(o=>`<tr><td>${txtEsc(o.label)} — total</td><td>${formatPeso(o.totals.grand)}</td></tr><tr class="pay-head"><td>${commLabel} — ${txtEsc(o.label)}</td><td>${formatPeso(o.totals.commissionAmt)}</td></tr>`).join('')
-        : `<tr><td>Grand Total (basis)</td><td>${formatPeso(t.grand)}</td></tr>
-      <tr class="pay-head"><td>${commLabel}</td><td>${formatPeso(t.commissionAmt)}</td></tr>`}
+        ? computeOptions().map(o=>`<tr><td colspan="2" style="font-weight:700;">${txtEsc(o.label)}</td></tr>${commSplitRowsHtml(o.totals)}`).join('')
+        : commSplitRowsHtml(t)}
     </tbody></table>
-    <div class="pay-note">Commission is computed on the ${optionsOn()?'total of the option the client selects':'grand total'} and payable upon full client settlement. CONFIDENTIAL — for the agent only; do not give this copy to the client.</div>`;
+    <div class="pay-note">Payable upon full client settlement. CONFIDENTIAL — for the agent only; do not give this copy to the client.</div>`;
 }
 
 // Populates the print-only running footer (audit: "no page identifier on
@@ -10611,12 +10688,16 @@ function getEmbeddedDB(){
 // TUTORIAL_VERSION + prepend a WHATS_NEW entry on every user-visible
 // quote-builder change): .claude/skills/quote-builder-tutorial/SKILL.md
 
-const TUTORIAL_VERSION = 58;   // integer; bump on every user-visible quote-builder change
+const TUTORIAL_VERSION = 59;   // integer; bump on every user-visible quote-builder change
 // CONFIGURATOR §7 — what the Verify & File modal does when the quote's total sits outside the estimate range the client saw online.
 // 'warn' (the owner's default, 2026-10-28) shows the difference and never blocks; 'reason' asks for at least 10 characters on why, files
 // them in estimateCheck.reason, and holds File until they are typed. One word to change, no other code.
 const ESTIMATE_RANGE_MODE = 'warn';
 const WHATS_NEW = [           // newest first; plain user language, no dev jargon. An entry with kc:true is the configurators' own and is shown only while they are on for this person (kcWhatsNewOn(), Addendum 2 B5).
+  { ver:59, date:'2026-12-17', kc:true, items:[
+    'Commission is now 3% of net profit, on the equipment and fabrication price only — VAT, delivery, installation, labor and service lines are left out. The commission control and the Agent copy show that price and the commission.',
+    'Sales agents no longer see the cost calculator: what a job really costs stays with the office.',
+  ]},
   { ver:58, date:'2026-12-17', kc:true, items:[
     'The quote no longer says the same thing twice: the warranty is stated once, in the Warranty term, and the separate “Payment Terms” term is gone. Its one sentence of its own (payments are non-refundable once fabrication has commenced) now prints under the payment schedule. If you rewrite the Payment Terms term, your wording prints as its own term again.',
     'The Print button now lays “Our standard” out in two columns, as Download PDF already does.'
