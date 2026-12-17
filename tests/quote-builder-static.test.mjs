@@ -255,8 +255,10 @@ describe('static — the script tags, the tutorial, the letterhead', () => {
 
   it('TUTORIAL_VERSION is 52: the newest What\'s New entry is version 52 (the approval link to the quote itself, QUOTE-APPROVAL-LINK-SPEC-2026-11-20), then 51 (the Barro Kitchens configurators in the live builder, dated the day they open), then 50 (Preview\'s Back to the form stays on screen, owner Q70); entry 49 (the timeline rule, quotations "as issued", the printed page tail), 48 (the selling document) and 47 (the 316 percentage), 46 (the line titles and the staff-only Material row), 45 (five more configurable products), 44 (the partner portal is retired) and 43 stay as history', () => {
     const b = makeEnv();
-    assert.equal(b.run('TUTORIAL_VERSION'), 59);
+    assert.equal(b.run('TUTORIAL_VERSION'), 60);
     const wn52 = b.plain('WHATS_NEW');
+    // 60 — 2026-12-17: a photo that cannot be loaded no longer stops Download PDF; Remove keeps the file for the other copies of the quote
+    assert.equal(wn52[0].ver, 60); assert.equal(wn52[0].date, '2026-12-17'); assert.equal(wn52[0].kc, true); wn52.shift();
     // 59 — 2026-12-17: commission on a fixed ¼ net profit, equipment and fabrication only (pinned in COMMISSION-ON-PROFIT at the end of the file)
     assert.equal(wn52[0].ver, 59); assert.equal(wn52[0].date, '2026-12-17'); assert.equal(wn52[0].kc, true, 'held with the other entries since 52 while the configurators are off'); wn52.shift();
     // 56 — 2026-12-07: withdraw a request for approval, edit, send the same quote again. Plain language, no figure.
@@ -4693,7 +4695,7 @@ describe('COMMISSION-ON-PROFIT — every job counts as 1/4 profit of its price b
     const helpPricing = (HTML.match(/<li><strong>Pricing is automatic<\/strong>[\s\S]*?<\/li>/) || [''])[0];
     assert.ok(helpPricing.includes('The commission is 3% of net profit, on the equipment and fabrication price only — VAT, delivery, installation, labor and service lines are left out.'));
     assert.equal(/¼|½|counted as/.test(helpPricing.slice(helpPricing.indexOf('The commission'))), false, 'Help');
-    const wn = makeEnv().plain('WHATS_NEW');
+    const wn = makeEnv().plain('WHATS_NEW'); wn.shift();   // 60: the photo fallback
     assert.equal(wn[0].ver, 59);
     assert.equal(wn[0].date, '2026-12-17');
     const t = wn[0].items.join(' ');
@@ -4799,5 +4801,22 @@ describe('COMMISSION-ON-PROFIT — every job counts as 1/4 profit of its price b
     const t = money(b);
     assert.equal(t.volumeBreakTotal, 1000);
     assert.equal(t.commBase, 9000);
+  });
+});
+
+describe('PHOTOS — owner 2026-12-17 "photos removed … cannot print pdf"', () => {
+  it('Remove takes the photo off this quote only: the Storage file stays (a New Revision or an earlier copy of the quote points at the same file)', () => {
+    const b = makeEnv();
+    b.run('var __deleted = 0; storage = { ref: function () { return { delete: function () { __deleted++; return Promise.resolve(); } }; } };');
+    b.run('quotePhotos = [{ url: "https://firebasestorage.googleapis.com/v0/b/x/o/a.jpg", path: "quote-photos/Q/a.jpg", caption: "", itemIndex: null }]; deletePhoto(0);');
+    assert.equal(b.run('quotePhotos.length'), 0);
+    assert.equal(b.run('__deleted'), 0, 'the file is not deleted');
+  });
+  it('a photo whose file cannot be loaded is marked in Photos (remove it, upload it again) and hidden in the printed annex, never a blank box', () => {
+    const fn = HTML.slice(HTML.indexOf('function photoMissing('), HTML.indexOf('function updatePhotoCaption('));
+    assert.match(fn, /classList\.add\('photo-missing'\)/); assert.match(fn, /Remove it and upload it again\./);
+    assert.match(HTML, /alt="Photo \$\{i\+1\}" onclick="openLightbox\('\$\{attrEsc\(src\)\}'\)" onerror="photoMissing\(this\)"/);
+    assert.match(HTML, /<img src="\$\{attrEsc\(src\)\}" alt="Photo \$\{i\+1\}" onerror="photoMissing\(this\)">/);
+    assert.match(HTML, /\.photo-annex-card\.photo-missing\{display:none!important;\}/);
   });
 });

@@ -1098,6 +1098,9 @@ body.body-workforce #costMarginWrap{display:none!important;}
 .photo-card-body{padding:6px;display:flex;flex-direction:column;gap:4px;}
 .photo-card-body input,.photo-card-body select{font-size:11px;padding:4px 6px;}
 .photo-offline-hint{font-size:10px;color:var(--orange);}
+.photo-missing-note{font-size:11px;line-height:1.35;color:#b42318;background:#fef3f2;border:1px solid #fecdca;border-radius:6px;padding:5px 7px;}
+.photo-card.photo-missing img{opacity:.25;}
+.photo-annex-card.photo-missing{display:none!important;}
 .photo-del-btn{width:100%;background:var(--red);color:white;border:none;border-radius:5px;
   padding:4px;font-size:11px;font-weight:600;cursor:pointer;}
 .photo-uploading{font-size:10px;color:var(--gray-dark);}
@@ -8746,12 +8749,24 @@ async function handlePhotoInput(input){
 function deletePhoto(idx){
   const p=quotePhotos[idx];
   if(!p) return;
-  if(p.path && typeof storage!=='undefined') storage.ref(p.path).delete().catch(()=>{});
+  /* The file stays in Storage (owner 2026-12-17 "photos removed … cannot print pdf"): a New Revision, a template or an
+     earlier saved copy of this quote points at the SAME file, and deleting it here blanked the photo in all of them. */
   quotePhotos.splice(idx,1);
   renderQuotePhotos();
   saveToStorage();
   refreshLineChips();
   if(d7On()) renderItems();   // KC:L11 — a line whose linked photo is gone goes back to its drawing
+}
+/* A photo whose file can no longer be loaded: in the Photos editor the card says so (remove it, upload it again);
+   in the printed annex the card is hidden, never a blank box on paper. */
+function photoMissing(img){
+  const card=img && img.closest && img.closest('.photo-card, .photo-annex-card');
+  if(!card || card.classList.contains('photo-missing')) return;
+  card.classList.add('photo-missing');
+  if(card.classList.contains('photo-card')){
+    const b=card.querySelector('.photo-card-body');
+    if(b && !b.querySelector('.photo-missing-note')){ const n=document.createElement('div'); n.className='photo-missing-note'; n.textContent='This photo’s file could not be loaded. It is left out of the PDF and the print. Remove it and upload it again.'; b.insertBefore(n,b.firstChild); }
+  }
 }
 function updatePhotoCaption(idx,val){
   if(!quotePhotos[idx]) return;
@@ -8788,7 +8803,7 @@ function renderPhotoGrid(){
     const itemOptions=items.map((it,ii)=>`<option value="${ii}" ${p.itemIndex===ii?'selected':''}>#${ii+1} — ${txtEsc(it.name)}</option>`).join('');
     const isFirst=i===0, isLast=i===quotePhotos.length-1;
     return `<div class="photo-card">
-      <img src="${attrEsc(src)}" alt="Photo ${i+1}" onclick="openLightbox('${attrEsc(src)}')">
+      <img src="${attrEsc(src)}" alt="Photo ${i+1}" onclick="openLightbox('${attrEsc(src)}')" onerror="photoMissing(this)">
       <div class="photo-card-body">
         <input type="text" placeholder="Caption…" value="${attrEsc(p.caption||'')}" oninput="updatePhotoCaption(${i},this.value)">
         <select onchange="updatePhotoLink(${i},this.value)">
@@ -8860,7 +8875,7 @@ function renderPhotoAnnex(){
     const src=p.url||p.dataUrl||'';
     const linkedItem=(p.itemIndex!=null && items[p.itemIndex])?items[p.itemIndex]:null;
     return `<div class="photo-annex-card">
-      <img src="${attrEsc(src)}" alt="Photo ${i+1}">
+      <img src="${attrEsc(src)}" alt="Photo ${i+1}" onerror="photoMissing(this)">
       <div class="photo-annex-label">Photo ${i+1}</div>
       ${p.caption?`<div class="photo-annex-caption">${txtEsc(p.caption)}</div>`:''}
       ${linkedItem?`<div class="photo-annex-link">Item #${p.itemIndex+1} — ${txtEsc(linkedItem.name)}</div>`:''}
@@ -10688,12 +10703,16 @@ function getEmbeddedDB(){
 // TUTORIAL_VERSION + prepend a WHATS_NEW entry on every user-visible
 // quote-builder change): .claude/skills/quote-builder-tutorial/SKILL.md
 
-const TUTORIAL_VERSION = 59;   // integer; bump on every user-visible quote-builder change
+const TUTORIAL_VERSION = 60;   // integer; bump on every user-visible quote-builder change
 // CONFIGURATOR §7 — what the Verify & File modal does when the quote's total sits outside the estimate range the client saw online.
 // 'warn' (the owner's default, 2026-10-28) shows the difference and never blocks; 'reason' asks for at least 10 characters on why, files
 // them in estimateCheck.reason, and holds File until they are typed. One word to change, no other code.
 const ESTIMATE_RANGE_MODE = 'warn';
 const WHATS_NEW = [           // newest first; plain user language, no dev jargon. An entry with kc:true is the configurators' own and is shown only while they are on for this person (kcWhatsNewOn(), Addendum 2 B5).
+  { ver:60, date:'2026-12-17', kc:true, items:[
+    'Download PDF is no longer stopped by a photo that cannot be loaded. The PDF is made without that photo (never a blank box), and a message names it so you can remove it and upload it again. The Photos section marks such a photo in red.',
+    'Removing a photo from a quote no longer deletes its file: a New Revision or an earlier copy of the same quote that uses the photo keeps it.',
+  ]},
   { ver:59, date:'2026-12-17', kc:true, items:[
     'Commission is now 3% of net profit, on the equipment and fabrication price only — VAT, delivery, installation, labor and service lines are left out. The commission control and the Agent copy show that price and the commission.',
     'Sales agents no longer see the cost calculator: what a job really costs stays with the office.',
@@ -10979,7 +10998,7 @@ const TOUR_STEPS = [
    kcBody:'When the quote is ready, Verify & File runs a completeness checklist (waive anything genuinely N/A), lists the lines that still lack specs or a finish (a warning — you can file anyway), blocks a made-to-order line that has no size, and files the quote — that is what makes it official. 💾 Save draft, in the same modal, parks an unfinished quote any time — no amounts needed — and shows up under Quotes → Drafts. Drafts are per client — a different client always saves as its own new draft — and once named, 💾 becomes Update draft with a 🆕 Save as new draft beside it, so one client can keep several drafts (e.g. Option A / Option B). It also warns when the total is outside the estimate the client saw online, and waits for any line still marked "needs a price". A line that needs review, or a quote priced below the standard, cannot be filed by Sales: Verify & File says why, and "Send for approval" then gives you a link to the quote itself, to pass to the President by Messenger or Viber: he opens it, sees every line, and approves, returns or comments. The Pending Approval badge and the Approval link button on the Quotes list show the link again. When the President returns a quote with his own prices, they show beside each line: tap Apply President\'s figures and send again. Need to change a quote that is waiting for the President? Withdraw request (in the Approval link window, or on the Quotes list) takes it back; edit it, and Verify & File sends it again under the same number.',
    body:'When the quote is ready, Verify & File runs a completeness checklist (waive anything genuinely N/A), lists the lines that still lack specs or a finish (a warning — you can file anyway), blocks a made-to-order line that has no size, and files the quote — that is what makes it official. 💾 Save draft, in the same modal, parks an unfinished quote any time — no amounts needed — and shows up under Quotes → Drafts. Drafts are per client — a different client always saves as its own new draft — and once named, 💾 becomes Update draft with a 🆕 Save as new draft beside it, so one client can keep several drafts (e.g. Option A / Option B). It also warns when the total is outside the estimate the client saw online, and waits for any line still marked "needs a price". Need to change a quote that is waiting for the President? Withdraw request (in the Approval link window, or on the Quotes list) takes it back; edit it, and Verify & File sends it again under the same number.' },
  { target:'#btnPrint', kcTarget:'#btnPdfMenu', title:'Save PDF, Agent & Workforce copies',
-   kcBody:'The 📄 PDF button opens a small menu. Download PDF saves the client document as an A4 PDF named by its quote number and nothing else (the R number at the end of it is the revision) — the ONLY way a quotation is shared. Agent Copy prints a confidential internal version with commission details. 🛠 Workforce Copy prints the crew version: the drawing and the build detail of each line, with quantity and unit — no prices anywhere.',
+   kcBody:'The 📄 PDF button opens a small menu. Download PDF saves the client document as an A4 PDF named by its quote number and nothing else (the R number at the end of it is the revision) — the ONLY way a quotation is shared. A photo whose file cannot be loaded is left out of the PDF (never a blank box) and a message names it: remove it in Photos and upload it again. Agent Copy prints a confidential internal version with commission details. 🛠 Workforce Copy prints the crew version: the drawing and the build detail of each line, with quantity and unit — no prices anywhere.',
    body:'📄 Save PDF saves the client document as a PDF — the ONLY way a quotation is shared. The file name is filled in automatically: the client name plus the quote number\'s last segment (e.g. "Juan Dela Cruz - 001R1"). Agent Copy prints a confidential internal version with commission details. 🛠 Workforce Copy prints the crew version: item details, qty and unit only — no prices anywhere.' },
  { target:'#btnOpenProductDb', title:'The Pricelist',
    body:'📦 opens the full product pricelist — scroll or search, tap a product and it lands on the quote (configurable items open the calculator first). Products themselves are added or edited in the Inventory department, not here.' },

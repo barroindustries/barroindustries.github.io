@@ -303,7 +303,7 @@
   function photoCell(item, idx) {
     if (!isObj(item)) return '';
     const alt = 'Photo of ' + (trim(item.name) || 'the item');
-    const img = src => '<div class="d7-thumb d7-thumb-photo"><img src="' + esc(src) + '" alt="' + esc(alt) + '" decoding="async"></div>';
+    const img = src => '<div class="d7-thumb d7-thumb-photo"><img src="' + esc(src) + '" alt="' + esc(alt) + '" decoding="async" onerror="this.parentNode.style.display=\'none\'"></div>';   // a photo whose file is gone: no broken-image box on screen or paper
     let src = linkedPhoto(idx);
     if (src) return img(src);
     const svg = drawing(item, { noTop: true, small: true });
@@ -740,7 +740,8 @@
   /* THE PHOTOS (owner 2026-12-17 "images won't show all the time").  The PDF engine (html2canvas) does not paint the <img> it is given: it downloads every picture a second time itself, and a slow or
      refused download came out as an empty grey box, silently, in a PDF that then went to the client.  So before anything is measured, every photo of the clone is downloaded HERE (with CORS: Storage
      answers with Access-Control-Allow-Origin *), scaled down to at most 1600 px (a phone photo is 3-4000 px: a lighter PDF and a faster engine) and put back as a data: URL, which the engine draws
-     without a second download.  One retry, 20 s at most per photo.  A photo that still does not come is reported by photoProblem(): no PDF is made with a blank photo in it. */
+     without a second download.  One retry, 20 s at most per photo.  A photo that still does not come (its file was removed, or no connection) is taken OUT of the PDF, never left as a blank box, and photoProblem() names it
+     (owner 2026-12-17 "so many bugs … cannot print pdf": refusing the whole PDF for one missing photo blocked the quote). */
   const PHOTO_SEL = '.has-photos img, td.c-ph img, .d7-thumb img, img.d7-thumb';
   const isRemote = src => /^https?:\/\//i.test(src || '');
   function withTimeout(p, ms) { return Promise.race([p, new Promise((_, rej) => setTimeout(() => rej(new Error('timed out')), ms))]); }
@@ -780,31 +781,85 @@
       setTimeout(() => done(img.complete && img.naturalWidth > 0), 20000);
     });
   }
-  /* -> [labels of the photos that could not be loaded] ([] when every photo is in) */
+  /* the quote's own record of a photo shown with this src (its Storage path, its offline copy), or null */
+  function photoRecord(src) {
+    try {
+      if (typeof quotePhotos === 'undefined' || !Array.isArray(quotePhotos)) return null;
+      for (let i = 0; i < quotePhotos.length; i++) { const p = quotePhotos[i]; if (p && (p.url === src || p.dataUrl === src)) return p; }
+    } catch (e) { /* no photos */ }
+    return null;
+  }
+  /* a fresh download address for a photo whose saved one no longer works (Storage hands out a new one while the file is there) */
+  async function freshUrl(rec) {
+    try {
+      if (!rec || !rec.path || typeof storage === 'undefined' || !storage || typeof storage.ref !== 'function') return '';
+      return String(await withTimeout(storage.ref(rec.path).getDownloadURL(), 15000) || '');
+    } catch (e) { return ''; }
+  }
+  /* the last way in: the browser loads the picture as an image (crossOrigin) and it is copied off a canvas */
+  function viaImage(src) {
+    return new Promise((res, rej) => {
+      const im = new Image(); im.crossOrigin = 'anonymous';
+      const t = setTimeout(() => rej(new Error('timed out')), 20000);
+      im.onload = () => { clearTimeout(t); try {
+        const max = 1600, k = Math.min(1, max / Math.max(im.naturalWidth || 1, im.naturalHeight || 1));
+        const c = document.createElement('canvas'); c.width = Math.max(1, Math.round(im.naturalWidth * k)); c.height = Math.max(1, Math.round(im.naturalHeight * k));
+        const g = c.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0, 0, c.width, c.height); g.drawImage(im, 0, 0, c.width, c.height);
+        res(c.toDataURL('image/jpeg', 0.86));
+      } catch (err) { rej(err); } };
+      im.onerror = () => { clearTimeout(t); rej(new Error('not loaded')); };
+      im.src = src;
+    });
+  }
+  /* every way to get one photo in, in order: its offline copy, its saved address, a fresh address from Storage, the browser's own image loader */
+  async function photoData(src) {
+    const rec = photoRecord(src);
+    if (rec && rec.dataUrl && /^data:image\//i.test(rec.dataUrl)) return rec.dataUrl;
+    if (!isRemote(src)) return '';
+    try { if (typeof fetch === 'function') return await fetchPhoto(src); } catch (e) { warn('pdf.photo.fetch', e); }
+    const fresh = await freshUrl(rec);
+    if (fresh && fresh !== src) {
+      try { const d = await fetchPhoto(fresh); try { rec.url = fresh; } catch (e2) { /* read only */ } return d; } catch (e) { warn('pdf.photo.fresh', e); }
+    }
+    return viaImage(fresh || src);
+  }
+  /* a photo that cannot be had is taken out of the PDF (its whole card or thumbnail: never an empty box) */
+  function dropPhoto(img) {
+    const box = img.closest && (img.closest('.photo-annex-card') || img.closest('.d7-thumb'));
+    const node = box || img;
+    if (node.parentNode) node.parentNode.removeChild(node);
+  }
+  /* -> [labels of the photos left out because they could not be loaded] ([] when every photo is in).  Two at a time: a phone that downloads every photo at once timed them all out. */
   async function inlinePhotos(root) {
     const imgs = Array.prototype.filter.call(root.querySelectorAll(PHOTO_SEL), img => !!(img.getAttribute('src') || '').trim());
     if (!imgs.length) return [];
     try { D7.toast('Preparing ' + imgs.length + ' photo' + (imgs.length > 1 ? 's' : '') + ' for the PDF…'); } catch (e) { /* no toast */ }
     const failed = [];
-    await Promise.all(imgs.map(async (img, i) => {
+    const one = async (img, i) => {
       const src = img.getAttribute('src');
       const label = (img.getAttribute('alt') || '').trim() || ('Photo ' + (i + 1));
       try {
-        if (isRemote(src) && typeof fetch === 'function') {
-          const data = await fetchPhoto(src);
-          img.removeAttribute('srcset'); img.setAttribute('src', data);
-        }
+        const data = await photoData(src);
+        if (data) { img.removeAttribute('srcset'); img.setAttribute('src', data); }
         img.loading = 'eager';
         const ok = await loaded(img);
         if (!ok) throw new Error('not drawn');
         if (img.decode) await img.decode().catch(() => {});
-      } catch (err) { warn('pdf.photo', err); failed.push(label); }
-    }));
+        const box = img.closest && (img.closest('.d7-thumb') || img.closest('.photo-annex-card'));   // on screen it may have failed and been hidden; the PDF got it after all: show it
+        if (box) { if (box.style) box.style.display = ''; if (box.classList) box.classList.remove('photo-missing'); }
+      } catch (err) { warn('pdf.photo', err); failed.push(label); dropPhoto(img); }
+    };
+    let next = 0;
+    const lane = async () => { while (next < imgs.length) { const i = next++; await one(imgs[i], i); } };
+    await Promise.all([lane(), lane()]);
+    const annex = root.querySelector('#photoAnnex, .photo-annex');
+    if (annex && !annex.querySelector('.photo-annex-card') && annex.parentNode) annex.parentNode.removeChild(annex);   // every annex photo left out: no empty annex heading either
     return failed;
   }
   function photoProblem(failed) {
     if (!failed || !failed.length) return '';
-    return failed.join(', ') + ' could not be loaded, so the PDF was not made (a PDF with a blank photo must not reach the client). Check the connection and tap Download PDF again.';
+    const many = failed.length > 1;
+    return 'PDF made without ' + failed.join(', ') + ': ' + (many ? 'their files' : 'its file') + ' could not be loaded (removed, or no connection). Open Photos, remove ' + (many ? 'them' : 'it') + ' and upload ' + (many ? 'them' : 'it') + ' again if ' + (many ? 'they belong' : 'it belongs') + ' in the quote.';
   }
 
   /* the container for the PDF engine: .d7-a4-doc (off screen, laid out) holding one .d7-a4-page per page, abutting, each exactly 794 x 1123 px.  { ok, node, pages, dispose } or { ok: false, error }.
@@ -825,7 +880,7 @@
       stdGrid(flow);
       doc.appendChild(flow); document.body.appendChild(doc);
       const missing = await inlinePhotos(flow);
-      if (missing.length) { dispose(); return { ok: false, error: photoProblem(missing), photos: missing }; }
+      const left = missing;                                                                         // photos that could not be had are OUT of the pages (never a blank box): the PDF is still made, and the toast names them
       await settle(flow);
       const avail = A4.h - A4.top - A4.bottom, run = [val('quoteNo'), val('clientName')].filter(Boolean).join(' — ');
       const units = collectUnits(flow, avail);
@@ -836,7 +891,7 @@
         const pages = materialize(doc, units, res.pages, run);
         if (first) { flow.remove(); first = false; }
         const over = overflowOf(pages);
-        if (over <= 0.5) return { ok: true, node: doc, pages: pages.length, dispose };
+        if (over <= 0.5) return { ok: true, node: doc, pages: pages.length, dispose, left };
         shrink += over + 6;
       }
       dispose(); return fail('The pages of the PDF would not fit.');
@@ -889,14 +944,13 @@
       }
       D7.toast('Making the PDF. This takes a few seconds.');
       built = await D7.doc.buildA4();
-      if (built && built.photos && built.photos.length) { D7.toast(built.error, 'error'); return { ok: false, fileName: name, error: built.error }; }   // never a PDF, nor a print, with a blank photo
       if (!built || !built.node) { printInstead('The pages of the PDF could not be laid out.'); return { ok: false, fileName: name, error: (built && built.error) || 'The pages could not be laid out.' }; }
       let res = null;
       /* The engine cuts what it is given into A4 bands at the top edge of a table row or a block (its default cut list), which is its own page layout and not this one: the container already holds one exact
          A4 page per .d7-a4-page, so the page tops are the ONLY cut points (cutSelector) and the keep-with-next rule is switched off (a selector that matches nothing).  Without this the real engine re-cut
          the pages: a subtotal bar left alone at the top of a page, the running footer in the middle of a page, a seventh page, a photo cut in half. */
       try { res = await window.FormsPdf.download(built.node, name, { cutSelector: '.d7-a4-page', keepNextSelector: '[data-pdf-no-keep]', margin: 0 }); } catch (err) { res = { ok: false, error: msg(err) }; }   // margin 0: the A4 page carries its own margins (owner 2026-11-20: the engine's extra 10 mm made them too large)
-      if (res && res.ok) { const saved = trim(res.fileName) || name; D7.toast('PDF saved: ' + saved + '.'); return { ok: true, fileName: saved }; }
+      if (res && res.ok) { const saved = trim(res.fileName) || name, left = (built && built.left) || []; if (left.length) { D7.toast(photoProblem(left), 'error'); return { ok: true, fileName: saved, left }; } D7.toast('PDF saved: ' + saved + '.'); return { ok: true, fileName: saved }; }
       printInstead('The PDF file could not be made.');
       return { ok: false, fileName: name, error: trim(res && res.error) || 'The PDF maker did not finish.' };
     } catch (err) {

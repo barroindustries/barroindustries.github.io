@@ -1447,20 +1447,43 @@ describe('Download PDF: D7.doc.downloadPdf()', () => {
     const thrown = pdfEnv({ build: () => { throw new Error('layout blew up'); } });
     assert.equal((await thrown.env.D7.doc.downloadPdf()).ok, false); assert.equal(thrown.calls.print, 1);
   });
-  it('owner 2026-12-17 "images won\'t show all the time": a photo that could not be loaded makes NO PDF and NO print dialog (a blank photo must never reach the client); the toast names the photo in plain words', async () => {
-    let disposed = 0;
-    const { env, calls, toasts } = pdfEnv({ build: () => ({ ok: false, photos: ['Photo 2'], error: env.D7.doc.photoProblem(['Photo 2']), dispose() { disposed++; } }) });
+  it('owner 2026-12-17 "so many bugs … cannot print pdf": a photo that could not be loaded no longer stops the PDF — the PDF is made WITHOUT it and the toast names it in plain words', async () => {
+    const { env, calls, toasts } = pdfEnv({ build: (c) => ({ ok: true, node: { node: 'the A4 container' }, pages: 2, left: ['Photo 1', 'Photo 3'], dispose() { c.disposed++; } }) });
     const r = await env.D7.doc.downloadPdf();
-    assert.equal(r.ok, false); assert.equal(calls.dl.length, 0, 'the engine is not called'); assert.equal(calls.print, 0, 'no print dialog either: it would print the same blank box');
-    assert.ok(toasts().some(t => /^Photo 2 could not be loaded, so the PDF was not made/.test(t) && /tap Download PDF again/.test(t)), toasts().join(' | '));
+    assert.equal(r.ok, true); assert.deepEqual(plain(r.left), ['Photo 1', 'Photo 3']); assert.equal(calls.dl.length, 1, 'the engine IS called'); assert.equal(calls.print, 0); assert.equal(calls.disposed, 1);
+    assert.ok(toasts().some(t => /^PDF made without Photo 1, Photo 3: their files could not be loaded/.test(t) && /remove them and upload them again/.test(t)), toasts().join(' | '));
+    assert.ok(!toasts().some(t => /was not made/.test(t)), 'never "the PDF was not made" for a photo');
     assert.equal(env.D7.doc.photoProblem([]), '', 'every photo in: no problem');
+    assert.match(env.D7.doc.photoProblem(['Photo 2']), /^PDF made without Photo 2: its file could not be loaded .* remove it and upload it again if it belongs in the quote\.$/);
   });
-  it('the PDF photos: buildA4 downloads every photo itself (CORS, one retry, scaled to 1600 px) and hands the engine data: URLs, BEFORE anything is measured; a failure stops the build', () => {
+  it('inlinePhotos: the offline copy is used without a download; a photo that cannot be had by any way is taken OUT of the pages (its whole card) and named; nothing throws', async () => {
+    const env = live(makeEnv());
+    const mkImg = (src, alt, card) => { const img = { attrs: { src, alt }, complete: true, naturalWidth: 0, style: {}, getAttribute(k) { return this.attrs[k]; }, setAttribute(k, v) { this.attrs[k] = v; if (k === 'src' && /^data:/.test(v)) this.naturalWidth = 400; }, removeAttribute(k) { delete this.attrs[k]; },
+      addEventListener() {}, removeEventListener() {}, closest(sel) { return /photo-annex-card/.test(sel) ? card : null; } }; card.img = img; return img; };
+    const kids = []; const grid = { removeChild(n) { kids.splice(kids.indexOf(n), 1); } };
+    const cardA = { parentNode: grid, style: {}, classList: { remove() {} } }, cardB = { parentNode: grid, style: {}, classList: { remove() {} } };
+    kids.push(cardA, cardB);
+    const a = mkImg('https://firebasestorage.googleapis.com/v0/b/x/o/a.jpg?alt=media&token=1', 'Photo 1', cardA), b = mkImg('https://firebasestorage.googleapis.com/v0/b/x/o/gone.jpg?alt=media&token=2', 'Photo 2', cardB);
+    env.run('quotePhotos = [{ url: "https://firebasestorage.googleapis.com/v0/b/x/o/a.jpg?alt=media&token=1", dataUrl: "data:image/jpeg;base64,AAAA" }, { url: "https://firebasestorage.googleapis.com/v0/b/x/o/gone.jpg?alt=media&token=2", path: "quote-photos/Q/gone.jpg" }]');
+    let fetched = [];
+    env.win.fetch = async (u) => { fetched.push(u); return { ok: false, status: 404 }; };
+    env.win.storage = { ref: () => ({ getDownloadURL: async () => { throw new Error('storage/object-not-found'); } }) };
+    const root = { querySelectorAll: () => [a, b], querySelector: () => null };
+    const left = await env.D7.doc.inlinePhotos(root);
+    assert.deepEqual(plain(left), ['Photo 2']);
+    assert.equal(a.attrs.src, 'data:image/jpeg;base64,AAAA', 'the offline copy went in'); assert.ok(!fetched.some(u => /a\.jpg/.test(u)), 'and nothing was downloaded for it');
+    assert.deepEqual(kids, [cardA], 'the missing photo\'s card is out of the pages: no blank box');
+  });
+  it('the PDF photos: buildA4 gets every photo in itself (offline copy, CORS download with one retry, a fresh Storage address, the image loader) BEFORE anything is measured, two at a time; a photo left out does not stop the build', () => {
     const SRC = fs.readFileSync(new URL('../qb/d7/d7-doc.js', import.meta.url), 'utf8');
     const b = SRC.slice(SRC.indexOf('async function buildA4'));
     assert.ok(b.indexOf('inlinePhotos(flow)') > 0 && b.indexOf('inlinePhotos(flow)') < b.indexOf('settle(flow)') && b.indexOf('settle(flow)') < b.indexOf('collectUnits('), 'photos in, then settle, then measure');
-    assert.match(b, /if \(missing\.length\) \{ dispose\(\); return \{ ok: false, error: photoProblem\(missing\), photos: missing \}; \}/);
+    assert.doesNotMatch(b.slice(0, b.indexOf('settle(flow)')), /return \{ ok: false, error: photoProblem/, 'a missing photo no longer refuses the PDF');
+    assert.match(b, /return \{ ok: true, node: doc, pages: pages\.length, dispose, left \}/);
     assert.match(SRC, /fetch\(src, \{ mode: 'cors'/); assert.match(SRC, /attempt < 2/); assert.match(SRC, /max = 1600/); assert.match(SRC, /img\.setAttribute\('src', data\)/);
+    const pd = SRC.slice(SRC.indexOf('async function photoData'), SRC.indexOf('function dropPhoto'));
+    assert.ok(pd.indexOf('rec.dataUrl') < pd.indexOf('fetchPhoto(src)') && pd.indexOf('fetchPhoto(src)') < pd.indexOf('freshUrl(rec)') && pd.indexOf('freshUrl(rec)') < pd.indexOf('viaImage('), 'the order of the ways in');
+    assert.match(SRC, /await Promise\.all\(\[lane\(\), lane\(\)\]\)/);
   });
   it('owner 2026-12-06 / 2026-12-17 "lessen the page count": "Our standard" and the photo annex follow on (no forced page); in the PDF the Standard blocks sit two to a row', () => {
     const SRC = fs.readFileSync(new URL('../qb/d7/d7-doc.js', import.meta.url), 'utf8'), CSS = fs.readFileSync(new URL('../qb/d7/d7-doc.css', import.meta.url), 'utf8');
