@@ -23,7 +23,7 @@
 //   31. d7-doc.js       the off-screen container is never taken out                       -> "a filed KC quote: FormsPdf.download gets the A4 container ..."
 //   32/33. d7-doc.js    paginate ignores keepPrev / keep (signatures and headings drift)  -> "a heading goes with the unit after it; a signature row ..."
 //   34. d7-doc.js       paginate ignores the table's heading row                          -> "a table that runs over pages pays for its heading row ..." and the property test
-//   35. d7-doc.js       the Standard page does not start a page of its own                -> "the Standard page and the photo annex start a page of their own"
+//   35. d7-doc.js       (owner 2026-12-17: nothing starts a page of its own; paginate keeps brk) -> "the Standard page and the photo annex start a page of their own" (paginate's brk)
 //   36-37. (Addendum 2 B1 removed the blower reason and the President-only lock: mutants 36 and 37 are replaced by 50 and 51 below)
 //   38. d7-flow.js      the reason sentences are not said once after the list              -> "flow.approvalReason names the ducting sentence once ..."
 //   39. d7-pricing.js   the formula-low note for every role                               -> "floor mode "formula": the President sees it ..."
@@ -1446,6 +1446,28 @@ describe('Download PDF: D7.doc.downloadPdf()', () => {
     assert.equal(r.ok, false); assert.equal(r.error, 'A line of the quote is taller than a page.'); assert.equal(dl, 0, 'no layout: the engine is not called'); assert.equal(failed.calls.print, 1);
     const thrown = pdfEnv({ build: () => { throw new Error('layout blew up'); } });
     assert.equal((await thrown.env.D7.doc.downloadPdf()).ok, false); assert.equal(thrown.calls.print, 1);
+  });
+  it('owner 2026-12-17 "images won\'t show all the time": a photo that could not be loaded makes NO PDF and NO print dialog (a blank photo must never reach the client); the toast names the photo in plain words', async () => {
+    let disposed = 0;
+    const { env, calls, toasts } = pdfEnv({ build: () => ({ ok: false, photos: ['Photo 2'], error: env.D7.doc.photoProblem(['Photo 2']), dispose() { disposed++; } }) });
+    const r = await env.D7.doc.downloadPdf();
+    assert.equal(r.ok, false); assert.equal(calls.dl.length, 0, 'the engine is not called'); assert.equal(calls.print, 0, 'no print dialog either: it would print the same blank box');
+    assert.ok(toasts().some(t => /^Photo 2 could not be loaded, so the PDF was not made/.test(t) && /tap Download PDF again/.test(t)), toasts().join(' | '));
+    assert.equal(env.D7.doc.photoProblem([]), '', 'every photo in: no problem');
+  });
+  it('the PDF photos: buildA4 downloads every photo itself (CORS, one retry, scaled to 1600 px) and hands the engine data: URLs, BEFORE anything is measured; a failure stops the build', () => {
+    const SRC = fs.readFileSync(new URL('../qb/d7/d7-doc.js', import.meta.url), 'utf8');
+    const b = SRC.slice(SRC.indexOf('async function buildA4'));
+    assert.ok(b.indexOf('inlinePhotos(flow)') > 0 && b.indexOf('inlinePhotos(flow)') < b.indexOf('settle(flow)') && b.indexOf('settle(flow)') < b.indexOf('collectUnits('), 'photos in, then settle, then measure');
+    assert.match(b, /if \(missing\.length\) \{ dispose\(\); return \{ ok: false, error: photoProblem\(missing\), photos: missing \}; \}/);
+    assert.match(SRC, /fetch\(src, \{ mode: 'cors'/); assert.match(SRC, /attempt < 2/); assert.match(SRC, /max = 1600/); assert.match(SRC, /img\.setAttribute\('src', data\)/);
+  });
+  it('owner 2026-12-06 / 2026-12-17 "lessen the page count": "Our standard" and the photo annex follow on (no forced page); in the PDF the Standard blocks sit two to a row', () => {
+    const SRC = fs.readFileSync(new URL('../qb/d7/d7-doc.js', import.meta.url), 'utf8'), CSS = fs.readFileSync(new URL('../qb/d7/d7-doc.css', import.meta.url), 'utf8');
+    assert.match(SRC, /const OWN_PAGE = '';/); assert.match(SRC, /if \(OWN_PAGE && el\.matches\(OWN_PAGE\)\) brkNext = true;/);
+    assert.match(SRC, /stdGrid\(flow\);/); assert.match(SRC, /'\.terms-grid,\.photo-annex-grid,\.d7-std-grid'/, 'a Standard grid taller than a page is still split block by block');
+    assert.match(CSS, /\.d7-a4-doc \.d7-std-grid\{display:grid;grid-template-columns:1fr 1fr;/);
+    assert.match(SRC, /const KEEP_NEXT = '[^']*\.std-hdr[^']*\.photo-annex-hdr/, 'their headings still go with their first block');
   });
   it('the gates of the page\'s doPrint(): an unfiled quote is filed first (nothing is made); the offline catalogue refuses; a legacy quote and Brilliance Steel are not served', async () => {
     const draft = pdfEnv(); draft.env.run('quoteStatus = "draft"');

@@ -593,13 +593,14 @@
      794 x 1123 px page containers, so the PDF engine gets pages and not one tall block that it would have to slice at an arbitrary height:
        a unit is a thing that is never split: one row of the items table (so a line item is whole on one page; the column headings repeat on every page), one block of the terms, one paragraph block...
        a heading (section title, category row, "Our standard" / annex title) goes with the unit after it; the signature row, the totals and the thank-you footer go with the unit before them, so the signatures
-       sit on the page that holds the last of the terms (and the totals never start a page alone);  "Our standard" and the photo annex start a page of their own, as on paper.
+       sit on the page that holds the last of the terms (and the totals never start a page alone);  "Our standard" and the photo annex FOLLOW ON (owner 2026-12-06 / 2026-12-17: "lessen the page
+       count", all content kept): no forced page; their headings stay with their first block.  In the PDF the Standard blocks sit two to a row (stdGrid) and the annex photos are a little smaller.
      paginate() is the pure packing step (unit tests); the rest reads sizes from the browser, so it is checked in a browser.  The page layout of the pages is d7-doc.css section 9; it is written in the units of
      the print CSS and is not affected by the width of the phone it runs on.
      ============================================================================================================================================================= */
   const KEEP_NEXT = '.sec-title,.std-hdr,.photo-annex-hdr,tr.cat-row,tr.opt-sub-row';     // stays with the unit after it
   const KEEP_PREV = '.sig-row,.print-footer,.totals-box,.summary-strip,.doc-notes';        // stays with the unit before it
-  const OWN_PAGE = '.has-std,.has-photos';                                                  // starts a page of its own (the Standard page, the photo annex)
+  const OWN_PAGE = '';                                                                       // nothing starts a page of its own any more (owner 2026-12-06 / 2026-12-17); paginate() keeps brk for a future one
   const px = v => { const n = parseFloat(v); return isFinite(n) ? n : 0; };
 
   /* units: [{ h, keep, keepPrev, brk, frames: [{ id, ov }] }] in document order (h = height incl. margins, px).  A frame is a container that is cut across pages (a section, the items table): when the page of a
@@ -658,14 +659,14 @@
     (function walk(parent, chain) {
       Array.prototype.slice.call(parent.children).forEach(el => {
         if (hidden(el)) return;
-        if (el.matches(OWN_PAGE)) brkNext = true;
+        if (OWN_PAGE && el.matches(OWN_PAGE)) brkNext = true;
         if (el.tagName === 'TABLE' && el.classList.contains('items-table')) {                   // the items table: a unit per row, the column headings repeat on every page
           const c2 = chain.concat([frameOf(el, true)]);
           Array.prototype.slice.call(el.rows).forEach(tr => { if (tr.parentNode && tr.parentNode.tagName === 'TBODY' && !hidden(tr)) emit(tr, c2, heightOf(tr)); });
           return;
         }
         if (el.matches('.section,.has-std,.has-photos') || el.querySelector(':scope > table.items-table')) { walk(el, chain.concat([frameOf(el, false)])); return; }
-        if (el.matches('.terms-grid,.photo-annex-grid') && heightOf(el) > avail) {               // a grid taller than a page: its blocks one by one (a row holds several of them: share the row)
+        if (el.matches('.terms-grid,.photo-annex-grid,.d7-std-grid') && heightOf(el) > avail) {               // a grid taller than a page: its blocks one by one (a row holds several of them: share the row)
           const n = cols(el), fr = frameOf(el, false);
           Array.prototype.slice.call(el.children).forEach(k => { if (!hidden(k)) emit(k, chain.concat([fr]), heightOf(k) / n); });
           return;
@@ -725,6 +726,87 @@
     return Promise.all([imgs, fonts]);
   }
 
+  /* "Our standard" in the PDF: its blocks two to a row (one unit, split block by block only if taller than a page), so the page it used to fill on its own takes about half of one. */
+  function stdGrid(root) {
+    Array.prototype.forEach.call(root.querySelectorAll('.has-std'), box => {
+      const blocks = Array.prototype.filter.call(box.children, c => c.classList && c.classList.contains('std-block'));
+      if (blocks.length < 2) return;
+      const grid = document.createElement('div'); grid.className = 'd7-std-grid';
+      box.insertBefore(grid, blocks[0]);
+      blocks.forEach(b => grid.appendChild(b));
+    });
+  }
+
+  /* THE PHOTOS (owner 2026-12-17 "images won't show all the time").  The PDF engine (html2canvas) does not paint the <img> it is given: it downloads every picture a second time itself, and a slow or
+     refused download came out as an empty grey box, silently, in a PDF that then went to the client.  So before anything is measured, every photo of the clone is downloaded HERE (with CORS: Storage
+     answers with Access-Control-Allow-Origin *), scaled down to at most 1600 px (a phone photo is 3-4000 px: a lighter PDF and a faster engine) and put back as a data: URL, which the engine draws
+     without a second download.  One retry, 20 s at most per photo.  A photo that still does not come is reported by photoProblem(): no PDF is made with a blank photo in it. */
+  const PHOTO_SEL = '.has-photos img, td.c-ph img, .d7-thumb img, img.d7-thumb';
+  const isRemote = src => /^https?:\/\//i.test(src || '');
+  function withTimeout(p, ms) { return Promise.race([p, new Promise((_, rej) => setTimeout(() => rej(new Error('timed out')), ms))]); }
+  function blobToDataUrl(blob) { return new Promise((res, rej) => { const r = new FileReader(); r.onload = () => res(String(r.result || '')); r.onerror = () => rej(r.error || new Error('read failed')); r.readAsDataURL(blob); }); }
+  async function shrinkToDataUrl(blob) {
+    const type = String(blob && blob.type || '');
+    if (/svg|png|gif/i.test(type) && blob.size < 400000) return blobToDataUrl(blob);          // a small drawing or logo: as it is (keeps transparency)
+    try {
+      if (typeof createImageBitmap !== 'function') return blobToDataUrl(blob);
+      const bmp = await createImageBitmap(blob), max = 1600, k = Math.min(1, max / Math.max(bmp.width || 1, bmp.height || 1));
+      const c = document.createElement('canvas'); c.width = Math.max(1, Math.round(bmp.width * k)); c.height = Math.max(1, Math.round(bmp.height * k));
+      const g = c.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0, 0, c.width, c.height); g.drawImage(bmp, 0, 0, c.width, c.height);
+      if (bmp.close) bmp.close();
+      const out = c.toDataURL('image/jpeg', 0.86);
+      return out && out.length > 32 ? out : blobToDataUrl(blob);
+    } catch (e) { return blobToDataUrl(blob); }
+  }
+  async function fetchPhoto(src) {
+    let last = null;
+    for (let attempt = 0; attempt < 2; attempt++) {
+      try {
+        const r = await withTimeout(fetch(src, { mode: 'cors', credentials: 'omit', cache: attempt ? 'reload' : 'default' }), 20000);
+        if (!r || !r.ok) throw new Error('HTTP ' + (r && r.status));
+        const blob = await withTimeout(r.blob(), 20000);
+        if (!blob || !blob.size) throw new Error('empty');
+        return await shrinkToDataUrl(blob);
+      } catch (err) { last = err; }
+    }
+    throw last || new Error('not loaded');
+  }
+  function loaded(img) {
+    return new Promise(res => {
+      if (img.complete && img.naturalWidth > 0) return res(true);
+      const done = ok => { img.removeEventListener('load', onL); img.removeEventListener('error', onE); res(ok); };
+      const onL = () => done(img.naturalWidth > 0), onE = () => done(false);
+      img.addEventListener('load', onL); img.addEventListener('error', onE);
+      setTimeout(() => done(img.complete && img.naturalWidth > 0), 20000);
+    });
+  }
+  /* -> [labels of the photos that could not be loaded] ([] when every photo is in) */
+  async function inlinePhotos(root) {
+    const imgs = Array.prototype.filter.call(root.querySelectorAll(PHOTO_SEL), img => !!(img.getAttribute('src') || '').trim());
+    if (!imgs.length) return [];
+    try { D7.toast('Preparing ' + imgs.length + ' photo' + (imgs.length > 1 ? 's' : '') + ' for the PDF…'); } catch (e) { /* no toast */ }
+    const failed = [];
+    await Promise.all(imgs.map(async (img, i) => {
+      const src = img.getAttribute('src');
+      const label = (img.getAttribute('alt') || '').trim() || ('Photo ' + (i + 1));
+      try {
+        if (isRemote(src) && typeof fetch === 'function') {
+          const data = await fetchPhoto(src);
+          img.removeAttribute('srcset'); img.setAttribute('src', data);
+        }
+        img.loading = 'eager';
+        const ok = await loaded(img);
+        if (!ok) throw new Error('not drawn');
+        if (img.decode) await img.decode().catch(() => {});
+      } catch (err) { warn('pdf.photo', err); failed.push(label); }
+    }));
+    return failed;
+  }
+  function photoProblem(failed) {
+    if (!failed || !failed.length) return '';
+    return failed.join(', ') + ' could not be loaded, so the PDF was not made (a PDF with a blank photo must not reach the client). Check the connection and tap Download PDF again.';
+  }
+
   /* the container for the PDF engine: .d7-a4-doc (off screen, laid out) holding one .d7-a4-page per page, abutting, each exactly 794 x 1123 px.  { ok, node, pages, dispose } or { ok: false, error }.
      dispose() takes the container out of the page again (downloadPdf does it when the engine has finished). */
   async function buildA4() {
@@ -740,7 +822,10 @@
       const flow = document.createElement('div'); flow.className = 'qb-doc-sheet d7-a4-body d7-a4-flow';
       Array.prototype.forEach.call(sheet.children, c => flow.appendChild(c.cloneNode(true)));
       Array.prototype.forEach.call(flow.querySelectorAll('img'), i => { i.loading = 'eager'; });   // an image far off screen is not lazy here: the engine needs it now
+      stdGrid(flow);
       doc.appendChild(flow); document.body.appendChild(doc);
+      const missing = await inlinePhotos(flow);
+      if (missing.length) { dispose(); return { ok: false, error: photoProblem(missing), photos: missing }; }
       await settle(flow);
       const avail = A4.h - A4.top - A4.bottom, run = [val('quoteNo'), val('clientName')].filter(Boolean).join(' — ');
       const units = collectUnits(flow, avail);
@@ -804,6 +889,7 @@
       }
       D7.toast('Making the PDF. This takes a few seconds.');
       built = await D7.doc.buildA4();
+      if (built && built.photos && built.photos.length) { D7.toast(built.error, 'error'); return { ok: false, fileName: name, error: built.error }; }   // never a PDF, nor a print, with a blank photo
       if (!built || !built.node) { printInstead('The pages of the PDF could not be laid out.'); return { ok: false, fileName: name, error: (built && built.error) || 'The pages could not be laid out.' }; }
       let res = null;
       /* The engine cuts what it is given into A4 bands at the top edge of a table row or a block (its default cut list), which is its own page layout and not this one: the container already holds one exact
@@ -905,6 +991,6 @@
   /* the page's own functions exist once its inline script has run, which is before the deferred scripts and before DOMContentLoaded */
   try { if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', install); else install(); } catch (err) { warn('install', err); }
 
-  Object.assign(D7.doc, { parts, blockHtml, lines, printBlock, screenBlock, photoCell, workforceBlock, standardBullets, summaryStrip, setUse, drawing, safeSrc,
+  Object.assign(D7.doc, { photoProblem, inlinePhotos, parts, blockHtml, lines, printBlock, screenBlock, photoCell, workforceBlock, standardBullets, summaryStrip, setUse, drawing, safeSrc,
     header, headerHtml, fileName, pdfName, print: printPdf, sync: syncChrome, downloadPdf, buildA4, paginate });
 })();
