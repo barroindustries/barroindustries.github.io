@@ -255,8 +255,10 @@ describe('static — the script tags, the tutorial, the letterhead', () => {
 
   it('TUTORIAL_VERSION is 52: the newest What\'s New entry is version 52 (the approval link to the quote itself, QUOTE-APPROVAL-LINK-SPEC-2026-11-20), then 51 (the Barro Kitchens configurators in the live builder, dated the day they open), then 50 (Preview\'s Back to the form stays on screen, owner Q70); entry 49 (the timeline rule, quotations "as issued", the printed page tail), 48 (the selling document) and 47 (the 316 percentage), 46 (the line titles and the staff-only Material row), 45 (five more configurable products), 44 (the partner portal is retired) and 43 stay as history', () => {
     const b = makeEnv();
-    assert.equal(b.run('TUTORIAL_VERSION'), 61);
+    assert.equal(b.run('TUTORIAL_VERSION'), 62);
     const wn52 = b.plain('WHATS_NEW');
+    // 62 — 2026-12-18: the Photo column is removed; photos print on their own page
+    assert.equal(wn52[0].ver, 62); assert.equal(wn52[0].date, '2026-12-18'); assert.equal(wn52[0].kc, true); wn52.shift();
     // 61 — 2026-12-17: photos print beside their item (option A)
     assert.equal(wn52[0].ver, 61); assert.equal(wn52[0].kc, true); wn52.shift();
     // 60 — 2026-12-17: a photo that cannot be loaded no longer stops Download PDF; Remove keeps the file for the other copies of the quote
@@ -4697,7 +4699,7 @@ describe('COMMISSION-ON-PROFIT — every job counts as 1/4 profit of its price b
     const helpPricing = (HTML.match(/<li><strong>Pricing is automatic<\/strong>[\s\S]*?<\/li>/) || [''])[0];
     assert.ok(helpPricing.includes('The commission is 3% of net profit, on the equipment and fabrication price only — VAT, delivery, installation, labor and service lines are left out.'));
     assert.equal(/¼|½|counted as/.test(helpPricing.slice(helpPricing.indexOf('The commission'))), false, 'Help');
-    const wn = makeEnv().plain('WHATS_NEW'); wn.shift(); wn.shift();   // 61: photos beside their item; 60: the photo fallback
+    const wn = makeEnv().plain('WHATS_NEW'); wn.shift(); wn.shift(); wn.shift();   // 62: the Photo column is removed; 61: photos beside their item; 60: the photo fallback
     assert.equal(wn[0].ver, 59);
     assert.equal(wn[0].date, '2026-12-17');
     const t = wn[0].items.join(' ');
@@ -4823,22 +4825,18 @@ describe('PHOTOS — owner 2026-12-17 "photos removed … cannot print pdf"', ()
   });
 });
 
-describe('PHOTOS BESIDE THE ITEM — owner 2026-12-17 option A', () => {
-  it('the annex leaves out every photo the Photo column prints (D7.doc.photoLine >= 0) and keeps the numbers of the Photos section; with none left there is no annex', () => {
-    const b = makeEnv();
-    b.run('d7On = function () { return true; }; D7 = Object.assign(window.D7 || {}, { has: function (n) { return n === "doc.photoLine"; }, h: function (n, p) { return p.itemIndex != null ? p.itemIndex : -1; } });');
-    b.run('items = [{ id: "A", name: "Sink" }, { id: "B", name: "Table" }]; quotePhotos = [{ url: "https://firebasestorage.googleapis.com/a.jpg", itemIndex: 0 }, { url: "https://firebasestorage.googleapis.com/b.jpg", itemIndex: null, caption: "Site" }]; renderPhotoAnnex();');
-    const html = b.run('document.getElementById("photoAnnex").innerHTML');
-    assert.doesNotMatch(html, /a\.jpg/, 'the linked photo prints beside its line, not again here');
-    assert.match(html, /b\.jpg/); assert.match(html, /<div class="photo-annex-label">Photo 2<\/div>/, 'still "Photo 2", as in the Photos section');
-    b.run('quotePhotos[1].itemIndex = 1; renderPhotoAnnex();');
-    assert.equal(b.run('document.getElementById("photoAnnex").innerHTML'), '');
-    assert.equal(b.run('document.getElementById("photoAnnex").classList.contains("has-photos")'), false);
+describe('NO PHOTO COLUMN — owner 2026-12-18 "photos should be on separate page, lets remove the illustrations column"', () => {
+  it('the Photo column switch is gone and renderItems never turns the column on: the header cell is empty and the table always carries d7-noph', () => {
+    assert.doesNotMatch(HTML, /id="d7PhotoCol"/);
+    assert.match(HTML, /const photoOn=false;/);
+    assert.match(HTML, /<th class="c-ph"><\/th>/);
+    assert.doesNotMatch(HTML, /o\.photoCol=/, 'photoCol is no longer saved');
   });
-  it('renderItems widens the Photo column (d7-phwide) when a photo prints beside a line; the CSS gives it 22 % in every view', () => {
-    assert.match(HTML, /tbl\.classList\.toggle\('d7-phwide',d7&&phWide\)/);
-    const CSS = fs.readFileSync(new URL('../qb/d7/d7-doc.css', import.meta.url), 'utf8');
-    assert.match(CSS, /\.qb-doc-sheet \.items-table\.d7-cols\.d7-phwide:not\(\.d7-noph\) th\.c-ph\{width:22%!important;\}/);
-    assert.match(CSS, /\.qb-doc-sheet \.items-table\.d7-cols\.d7-phwide:not\(\.d7-noph\) th\.c-desc\{width:37%!important;\}/);
+  it('every photo prints in the annex: linked and Reference-only alike, numbered as in the Photos section', () => {
+    const b = makeEnv();
+    b.run('items = [{ id: "A", name: "Sink" }]; quotePhotos = [{ url: "https://firebasestorage.googleapis.com/a.jpg", itemIndex: 0 }, { url: "https://firebasestorage.googleapis.com/b.jpg", itemIndex: null, caption: "Site" }]; renderPhotoAnnex();');
+    const html = b.run('document.getElementById("photoAnnex").innerHTML');
+    assert.match(html, /a\.jpg/); assert.match(html, /b\.jpg/);
+    assert.match(html, /<div class="photo-annex-label">Photo 1<\/div>/); assert.match(html, /<div class="photo-annex-label">Photo 2<\/div>/);
   });
 });

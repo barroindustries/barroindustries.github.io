@@ -154,8 +154,9 @@ describe('the page — static: the loaders, the shim, the gate, the stamp, what 
   });
 
   it('the tutorial (repo contract): TUTORIAL_VERSION 52 (the approval link, on top of the configurators\' 51 and Q70\'s 50), What\'s New 51 in plain words, Help has the Configurators section and the device row, every TOUR_STEPS target resolves', () => {
-    assert.match(SCRIPT, /const TUTORIAL_VERSION = 61;/);
+    assert.match(SCRIPT, /const TUTORIAL_VERSION = 62;/);
     const wn52 = new Function(`${SCRIPT.slice(SCRIPT.indexOf('const WHATS_NEW = ['), SCRIPT.indexOf('\n];', SCRIPT.indexOf('const WHATS_NEW = [')) + 3)}\nreturn WHATS_NEW;`)();
+    assert.equal(wn52[0].ver, 62, 'owner 2026-12-18: the Photo column is removed'); assert.equal(wn52[0].kc, true); wn52.shift();
     assert.equal(wn52[0].ver, 61, 'owner 2026-12-17: photos beside their item'); assert.equal(wn52[0].kc, true); wn52.shift();
     assert.equal(wn52[0].ver, 60, 'owner 2026-12-17: a missing photo no longer stops the PDF'); assert.equal(wn52[0].kc, true); wn52.shift();
     assert.equal(wn52[0].ver, 59, 'owner 2026-12-17: commission on the equipment and fabrication price'); assert.equal(wn52[0].kc, true); wn52.shift();
@@ -281,7 +282,7 @@ describe('the engine stamp: a state with no engine is legacy; kc1 only where the
     assert.equal(b.plain('getPricingFields()').approvalCarry, null, 'a legacy quote never carries an approval, whatever the layer answers');
     b.kc(true);
     const kc = b.plain('getPricingFields()');
-    assert.equal(kc.engine, 'kc1'); assert.equal(kc.photoCol, false); assert.equal(kc.markupOvr, 1.5); assert.deepEqual(kc.approvalCarry, { lastApprovedNet: 9 });
+    assert.equal(kc.engine, 'kc1'); assert.equal('photoCol' in kc, false, 'owner 2026-12-18: no Photo column switch any more'); assert.equal(kc.markupOvr, 1.5); assert.deepEqual(kc.approvalCarry, { lastApprovedNet: 9 });
   });
 
   it('every state-load path takes the engine of the state it loads BEFORE anything is drawn: a reopen (LOAD_QUOTE), a template, a #quote= link, a resumed draft — a kc1 quote opens in KC mode even with the device switched off, a legacy one never does', () => {
@@ -372,7 +373,7 @@ describe('what only KC mode changes: whole pesos stay whole in legacy, the items
     b.kc(true); b.answer('doc.photoCell', ''); b.el('d7PhotoCol').checked = true; b.run('renderItems()');
     assert.notEqual(b.el('catTabs').innerHTML, LEGACY_TABS, 'KC: the tab row is drawn (the provisional row, no adapter hook in this harness)'); assert.match(b.el('catTabs').innerHTML, /Prep and storage/);
     const th = b.el('itemsThead').innerHTML;
-    assert.equal((th.match(/<th\b/g) || []).length, 7); assert.match(th, /class="c-ph">Photo<\/th>/); assert.match(th, /<th class="c-qty">Quantity<\/th>/);
+    assert.equal((th.match(/<th\b/g) || []).length, 7); assert.match(th, /<th class="c-ph"><\/th>/, 'owner 2026-12-18: the Photo column is removed (its cell stays, empty, at width 0)'); assert.match(th, /<th class="c-qty">Quantity<\/th>/);
     assert.match(b.el('itemsTbody').innerHTML, /<td class="c-ph">/, 'the D7 row');
     assert.ok(b.calls().some((c) => c[0] === 'pricing.autoPrice'), 'KC: the price pass runs');
     b.el('itemsThead')._kcLegacyHtml = '<tr><th>#</th></tr>'; b.kc(false); b.run('renderItems()');
@@ -678,9 +679,10 @@ describe('Addendum 2 B5: the configurators\' What\'s New entries (v51, and v52 t
   const seen = (b) => b.store.get('qbTutSeenVer') || null;
 
   it('static: the v51 and v52 entries are the two flagged kc:true (nothing else is), the version constant is 52, the helpers exist, and initUI measures the tutorial again once the switch has been read', () => {
-    assert.match(SCRIPT, /const TUTORIAL_VERSION = 61;/);
+    assert.match(SCRIPT, /const TUTORIAL_VERSION = 62;/);
     const wn = new Function(`${SCRIPT.slice(SCRIPT.indexOf('const WHATS_NEW = ['), SCRIPT.indexOf('\n];', SCRIPT.indexOf('const WHATS_NEW = [')) + 3)}\nreturn WHATS_NEW;`)();
-    assert.deepEqual(wn.filter((e) => e.kc).map((e) => e.ver), [61, 60, 59, 58, 57, 56, 55, 54, 53, 52, 51], 'only the photos-beside note, the photo-fallback note, the commission note, the 2026-12-17 repeats note, the 2026-12-17 photos/pages note, the withdraw note, the print note, the configurators\' entry, the approval-link entry, the warranty note and the President\'s figures note are held');
+    assert.deepEqual(wn.filter((e) => e.kc).map((e) => e.ver), [62, 61, 60, 59, 58, 57, 56, 55, 54, 53, 52, 51], 'only the Photo-column note, the photos-beside note, the photo-fallback note, the commission note, the 2026-12-17 repeats note, the 2026-12-17 photos/pages note, the withdraw note, the print note, the configurators\' entry, the approval-link entry, the warranty note and the President\'s figures note are held');
+    assert.equal(wn.shift().ver, 62);
     assert.equal(wn.shift().ver, 61);
     assert.equal(wn.shift().ver, 60);
     assert.equal(wn.shift().ver, 59);
@@ -698,11 +700,11 @@ describe('Addendum 2 B5: the configurators\' What\'s New entries (v51, and v52 t
     const b = mk(false); b.run('initTutorial()');
     assert.deepEqual(vers(b)[0], 50); assert.equal(vers(b).includes(51), false, 'no v51 entry'); assert.equal(vers(b).includes(52), false, 'no v52 entry'); assert.equal(/seven tabs|configurator/i.test(list(b)), false, 'nothing about the configurators');
     assert.equal(b.run('tutorialVersion()'), 50); assert.equal(b.run('kcWhatsNewOn()'), false);
-    assert.equal(b.run('whatsNewList().length'), b.run('WHATS_NEW.length') - 11);   // 51-61 are held while the switch is off
+    assert.equal(b.run('whatsNewList().length'), b.run('WHATS_NEW.length') - 12);   // 51-62 are held while the switch is off
   });
   it('switch ON (kcMode "on", or "president" for the President, or the device force: all of them are KCLive.allowsNew()): the list starts at 52 and the version is 52', () => {
     const b = mk(true); b.run('initTutorial()');
-    assert.equal(vers(b)[0], 61); assert.equal(vers(b)[1], 60); assert.equal(vers(b)[2], 59); assert.equal(vers(b)[3], 58); assert.ok(/seven tabs/.test(list(b))); assert.equal(b.run('tutorialVersion()'), 61); assert.equal(b.run('kcWhatsNewOn()'), true);
+    assert.equal(vers(b)[0], 62); assert.equal(vers(b)[1], 61); assert.equal(vers(b)[2], 60); assert.equal(vers(b)[3], 59); assert.ok(/seven tabs/.test(list(b))); assert.equal(b.run('tutorialVersion()'), 62); assert.equal(b.run('kcWhatsNewOn()'), true);
     assert.equal(b.run('whatsNewList().length'), b.run('WHATS_NEW.length'));
   });
   it('the question is asked of the live layer and nothing else: no layer (D7.live off), no KCLive, no allowsNew, one that throws, or one that says no: all of these hold the entry back', () => {
@@ -726,8 +728,8 @@ describe('Addendum 2 B5: the configurators\' What\'s New entries (v51, and v52 t
     b.run('initTutorial()'); assert.equal(dot(b), false, 'switch still off: nothing new'); assert.equal(bannerText(b), '');
     switchTo(b, true); b.run('initTutorial()');
     assert.equal(dot(b), true, 'the switch is on: v52 is news'); assert.match(bannerText(b), /The quote builder was updated/); assert.equal(seen(b), '50', 'initTutorial does not mark anything as seen');
-    assert.equal(vers(b)[0], 61);
-    b.run('openHelpModal()'); assert.equal(seen(b), '61'); assert.equal(dot(b), false); assert.equal(b.el('qbTutBanner').style.display, 'none');
+    assert.equal(vers(b)[0], 62);
+    b.run('openHelpModal()'); assert.equal(seen(b), '62'); assert.equal(dot(b), false); assert.equal(b.el('qbTutBanner').style.display, 'none');
     b.run('initTutorial()'); assert.equal(dot(b), false, 'once seen, it stays seen'); assert.equal(bannerText(b), '');
   });
   it('the update banner and the Help button are measured against what the person can see: with the switch off and 50 seen, nothing is pending; a person who last saw 49 is told, and Dismiss is remembered for the version they could see', () => {
@@ -738,24 +740,24 @@ describe('Addendum 2 B5: the configurators\' What\'s New entries (v51, and v52 t
     switchTo(b, true); b.run('initTutorial()'); assert.match(bannerText(b), /updated/, 'dismissing 50 does not hide 52');
   });
   it('what a person has seen only grows: a person who saw 52 while it was on keeps 52 when it is switched off, and Help or the tour with the switch off never lowers it', () => {
-    const b = mk(true); b.run('openHelpModal()'); assert.equal(seen(b), '61'); b.run('closeHelpModal()');
-    switchTo(b, false); b.run('openHelpModal()'); assert.equal(seen(b), '61', 'never lowered to 50'); b.run('closeHelpModal()');
+    const b = mk(true); b.run('openHelpModal()'); assert.equal(seen(b), '62'); b.run('closeHelpModal()');
+    switchTo(b, false); b.run('openHelpModal()'); assert.equal(seen(b), '62', 'never lowered to 50'); b.run('closeHelpModal()');
     b.run('initTutorial()'); assert.equal(dot(b), false);
-    b.run('showTourStep = function () {}; startTour()'); assert.equal(seen(b), '61', 'the tour does not lower it either');
+    b.run('showTourStep = function () {}; startTour()'); assert.equal(seen(b), '62', 'the tour does not lower it either');
     b.run('endTour()');
     const t = mk(false); t.run('showTourStep = function () {}; startTour()'); assert.equal(seen(t), '50', 'the tour with the switch off marks 50, not 52'); assert.equal(dot(t), false);
     switchTo(t, true); t.run('initTutorial()'); assert.equal(dot(t), true, 'and 52 is still news the day it is on');
-    const d = mk(true); d.run('dismissTutBanner()'); assert.equal(d.store.get('qbTutDismissedVer'), '61'); switchTo(d, false); d.run('dismissTutBanner()'); assert.equal(d.store.get('qbTutDismissedVer'), '61', 'a dismissal is not lowered either');
+    const d = mk(true); d.run('dismissTutBanner()'); assert.equal(d.store.get('qbTutDismissedVer'), '62'); switchTo(d, false); d.run('dismissTutBanner()'); assert.equal(d.store.get('qbTutDismissedVer'), '62', 'a dismissal is not lowered either');
   });
   it('initTutorial is a pure function of the state it reads: run again after the switch is read, a banner that no longer applies goes away (it is never left showing)', () => {
     const b = mk(true); b.store.set('qbTutSeenVer', '49'); b.run('initTutorial()'); assert.match(bannerText(b), /updated/);
-    b.store.set('qbTutSeenVer', '61'); b.run('initTutorial()'); assert.equal(b.el('qbTutBanner').style.display, 'none', 'seen 61 with the switch on: nothing to tell');
-    b.store.set('qbTutSeenVer', '49'); b.run('initTutorial()'); assert.match(bannerText(b), /updated/); b.store.set('qbTutDismissedVer', '61'); b.run('initTutorial()'); assert.equal(b.el('qbTutBanner').style.display, 'none', 'dismissed at this version');
+    b.store.set('qbTutSeenVer', '62'); b.run('initTutorial()'); assert.equal(b.el('qbTutBanner').style.display, 'none', 'seen 62 with the switch on: nothing to tell');
+    b.store.set('qbTutSeenVer', '49'); b.run('initTutorial()'); assert.match(bannerText(b), /updated/); b.store.set('qbTutDismissedVer', '62'); b.run('initTutorial()'); assert.equal(b.el('qbTutBanner').style.display, 'none', 'dismissed at this version');
   });
   it('the Help list is redrawn every time Help opens, so it follows the switch as it is then (and the device row of Help, which can turn it off)', () => {
-    const b = mk(true); b.run('initTutorial()'); assert.equal(vers(b)[0], 61);
+    const b = mk(true); b.run('initTutorial()'); assert.equal(vers(b)[0], 62);
     switchTo(b, false); b.run('openHelpModal()'); assert.equal(vers(b)[0], 50, 'off now: the v51 and v52 entries are gone from the list');
-    switchTo(b, true); b.run('openHelpModal()'); assert.equal(vers(b)[0], 61);
+    switchTo(b, true); b.run('openHelpModal()'); assert.equal(vers(b)[0], 62);
   });
   it('the keys are the same (qbTutSeenVer, qbTutDismissedVer) and are never renamed or cleared by the gate', () => {
     for (const k of ['qbTutSeenVer', 'qbTutDismissedVer']) assert.ok(SCRIPT.includes(`'${k}'`), k);
@@ -1014,9 +1016,9 @@ describe('Fable review F13 (2026-11-20): Help and the tour say what the page pri
     assert.equal(/"<quote no\.> Rev\. 1"|Rev\. 1"/.test(HTML), false);
   });
   it('the tutorial version is NOT bumped by these copy fixes (a bump would pop the "updated" banner for everyone on launch day); it moved to 52 only for the approval link (QUOTE-APPROVAL-LINK-SPEC-2026-11-20)', () => {
-    assert.match(SCRIPT, /const TUTORIAL_VERSION = 61;/);
+    assert.match(SCRIPT, /const TUTORIAL_VERSION = 62;/);
     const wn = new Function(`${SCRIPT.slice(SCRIPT.indexOf('const WHATS_NEW = ['), SCRIPT.indexOf('\n];', SCRIPT.indexOf('const WHATS_NEW = [')) + 3)}\nreturn WHATS_NEW;`)();
-    assert.equal(wn[0].ver, 61); assert.equal(wn[1].ver, 60); assert.equal(wn[2].ver, 59); assert.equal(wn[3].ver, 58); assert.equal(wn.length, wn.filter((x, i, a) => a.findIndex((y) => y.ver === x.ver) === i).length);
+    assert.equal(wn[0].ver, 62); assert.equal(wn[1].ver, 61); assert.equal(wn[2].ver, 60); assert.equal(wn[3].ver, 59); assert.equal(wn.length, wn.filter((x, i, a) => a.findIndex((y) => y.ver === x.ver) === i).length);
   });
 });
 
