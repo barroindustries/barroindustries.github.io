@@ -25,7 +25,20 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  # The same gates as ci.yml. Before 2026-12-29 a push with failing tests was still published (dc05ad3, 17 Dec).
+  gates:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --test tests/*.test.mjs
+      - run: bash scripts/ci-invariants.sh
+      - run: node scripts/check-ui-wiring.js
+
   build:
+    needs: gates
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4

@@ -3134,6 +3134,10 @@ window.resyncPublicQuoteMirror = async function(coll, docId, quote) {
   const existing = await ref.get();
   if (!existing.exists) return false;
   const old = existing.data() || {};
+  // Review 2026-12-29: an ACCEPTED page is the client's record of what they agreed to, so it is never rewritten.
+  // The rebuild below also blanked the deposit account that respondToQuote reveals on accept, so pressing Share
+  // again on an accepted quote took the payment details off the client's page.
+  if (old.clientResponse && old.clientResponse.status === 'accepted') return true;
   const { brand } = await window.resolveQuoteBrand(quote);
   const fresh = window.buildPublicQuoteDoc(quote, brand, coll, docId);
   fresh.clientResponse = old.clientResponse || { status: 'pending' };

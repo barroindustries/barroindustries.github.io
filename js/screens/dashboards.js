@@ -7586,8 +7586,8 @@ function openEditEmployeeModal(u) {
       const saveBtn= document.getElementById('rp-save-btn');
       errEl.classList.add('hidden');
       const newPassword = document.getElementById('rp-newpw').value.trim();
-      if (!newPassword || newPassword.length < 6) {
-        errEl.textContent = 'Password must be at least 6 characters.'; errEl.classList.remove('hidden'); return;
+      if (!newPassword || newPassword.length < 10) {
+        errEl.textContent = 'Password must be at least 10 characters.'; errEl.classList.remove('hidden'); return;
       }
 
       saveBtn.disabled = true; saveBtn.textContent = 'Resetting…';

@@ -1589,14 +1589,16 @@ function initLogin() {
 }
 
 // ── Password Generator ────────────────────────────
-function generatePassword(fullName) {
-  const parts  = fullName.trim().split(/\s+/);
-  const base   = parts[parts.length - 1] || parts[0]; // last name preferred
-  const rand   = crypto.getRandomValues(new Uint32Array(2));
-  const digits = String((rand[0] % 900) + 100); // 3 digits, cryptographically random
-  const syms   = ['!', '@', '#', '$', '%', '&'];
-  const sym    = syms[rand[1] % syms.length];
-  return base + digits + sym;
+// Fully random (review 2026-12-29). It was surname + 3 digits + 1 symbol: 5,400 combinations, with the pattern public.
+// 12 characters from 54 unambiguous ones, dash-grouped so it can be read out. The name is no longer used.
+function generatePassword() {
+  const A = '23456789abcdefghjkmnpqrstuvwxyzABCDEFGHJKLMNPQRSTUVWXYZ';
+  const out = [];
+  while (out.length < 12) {
+    const b = crypto.getRandomValues(new Uint8Array(1))[0];
+    if (b < 216) out.push(A[b % 54]);   // 216 = 4 x 54, so every character is equally likely
+  }
+  return out.join('').replace(/(.{4})(?=.)/g, '$1-');
 }
 function setLoginLoading(on) {
   document.getElementById('login-btn-text').textContent = on ? 'Signing in…' : 'Sign In';

@@ -5,7 +5,9 @@
 > History lives in [ROADMAP.md](ROADMAP.md) (frozen), plans in [docs/plans/](docs/plans/), audits in
 > [docs/reviews/](docs/reviews/), feature specs in [specs/](specs/).
 
-_Last updated: **2026-12-17**_
+_Last updated: **2026-12-29**_
+
+> **2026-12-29 — v15.0.78 (owner said yes): Share on an accepted quote leaves the client's page as it is, app-made passwords are 12 random characters, and `pages.yml` publishes only after the three gates pass.** Tests: `tests/review-fixes-2026-12-29.test.mjs`. No rules, functions, storage or index change in this release.
 
 > **2026-12-17 — Commission = 3% of net profit; net profit FIXED at ¼ of the EQUIPMENT AND FABRICATION price (SHIPPED from a clean worktree, rebased onto origin/master 22f92342; previews sent; all three gates pass).**
 > - **Owner rulings (Neil, 2026-12-17):**
