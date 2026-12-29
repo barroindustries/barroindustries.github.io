@@ -5,7 +5,7 @@
 
 // ── App Version ──────────────────────────────────
 // Auto-incremented by git pre-commit hook (.git/hooks/pre-commit)
-window.APP_VERSION = '15.0.78';
+window.APP_VERSION = '15.0.81';
 
 // ── Business timezone helpers (Philippines, UTC+8) ──────────────────
 // IMPORTANT: use these wherever a calendar "day" or local hour matters
@@ -221,9 +221,9 @@ window.DEPARTMENTS = {
   },
   'Finance': {
     key: 'Finance', icon: '💰', lucideIcon: 'wallet', color: '#2F9E44',
-    // v14 wave4 F1: the 7 user-visible groups (FINANCE_GROUPS in departments.js);
+    // v14 wave4 F1: the user-visible groups (FINANCE_GROUPS in js/screens/finance.js);
     // every old flat key still resolves via FINANCE_KEY_TO_GROUP aliasing.
-    subtabs: ['Overview', 'Money In/Out', 'Reports', 'Payroll & HR',
+    subtabs: ['Overview', 'Money Plan', 'Money In/Out', 'Reports', 'Payroll & HR',
               'Purchases & Inventory', 'Taxes & BIR', 'Records'], navOrder: 2
   },
   'HR': {

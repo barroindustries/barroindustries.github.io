@@ -7,6 +7,8 @@
 
 _Last updated: **2026-12-29**_
 
+> **2026-12-29 — Finance › Money Plan: owner said yes to going live, Dec 29, with owner-only items kept to the President.** Four new chips: Money Plan (cash now, the next 8 weeks, the lowest day), Receivables (who owes us, how late, jobs whose balance disagrees), Payables (supplier bills, loans, repeating bills), Monthly Budget (budget, spent, still to pay). Promises live in `receivables` / `payables` / `monthly_budgets`; the owner's own items live in `owner_receivables` / `owner_payables` / `owner_budgets`, which only the President can read; payments still go through the cash journals and Record Payment, so there is one ledger. **Deploy firestore.rules before the app.** The opening figures are loaded inside the app from a private file; never put them in this repo. Spec: `docs/plans/MONEY-PLAN-SPEC-2026-12-29.md`.
+
 > **2026-12-29 — v15.0.78 (owner said yes): Share on an accepted quote leaves the client's page as it is, app-made passwords are 12 random characters, and `pages.yml` publishes only after the three gates pass.** Tests: `tests/review-fixes-2026-12-29.test.mjs`. No rules, functions, storage or index change in this release.
 
 > **2026-12-17 — Commission = 3% of net profit; net profit FIXED at ¼ of the EQUIPMENT AND FABRICATION price (SHIPPED from a clean worktree, rebased onto origin/master 22f92342; previews sent; all three gates pass).**

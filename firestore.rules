@@ -2235,6 +2235,55 @@ service cloud.firestore {
       allow delete: if isAuth() && isPresident();
     }
 
+    // Money Plan (MONEY-PLAN-SPEC-2026-12-29) — promises, not money: who owes us, what we owe, a month's budget. Finance tier only (the Corporate Secretary and other
+    // departments cannot read them). "Paid so far" is added up from the cash journals and never stored, so a paid/balance/collected key is refused outright.
+    function moneyPromiseOk(d) {
+      return d.get('amount', -1) is number && d.get('amount', -1) >= 0
+        && d.get('status', '') in ['open', 'closed']
+        && d.get('certainty', '') in ['confirmed', 'estimate', 'unknown']
+        && !d.keys().hasAny(['paid', 'collected', 'balance', 'open']);
+    }
+    match /receivables/{docId} {
+      allow read: if isAuth() && canFinance();
+      allow create, update: if isAuth() && canFinance() && moneyPromiseOk(request.resource.data)
+        && request.resource.data.get('client', '') is string && request.resource.data.get('client', '') != ''
+        && request.resource.data.get('plan', '') in ['count', 'maybe'];
+      allow delete: if isAuth() && isPresident();
+    }
+    match /payables/{docId} {
+      allow read: if isAuth() && canFinance();
+      allow create, update: if isAuth() && canFinance() && moneyPromiseOk(request.resource.data)
+        && request.resource.data.get('payee', '') is string && request.resource.data.get('payee', '') != ''
+        && request.resource.data.get('plan', '') in ['must', 'aside', 'wait']
+        && request.resource.data.get('kind', '') in ['materials', 'labor', 'expense', 'settle'];
+      allow delete: if isAuth() && isPresident();
+    }
+    match /monthly_budgets/{month} {
+      allow read: if isAuth() && canFinance();
+      allow create, update: if isAuth() && canFinance() && month.matches('^\\d{4}-\\d{2}$')
+        && request.resource.data.get('month', '') == month && request.resource.data.get('lines', []) is list;
+      allow delete: if isAuth() && isPresident();
+    }
+    // Owner-only items. Nobody but the President reads them, and Finance's own totals never include them. A payment on one
+    // is a normal journal entry that says "Owner withdrawal".
+    match /owner_receivables/{docId} {
+      allow read, delete: if isAuth() && isPresident();
+      allow create, update: if isAuth() && isPresident() && moneyPromiseOk(request.resource.data)
+        && request.resource.data.get('client', '') is string && request.resource.data.get('client', '') != ''
+        && request.resource.data.get('plan', '') in ['count', 'maybe'] && request.resource.data.get('projectId', '') == '';
+    }
+    match /owner_payables/{docId} {
+      allow read, delete: if isAuth() && isPresident();
+      allow create, update: if isAuth() && isPresident() && moneyPromiseOk(request.resource.data)
+        && request.resource.data.get('payee', '') is string && request.resource.data.get('payee', '') != ''
+        && request.resource.data.get('plan', '') in ['must', 'aside', 'wait'] && request.resource.data.get('kind', '') == 'settle';
+    }
+    match /owner_budgets/{month} {
+      allow read, delete: if isAuth() && isPresident();
+      allow create, update: if isAuth() && isPresident() && month.matches('^\\d{4}-\\d{2}$')
+        && request.resource.data.get('month', '') == month && request.resource.data.get('lines', []) is list;
+    }
+
     // [RN-133] Department budgets (DEPT-BUDGETS-SPEC-2026-08-11) ─ -> docs/firestore-rules-notes.md#rn-133
     match /dept_budget_releases/{docId} {
       allow read: if isAuth() && (canFinance() || isSecretary()
