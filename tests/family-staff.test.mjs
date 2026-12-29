@@ -1557,7 +1557,7 @@ describe('firestore.rules › product_pricing — writes finance tier only, read
     assert.match(rules, /function isSeniorAdmin\(\) \{ return getRole\(\) in \['president', 'manager'\]; \}/);
     assert.match(rules, /function isMoneyAdmin\(\)\s+\{ return getRole\(\) in \['president', 'manager', 'finance'\]; \}/);
     assert.match(rules, /function canFinance\(\) \{ return isMoneyAdmin\(\) \|\| isFinanceDept\(\); \}/);
-    assert.match(rules, /return u\.get\('role', null\) != 'secretary'\s*\n\s*&& \(u\.get\('department', ''\) == 'Finance'/);
+    assert.match(rules, /return u\.get\('role', null\) != 'secretary' && u\.get\('removed', false\) != true\s*\n\s*&& \(u\.get\('department', ''\) == 'Finance'/);
   });
   it('the Cloud Functions read the sheets with the admin SDK only — nothing in the public site or the page can name the collection', () => {
     for (const f of ['js/quote-request.js', 'js/catalogue.js', 'js/qr-families.js', 'js/product-families.js', 'js/qr-preview.js', 'catalogue/index.html', 'js/qr-def.js']) {

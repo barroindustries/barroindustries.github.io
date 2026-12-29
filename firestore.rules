@@ -8,8 +8,10 @@ service cloud.firestore {
     function isOwner(uid)     { return request.auth.uid == uid; }
 
     // [RN-1] Null-safe role lookup. Reading `.data.role` directly THROW -> docs/firestore-rules-notes.md#rn-1
+    // Review 2026-12-29: an offboarded account (users.removed == true) has no role, profile or department here.
     function getRole() {
-      return get(/databases/$(database)/documents/users/$(request.auth.uid)).data.get('role', null);
+      let u = get(/databases/$(database)/documents/users/$(request.auth.uid)).data;
+      return u.get('removed', false) == true ? null : u.get('role', null);
     }
     // [RN-2] 'secretary' (Corporate Secretary) is an admin-portal overs -> docs/firestore-rules-notes.md#rn-2
     function isAdmin()   { return getRole() in ['president', 'manager', 'secretary']; }
@@ -24,7 +26,7 @@ service cloud.firestore {
     function strategyDeptOpen(k) { return !isSecretary() || deptKeyOpenToSecretary(k); }
     // True when the caller has a users/{uid} doc. It stands where the old external-partner exclusion stood, in every expression that had it: a signed-in
     // identity with NO users doc errors here, exactly as getRole() does, so it is refused as before. get() (not exists()) on purpose — see docs/firestore-rules-notes.md#rn-1.
-    function hasProfile() { return get(/databases/$(database)/documents/users/$(request.auth.uid)).data != null; }
+    function hasProfile() { return get(/databases/$(database)/documents/users/$(request.auth.uid)).data.get('removed', false) != true; }
     // Office staff (owner ruling 2026-11-20): a profile that is neither a commission sales agent nor an HR-managed
     // worker login. Client and quote data is for office staff only. Always written AFTER hasProfile(), so the users
     // doc exists, and the get() is the same cached read hasProfile() already made: no extra billed read.
@@ -37,7 +39,8 @@ service cloud.firestore {
 
     // [RN-6] isAccountAdminFlag() — the "designated personnel" predicat -> docs/firestore-rules-notes.md#rn-6
     function isAccountAdminFlag() {
-      return get(/databases/$(database)/documents/users/$(request.auth.uid)).data.get('accountAdmin', false) == true;
+      let u = get(/databases/$(database)/documents/users/$(request.auth.uid)).data;
+      return u.get('accountAdmin', false) == true && u.get('removed', false) != true;
     }
 
     // [RN-7] isOpsAdmin() — THE SPLIT OF THE OLD 4-ROLE HELPER (2026-08 -> docs/firestore-rules-notes.md#rn-7
@@ -46,7 +49,7 @@ service cloud.firestore {
     // [RN-8] Member of the Finance DEPARTMENT (by string `department` o -> docs/firestore-rules-notes.md#rn-8
     function isFinanceDept() {
       let u = get(/databases/$(database)/documents/users/$(request.auth.uid)).data;
-      return u.get('role', null) != 'secretary'
+      return u.get('role', null) != 'secretary' && u.get('removed', false) != true
         && (u.get('department', '') == 'Finance' || u.get('departments', []).hasAny(['Finance']));
     }
     // [RN-9] Anyone allowed to operate the books: money-tier role OR Fi -> docs/firestore-rules-notes.md#rn-9
@@ -56,7 +59,7 @@ service cloud.firestore {
     // Same null-safe pattern as isFinanceDept(). Gates Design drawings + project edits.
     function isDesignDept() {
       let u = get(/databases/$(database)/documents/users/$(request.auth.uid)).data;
-      return u.get('department', '') == 'Design' || u.get('departments', []).hasAny(['Design']);
+      return u.get('removed', false) != true && (u.get('department', '') == 'Design' || u.get('departments', []).hasAny(['Design']));
     }
     // Anyone allowed to manage Design work: admin role OR Design-dept member.
     function canDesign() { return isAdmin() || isDesignDept(); }
@@ -64,7 +67,7 @@ service cloud.firestore {
     // Member of the Purchasing DEPARTMENT (by string `department` or array `departments`).
     function isPurchasingDept() {
       let u = get(/databases/$(database)/documents/users/$(request.auth.uid)).data;
-      return u.get('department', '') == 'Purchasing' || u.get('departments', []).hasAny(['Purchasing']);
+      return u.get('removed', false) != true && (u.get('department', '') == 'Purchasing' || u.get('departments', []).hasAny(['Purchasing']));
     }
     // Anyone allowed to manage Purchasing work: admin role OR Purchasing-dept member.
     function canPurchasing() { return isAdmin() || isPurchasingDept(); }
@@ -72,14 +75,14 @@ service cloud.firestore {
     // Member of the Production DEPARTMENT (by string `department` or array `departments`).
     function isProductionDept() {
       let u = get(/databases/$(database)/documents/users/$(request.auth.uid)).data;
-      return u.get('department', '') == 'Production' || u.get('departments', []).hasAny(['Production']);
+      return u.get('removed', false) != true && (u.get('department', '') == 'Production' || u.get('departments', []).hasAny(['Production']));
     }
     function canProduction() { return isAdmin() || isProductionDept(); }
 
     // [RN-10] Member of the HR DEPARTMENT ─ -> docs/firestore-rules-notes.md#rn-10
     function isHrDept() {
       let u = get(/databases/$(database)/documents/users/$(request.auth.uid)).data;
-      return u.get('department', '') == 'HR' || u.get('departments', []).hasAny(['HR']);
+      return u.get('removed', false) != true && (u.get('department', '') == 'HR' || u.get('departments', []).hasAny(['HR']));
     }
     // [RN-11] READ-ONLY sight of the HR surface (attendance, leave) for -> docs/firestore-rules-notes.md#rn-11
     function canHrView() { return isOpsAdmin() || isHrDept(); }
@@ -87,7 +90,7 @@ service cloud.firestore {
     // [RN-12] Generic department membership (null-safe), and "admin OR m -> docs/firestore-rules-notes.md#rn-12
     function inDept(d) {
       let u = get(/databases/$(database)/documents/users/$(request.auth.uid)).data;
-      return !(u.get('role', null) == 'secretary' && (d == 'Finance' || d == 'IT'))
+      return u.get('removed', false) != true && !(u.get('role', null) == 'secretary' && (d == 'Finance' || d == 'IT'))
         && (u.get('department', '') == d || u.get('departments', []).hasAny([d]));
     }
     function canDept(d) { return isAdmin() || inDept(d); }
@@ -1429,8 +1432,16 @@ service cloud.firestore {
           && get(/databases/$(database)/documents/bs_quotes/$(request.resource.data.approvalCarriedFrom)).data.get('presidentFigures', {}).get('carry', false) == true
           && get(/databases/$(database)/documents/bs_quotes/$(request.resource.data.approvalCarriedFrom)).data.get('rootQuoteId', request.resource.data.approvalCarriedFrom) == request.resource.data.get('rootQuoteId', '_');
       }
+      // Review 2026-12-29: once a quote is approved its price side is frozen for everyone but an admin.
+      // A price change is a new revision (js/app.js QUOTE_UPDATE).
+      function approvedPriceOk() {
+        return isAdmin() || resource == null || resource.data.get('approvalStatus', '') != 'approved'
+          || !request.resource.data.diff(resource.data).affectedKeys().hasAny(['items','options','optionsMode','optionsBasis',
+               'subtotal','total','grandTotal','netAmount','discountPct','discountAmount','vatIncluded','vatAmount',
+               'deliveryInstall','payment','bankDetails','commissionPct','commissionAmount','editableState']);
+      }
       function approvalWriteOk() {
-        return figuresWriteOk() && lostPrevOk() && (isAdmin() || request.resource.data.get('approvalStatus', '') != 'approved'
+        return approvedPriceOk() && figuresWriteOk() && lostPrevOk() && (isAdmin() || request.resource.data.get('approvalStatus', '') != 'approved'
           || (resource != null && resource.data.get('approvalStatus', '') == 'approved') || carriedApprovalOk() || figuresCarryOk()
           || (resource != null && resource.data.get('status', '') == 'lost' && resource.data.get('lostPrevApprovalStatus', '') == 'approved'));
       }
@@ -1486,8 +1497,16 @@ service cloud.firestore {
           && get(/databases/$(database)/documents/bk_quotes/$(request.resource.data.approvalCarriedFrom)).data.get('presidentFigures', {}).get('carry', false) == true
           && get(/databases/$(database)/documents/bk_quotes/$(request.resource.data.approvalCarriedFrom)).data.get('rootQuoteId', request.resource.data.approvalCarriedFrom) == request.resource.data.get('rootQuoteId', '_');
       }
+      // Review 2026-12-29: once a quote is approved its price side is frozen for everyone but an admin.
+      // A price change is a new revision (js/app.js QUOTE_UPDATE).
+      function approvedPriceOk() {
+        return isAdmin() || resource == null || resource.data.get('approvalStatus', '') != 'approved'
+          || !request.resource.data.diff(resource.data).affectedKeys().hasAny(['items','options','optionsMode','optionsBasis',
+               'subtotal','total','grandTotal','netAmount','discountPct','discountAmount','vatIncluded','vatAmount',
+               'deliveryInstall','payment','bankDetails','commissionPct','commissionAmount','editableState']);
+      }
       function approvalWriteOk() {
-        return figuresWriteOk() && lostPrevOk() && (isAdmin() || request.resource.data.get('approvalStatus', '') != 'approved'
+        return approvedPriceOk() && figuresWriteOk() && lostPrevOk() && (isAdmin() || request.resource.data.get('approvalStatus', '') != 'approved'
           || (resource != null && resource.data.get('approvalStatus', '') == 'approved') || carriedApprovalOk() || figuresCarryOk()
           || (resource != null && resource.data.get('status', '') == 'lost' && resource.data.get('lostPrevApprovalStatus', '') == 'approved'));
       }
@@ -1934,14 +1953,14 @@ service cloud.firestore {
 
     // [RN-110] AEC Partner Directory (Sales/CRM prospecting: architects/e -> docs/firestore-rules-notes.md#rn-110
     match /aec_contacts/{docId} {
-      allow read: if isAuth() && hasProfile();
+      allow read: if isAuth() && hasProfile() && isOfficeStaff();
       allow create, update: if isAuth() && (canDept('Sales') || canDept('CRM') || isAdmin());
       allow delete: if isAuth() && isAdmin();
     }
 
     // [RN-111] ROC (restaurant) Lead Directory — CRM department (added 20 -> docs/firestore-rules-notes.md#rn-111
     match /roc_leads/{id} {
-      allow read: if isAuth() && hasProfile();
+      allow read: if isAuth() && hasProfile() && isOfficeStaff();
       allow create, update: if isAuth() && (canDept('CRM') || canDept('Sales') || isAdmin());
       allow delete: if isAuth() && isAdmin();
     }
@@ -2620,12 +2639,20 @@ service cloud.firestore {
       allow create: if isAuth()
         && request.resource.data.get('clientResponse', {}).get('status', '') == 'pending'
         && ((hasProfile() && isAdmin()) || srcIsMine(request.resource.data));
+      // Review 2026-12-29: once the client accepts, only an admin may change the page they accepted; and only an
+      // admin (or the respondToQuote function) may put bank details on it.
+      function offerStillOpen() {
+        return resource.data.get('clientResponse', {}).get('status', 'pending') != 'accepted'
+          && !request.resource.data.diff(resource.data).affectedKeys().hasAny(['bankDetails']);
+      }
       allow update: if isAuth()
         && responseUntouched()
+        && (isAdmin() || offerStillOpen())
         && request.resource.data.get('src', {}) == resource.data.get('src', {})
         && ((hasProfile() && isAdmin()) || srcIsMine(resource.data));
       allow delete: if isAuth()
-        && ((hasProfile() && isAdmin()) || srcIsMine(resource.data));
+        && ((hasProfile() && isAdmin())
+            || (srcIsMine(resource.data) && resource.data.get('clientResponse', {}).get('status', 'pending') != 'accepted'));
     }
 
     // [RN-152] Public ID verification (QR scan target, WS27) ─ -> docs/firestore-rules-notes.md#rn-152
@@ -2708,9 +2735,9 @@ service cloud.firestore {
     }
     // Legacy archives (records-forever directive): staff read, admin-only write
     // (migration stamps `migratedTo`), nothing else.
-    match /sales_clients/{docId}  { allow read: if isAuth() && hasProfile(); allow write: if isAuth() && isAdmin(); }
-    match /design_clients/{docId} { allow read: if isAuth() && hasProfile(); allow write: if isAuth() && isAdmin(); }
-    match /bs_clients/{docId}      { allow read: if isAuth() && hasProfile(); allow write: if isAuth() && isAdmin(); }
+    match /sales_clients/{docId}  { allow read: if isAuth() && hasProfile() && isOfficeStaff(); allow write: if isAuth() && isAdmin(); }
+    match /design_clients/{docId} { allow read: if isAuth() && hasProfile() && isOfficeStaff(); allow write: if isAuth() && isAdmin(); }
+    match /bs_clients/{docId}      { allow read: if isAuth() && hasProfile() && isOfficeStaff(); allow write: if isAuth() && isAdmin(); }
 
     // [RN-155] Dynamic / runtime-named collections ─ -> docs/firestore-rules-notes.md#rn-155
     match /{coll}/{docId} {

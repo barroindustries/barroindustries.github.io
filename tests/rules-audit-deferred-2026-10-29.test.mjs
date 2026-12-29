@@ -89,7 +89,7 @@ describe('D2 public_quotes: only the creator or an admin manages a client link; 
   it('create, update and delete: an admin or the source quote\'s creator — not any profile', () => {
     for (const v of ['create', 'update', 'delete']) {
       const e = allow(blk, v);
-      assert.match(e, /\(hasProfile\(\) && isAdmin\(\)\) \|\| srcIsMine\(/, `${v}: ${e}`);
+      assert.match(e, /\(hasProfile\(\) && isAdmin\(\)\)\s*\|\| \(?srcIsMine\(/, `${v}: ${e}`);
       assert.ok(!/\(hasProfile\(\) \|\|/.test(e), `${v} has an any-profile arm again: ${e}`);
     }
   });

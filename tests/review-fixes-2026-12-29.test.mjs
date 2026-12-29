@@ -1,10 +1,12 @@
-// Review 2026-12-29 — Share on an accepted quote, generated passwords, gated publishing.
+// Review 2026-12-29 — the small fixes found by the architecture / security review.
 import { describe, it } from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import vm from 'node:vm';
 import { webcrypto } from 'node:crypto';
 const read = (f) => fs.readFileSync(new URL('../' + f, import.meta.url), 'utf8');
+const RULES = read('firestore.rules');
+const fnBody = (src, head) => { const i = src.indexOf(head); assert.ok(i >= 0, head); return src.slice(i, src.indexOf('\n    }', i)); };
 
 function resync(existing) {
   const sales = read('js/screens/sales.js');
@@ -26,6 +28,15 @@ describe('the client page of an accepted quote', () => {
     for (const status of ['pending', 'changes_requested']) {
       const r = await resync({ clientResponse: { status }, sharedAt: 1 });
       assert.equal(r.writes.length, 1); assert.equal(r.writes[0].clientResponse.status, status);
+    }
+  });
+});
+
+describe('offboarded staff', () => {
+  it('every role / profile / department helper refuses users.removed', () => {
+    for (const h of ['function getRole()', 'function hasProfile()', 'function isAccountAdminFlag()', 'function isFinanceDept()', 'function isDesignDept()',
+      'function isPurchasingDept()', 'function isProductionDept()', 'function isHrDept()', 'function inDept(d)']) {
+      assert.match(fnBody(RULES, h).split('\n    //')[0], /get\('removed', false\)/, h);
     }
   });
 });
