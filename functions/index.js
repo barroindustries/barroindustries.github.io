@@ -4772,3 +4772,60 @@ exports.qrAdminDelete = functions
 
     return { ok: true };
   });
+
+// ──────────────────────────────────────────────────────────────────────────
+//  WEBSITE SHOP (/shop/) — anonymous, asia-east1. All logic and its tests are in shop-flow.js / shop-core.js; this is only the wiring.
+//
+//  Closed by default: with no kc_config/shop document (or open !== true) only signed-in office staff can load the shop, and every inquiry they send
+//  is stored with test: true. The President opens it to clients in Sales > Quote requests (shopSetOpen).
+//  Careful by default: with no such document nothing is quoted, emailed or answered by the assistant either. Every inquiry goes to Sales.
+//  Go-live steps, each needing the President's yes: the rules for kc_config/shop, then these functions, then (separately) the secrets
+//  GRAPH_TENANT_ID, GRAPH_CLIENT_ID, GRAPH_CLIENT_SECRET and ANTHROPIC_API_KEY with .runWith({ secrets: [...] }) added below.
+// ──────────────────────────────────────────────────────────────────────────
+const shopFlow = require('./shop-flow');
+const SHOP_MAILBOX = 'hello@barroindustries.com';
+const SHOP_RATE = {
+  start: ['shop_start', qr.RATE.start, qr.RATE.globalStart], submit: ['shop_submit', qr.RATE.submit, qr.RATE.globalSubmit],
+  chat: ['shop_chat', { window: 3600e3, max: 60, lock: 1800e3, maxLock: 24 * 3600e3 }, { window: 3600e3, max: 600, lock: 900e3, maxLock: 6 * 3600e3 }],
+};
+// A tester's own limits, by account: a whole team tests from one office connection, and the visitors' limit of 5 a day would lock it out.
+const SHOP_TEST_RATE = { window: 3600e3, max: 60, lock: 900e3, maxLock: 3600e3 };
+async function shopAccount(db, context) {
+  if (!context.auth) return null;
+  const s = await db.collection('users').doc(context.auth.uid).get(), u = s.exists ? s.data() || {} : null;
+  return u && u.removed !== true ? { uid: context.auth.uid, name: String(u.displayName || u.email || 'Staff').slice(0, 80), role: u.role || '', worker: u.hrManagedAccount === true } : null;
+}
+function shopDeps(context) {
+  const db = admin.firestore(), ipKey = cirRequireIpKey(db, portalClientIp(context));
+  return {
+    db, FV: admin.firestore.FieldValue, now: () => Date.now(), token: () => portal.newViewerToken(), link: (t) => 'https://barroindustries.com/q/?' + t,
+    // Office staff only, the same people the rules let read quote requests: no sales agents, no worker logins.
+    tester: async () => { const a = await shopAccount(db, context); return a && a.role && a.role !== 'agent' && !a.worker ? a : null; },
+    president: async () => { const a = await shopAccount(db, context); return a && a.role === 'president' ? a : null; },
+    rateLimit: (name, tester) => { const [scope, one, all] = SHOP_RATE[name];
+      if (tester) return cirRateLimit(db, [{ ref: db.collection('qr_ratelimit').doc('shop_test_' + tester.uid), cfg: SHOP_TEST_RATE }], Date.now()); return cirRateLimit(db, [{ ref: qrIpBucketRef(db, scope, ipKey), cfg: one }, { ref: qrGlobalBucketRef(db, 'global_' + scope), cfg: all }], Date.now()); },
+    notify: async (doc) => {
+      const { allUids } = await resolveSalesAndPresidentUids(db, '[shopSubmit]'), data = shopFlow.notification(doc);
+      const rows = [...allUids].map((uid) => ({ ref: db.collection('notifications').doc(uid).collection('items').doc(), notifData: { ...data, dedupKey: `shop_${doc.refNo}_${uid}` } }));
+      if (rows.length) await commitInChunks(db, rows, null);
+    },
+    send: require('./shop-mail').graphSender(process.env, SHOP_MAILBOX, fetch),
+    claude: require('./shop-chat').claudeFrom(process.env),
+  };
+}
+const shopCall = (run) => functions.region('asia-east1').https.onCall(async (data, context) => {
+  qrAssertWellFormed(data, context);
+  try { return await run(shopDeps(context), data, context); } catch (e) {
+    if (e instanceof functions.https.HttpsError) throw e;
+    if (e instanceof shopFlow.ShopError) throw new functions.https.HttpsError(e.code, e.message);
+    console.error('[shop] unexpected:', e && e.message);
+    throw new functions.https.HttpsError('internal', QR_SOMETHING_WRONG_MSG);
+  }
+});
+exports.shopStart = shopCall((deps) => shopFlow.start(deps));
+exports.shopSetOpen = shopCall((deps, data) => shopFlow.setOpen(deps, data));
+exports.shopChat = shopCall((deps, data) => shopFlow.talk(deps, data));
+exports.shopSubmit = shopCall((deps, data, context) => {
+  const h = (context.rawRequest && context.rawRequest.headers) || {}, ip = portalClientIp(context).ip;
+  return shopFlow.submit(deps, data, { ip, ipHash: portalSha256Hex(ip), userAgent: String(h['user-agent'] || '').slice(0, 512), acceptLanguage: String(h['accept-language'] || '').slice(0, 64), referer: String(h.referer || '').slice(0, 300), fillMs: 0, estimateCalls: 0 });
+});

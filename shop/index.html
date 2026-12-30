@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<!-- The website shop. NOT LIVE: no page links here and it is kept out of search until the owner says yes (then: remove the robots tag, link it, add it to the sitemap).
+     It shows no price and loads no file that holds one. Third-party code: the three pinned Firebase scripts js calls shopStart / shopChat / shopSubmit with (auth reads the staff sign-in of the operating system on the same address).
+     CLOSED until the President opens it: the server (functions/shop-flow.js, gate) answers signed-in office staff only, and the page shows nothing until it does. -->
+<meta name="robots" content="noindex,nofollow">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.gstatic.com; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://asia-east1-barro-industries.cloudfunctions.net https://identitytoolkit.googleapis.com https://securetoken.googleapis.com; object-src 'none'; base-uri 'self'; form-action 'self'">
+<title>Shop stainless kitchen equipment | Barro Kitchens</title>
+<meta name="description" content="Browse stainless kitchen equipment by Barro Kitchens, pick your sizes and specs, and send an inquiry. Your quotation comes by email.">
+<link rel="icon" href="/icons/barro-kitchens.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&amp;family=Inter:wght@400;500;600&amp;display=swap">
+<link rel="stylesheet" href="/shop/shop.css">
+</head>
+<body class="shut">
+<section id="gate" class="gate" aria-live="polite"><img src="/shop/img/logo.webp" alt="" width="56" height="56"><p>Loading…</p></section>
+<p id="testbar" class="testbar" hidden>Staff test. Clients can't open this page yet. Everything you send here is marked as a test. <a href="/#/dept/Sales/Quote%20requests">Back to the system</a></p>
+<header class="top"><a class="brand" href="/shop/"><img src="/shop/img/logo.webp" alt="" width="40" height="40"><span>Barro Kitchens<small>by Barro Industries OPC</small></span></a>
+  <label class="search"><span class="sr">Search products</span><input id="q" type="search" placeholder="Search tables, sinks, hoods" autocomplete="off"></label>
+  <button id="open-inq" class="btn dark" type="button">My inquiry <span id="count" class="count">0</span></button></header>
+<main>
+  <section class="hero"><div><h1>Stainless kitchen equipment, with your quotation by email</h1><p>Pick your items and specs, add your notes and send the inquiry. We email your quotation.</p><a class="btn gold" href="#shop-grid">Browse equipment</a></div><img src="/shop/img/hood.webp" alt="Rear-pitch stainless range hood" width="1100" height="550"></section>
+  <section class="shop" id="shop-grid"><div class="chips" id="chips" role="group" aria-label="Product groups"></div><p id="found" class="muted" aria-live="polite"></p><div class="grid" id="grid"></div></section>
+  <section class="steps"><h2>How it works</h2><ol><li><b>Add items</b>Pick the size and specs, and add notes.</li><li><b>Send your details</b>Name, mobile, email and city.</li><li><b>Get the quotation by email</b>Standard items are quoted fastest. Our team checks anything changed.</li></ol></section>
+</main>
+<footer class="foot"><b>Barro Kitchens</b><span>Metro Manila, Philippines</span><span>hello@barroindustries.com</span><span>0927 683 6300</span></footer>
+<button id="chat-open" class="chatbtn" type="button">Ask us</button>
+<aside id="chat" class="chat" hidden aria-label="Chat with us"><header><div><b>Barro Kitchens assistant</b><small>Automated. Ask for a person anytime.</small></div><button type="button" id="chat-close" class="x" aria-label="Close chat">×</button></header>
+  <div id="log" class="log" aria-live="polite"></div>
+  <p class="logohint">We keep this chat so our team can help you.</p>
+  <form id="chat-form"><label class="sr" for="msg">Your message</label><input id="msg" autocomplete="off" maxlength="1000" placeholder="Type a message"><button class="btn dark" type="submit">Send</button></form></aside>
+<dialog id="dlg" aria-label="Details"></dialog>
+<noscript><p class="shop">This page needs JavaScript. You can also email hello@barroindustries.com or call 0927 683 6300.</p></noscript>
+<script defer src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script defer src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script defer src="https://www.gstatic.com/firebasejs/10.12.2/firebase-functions-compat.js"></script>
+<script defer src="/js/qr-def.js"></script>
+<script defer src="/shop/notice.js"></script>
+<script defer src="/shop/instant-quote.js"></script>
+<script defer src="/shop/items.js"></script>
+<script defer src="/shop/backend.js"></script>
+<script defer src="/shop/shop.js"></script>
+<script defer src="/shop/chat.js"></script>
+</body>
+</html>

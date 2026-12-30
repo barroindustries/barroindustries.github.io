@@ -106,6 +106,7 @@ window.renderQuoteRequests = async function (container, currentUser, currentRole
   c.innerHTML = _qrListShellHtml();
   if (window.lucide) lucide.createIcons({ nodes: [c] });
   _qrBindListControls(c);
+  _qrPaintShopDoor();
   await _qrLoadList();
 };
 
@@ -209,6 +210,7 @@ function _qrListShellHtml() {
         <button type="button" class="btn-secondary btn-sm" id="qr-refresh-btn">${emojiIcon('↻', 16)} Refresh</button>
       </div>
     </div>
+    <div id="qr-shop-door" style="margin-bottom:10px"></div>
     <div id="qr-filter-row" style="margin-bottom:10px"></div>
     <div style="margin-bottom:12px">
       <input type="text" id="qr-search" placeholder="Search ref, name, company, e-mail, mobile…"
@@ -254,8 +256,10 @@ async function _qrLoadList() {
 function _qrPaintFilterRow() {
   const row = document.getElementById('qr-filter-row');
   if (!row) return;
-  const counts = { all: _qrRows.length, new: 0, in_review: 0, quoted: 0, converted: 0, archived: 0 };
-  _qrRows.forEach(r => { if (counts[r.status] != null) counts[r.status]++; });
+  const real = _qrRows.filter(r => r.test !== true), tests = _qrRows.length - real.length;   // website shop tests never mix with real requests
+  const counts = { all: real.length, new: 0, in_review: 0, quoted: 0, converted: 0, archived: 0 };
+  real.forEach(r => { if (counts[r.status] != null) counts[r.status]++; });
+  if (_qrStatusFilter === 'tests' && !tests) _qrStatusFilter = 'all';
   const items = [
     { key: 'all', label: 'All', count: counts.all },
     { key: 'new', label: 'New', count: counts.new },
@@ -264,13 +268,15 @@ function _qrPaintFilterRow() {
     { key: 'converted', label: 'Converted', count: counts.converted },
     { key: 'archived', label: 'Archived', count: counts.archived }
   ];
+  if (tests) items.push({ key: 'tests', label: 'Tests', count: tests });
   row.innerHTML = window.chipTabs(items, _qrStatusFilter, { cls: 'qr-status-tabs' });
   window.bindChipTabs(row, (key) => { _qrStatusFilter = key; _qrPaintTable(); });
 }
 
 function _qrFilteredRows() {
-  let rows = _qrRows;
-  if (_qrStatusFilter && _qrStatusFilter !== 'all') rows = rows.filter(r => r.status === _qrStatusFilter);
+  const testing = _qrStatusFilter === 'tests';
+  let rows = _qrRows.filter(r => (r.test === true) === testing);
+  if (_qrStatusFilter && _qrStatusFilter !== 'all' && !testing) rows = rows.filter(r => r.status === _qrStatusFilter);
   if (_qrSearch) {
     const q = _qrSearch;
     rows = rows.filter(r => {
@@ -304,7 +310,7 @@ function _qrTableHtml(rows) {
     const est = s.estimateShown ? `${escHtml(_qrPeso(s.estimateLow))} – ${escHtml(_qrPeso(s.estimateHigh))}` : '—';
     return `
       <tr class="qr-row" data-ref="${escHtml(r.id)}" onclick="qrOpen('${refEsc}')" style="cursor:pointer">
-        <td class="tc-avatar" style="font-family:monospace;white-space:nowrap">${escHtml(r.id)}</td>
+        <td class="tc-avatar" style="font-family:monospace;white-space:nowrap">${escHtml(r.id)}${r.source === 'shop' ? `<div><span class="badge badge-blue">Shop</span>${r.test === true ? ' <span class="badge badge-amber">Test</span>' : ''}</div>` : ''}</td>
         <td class="tc-detail" data-label="Received">${escHtml(r.submittedOnManila || '')}<div style="font-size:11px;color:var(--text-muted)">${escHtml(_qrAge(r.createdAt))}</div>${staleBadge}</td>
         <td class="tc-name"><strong>${escHtml(s.name || '')}</strong>${s.company ? ` <span style="color:var(--text-muted)">· ${escHtml(s.company)}</span>` : ''}<div style="font-size:11px;color:var(--text-muted)">${escHtml(s.mobile || '')}${s.email ? ' · ' + escHtml(s.email) : ''}</div></td>
         <td class="tc-detail" data-label="Need">${escHtml(_qrLabel('need', s.need))}</td>
@@ -447,7 +453,50 @@ function _qrFamilyLineNoteHtml(line) {
   return '';
 }
 
+// Website shop (/shop/, functions/shop-flow.js): no price was shown to the client, so this card says what happened to the inquiry instead.
+const QR_SHOP_MAIL = {
+  sent: 'The quotation was emailed to the client.', test: 'Test mode: the quotation went only to the test address, not to the client.',
+  held: 'Email is switched off, so the client has NOT received the quotation. Send it yourself.', failed: 'The email failed, so the client has NOT received the quotation. Send it yourself.',
+  queued: 'The email was not confirmed as sent. Check before you follow up.'
+};
+function _qrShopCardHtml(doc) {
+  const s = doc.shop || {}, reasons = Array.isArray(s.reasons) ? s.reasons : [], chat = Array.isArray(s.chat) ? s.chat : [];
+  const what = s.quoteNumber
+    ? `<p style="font-size:13px;margin:0">Every item was standard, so quotation <strong>${escHtml(s.quoteNumber)}</strong> was made automatically. ${escHtml(QR_SHOP_MAIL[s.mail] || QR_SHOP_MAIL.queued)}</p>`
+    : `<p style="font-size:13px;margin:0">This one needs a person:</p><ul style="font-size:13px;margin:4px 0 0;padding-left:20px">${reasons.map(x => `<li>${escHtml(x)}</li>`).join('')}</ul>`;
+  const talk = chat.length ? `<details style="margin-top:10px"><summary style="cursor:pointer;font-weight:700">Chat with the assistant (${chat.length} messages)</summary>${chat.map(m => `<p style="font-size:13px;margin:8px 0 0;white-space:pre-wrap"><strong>${m && m.r === 'client' ? 'Client' : 'Assistant'}:</strong> ${escHtml((m && m.t) || '')}</p>`).join('')}</details>` : '';
+  const test = doc.test === true ? `<p style="font-size:13px;margin:0 0 8px;padding:8px 10px;border-radius:8px;background:#fff4d6;color:#4a3600"><strong>This is a test${s.testedBy ? ' by ' + escHtml(s.testedBy) : ''}, not a client.</strong> Don't quote it.</p>` : '';
+  return `<div class="card"><h4 style="margin-top:0">Website shop</h4>${test}${what}${talk}<p style="font-size:12px;color:var(--text-muted);margin:8px 0 0">The shop shows no prices to clients.</p></div>`;
+}
+
+// ── Is the shop open to clients? Staff get the test link; only the President can open or close it (functions/shop-flow.js, setOpen). ──
+async function _qrPaintShopDoor() {
+  const el = document.getElementById('qr-shop-door');
+  if (!el) return;
+  let open;
+  try { const s = await db.collection('kc_config').doc('shop').get(); open = s.exists && s.data().open === true; } catch (e) { el.innerHTML = ''; return; }
+  const boss = (window.currentRole || '') === 'president';
+  el.innerHTML = `<div class="card"><strong>Website shop: ${open ? 'open to clients' : 'closed to clients, staff testing only'}</strong>
+    <p style="font-size:13px;margin:4px 0 10px;color:var(--text-muted)">${open ? 'Anyone can send an inquiry.' : 'Only signed-in office staff can open it. What you send is marked Test and stays under the Tests tab.'}</p>
+    <a class="btn-secondary btn-sm" href="/shop/">${open ? 'Open the shop' : 'Test the shop'}</a>
+    ${boss ? `<button type="button" class="btn-secondary btn-sm" onclick="qrShopDoor(${open ? 'false' : 'true'})">${open ? 'Close it to clients' : 'Open it to clients'}</button>` : ''}</div>`;
+}
+window.qrShopDoor = async function (open) {
+  if ((window.currentRole || '') !== 'president') return;
+  const ok = await window.confirmDialog(open
+    ? { title: 'Open the shop to clients?', message: 'Anyone with the link can then browse it and send inquiries. New inquiries count as real ones.', confirmLabel: 'Yes, open it' }
+    : { title: 'Close the shop to clients?', message: 'Clients will see "This page isn\'t open yet". Inquiries already sent stay here.', confirmLabel: 'Yes, close it' });
+  if (!ok) return;
+  try {
+    await firebase.app().functions('asia-east1').httpsCallable('shopSetOpen')({ open: open === true });
+    window.logAudit('update', 'shop_settings', 'shop', { open: open === true });
+    Notifs.showToast(open ? 'The shop is open to clients' : 'The shop is closed to clients', 'success');
+  } catch (e) { Notifs.showToast('Could not save: ' + (e.message || e), 'error'); }
+  _qrPaintShopDoor();
+};
+
 function _qrEstimateCardHtml(doc) {
+  if (doc.source === 'shop') return _qrShopCardHtml(doc);
   const e = doc.estimate || {};
   const le = doc.lastEstimate;
   let saw;
