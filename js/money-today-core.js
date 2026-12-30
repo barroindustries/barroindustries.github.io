@@ -98,6 +98,9 @@ if (typeof window === 'undefined') { globalThis.window = globalThis; }
     return { due: due, last: last, monday: mon };
   }
 
+  // people's pay, whatever kind it was typed as: it is never offered as the bill that could wait
+  function isPay(p) { return p.kind === 'labor' || /salar|payroll|wage|crew|13th|sahod/i.test([p.payee, p.label, p.budgetLine, p.account].join(' ')); }
+
   // ── What to do first ────────────────────────────────────────────────────────────────────────────────────────────
   // o = { today, plan, cash, receivables (open rows), payables (open rows), asks, accounts, lastEntryAge, lastEntry, checks, budgets: [{ month, lines, set }], jobs, floor, goal }
   // Each line is { key, title, detail, act, id }; act is what its button opens (receivable, ask, payable, count, budget, receivables, books), '' for none.
@@ -123,7 +126,7 @@ if (typeof window === 'undefined') { globalThis.window = globalThis; }
     if (neg) {
       var need = -plan.low.amount, no = rcv.filter(function (r) { return !r.counted; }).sort(function (a, b) { return a.open - b.open; });
       var cover = no.filter(function (r) { return r.open >= need; })[0] || no[no.length - 1];
-      var move = pay.filter(function (p) { return p.plan === 'must' && p.kind !== 'labor' && p.when && p.when <= neg.date && p.open >= -neg.end; }).sort(function (a, b) { return a.open - b.open; })[0];
+      var move = pay.filter(function (p) { return p.plan === 'must' && !isPay(p) && p.when && p.when <= neg.date && p.open >= -neg.end; }).sort(function (a, b) { return a.open - b.open; })[0];
       var ways = [];
       if (cover) ways.push(P(cover.open) + ' from ' + cover.client + ' before then ' + (cover.open >= need ? 'would cover it' : 'would help'));
       if (move) ways.push('ask ' + move.payee + ' to wait on ' + P(move.open));
@@ -138,7 +141,7 @@ if (typeof window === 'undefined') { globalThis.window = globalThis; }
       add('late-' + r.id, r.client + (r.daysLate ? ' is ' + plural(r.daysLate, 'day') + ' late on ' : ' was expected on ' + day(r.when) + ', ') + P(r.open) + '.', asked(r) + ' It isn’t counted until there’s a new date.', 'ask', r.id);
     });
     pay.filter(function (p) { return p.daysLate > 0 && p.plan !== 'aside'; }).sort(function (a, b) { return b.daysLate - a.daysLate; }).slice(0, 2).forEach(function (p) {
-      var late = (p.label || 'It') + ' is ' + plural(p.daysLate, 'day') + ' past due';
+      var late = (p.label ? p.label + ': ' : '') + plural(p.daysLate, 'day') + ' past due';
       if (p.plan === 'must' && p.when) { var on = p.when < today ? today : p.when, d = plan.days.filter(function (x) { return x.date === on; })[0]; add('pay-' + p.id, 'Pay ' + p.payee + ' ' + P(p.open) + ' on ' + day(on) + '.', late + (d ? d.end >= 0 ? ', and the plan has room for it that day.' : ', but the plan is short that day.' : '.'), 'payable', p.id); return; }
       if (p.plan !== 'wait') return;
       var least = Infinity, room = null; for (var i = plan.days.length - 1; i >= 0; i--) { least = Math.min(least, plan.days[i].end); if (least - p.open >= o.floor && i <= 14) room = plan.days[i]; }
@@ -215,7 +218,7 @@ if (typeof window === 'undefined') { globalThis.window = globalThis; }
 
   // What the months say, in sentences: only the ones there is enough to say. in = monthsInOut(), sales = salesByMonth(), both oldest first and ending with this month.
   function insights(o) {
-    var A = [], now = o.today.slice(0, 7), full = (o.months || []).filter(function (m) { return m.month < now; }), last3 = full.slice(-3), cur = (o.months || []).filter(function (m) { return m.month === now; })[0];
+    var A = [], now = o.today.slice(0, 7), full = (o.months || []).filter(function (m) { return m.month < now && (m.in || m.out); }), last3 = full.slice(-3), cur = (o.months || []).filter(function (m) { return m.month === now; })[0];
     var dim = new Date(Date.UTC(+now.slice(0, 4), +now.slice(5, 7), 0)).getUTCDate(), dom = +o.today.slice(8, 10);
     if (last3.length) {
       var use = sum(last3, function (m) { return m.out; }) / last3.length, wk = use ? o.cash / (use / (365 / 12 / 7)) : 0;

@@ -68,8 +68,8 @@ describe('what to do first', () => {
     assert.equal(a[0].key, 'must-collect'); assert.equal(a[0].id, 'r1'); assert.match(a[0].title, /Collect ₱600 from Client A before Jan 15/); assert.match(a[0].detail, /₱300 short on Jan 15/);
   });
   it('short: how much, by when, who could cover it before then, and which bill could wait; crew pay is never offered', () => {
-    const a = adv(base(100, [rcv({ plan: 'maybe', amount: 5000, dueDate: '2030-02-01' })], [bill({ dueDate: '2030-01-15', amount: 400 }), bill({ id: 'c', payee: 'Crew', kind: 'labor', dueDate: '2030-01-15', amount: 300 })])).find((x) => x.key === 'short');
-    assert.match(a.title, /Cash runs out on Jan 15, ₱600 short/); assert.match(a.detail, /₱5,000 from Client A before then would cover it/); assert.doesNotMatch(a.detail, /Crew/); assert.equal(a.act, 'ask');
+    const a = adv(base(100, [rcv({ plan: 'maybe', amount: 5000, dueDate: '2030-02-01' })], [bill({ payee: 'Office', label: 'Half-month salaries', kind: 'expense', dueDate: '2030-01-15', amount: 400 }), bill({ id: 'c', payee: 'Crew', kind: 'labor', dueDate: '2030-01-15', amount: 300 })])).find((x) => x.key === 'short');
+    assert.match(a.title, /Cash runs out on Jan 15, ₱600 short/); assert.match(a.detail, /₱5,000 from Client A before then would cover it/); assert.doesNotMatch(a.detail, /Crew|Office|to wait/); assert.equal(a.act, 'ask');
   });
   it('one client is named once: due to be asked, or late, never both', () => {
     const l = adv(base(5000, [rcv({ dueDate: '2029-12-01', askNext: T, plan: 'maybe' }), rcv({ id: 'r2', client: 'Client B', dueDate: '2029-12-20', plan: 'maybe' }), rcv({ id: 'r3', client: 'Client C', dueDate: '2029-12-20', plan: 'maybe', askNext: '2030-01-20' })])); eq(keys(l).filter((k) => /^(ask|late)-/.test(k)), ['ask-r1', 'late-r2']);
