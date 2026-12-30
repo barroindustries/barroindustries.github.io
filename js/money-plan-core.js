@@ -92,7 +92,7 @@ if (typeof window === 'undefined') { globalThis.window = globalThis; }
       var row = {
         id: p.id, source: 'plan', private: p.private === true, projectId: p.private === true ? '' : p.projectId || '', client: str(p.client), label: str(p.label), amount: amount, collected: 0, open: amount,
         dueDate: ymd(p.dueDate), expectedDate: ymd(p.expectedDate), certainty: oneOf(p.certainty, CERTAINTY, 'unknown'), plan: oneOf(p.plan, RCV_PLANS, 'maybe'),
-        notIncome: p.notIncome === true || p.private === true, notes: str(p.notes), jobNo: '', jobMissing: false, receipts: [], nextSeq: 1, raw: p
+        notIncome: p.notIncome === true || p.private === true, notes: str(p.notes), askedOn: ymd(p.askedOn), askNext: ymd(p.askNext), askedByName: str(p.askedByName), askNote: str(p.askNote), jobNo: '', jobMissing: false, receipts: [], nextSeq: 1, raw: p
       };
       if (row.projectId) {
         if (jobs[row.projectId]) { row.jobNo = jobs[row.projectId].no || ''; if (!row.client) row.client = jobs[row.projectId].clientName || ''; (byJob[row.projectId] || (byJob[row.projectId] = [])).push(row); }
@@ -111,7 +111,7 @@ if (typeof window === 'undefined') { globalThis.window = globalThis; }
         if (bal > 0) {
           var due = ''; (p.invoices || []).forEach(function (v) { var d = v && ymd(v.due); if (d && (!due || d < due)) due = d; });
           rows.push({ id: 'job:' + id, source: 'job', projectId: id, client: str(p.clientName || p.name), label: 'Balance, no date planned yet', amount: bal, collected: 0, open: bal, dueDate: due, expectedDate: '',
-            certainty: 'confirmed', plan: 'maybe', notIncome: false, notes: '', jobNo: p.no || '', jobMissing: false, receipts: [], nextSeq: 1, raw: null });
+            certainty: 'confirmed', plan: 'maybe', notIncome: false, notes: '', askedOn: '', askNext: '', askedByName: '', askNote: '', jobNo: p.no || '', jobMissing: false, receipts: [], nextSeq: 1, raw: null });
         }
         return;
       }
@@ -187,8 +187,9 @@ if (typeof window === 'undefined') { globalThis.window = globalThis; }
   // ── The weeks ahead ─────────────────────────────────────────────────────────────────────────────────────────────
   // Starts from cash less what is kept aside. Money in counts only when it is marked to count AND has a day that has not passed. A bill marked 'must' counts on its day; one already
   // past its day counts today. On one day the money in is taken first: when to send a payment is ours to choose, so a bill due the day a client pays waits for the client.
-  function forecast(o) {
-    var today = o.today, n = o.weeks || 8, end = addDays(weekStart(today), n * 7 - 1);
+  // planEvents = what is counted from today to `end`, in the order it happens; the weeks below and the days, calendar and advice (js/money-today-core.js) all walk this one list.
+  function planEvents(o, end) {
+    var today = o.today;
     var aside = sum((o.payables || []).filter(function (p) { return p.open > 0 && p.plan === 'aside'; }), function (p) { return p.open; });
     var start = r2((Number(o.cash) || 0) - aside), ev = [], left = { lapsed: [], noDateOut: [], maybe: [], wait: [], later: [] };
     (o.receivables || []).forEach(function (r) {
@@ -204,9 +205,14 @@ if (typeof window === 'undefined') { globalThis.window = globalThis; }
       if (!p.when) { left.noDateOut.push(p); return; }
       var d = p.when < today ? today : p.when;
       if (d > end) { left.later.push(p); return; }
-      ev.push({ date: d, amount: p.open, dir: 'out', name: p.payee, label: p.label, certainty: p.certainty, id: p.id, private: !!p.private, late: p.when < today });
+      ev.push({ date: d, amount: p.open, dir: 'out', name: p.payee, label: p.label, certainty: p.certainty, id: p.id, private: !!p.private, kind: p.kind, late: p.when < today });
     });
     ev.sort(function (a, b) { return a.date.localeCompare(b.date) || (a.dir === b.dir ? b.amount - a.amount : a.dir === 'in' ? -1 : 1); });
+    return { start: start, aside: aside, events: ev, left: left };
+  }
+  function planEnd(today, weeks) { return addDays(weekStart(today), (weeks || 8) * 7 - 1); }
+  function forecast(o) {
+    var today = o.today, n = o.weeks || 8, P = planEvents(o, planEnd(today, n)), ev = P.events, left = P.left, start = P.start, aside = P.aside;
     var bal = start, low = { amount: start, date: today }, weeks = [], i = 0;
     for (var w = 0; w < n; w++) {
       var from = w === 0 ? today : addDays(weekStart(today), w * 7), to = addDays(weekStart(today), w * 7 + 6);
@@ -387,7 +393,7 @@ if (typeof window === 'undefined') { globalThis.window = globalThis; }
   window.MoneyPlan = {
     CERTAINTY: CERTAINTY, RCV_PLANS: RCV_PLANS, PAY_PLANS: PAY_PLANS, PAY_KINDS: PAY_KINDS, AGE_BUCKETS: AGE_BUCKETS, IMPORT_COLS: IMPORT_COLS,
     r2: r2, ymd: ymd, addDays: addDays, addMonths: addMonths, daysBetween: daysBetween, weekStart: weekStart, repeatDates: repeatDates,
-    paidBy: paidBy, aging: aging, ageKey: ageKey, receivableRows: receivableRows, payableRows: payableRows, cashNow: cashNow, forecast: forecast, budgetVsActual: budgetVsActual, mergeBudgets: mergeBudgets, splitLines: splitLines, OWNER_OUT: OWNER_OUT, OWNER_IN: OWNER_IN,
+    paidBy: paidBy, aging: aging, ageKey: ageKey, receivableRows: receivableRows, payableRows: payableRows, cashNow: cashNow, planEvents: planEvents, planEnd: planEnd, forecast: forecast, budgetVsActual: budgetVsActual, mergeBudgets: mergeBudgets, splitLines: splitLines, OWNER_OUT: OWNER_OUT, OWNER_IN: OWNER_IN,
     paymentDoc: paymentDoc, receiptDoc: receiptDoc, amountProblem: amountProblem, parseCsv: parseCsv, parseImport: parseImport, planImport: planImport
   };
   if (typeof module !== 'undefined' && module.exports) module.exports = window.MoneyPlan;

@@ -6,7 +6,7 @@ import assert from 'node:assert/strict';
 import vm from 'node:vm';
 import { read, sliceOf } from './fixtures/sales-flow-harness.mjs';
 
-const DEPT = read('js/departments.js'), SCREEN = read('js/screens/money-plan.js'), FIN = read('js/screens/finance.js'), RULES = read('firestore.rules');
+const DEPT = read('js/departments.js'), SCREEN = read('js/screens/money-plan.js'), TODAY = read('js/screens/money-today.js'), FIN = read('js/screens/finance.js'), RULES = read('firestore.rules');
 function world({ closedMonth = '', mirrorFails = false, role = 'president' } = {}) {
   const store = {}, legs = [], mirror = [], audits = [], reads = [];
   const col = (c) => (store[c] || (store[c] = {}));
@@ -34,11 +34,11 @@ function world({ closedMonth = '', mirrorFails = false, role = 'president' } = {
     isRealPresident: () => role === 'president', ledgerForPeriod: async () => ({ docs: [] }), Projects: { normalize: (x) => ({ id: x.id, ...x.data() }) },
     BankAccounts: { computeBalances: (a) => Object.fromEntries(a.map((x) => [x.id, { balance: Number(x.openingBalance) || 0 }])), pick: async (id) => (id ? { bankAccountId: id, bankAccountName: 'Bank' } : { bankAccountId: null, bankAccountName: null }) },
     Ledger: { postMulti: async (e) => { if (mirrorFails) throw new Error('offline'); legs.push(...e); return { existedAll: false }; } } });
-  vm.runInContext(read('js/money-core.js'), ctx); vm.runInContext(read('js/money-plan-core.js'), ctx);
+  vm.runInContext(read('js/money-core.js'), ctx); vm.runInContext(read('js/money-plan-core.js'), ctx); vm.runInContext(read('js/money-today-core.js'), ctx);
   vm.runInContext(sliceOf(DEPT, 'function crjLedgerIncome(e)', '// v14 re-audit ROUND 2'), ctx);
-  vm.runInContext(SCREEN, ctx);
+  vm.runInContext(SCREEN, ctx); vm.runInContext(TODAY, ctx);
   const M = ctx.MoneyPlan, bill = (o = {}, d = []) => M.payableRows({ today: '2030-01-10', disbursements: d, items: [{ id: 'p1', payee: 'Supplier', amount: 1000, kind: 'materials', plan: 'must', certainty: 'confirmed', budgetLine: 'Materials', ...o }] }).rows[0];
-  return { ctx, store, legs, mirror, audits, reads, UI: ctx.MoneyPlanUI, M, bill };
+  return { ctx, store, legs, mirror, audits, reads, UI: ctx.MoneyPlanUI, DAY: ctx.MoneyTodayUI, M, bill };
 }
 const pay = (o) => ({ amount: 400, date: '2030-01-09', reference: 'CHK 7', bankId: 'a', vat: 'exempt', ...o });
 
@@ -125,13 +125,50 @@ describe('owner-only items', () => {
   });
 });
 
+describe('following up, moving, settings and the bank history', () => {
+  const ask = (o) => ({ askedOn: '2030-01-10', promised: '', askNext: '2030-01-14', certainty: 'estimate', note: ' will call ', ...o });
+  const rows = (w) => w.M.receivableRows({ today: '2030-01-10', receipts: [], jobs: [{ id: 'j1', no: 'JP-1', clientName: 'Client A', arBalance: 900 }], plans: Object.keys(w.store.receivables || {}).map((id) => ({ id, ...w.store.receivables[id] })) }).rows;
+  it('a late client with no date stays out of the plan: only the follow-up is saved', async () => {
+    const w = world(); w.store.receivables = { r1: { client: 'C', amount: 5, plan: 'maybe', certainty: 'unknown', status: 'open' } }; await w.DAY.askMoney(rows(w).find((r) => r.id === 'r1'), ask());
+    const r = w.store.receivables.r1; assert.equal(r.askNext, '2030-01-14'); assert.equal(r.askNote, 'will call'); assert.equal(r.askedByName, 'Tester'); assert.equal(r.plan, 'maybe'); assert.equal(r.expectedDate, undefined);
+  });
+  it('a promised day counts it on that day; a job with no row yet gets one for its balance', async () => {
+    const w = world(); const job = rows(w).find((r) => r.source === 'job'); assert.equal(job.counted, false); await w.DAY.askMoney(job, ask({ promised: '2030-01-20', askNext: '' }));
+    const r = rows(w)[0]; assert.equal(r.projectId, 'j1'); assert.equal(r.open, 900); assert.equal(r.counted, true); assert.equal(r.when, '2030-01-20'); assert.equal(r.askNext, '2030-01-20'); assert.equal(r.certainty, 'estimate');
+  });
+  it('they pay today: ask again tomorrow. No day at all, a day gone by, or asked in the future: refused', async () => {
+    const w = world(); w.store.receivables = { r1: { client: 'C', amount: 5, plan: 'maybe', certainty: 'unknown', status: 'open' } }; const r = rows(w).find((x) => x.id === 'r1');
+    await w.DAY.askMoney(r, ask({ promised: '2030-01-10', askNext: '' })); assert.equal(w.store.receivables.r1.askNext, '2030-01-11');
+    await assert.rejects(w.DAY.askMoney(r, ask({ askNext: '' })), /Pick the day/); await assert.rejects(w.DAY.askMoney(r, ask({ promised: '2030-01-09' })), /already passed/); await assert.rejects(w.DAY.askMoney(r, ask({ askedOn: '2030-01-11' })), /future/); await assert.rejects(w.DAY.askMoney(r, ask({ askNext: '2030-01-10' })), /after the day you asked/);
+  });
+  it('move 1 week: from its day, or from today when that day has gone; a job with only an invoice date gets a row', async () => {
+    const w = world(); w.store.payables = { p1: { payee: 'S', amount: 5, plan: 'must', kind: 'materials', certainty: 'confirmed', dueDate: '2029-12-01', status: 'open' } };
+    assert.equal(await w.DAY.moveWeek(w.M.payableRows({ today: '2030-01-10', items: [{ id: 'p1', ...w.store.payables.p1 }], disbursements: [] }).rows[0]), '2030-01-17'); assert.equal(w.store.payables.p1.payDate, '2030-01-17'); assert.equal(w.store.payables.p1.dueDate, '2029-12-01');
+    const job = w.M.receivableRows({ today: '2030-01-10', receipts: [], plans: [], jobs: [{ id: 'j1', clientName: 'C', arBalance: 9, invoices: [{ due: '2030-01-12' }] }] }).rows[0]; await w.DAY.moveWeek(job); assert.equal(Object.values(w.store.receivables)[0].expectedDate, '2030-01-19');
+    await assert.rejects(w.DAY.moveWeek({ id: 'x', payee: 'S' }), /no date/);
+  });
+  it('settings keep the counts and refuse nonsense', async () => {
+    const w = world(); w.store.finance_config = { money_plan: { counts: { a: { amount: 1 } } } }; await w.DAY.saveSettings({ floor: '60000', salesTarget: '', profitGoal: '28' }); const s = w.store.finance_config.money_plan;
+    assert.deepEqual([s.floor, s.salesTarget, s.profitGoal, s.counts.a.amount], [60000, null, 28, 1]); await assert.rejects(w.DAY.saveSettings({ floor: '-1' }), /cash to keep/); await assert.rejects(w.DAY.saveSettings({ profitGoal: '101' }), /profit goal/);
+  });
+  it('the bank history: his part goes to his own document, only he can load it, and Finance never reads that part', async () => {
+    const h = { through: '2029-12-31', months: { '2029-12': { in: 5, out: 4, sales: 3 } }, own: { '2029-12': { in: 0, out: 7777 } } }, w = world(); await w.DAY.saveHistory(h);
+    assert.equal(w.store.owner_history.bank.months['2029-12'].out, 7777); assert.doesNotMatch(JSON.stringify([w.store.finance_config, w.audits]), /7777/); assert.equal((await w.UI.readAll()).ownHistory.months['2029-12'].out, 7777);
+    const f = world({ role: 'finance' }); await assert.rejects(f.DAY.saveHistory(h), /President/); assert.deepEqual(f.store, {}); f.store.owner_history = w.store.owner_history; const D = await f.UI.readAll(); assert.ok(!f.reads.some((c) => c.startsWith('owner_'))); assert.doesNotMatch(JSON.stringify(D), /7777/);
+  });
+  it('an account that may not read job costs still gets its figures, without them', async () => {
+    const w = world(), g = w.ctx.db.collection; w.ctx.db.collection = (c) => { const x = g(c); if (c === 'job_costs') x.get = () => Promise.reject(Object.assign(new Error('x'), { code: 'permission-denied' })); return x; }; assert.equal((await w.UI.readAll()).costs, null);
+  });
+});
+
 describe('wiring', () => {
+  it('the owner’s history opens to the President and to nobody else', () => { const b = sliceOf(RULES, 'match /owner_history/{', '\n    }\n'); assert.match(b, /allow read, write: if isAuth\(\) && isPresident\(\);/); assert.equal((b.match(/allow/g) || []).length, 1); });
   it('the three owner collections open to the President and to nobody else', () => {
     for (const c of ['owner_receivables', 'owner_payables', 'owner_budgets']) { const b = sliceOf(RULES, `match /${c}/{`, '\n    }\n'); assert.match(b, /allow read, delete: if isAuth\(\) && isPresident\(\);/); assert.match(b, /allow create, update: if isAuth\(\) && isPresident\(\) &&/); assert.doesNotMatch(b, /canFinance|isAdmin|isMoneyAdmin|isSeniorAdmin/); }
   });
-  it('Finance opens the four chips, both files are in the offline list, and neither is an app-kit script', () => {
-    assert.match(FIN, /members:\['Money Plan','Receivables','Payables','Monthly Budget'\]/); assert.match(FIN, /case 'Money Plan': case 'Receivables': case 'Payables': case 'Monthly Budget':/);
-    const sw = read('sw.js'), html = read('index.html'); for (const f of ['js/money-plan-core.js', 'js/screens/money-plan.js']) { assert.ok(sw.includes(`'/${f}'`)); assert.ok(!html.includes(f)); }
+  it('Finance has one chip for them, every screen is still a route, and the four files are in the offline list and not app-kit scripts', () => {
+    assert.match(FIN, /members:\['Money Plan'\]/); assert.match(FIN, /case 'Money Plan': case 'Money Reports': case 'Receivables': case 'Payables': case 'Monthly Budget':/); for (const t of ['Receivables', 'Payables', 'Monthly Budget', 'Money Reports']) assert.ok(FIN.includes(`'${t}': 'Money Plan'`));
+    const sw = read('sw.js'), html = read('index.html'); for (const f of ['js/money-plan-core.js', 'js/money-today-core.js', 'js/screens/money-plan.js', 'js/screens/money-today.js']) { assert.ok(sw.includes(`'/${f}'`)); assert.ok(!html.includes(f)); }
   });
   it('the rules keep the three collections to Finance, let only the President delete, and refuse a stored "paid"', () => {
     for (const c of ['receivables', 'payables', 'monthly_budgets']) { const b = sliceOf(RULES, `match /${c}/{`, '\n    }\n'); assert.match(b, /allow read: if isAuth\(\) && canFinance\(\);/); assert.match(b, /allow create, update: if isAuth\(\) && canFinance\(\)/); assert.match(b, /allow delete: if isAuth\(\) && isPresident\(\);/); }

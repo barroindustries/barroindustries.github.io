@@ -2283,6 +2283,10 @@ service cloud.firestore {
       allow create, update: if isAuth() && isPresident() && month.matches('^\\d{4}-\\d{2}$')
         && request.resource.data.get('month', '') == month && request.resource.data.get('lines', []) is list;
     }
+    // months from the bank's own records, the owner's part (js/screens/money-today.js); the company's part is finance_config/money_history
+    match /owner_history/{docId} {
+      allow read, write: if isAuth() && isPresident();
+    }
 
     // [RN-133] Department budgets (DEPT-BUDGETS-SPEC-2026-08-11) ─ -> docs/firestore-rules-notes.md#rn-133
     match /dept_budget_releases/{docId} {

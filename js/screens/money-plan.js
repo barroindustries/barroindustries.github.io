@@ -3,12 +3,14 @@
    js/screens/money-plan.js — LAZY: loaded through window.ensureScript by js/screens/finance.js (Finance › Money Plan). In sw.js PRECACHE (bare path).
    The rules are js/money-plan-core.js (window.MoneyPlan, pure and tested); this file reads, draws and saves. It adds up no money of its own.
 
-   Finance › Money Plan   Money Plan · Receivables · Payables · Monthly Budget
+   Finance › Money Plan   Money Plan · Receivables · Payables · Monthly Budget · Money Reports. One chip; the screens link to each other (owner, 2026-12-31: fewer tabs). They are drawn
+                          by js/screens/money-today.js; this file reads the data, owns every form and does the saving.
 
    WHAT IT WRITES
      receivables/{id}, payables/{id}        the promises: who, how much, when
      monthly_budgets/{YYYY-MM}              the budget lines of a month
-     finance_config/money_plan              { counts: { accountId: { amount, date } } } — the last time each account was counted
+     finance_config/money_plan              { counts: { accountId: { amount, date } } } — the last time each account was counted; floor, salesTarget, profitGoal (money-today.js)
+     finance_config/money_history           months from the bank's own records, the company's part. The owner's part is in owner_history, for the President alone (money-today.js)
      cash_receipt_journal, cash_disbursement_journal   a payment, exactly as those two screens write it, plus the id of the promise it pays (receivableId / payableId). It is
                                             mirrored to /ledger by the same postCRJToLedger / postCDJToLedger. There is no second ledger and no stored "paid so far".
      owner_receivables, owner_payables, owner_budgets   the same three for owner-only items: read and written by the President alone (firestore.rules). They count in his figures
@@ -34,7 +36,6 @@
   const ok = (m) => { try { window.Notifs.success(m); } catch (_) {} };
   const why = (e) => (e && e.code === 'permission-denied' ? 'Your account is not allowed to do this.' : (e && (e.message || e.code)) || 'Unknown error');
   const peso = (n) => { const v = Number(n) || 0; return (v < 0 ? '-' : '') + '₱' + Math.abs(v).toLocaleString('en-PH', { minimumFractionDigits: v % 1 ? 2 : 0, maximumFractionDigits: 2 }); };
-  const icon = (e, n) => (typeof window.emojiIcon === 'function' ? window.emojiIcon(e, n) : '');
   const icons = (el) => { if (window.lucide) window.lucide.createIcons({ nodes: [el] }); };
   const OWN = { receivables: 'owner_receivables', payables: 'owner_payables', monthly_budgets: 'owner_budgets' };
   const isOwner = () => typeof window.isRealPresident === 'function' && window.isRealPresident() === true;
@@ -64,30 +65,24 @@
   const input = (id, type, value, extra) => `<input id="${id}" type="${type}" value="${esc(value == null ? '' : value)}" ${extra || ''} style="${FIELD}"/>`;
   const select = (id, inner) => `<select id="${id}" style="${FIELD}">${inner}</select>`;
   const money = (id, v) => input(id, 'number', v, 'step="0.01" min="0" inputmode="decimal"');
-  // plain look (owner, 2026-12-31: "plain only and light"): one hairline box, black figures; red only for a figure that needs action
-  const kpi = (label, value, bad, sub) => `<div style="padding:8px 12px;border-right:1px solid var(--border);border-bottom:1px solid var(--border);margin:0 -1px -1px 0"><div style="font-size:12px;color:var(--text-muted)">${esc(label)}</div><div style="font-size:17px;font-weight:700;color:var(${bad ? '--danger' : '--text'})">${esc(value)}</div>${sub ? `<div style="font-size:12px;color:var(--text-muted)">${esc(sub)}</div>` : ''}</div>`;
-  const figures = (...k) => `<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));border:1px solid var(--border);border-radius:6px;background:var(--surface);overflow:hidden;margin-bottom:12px">${k.join('')}</div>`;
   const card = (title, inner, right) => `<div class="card" style="margin-bottom:12px"><div class="card-header" style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap"><h3>${esc(title)}</h3>${right || ''}</div><div class="card-body">${inner}</div></div>`;
   const note = (html, tone) => `<div class="mp-note" style="border:1px solid var(--${tone === 'danger' ? 'danger' : 'border'});border-radius:6px;background:var(--surface);padding:10px 12px;margin-bottom:8px;font-size:13px;line-height:1.5;color:var(--text)">${html}</div>`;
   const line = (name, sub, amount, extra) => `<div style="display:flex;justify-content:space-between;gap:12px;padding:6px 0;border-bottom:1px solid var(--border);font-size:13px"><div style="min-width:0"><div style="font-weight:600;color:var(--text);overflow-wrap:anywhere">${name}</div>${sub ? `<div style="font-size:12px;color:var(--text-muted)">${sub}</div>` : ''}</div><div style="text-align:right;white-space:nowrap;font-weight:700;color:var(--text)">${amount}${extra ? `<div style="font-weight:400;font-size:12px;color:var(--text-muted)">${extra}</div>` : ''}</div></div>`;
-  // one bill or one client: who, what for, then when · plan · how sure; the amount and the buttons on the right, or under it on a phone
-  const item = (r, name, what, facts, amount, buttons) => `<div class="mp-row" style="display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px;padding:8px 0;border-bottom:1px solid var(--border);font-size:13px"><div style="flex:1 1 180px;min-width:0"><strong style="color:var(--text);overflow-wrap:anywhere">${esc(name || '(no name)')}</strong>${mineTag(r)}${what ? `<div style="font-size:12px;color:var(--text-muted)">${esc(what)}</div>` : ''}<div style="font-size:12px;color:var(--text)">${facts}</div></div><div style="text-align:right;white-space:nowrap;color:var(--text)"><strong>${peso(r.open)}</strong>${amount ? `<div style="font-size:12px;color:var(--text-muted)">${amount}</div>` : ''}</div><div style="flex:0 1 232px;margin-left:auto;display:flex;gap:6px;justify-content:flex-end">${buttons}</div></div>`;
-  const when = (r, text) => `<span style="color:var(${r.daysLate ? '--danger' : '--text'})">${esc(text)}</span>`;
-  const fold = (title, right, inner) => `<details class="card" style="padding:0 16px;margin-bottom:12px"><summary style="cursor:pointer;min-height:44px;display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:13px;font-weight:600;color:var(--text)"><span>${esc(title)}</span><span>${right}</span></summary><div style="padding-bottom:10px">${inner}</div></details>`;
   const empty = (title, hint) => `<div class="empty-state" style="padding:24px"><h4>${esc(title)}</h4><p>${esc(hint)}</p></div>`;
 
   // ── reading ────────────────────────────────────────────────────────────────────────────────────────────────────
   async function readAll() {
     const d = getDb(), list = (snap) => snap.docs.map((x) => ({ id: x.id, ...x.data() })), owner = isOwner() && !asFinance;
     const own = (c) => (owner ? d.collection(OWN[c]).get() : Promise.resolve({ docs: [] })), mark = (l) => l.map((x) => ({ ...x, private: true }));
-    const [rcv, pay, crj, cdj, jobs, banks, led, cfg, bud, oRcv, oPay, oBud] = await Promise.all([
+    const [rcv, pay, crj, cdj, jobs, banks, led, cfg, bud, hist, costs, oRcv, oPay, oBud, oHist] = await Promise.all([
       d.collection('receivables').get(), d.collection('payables').get(),
       d.collection('cash_receipt_journal').where('receivableId', '>', '').get(), d.collection('cash_disbursement_journal').where('payableId', '>', '').get(),
       d.collection('job_projects').get(), d.collection('bank_accounts').get(), window.ledgerForPeriod('all'), d.collection('finance_config').doc('money_plan').get(), d.collection('monthly_budgets').get(),
-      own('receivables'), own('payables'), own('monthly_budgets')
+      d.collection('finance_config').doc('money_history').get(), d.collection('job_costs').get().catch((e) => { if (e && e.code === 'permission-denied') return null; throw e; }),   // null = this account may not see job costs: the report says so by leaving them out
+      own('receivables'), own('payables'), own('monthly_budgets'), owner ? d.collection('owner_history').doc('bank').get() : null
     ]);
     if (led._denied || led._error) throw (led._error || new Error('The ledger could not be read.'));    // ledgerForPeriod answers a failure with an empty list: never add that up
-    const today = todayYmd(), D = { today, owner, counts: (cfg.exists && cfg.data().counts) || {}, ledger: led.docs.map((x) => x.data()), accounts: list(banks), jobs: jobs.docs.map((x) => window.Projects.normalize(x, 'job')), budgets: M().mergeBudgets(list(bud), list(oBud)), sharedMonths: bud.docs.map((x) => x.id), ownMonths: oBud.docs.map((x) => x.id), receipts: list(crj), disbursements: list(cdj), rawR: [...list(rcv), ...mark(list(oRcv))], rawP: [...list(pay), ...mark(list(oPay))] };
+    const today = todayYmd(), D = { today, owner, config: (cfg.exists && cfg.data()) || {}, history: (hist.exists && hist.data()) || null, ownHistory: (oHist && oHist.exists && oHist.data()) || null, costs: costs && list(costs), counts: (cfg.exists && cfg.data().counts) || {}, ledger: led.docs.map((x) => x.data()), accounts: list(banks), jobs: jobs.docs.map((x) => window.Projects.normalize(x, 'job')), budgets: M().mergeBudgets(list(bud), list(oBud)), sharedMonths: bud.docs.map((x) => x.id), ownMonths: oBud.docs.map((x) => x.id), receipts: list(crj), disbursements: list(cdj), rawR: [...list(rcv), ...mark(list(oRcv))], rawP: [...list(pay), ...mark(list(oPay))] };
     D.r = M().receivableRows({ plans: D.rawR, jobs: D.jobs, receipts: D.receipts, today });
     D.p = M().payableRows({ items: D.rawP, disbursements: D.disbursements, today });
     D.cash = M().cashNow({ accounts: D.accounts, ledgerRows: D.ledger, counts: D.counts, today, compute: (a, b, c) => window.BankAccounts.computeBalances(a, b, c) });
@@ -172,12 +167,13 @@
     if (window.logAudit) window.logAudit('create', 'opening_list', todayYmd(), { rows: shared });
     return n;
   }
-  window.MoneyPlanUI = { readAll, savePromise, payBill, receiveMoney, countCash, saveBudget, loadList, asFinance: (on) => { asFinance = !!on; } };
+  window.MoneyPlanUI = { readAll, savePromise, payBill, receiveMoney, countCash, saveBudget, loadList, asFinance: (on) => { asFinance = !!on; },
+    kit: () => ({ esc, str, peso, day, monthName, todayYmd, isOwner, who, getDb, ok, toast, why, icons, FIELD, HINT, TAP, SURE, PTAG, form, val, amountOf, group, input, select, money, opts, line, card, note, empty, mineTag, weeksHtml, outsideHtml, receivableForm, payableForm, paymentForm, countForm, budgetForm, loadForm, jobPayment }) };
 
   // ── the shell ──────────────────────────────────────────────────────────────────────────────────────────────────
   window.renderMoneyPlan = async function (container, tab) {
-    if (!M()) { try { await window.ensureScript('js/money-plan-core.js'); } catch (_) {} }
-    if (!M()) { container.innerHTML = empty('Money Plan did not load', 'Reload the app and try again.'); return; }
+    for (const f of ['js/money-plan-core.js', 'js/money-today-core.js', 'js/screens/money-today.js']) { try { await window.ensureScript(f); } catch (_) {} }     // in this order: each reads the one before
+    if (!M() || !window.MoneyToday || !window.MoneyTodayUI) { container.innerHTML = empty('Money Plan did not load', 'Reload the app and try again.'); return; }
     const mine = (container._mpRun = (container._mpRun || 0) + 1);
     container.innerHTML = window.skeletonHtml ? window.skeletonHtml('rows') : 'Loading…';
     let D;
@@ -190,7 +186,7 @@
     }
     if (container._mpRun !== mine || !container.isConnected) return;       // a newer render, or another page, took over
     const redo = () => { refreshCaches(); if (container.isConnected) window.renderMoneyPlan(container, tab); };
-    ({ Receivables: drawReceivables, Payables: drawPayables, 'Monthly Budget': drawBudget }[tab] || drawPlan)(container, D, redo);
+    window.MoneyTodayUI.draw(container, D, { tab, redo, go: (to) => { if (window.setSubroute) window.setSubroute(to); window.renderMoneyPlan(container, to); }, asFinance: () => { asFinance = true; redo(); } });
     if (isOwner() && asFinance) {
       container.insertAdjacentHTML('afterbegin', note(`<strong>This is what Finance staff see.</strong> Your own items are left out. <button class="btn-secondary btn-sm mp-mine" style="${TAP};margin-left:6px">Show me everything</button>`, 'primary'));
       container.querySelector('.mp-mine').addEventListener('click', () => { asFinance = false; redo(); });
@@ -198,17 +194,9 @@
     icons(container);
   };
 
-  // ── Money Plan ─────────────────────────────────────────────────────────────────────────────────────────────────
-  function drawPlan(c, D, redo) {
-    const f = D.f, cash = D.cash, warn = [];
-    if (!cash.accounts.length) warn.push(('<strong>No cash account yet.</strong> Add the bank account and the cash box under Money In/Out, Bank Accounts. The plan starts from their balance.'));
-    if (f.short) warn.push((`<strong style="color:var(--danger)">Short by ${peso(f.short)} on ${esc(day(f.low.date, true))}.</strong> Move a bill, or collect earlier.`));
-    if (cash.lastEntryAge === null || cash.lastEntryAge > 7) warn.push((cash.lastEntry ? `<strong>The books stop at ${esc(day(cash.lastEntry))}, ${cash.lastEntryAge} days ago.</strong> Payments made after that are missing from the budget and the reports.` : '<strong>The books have no entry yet.</strong>'));
-    cash.accounts.filter((a) => a.gap).forEach((a) => warn.push((`<strong>${esc(a.name)}: counted ${peso(a.counted)}, books say ${peso(M().r2(a.counted - a.gap))} on ${esc(day(a.countedOn))}.</strong> ${peso(Math.abs(a.gap))} of ${a.gap < 0 ? 'payments out' : 'money in'} was not recorded.`)));
-    if (D.r.checks.length) warn.push((`<strong>${D.r.checks.length} job${D.r.checks.length > 1 ? 's show' : ' shows'} a bigger balance than your list, by ${peso(D.r.totals.toCheck)}.</strong> See Receivables, To check.`));
-    if (f.left.lapsed.length) warn.push((`<strong>${peso(M().r2(f.left.lapsed.reduce((s, r) => s + r.open, 0)))} was expected and has no new date:</strong> ${esc(f.left.lapsed.map((r) => r.client).join(', '))}. It is out of the plan until you set one.`));
-    if (f.left.noDateOut.length) warn.push((`<strong>Bills to pay with no date:</strong> ${esc(f.left.noDateOut.map((r) => r.payee + ' ' + peso(r.open)).join(', '))}. They are not in the weeks below.`));
-
+  // ── the weeks, and what is left out of them ────────────────────────────────────────────────────────────────────
+  function weeksHtml(D) {
+    const f = D.f;
     let last = f.weeks.length; while (last > 1 && !f.weeks[last - 1].items.length) last--;           // weeks at the end with nothing planned are one line, not five
     const quiet = f.weeks.slice(last), weeks = f.weeks.slice(0, last).map((w, i) => `<details class="mp-week" ${i < 1 && w.items.length ? 'open' : ''} style="border-bottom:1px solid var(--border)">
       <summary style="cursor:pointer;padding:6px 0;display:grid;grid-template-columns:minmax(92px,1.2fr) 1fr 1fr 1fr;gap:8px;font-size:13px;align-items:center;min-height:44px">
@@ -217,59 +205,15 @@
         <span style="text-align:right;font-weight:700;color:var(${w.end < 0 ? '--danger' : '--text'})">${peso(w.end)}${w.low < w.end ? `<span style="display:block;font-weight:400;font-size:11px;color:var(${w.low < 0 ? '--danger' : '--text-muted'})"><span style="white-space:nowrap">low ${peso(w.low)}</span> <span style="white-space:nowrap">${esc(day(w.lowDate))}</span></span>` : ''}</span>
       </summary>
       <div style="padding:0 0 10px">${w.items.length ? w.items.map((e) => line(`${e.dir === 'in' ? 'In' : 'Out'}: ${esc(e.name)}${mineTag(e)}`, esc([day(e.date, true) + (e.late ? ' (past its day)' : ''), e.label, SURE[e.certainty][0]].filter(Boolean).join(' · ')), (e.dir === 'in' ? '+' : '-') + peso(e.amount), 'leaves ' + peso(e.after))).join('') : `<p style="${HINT}">Nothing planned.</p>`}</div></details>`).join('') + (quiet.length ? `<div style="display:flex;justify-content:space-between;gap:8px;padding:10px 0;font-size:13px;color:var(--text-muted)"><span>${esc(day(quiet[0].from))} to ${esc(day(quiet[quiet.length - 1].to))}: nothing planned yet</span><strong style="color:var(--text)">${peso(f.end)}</strong></div>` : '');
+    return `<div style="display:grid;grid-template-columns:minmax(92px,1.2fr) 1fr 1fr 1fr;gap:8px;font-size:11px;color:var(--text-muted);padding-bottom:6px;border-bottom:1px solid var(--border)"><span>Week</span><span style="text-align:right">Comes in</span><span style="text-align:right">Goes out</span><span style="text-align:right">Left</span></div>
+        <div style="font-size:13px;padding:10px 0;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;color:var(--text)"><span>Start${f.aside ? ', after money kept aside' : ''}</span><strong>${peso(f.start)}</strong></div>${weeks}`;
+  }
+  function outsideHtml(D) {
+    const f = D.f;
     const outside = (title, rows, name) => rows.length ? `<details style="border-bottom:1px solid var(--border)"><summary style="cursor:pointer;min-height:44px;display:flex;align-items:center;justify-content:space-between;font-size:13px;gap:8px"><span style="font-weight:600;color:var(--text)">${esc(title)}</span><strong style="color:var(--text)">${peso(M().r2(rows.reduce((s, r) => s + r.open, 0)))}</strong></summary>${rows.map((r) => line(esc(r[name]) + mineTag(r), esc([r.label, r.when ? day(r.when) : 'no date'].filter(Boolean).join(' · ')), peso(r.open))).join('')}</details>` : '';
-    const out = outside('May come in', f.left.maybe, 'client') + outside('Bills that can wait', f.left.wait, 'payee') + outside('Expected, needs a new date', f.left.lapsed, 'client') + outside('After these 8 weeks', f.left.later.map((r) => ({ ...r, nm: r.client || r.payee })), 'nm');
-
-    c.innerHTML = `
-      ${D.owner || isOwner() ? '' : note('This plan leaves out the owner’s own money. The President has the full position, so ask before you count on what is left here.', 'primary')}
-      ${figures(
-        kpi('Cash now', peso(cash.total), false, f.aside ? peso(f.aside) + ' kept aside' : ''),
-        kpi('Lowest day', peso(f.low.amount), f.low.amount < 0, day(f.low.date, true)),
-        kpi('Owed to us', peso(D.r.totals.owed), false, peso(D.r.totals.counted) + ' has a date'),
-        kpi('We owe', peso(D.p.totals.owed), false, peso(D.p.totals.late) + ' is late'))}
-      ${warn.length ? card('Needs attention', warn.map((w) => `<div class="mp-warn" style="padding:6px 0;border-bottom:1px solid var(--border);font-size:13px;line-height:1.5;color:var(--text)">${w}</div>`).join('')) : ''}
-      ${card('The next 8 weeks', `<div style="display:grid;grid-template-columns:minmax(92px,1.2fr) 1fr 1fr 1fr;gap:8px;font-size:11px;color:var(--text-muted);padding-bottom:6px;border-bottom:1px solid var(--border)"><span>Week</span><span style="text-align:right">Comes in</span><span style="text-align:right">Goes out</span><span style="text-align:right">Left</span></div>
-        <div style="font-size:13px;padding:10px 0;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;color:var(--text)"><span>Start${f.aside ? ', after money kept aside' : ''}</span><strong>${peso(f.start)}</strong></div>${weeks}`)}
-      ${out ? card('Not in the weeks above', out) : ''}
-      ${card('Cash accounts', cash.accounts.length ? cash.accounts.map((a) => `<div style="display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--border)"><div style="font-size:13px"><strong style="color:var(--text)">${esc(a.name)}</strong><div style="font-size:12px;color:var(--text-muted)">${a.counted === null ? 'Never counted. This is what the books say.' : `Counted ${peso(a.counted)} on ${esc(day(a.countedOn))}${a.countAge > 7 ? ', over a week ago' : ''}`}</div></div><div style="display:flex;align-items:center;gap:10px"><strong style="color:var(--text)">${peso(a.cash)}</strong><button class="btn-secondary btn-sm mp-count" data-id="${esc(a.id)}" style="${TAP}">Count</button></div></div>`).join('') : `<p style="${HINT}">None yet.</p>`)}
-      ${window.sopPanel('The weekly money routine', [
-        'Every day, the accountant records each payment: money in through Record Payment on the job (or Money received here), money out through Pay on the bill.',
-        'Every Friday before 5 PM, the accountant opens the bank app and the cash box, presses Count on each account, and types what is really there. A difference means a payment was not recorded: find it that day.',
-        'Every Friday, the accountant also adds new supplier bills under Payables and gives any late client a new date under Receivables.',
-        'Every Monday morning, the President reads this page: the lowest day, who is late, and what gets paid that week.',
-        'On the last working day of the month, the President and the accountant set next month’s budget under Monthly Budget.'
-      ])}
-      <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn-secondary mp-load" style="${TAP}">Load a list from a file</button>${D.owner ? `<button class="btn-secondary mp-asfin" style="${TAP}">See what Finance staff see</button>` : ''}</div>`;
-    const af = c.querySelector('.mp-asfin'); if (af) af.addEventListener('click', () => { asFinance = true; redo(); });
-    c.querySelectorAll('.mp-count').forEach((b) => b.addEventListener('click', () => countForm(cash.accounts.find((a) => a.id === b.dataset.id), redo)));
-    c.querySelector('.mp-load').addEventListener('click', () => loadForm(D, redo));
+    return outside('May come in', f.left.maybe, 'client') + outside('Bills that can wait', f.left.wait, 'payee') + outside('Expected, needs a new date', f.left.lapsed, 'client') + outside('After these 8 weeks', f.left.later.map((r) => ({ ...r, nm: r.client || r.payee })), 'nm');
   }
 
-  // ── Receivables ────────────────────────────────────────────────────────────────────────────────────────────────
-  const agingStrip = (a) => `<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px">${M().AGE_BUCKETS.map((b) => `<div style="border:1px solid var(--border);border-radius:8px;padding:8px 10px"><div style="font-size:11px;color:var(--text-muted)">${esc(b[1])}</div><div style="font-weight:700;color:var(${/^d/.test(b[0]) && a[b[0]] ? '--danger' : '--text'})">${peso(a[b[0]])}</div></div>`).join('')}</div>`;
-  const dueText = (r, verb) => {
-    const bits = [];
-    if (r.dueDate) bits.push('Due ' + day(r.dueDate) + (r.daysLate ? `, ${r.daysLate} day${r.daysLate > 1 ? 's' : ''} late` : ''));
-    const w = r.expectedDate || r.payDate; if (w && w !== r.dueDate) bits.push(verb + ' ' + day(w));
-    return bits.join(' · ') || 'No date yet';
-  };
-  function drawReceivables(c, D, redo) {
-    const R = D.r, t = R.totals;
-    const settled = R.rows.filter((r) => r.open <= 0 && r.amount > 0);
-    c.innerHTML = `
-      ${figures(kpi('Owed to us', peso(t.owed), false, R.open.length + ' open'), kpi('Late', peso(t.late), t.late > 0), kpi('Has a date we count on', peso(t.counted)), kpi('Not sure we will get it', peso(t.unsure)))}
-      ${R.checks.length ? card('To check', `<p style="${HINT};margin:0 0 6px">These jobs show a bigger balance in the system than your list. Usually a payment was received and not recorded.</p>` + R.checks.map((k) => `<div style="display:flex;justify-content:space-between;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--border);flex-wrap:wrap"><div style="font-size:13px"><strong style="color:var(--text)">${esc(k.client)}</strong> <span style="color:var(--text-muted)">${esc(k.jobNo)}</span><div style="font-size:12px;color:var(--text-muted)">System ${peso(k.system)}, your list ${peso(k.list)}: ${peso(k.extra)} apart</div></div><button class="btn-secondary btn-sm mp-rec" data-job="${esc(k.projectId)}" style="${TAP}">Record Payment</button></div>`).join('')) : ''}
-      ${card('Who owes us', R.open.length ? R.open.map((r) => { const job = r.projectId && !r.jobMissing; return item(r, r.client, [r.jobNo, r.label, r.jobMissing ? 'its job is gone from the system' : ''].filter(Boolean).join(' · '),
-        [when(r, dueText(r, 'expected')), SURE[r.certainty][0], r.counted ? 'in the plan' : r.plan === 'count' ? 'needs a new date' : 'not in the plan'].join(' · '), r.collected ? 'of ' + peso(r.amount) : '',
-        `<button class="btn-secondary btn-sm ${job ? 'mp-rec' : 'mp-got'}" data-id="${esc(r.id)}" data-job="${esc(r.projectId)}" style="${TAP}">${job ? 'Record Payment' : 'Money received'}</button><button class="btn-secondary btn-sm mp-edit" data-id="${esc(r.id)}" style="${TAP}">${r.source === 'job' ? 'Set a date' : 'Edit'}</button>`); }).join('') : empty('Nobody owes us', 'Jobs with a balance show up here by themselves.'), `<button class="btn-primary btn-sm mp-add" style="${TAP}">+ Add</button>`)}
-      ${fold('How late', t.late ? peso(t.late) + ' late' : 'Nothing late', agingStrip(R.aging))}
-      ${settled.length ? `<details class="card" style="padding:12px 16px"><summary style="cursor:pointer;min-height:32px;font-size:13px;color:var(--text)">Collected (${settled.length})</summary>${settled.map((r) => line(esc(r.client) + mineTag(r), esc([r.jobNo, r.label].filter(Boolean).join(' · ')), peso(r.amount))).join('')}</details>` : ''}`;
-    const find = (id) => R.rows.find((r) => r.id === id);
-    c.querySelector('.mp-add').addEventListener('click', () => receivableForm(null, D, redo));
-    c.querySelectorAll('.mp-edit').forEach((b) => b.addEventListener('click', () => receivableForm(find(b.dataset.id), D, redo)));
-    c.querySelectorAll('.mp-got').forEach((b) => b.addEventListener('click', () => paymentForm('in', find(b.dataset.id), redo)));
-    c.querySelectorAll('.mp-rec').forEach((b) => b.addEventListener('click', () => window.busy(b, () => jobPayment(b.dataset.job, redo))));
-  }
   // the job's own Record Payment, on a fresh copy of the job: what it adds to is the balance as it is now, not as this list was drawn
   async function jobPayment(projectId, redo) {
     try {
@@ -277,41 +221,6 @@
       if (!s.exists) { toast('That job is not in the system any more.', 'error'); return; }
       await openProjectBillingModal({ id: s.id, ...s.data() }, { onDone: redo });
     } catch (e) { toast('Could not open it: ' + why(e), 'error'); }
-  }
-
-  // ── Payables ───────────────────────────────────────────────────────────────────────────────────────────────────
-  function drawPayables(c, D, redo) {
-    const P = D.p, t = P.totals, done = P.rows.filter((r) => r.open <= 0);
-    c.innerHTML = `
-      ${figures(kpi('We owe', peso(t.owed), false, P.open.length + ' open'), kpi('Late', peso(t.late), t.late > 0), kpi('Must pay', peso(t.must)), kpi('Kept aside', peso(t.aside)), kpi('Can wait', peso(t.wait)))}
-      ${card('Bills to pay', P.open.length ? P.open.map((r) => item(r, r.payee, [r.label, r.budgetLine].filter(Boolean).join(' · '),
-        [when(r, dueText(r, 'pay')), PTAG[r.plan][0], SURE[r.certainty][0]].join(' · '), r.paid ? 'of ' + peso(r.amount) : '',
-        `<button class="btn-secondary btn-sm mp-pay" data-id="${esc(r.id)}" style="${TAP}">Pay</button><button class="btn-secondary btn-sm mp-edit" data-id="${esc(r.id)}" style="${TAP}">Edit</button>`)).join('') : empty('No open bills', 'Add each supplier bill, rent and loan here the day it arrives.'), `<button class="btn-primary btn-sm mp-add" style="${TAP}">+ Add a bill</button>`)}
-      ${P.payees.length > 1 ? fold('By supplier', P.payees.length + ' to pay', P.payees.map((x) => line(esc(x.payee), '', peso(x.open))).join('')) : ''}
-      ${done.length ? `<details class="card" style="padding:12px 16px"><summary style="cursor:pointer;min-height:32px;font-size:13px;color:var(--text)">Paid and closed (${done.length})</summary>${done.slice(-60).reverse().map((r) => line(esc(r.payee) + mineTag(r), esc([r.label, r.closed ? r.closedNote || 'closed' : 'last paid ' + day(r.lastPaid)].filter(Boolean).join(' · ')), peso(r.paid || r.amount), `<button class="btn-secondary btn-sm mp-edit" data-id="${esc(r.id)}" style="margin-top:4px">Open</button>`)).join('')}</details>` : ''}`;
-    const find = (id) => P.rows.find((r) => r.id === id);
-    c.querySelector('.mp-add').addEventListener('click', () => payableForm(null, D, redo));
-    c.querySelectorAll('.mp-edit').forEach((b) => b.addEventListener('click', () => payableForm(find(b.dataset.id), D, redo)));
-    c.querySelectorAll('.mp-pay').forEach((b) => b.addEventListener('click', () => paymentForm('out', find(b.dataset.id), redo)));
-  }
-
-  // ── Monthly Budget ─────────────────────────────────────────────────────────────────────────────────────────────
-  let budgetMonth = '';
-  function drawBudget(c, D, redo) {
-    const now = D.today.slice(0, 7), next = M().addMonths(D.today.slice(0, 7) + '-01', 1).slice(0, 7), prev = M().addMonths(D.today.slice(0, 7) + '-01', -1).slice(0, 7);
-    const months = [...new Set([...D.budgets.map((b) => b.id), prev, now, next])].filter((m) => /^\d{4}-\d{2}$/.test(m)).sort().slice(-12);
-    if (!months.includes(budgetMonth)) budgetMonth = D.budgets.some((b) => b.id === now) || !D.budgets.some((b) => b.id === next) ? now : next;
-    const month = budgetMonth, doc = D.budgets.find((b) => b.id === month), before = D.budgets.filter((b) => b.id < month).sort((a, b) => a.id.localeCompare(b.id)).pop();
-    const B = M().budgetVsActual({ month, budget: doc, ledgerRows: D.ledger, payables: D.p.rows, disbursements: D.disbursements, today: D.today, kindOf: window.ledgerKind }), t = B.totals;
-    const bar = (l) => { const base = Math.max(l.budget, l.spent + l.toPay, 1), a = Math.min(100, l.spent / base * 100), b = Math.min(100 - a, l.toPay / base * 100); return `<div style="height:6px;border-radius:3px;background:var(--border);overflow:hidden;display:flex;margin-top:6px" aria-hidden="true"><span style="width:${a}%;background:var(${l.over ? '--danger' : '--text-muted'})"></span><span style="width:${b}%;background:var(--border-strong)"></span></div>`; };
-    c.innerHTML = `
-      <div style="margin-bottom:12px">${window.chipTabs(months.map((m) => ({ key: m, label: monthName(m) })), month)}</div>
-      ${figures(kpi('Budget', peso(t.budget)), kpi('Spent', peso(t.spent)), kpi('Bills still to pay', peso(t.toPay)), kpi(t.left < 0 ? 'Over the budget' : 'Left', peso(Math.abs(t.left)), t.left < 0))}
-      ${card(monthName(month), B.lines.length ? B.lines.map((l) => `<details style="border-bottom:1px solid var(--border)"><summary style="cursor:pointer;padding:8px 0;min-height:44px;display:block"><div style="display:flex;justify-content:space-between;gap:12px;font-size:13px"><strong style="color:var(--text)">${esc(l.name)}${mineTag(l)}</strong><span style="color:var(${l.over ? '--danger' : '--text'});font-weight:700;white-space:nowrap">${l.over ? peso(-l.left) + ' over' : peso(l.left) + ' left'}</span></div><div style="font-size:12px;color:var(--text-muted);margin-top:2px">Budget ${peso(l.budget)} · spent ${peso(l.spent)} · still to pay ${peso(l.toPay)}</div>${bar(l)}</summary>${l.items.length ? l.items.map((x) => line(esc(x.text), esc([day(x.date), x.category].filter(Boolean).join(' · ')), peso(x.amount))).join('') : `<p style="${HINT};padding-bottom:10px">Nothing spent yet.</p>`}</details>`).join('') : empty('No budget for this month yet', 'Set what you plan to spend on each thing. What was spent comes from the books by itself.'),
-        `<span style="display:flex;gap:8px;flex-wrap:wrap">${!doc && before ? `<button class="btn-secondary btn-sm mp-copy" style="${TAP}">Copy ${esc(monthName(before.id))}</button>` : ''}<button class="btn-primary btn-sm mp-bud" style="${TAP}">${doc ? 'Edit the budget' : 'Set the budget'}</button></span>`)}`;
-    window.bindChipTabs(c, (m) => { budgetMonth = m; drawBudget(c, D, redo); icons(c); });
-    c.querySelector('.mp-bud').addEventListener('click', () => budgetForm(month, (doc && doc.lines) || [], D, redo));
-    const cp = c.querySelector('.mp-copy'); if (cp) cp.addEventListener('click', () => budgetForm(month, before.lines || [], D, redo));
   }
 
   // ── forms ──────────────────────────────────────────────────────────────────────────────────────────────────────
@@ -426,7 +335,7 @@
     });
   }
   function countForm(a, redo) {
-    form(`Count ${a.name}`, `${group('What is really there (₱)', money('mc-amount', ''), 'From the bank app, or by counting the cash box at the end of the day.')}${group('Counted on', input('mc-date', 'date', todayYmd()))}<p style="${HINT}">The books say ${peso(a.books)} today. The plan will use your count.</p>`, 'Save the count', async ($) => {
+    form(`Check ${a.name}`, `${group('What is really there (₱)', money('mc-amount', ''), 'From the bank app, or by counting the cash box at the end of the day.')}${group('Counted on', input('mc-date', 'date', todayYmd()))}<p style="${HINT}">The books say ${peso(a.books)} today. The plan will use your count.</p>`, 'Save the count', async ($) => {
       await countCash(a.id, val($, 'mc-amount'), val($, 'mc-date')); window.closeModal(); ok('Counted.'); redo();
     });
   }
@@ -448,16 +357,25 @@
   }
   function loadForm(D, redo) {
     let plan = null;
-    const f = form('Load a list', `<p style="${HINT};margin:0 0 10px">Pick a CSV with what is owed to us, our bills and a budget. The file is read on this device. You see everything first, and nothing is saved until you press Load. A row that was loaded before is skipped, so your later changes stay.</p>
-      <input type="file" id="ml-file" accept=".csv,text/csv" style="${FIELD}"/><div id="ml-out" style="margin-top:14px"></div>`, 'Load', async () => {
+    const f = form('Load a list', `<p style="${HINT};margin:0 0 10px">Pick a CSV with what is owed to us, our bills and a budget${D.owner ? ', or the bank history file' : ''}. The file is read on this device. You see everything first, and nothing is saved until you press Load. A row that was loaded before is skipped, so your later changes stay.</p>
+      <input type="file" id="ml-file" accept=".csv,text/csv,.json,application/json" style="${FIELD}"/><div id="ml-out" style="margin-top:14px"></div>`, 'Load', async () => {
       if (!plan) throw new Error('Pick a file first.');
+      if (plan.history) { await window.MoneyTodayUI.saveHistory(plan.history); window.closeModal(); ok('Bank history loaded.'); redo(); return; }
       if (!(plan.receivables.length + plan.payables.length + plan.budgets.length)) throw new Error('There is nothing new to load.');
       const n = await loadList(plan); window.closeModal(); ok(`${n} loaded.`); redo();
     });
     f.$('ml-file').addEventListener('change', async (ev) => {
       const file = ev.target.files && ev.target.files[0], out = f.$('ml-out'); plan = null; if (!file) return;
       try {
-        const got = M().parseImport(await file.text());
+        const text = await file.text();
+        if (/^\s*\{/.test(text.replace(/^\uFEFF/, ''))) {
+          if (!D.owner) throw new Error('Only the President can load the bank history.');
+          const h = window.MoneyToday.parseHistory(text.replace(/^\uFEFF/, ''));
+          out.innerHTML = h.errors.length ? note(`<strong>The file needs fixing. Nothing was loaded.</strong><br>${h.errors.slice(0, 12).map(esc).join('<br>')}`, 'danger') : window.MoneyTodayUI.historyHtml(h, D);
+          if (!h.errors.length) plan = { history: h };
+          return;
+        }
+        const got = M().parseImport(text);
         if (got.errors.length) { out.innerHTML = note(`<strong>The file needs fixing. Nothing was loaded.</strong><br>${got.errors.slice(0, 12).map(esc).join('<br>')}`, 'danger'); return; }
         const existing = {}; [...D.rawR, ...D.rawP].forEach((r) => { existing[r.id] = true; });
         const P = M().planImport({ rows: got.rows, jobs: D.jobs, existing, budgetMonths: D.sharedMonths, ownBudgetMonths: D.ownMonths, owner: D.owner, today: D.today });

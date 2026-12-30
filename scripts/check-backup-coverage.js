@@ -66,7 +66,7 @@ const BASELINE = [
   'job_projects', 'kpi_evals', 'kpi_targets', 'leave_accruals',
   'leave_balances', 'leave_requests', 'ledger', 'memos', 'monthly_budgets', 'notif_push_quota',
   'notif_quota', 'notifications',
-  'order_tracking', 'owner_budgets', 'owner_payables', 'owner_receivables', 'pay_runs', 'payables', 'payroll',
+  'order_tracking', 'owner_budgets', 'owner_history', 'owner_payables', 'owner_receivables', 'pay_runs', 'payables', 'payroll',
   'payroll_ca_overrides', 'payroll_delete_requests', 'payslips',
   'pending_raises', 'personal_todos', 'policies', 'posts', 'productMeta',
   'production_orders', 'products', 'projects', 'promotions',
