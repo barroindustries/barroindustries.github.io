@@ -5,7 +5,9 @@
 > History lives in [ROADMAP.md](ROADMAP.md) (frozen), plans in [docs/plans/](docs/plans/), audits in
 > [docs/reviews/](docs/reviews/), feature specs in [specs/](specs/).
 
-_Last updated: **2026-12-29**_
+_Last updated: **2026-12-31**_
+
+> **2026-12-31 — No address on the public website, only "Metro Manila, Philippines" (owner: "on the website remove address as well").** The city is out of every public page's footer, contact section and JSON-LD, llms.txt, the printed project brief and the three PDFs in downloads/ (their text was edited in place on the affected pages; scripts/downloads/ and downloads/src/ match, so a rebuild gives the same). Still carrying the 2026-12-06 city, waiting on the owner: the quote builder letterhead, js/config.js, js/forms-core.js, js/screens/sales.js, qb/d7, the email signature in functions/portal-core.js and the Chibab's project page. The tests now fail if a public page or PDF names the city.
 
 > **2026-12-29 — Finance › Money Plan: owner said yes to going live, Dec 29, with owner-only items kept to the President.** Four new chips: Money Plan (cash now, the next 8 weeks, the lowest day), Receivables (who owes us, how late, jobs whose balance disagrees), Payables (supplier bills, loans, repeating bills), Monthly Budget (budget, spent, still to pay). Promises live in `receivables` / `payables` / `monthly_budgets`; the owner's own items live in `owner_receivables` / `owner_payables` / `owner_budgets`, which only the President can read; payments still go through the cash journals and Record Payment, so there is one ledger. **Deploy firestore.rules before the app.** The opening figures are loaded inside the app from a private file; never put them in this repo. Spec: `docs/plans/MONEY-PLAN-SPEC-2026-12-29.md`.
 

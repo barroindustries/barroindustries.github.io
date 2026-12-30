@@ -18,7 +18,7 @@ const CO = {
   name: 'Barro Industries',
   legal: 'Barro Industries OPC',
   brand: 'Barro Kitchens',
-  address: 'Valenzuela City, Metro Manila, Philippines',
+  address: 'Metro Manila, Philippines',
   phone: '0927 683 6300',
   tel: '+639276836300',
   email: 'hello@barroindustries.com',

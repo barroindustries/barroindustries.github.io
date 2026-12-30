@@ -17,7 +17,7 @@
 //     no image, no script, no new CSP host;
 //   · the script's wiring: the form id, the four public callables in asia-east1, the draft never holds image bytes, only the applicable parts
 //     are sent, the photo limits come from the shared LIMITS, the ?mock=1 seam never reaches a backend;
-//   · the owner's content rules: no prices, never the partner company, one phone / one email / the Quezon City address, no project counts,
+//   · the owner's content rules: no prices, never the partner company, one phone / one email / the location (Metro Manila), no project counts,
 //     British spelling, no mention of the system; the URL every page links to is unchanged; nothing is precached.
 //
 // Mutation-tested in a scratch copy, never the shared tree.
@@ -219,8 +219,8 @@ describe('uniform with the website: the same header and the same footer as /serv
   it('footer: the address, the three registrations, the link row with a muted "Team portal" last, the copyright', () => {
     const f = footer(html);
     assert.match(f, /<p class="foot-name">Barro Kitchens<\/p>/);
-    assert.ok(f.includes('<p>by Barro Industries OPC<br>Valenzuela City, Metro Manila'));
-    assert.ok(f.includes('Valenzuela City, Metro Manila, Philippines'));
+    assert.ok(f.includes('<p>by Barro Industries OPC<br>Metro Manila'));
+    assert.ok(f.includes('Metro Manila, Philippines'));
     assert.deepEqual([...f.matchAll(/<\/svg>(PhilGEPS-registered|SEC-registered|VAT-registered)<\/li>/g)].map((m) => m[1]), ['PhilGEPS-registered', 'SEC-registered', 'VAT-registered']);
     const row = f.match(/<p class="foot-links">[\s\S]*?<\/p>/)[0];
     assert.deepEqual([...row.matchAll(/<a\b[^>]*>(?:<svg[\s\S]*?<\/svg>)?([^<]+)<\/a>/g)].map((m) => m[1]), ['Home', 'Services', 'Products', 'Our work', 'Areas we serve', 'FAQ', 'After-sales', 'The Kitchen Guide', 'Facebook', 'Message us', 'Get a quote', 'Team portal']);
@@ -389,14 +389,14 @@ describe('the page copy: the same wording as the form definition, general, and i
     assert.ok(!/best|leading|certified|accredited|licensed|guarantee/i.test(visible(hero) + ' ' + JSON.stringify(def)), 'a superlative or credential claim');
   });
 
-  it('shows the office and sales phones, ONE e-mail and the Quezon City address — never Gmail, the 0960 number or an old address', () => {
+  it('shows the office and sales phones, ONE e-mail and the location (Metro Manila) — never Gmail, the 0960 number or an old address', () => {
     const text = visible(html) + ' ' + js + ' ' + JSON.stringify(def);
     assert.ok(!/gmail|0960|san\s*fernando|purok|carlatan|la union/i.test(text), 'a disallowed contact detail');
     const phones = new Set([...text.matchAll(/(?:\+63|0)\s?9\d{2}\s?\d{3}\s?\d{4}/g)].map((m) => m[0].replace(/\s/g, '').replace(/^\+63/, '0')));
     assert.deepEqual([...phones].sort(), ['09208018475', '09276836300']);   // office + sales line (owner, 2026-11-20)
     const emails = new Set([...text.matchAll(/[\w.+-]+@[\w-]+\.[\w.]+/g)].map((m) => m[0]));
     assert.deepEqual([...emails], ['hello@barroindustries.com']);
-    assert.ok(visible(footer(html)).includes('Valenzuela City, Metro Manila'));
+    assert.ok(visible(footer(html)).includes('Metro Manila'));
   });
 
   it('is written in British English (organisation, programme, sanitise, licence…) — the page, every string of the definition and the notice, and the script\'s own messages', () => {

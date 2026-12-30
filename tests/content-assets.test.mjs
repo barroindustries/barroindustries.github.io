@@ -23,7 +23,7 @@
 //     one price sentence ("Prices depend on size and options.", the only allowance, on the equipment list's last FAQ answer), rules of thumb labelled as such with no code, permit or
 //     regulation named, and each factual claim checked against the page of the site it comes from;
 //   · each PDF: it exists and is under the size cap, A4, the page count, every page numbered and carrying the website address, and its TEXT (read back out of the
-//     PDF by scripts/downloads/pdf-text.js) passes the banned-content scan, carries the Quezon City address, the phone number and hello@, never names the restaurant that
+//     PDF by scripts/downloads/pdf-text.js) passes the banned-content scan, carries the location (Metro Manila), the phone number and hello@, never names the restaurant that
 //     is shown anonymously, and (catalogue) shows every product note and specification of the website's catalogue in full;
 //   · copyright (owner approved 2026-10-22): the guides carry author / copyright meta, copyrightHolder in their JSON-LD and a visible notice; each PDF carries a
 //     "© 2026 Barro Industries OPC · barroindustries.com" footer on every page, a back-page sentence (ours, not to be copied or reused without written
@@ -63,7 +63,7 @@ const exists = (rel) => fs.existsSync(path.join(ROOT, rel));
 const BASE = 'https://barroindustries.com';
 
 // ── the facts every asset repeats ────────────────────────────────────────────────────────────────────────────────────────────────────
-const ADDRESS = 'Valenzuela City, Metro Manila, Philippines';
+const ADDRESS = 'Metro Manila, Philippines';
 const PHONE = '0927 683 6300';
 const EMAIL = 'hello@barroindustries.com';
 const MSGR = 'https://m.me/barrokitchens';
@@ -214,7 +214,7 @@ describe('llms.txt: what an AI assistant should know about the business', () => 
     assert.equal(new Set(links.map((l) => l.url)).size, links.length, 'a page is linked twice');
   });
 
-  it('states the facts the owner confirmed: the QC address, one phone, one email, the three registrations, the warranty, both grades, four finishes (hairline the standard), 23 years, the family origin, the 13 places', () => {
+  it('states the facts the owner confirmed: the location, one phone, one email, the three registrations, the warranty, both grades, four finishes (hairline the standard), 23 years, the family origin, the 13 places', () => {
     for (const f of [ADDRESS, PHONE, EMAIL, 'PhilGEPS-registered', 'SEC-registered', 'VAT-registered', '12-month warranty on workmanship', '12 months of preventive maintenance service (PMS) with KitchenShield™', 'food-grade SS304', 'laboratory-grade SS316', 'hairline as standard; brushed, mirror or satin on request', `${YEARS} years`, 'began as a family business in Baguio City and La Union', 'Barro Kitchens', 'Barro Industries OPC']) assert.ok(txt.includes(f), `llms.txt lacks "${f}"`);
     for (const p of PLACES) assert.ok(txt.includes(p), `llms.txt lacks ${p}`);
     assert.deepEqual([...new Set([...txt.matchAll(/[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[a-z]{2,}/g)].map((m) => m[0].toLowerCase()))], [EMAIL]);
@@ -724,7 +724,7 @@ describe('guides: markup — one H1, a logical heading order, unique ids, sized 
     });
   });
 
-  it('has the site\'s header and footer: the brand, the nav (the six sections, with or without the newer "Products" and "Guides" entries), "Get a quote" top right, the footer links ending with the discreet "Team portal", the three registrations and the QC address', () => {
+  it('has the site\'s header and footer: the brand, the nav (the six sections, with or without the newer "Products" and "Guides" entries), "Get a quote" top right, the footer links ending with the discreet "Team portal", the three registrations and the location', () => {
     const MSG_ICON = '<svg class="msg-ic" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>';
     const NEWER = new Set(['/products/', '/guides/']);
     each((p) => {
@@ -887,7 +887,7 @@ describe('guides: the owner\'s content rules (text, alt text, meta, JSON-LD, com
       const digits = [...p.html.matchAll(/(?:\+?63[\s-]?|0)9\d{2}[\s-]?\d{3}[\s-]?\d{4}/g)].map((m) => m[0].replace(/\D/g, '').replace(/^63/, '0'));
       assert.ok(digits.length >= 1 && digits.every((d) => d === '09276836300' || d === '09208018475'), `${p.path}: phone numbers ${digits}`);
       assert.deepEqual([...new Set([...p.html.matchAll(/[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[a-z]{2,}/g)].map((m) => m[0].toLowerCase()))], [EMAIL]);
-      assert.equal((p.body.match(/Valenzuela City/g) || []).length, 1, `${p.path}: the street address appears once (the footer)`);
+      assert.ok(!/Valenzuela/i.test(p.html || p.body), `${p.path}: no city or street address (owner 2026-12-31)`);
       assert.ok(!/\b(Barangay|Brgy|Poblacion|Makati|Pasig|Taguig|Davao)\b/.test((p.path === '/guides/commercial-kitchen-makati-bgc/' ? p.body.replace(/\bMakati\b/g, '') : ['/guides/', '/guides/commercial-kitchen-pasig-ortigas/'].includes(p.path) ? p.body.replace(/\bPasig\b/g, '') : p.body).replace(/Makati and BGC/g, '')), `${p.path}: another address`);   // the Pasig/Ortigas area guide (2026-11-22) and the hub that lists it name the place, never an address there   // the Makati/BGC area guide (owner's 100-guide plan, 2026-11-19) names the place, never an address there
       assert.ok(!/La\s*Union/i.test(p.footer + p.header), `${p.path}: La Union in the header or footer`);
     });
@@ -2250,7 +2250,7 @@ describe('the PDF text extractor reads what Chrome writes', () => {
 const MAX_BYTES = 8 * 1024 * 1024;
 const DOCS = [
   { key: 'company profile', file: 'downloads/barro-industries-company-profile.pdf', pages: [10, 14], title: 'Company profile | Barro Kitchens',
-    must: ['Stainless-steel kitchens, built to order by our own team.', 'Barro Industries OPC', 'Barro Kitchens, by Barro Industries OPC', `${YEARS} years`, 'began as a family business in Baguio City and La Union', 'Valenzuela City', 'Excellence', 'Integrity', 'People first', 'Growth', 'Building the Future, Brick by Brick.', 'Exhaust & fresh-air systems', 'LPG gas line installation', 'Kitchen fire suppression', 'Consultation & site visit', 'After-sales support', 'SS304', 'SS316', 'hairline', 'brushed', 'mirror', 'satin', 'welded and ground smooth', 'Restaurants', 'Cafés', 'Hotels', 'Hospitals', 'Schools and laboratories', 'Commissaries', 'Government and LGUs', 'Homes', 'Ilocos Sur Polytechnic State College (ISPSC)', 'Don Mariano Marcos Memorial State University (DMMMSU)', 'PhilGEPS-registered', 'SEC-registered', 'VAT-registered', '12-month warranty on workmanship', '12 months of preventive maintenance service (PMS) with KitchenShield™', 'm.me/barrokitchens'] },
+    must: ['Stainless-steel kitchens, built to order by our own team.', 'Barro Industries OPC', 'Barro Kitchens, by Barro Industries OPC', `${YEARS} years`, 'began as a family business in Baguio City and La Union', 'Metro Manila: our office and base.', 'Excellence', 'Integrity', 'People first', 'Growth', 'Building the Future, Brick by Brick.', 'Exhaust & fresh-air systems', 'LPG gas line installation', 'Kitchen fire suppression', 'Consultation & site visit', 'After-sales support', 'SS304', 'SS316', 'hairline', 'brushed', 'mirror', 'satin', 'welded and ground smooth', 'Restaurants', 'Cafés', 'Hotels', 'Hospitals', 'Schools and laboratories', 'Commissaries', 'Government and LGUs', 'Homes', 'Ilocos Sur Polytechnic State College (ISPSC)', 'Don Mariano Marcos Memorial State University (DMMMSU)', 'PhilGEPS-registered', 'SEC-registered', 'VAT-registered', '12-month warranty on workmanship', '12 months of preventive maintenance service (PMS) with KitchenShield™', 'm.me/barrokitchens'] },
   { key: 'catalogue', file: 'downloads/barro-industries-catalogue.pdf', pages: [10, 14], title: 'Product catalogue | Barro Kitchens',
     must: ['Stainless-steel kitchen equipment, built to your sizes.', '32 products in 8 groups', 'Featured', 'Standard size', 'Options', 'Exhaust and fresh-air systems', 'LPG gas line installation', 'Kitchen fire suppression', 'A standard example', 'A 4-metre SS304 stainless-steel range hood with filters, lighting and integrated switch controls', 'A 10-metre rectangular duct of fully welded BI sheet, powered by a 3HP centrifugal blower', 'A 15-metre GI (galvanised iron) duct system with a 3HP blower', 'A secured cage designed to hold four 50 kg gas tanks', 'A 16 L wet chemical tank', 'These dimensions and specifications are standard examples and are not exhaustive', 'Online quote request', 'Project brief', 'Message us', 'No account is needed', 'Sizes are in millimetres', 'We serve Luzon', 'food-grade SS304', 'laboratory-grade SS316', 'Our standard finish is hairline', '12-month warranty on workmanship', '12 months of preventive maintenance service (PMS) with KitchenShield™', `${YEARS} years`, 'Built by our own team', 'SS304 food grade'] },
   { key: 'portfolio', file: 'downloads/barro-industries-portfolio.pdf', pages: [8, 12], title: 'Portfolio | Barro Kitchens',
@@ -2319,13 +2319,13 @@ for (const d of DOCS) {
       assert.ok(/\/Prev \d+/.test(bytes.subarray(Math.max(0, bytes.length - 400)).toString('latin1')), 'the update names the cross-reference section it extends');
     });
 
-    it('carries the Quezon City address, the one phone number, hello@barroindustries.com, the website, Messenger and Facebook — and no other address, number or email', () => {
-      assert.ok(comp.includes(compact(ADDRESS)), 'the QC address');
+    it('carries the location (Metro Manila), the one phone number, hello@barroindustries.com, the website, Messenger and Facebook — and no other address, number or email', () => {
+      assert.ok(comp.includes(compact(ADDRESS)), 'the location'); assert.ok(!/valenzuela/i.test(comp), 'an old city address');
       assert.ok(flat.includes(PHONE), 'the phone number');
       assert.ok(flat.replace(/ /g, '').includes(EMAIL), 'hello@barroindustries.com');
       assert.ok(flat.includes('barroindustries.com') && /m\.me\/barrokitchens/.test(flat) && /facebook\.com\/barrokitchens/.test(flat));
       assert.ok(/Contact/i.test(pages[pages.length - 1]) && pages[pages.length - 1].replace(/ /g, '').includes(EMAIL), 'the last page is the contact page');
-      assert.ok(compact(pages[pages.length - 1]).split(compact(ADDRESS)).length - 1 >= 2, 'the contact page shows the Quezon City address in its contact list AND in its legal line');
+      assert.ok(compact(pages[pages.length - 1]).split(compact(ADDRESS)).length - 1 >= 2, 'the contact page shows the location (Metro Manila) in its contact list AND in its legal line');
       assert.deepEqual([...new Set([...flat.replace(/ @ /g, '@').matchAll(/[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[a-z]{2,}/g)].map((m) => m[0].toLowerCase()))], [EMAIL]);
       assert.deepEqual([...new Set([...flat.matchAll(/(?:\+?63[\s-]?|0)9\d{2}[\s-]?\d{3}[\s-]?\d{4}/g)].map((m) => m[0].replace(/\D/g, '').replace(/^63/, '0')))], ['09276836300']);
       assert.ok(!/\b(Barangay|Brgy|Poblacion|Makati|Pasig|Taguig|Davao)\b/.test(flat), 'another address');
@@ -2461,7 +2461,7 @@ describe('catalogue PDF: the website\'s products in the website\'s groups and or
     for (const x of [`${YEARS} years`, 'in business', 'Built by our own team', 'SS304 food grade']) assert.ok(flat.includes(x), x);
   });
 
-  it('keeps the kitchen systems (exhaust and fresh air, LPG gas line, fire suppression) and the contact page with the Quezon City address, phone and email', () => {
+  it('keeps the kitchen systems (exhaust and fresh air, LPG gas line, fire suppression) and the contact page with the location (Metro Manila), phone and email', () => {
     for (const x of ['Exhaust and fresh-air systems', 'LPG gas line installation', 'Kitchen fire suppression']) assert.ok(flat.includes(x), x);
     assert.ok(comp.includes(compact(ADDRESS)) && flat.includes(PHONE) && flat.replace(/ /g, '').includes(EMAIL));
   });

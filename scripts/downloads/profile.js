@@ -79,7 +79,7 @@ function build() {
     <p class="h4 mt4">Our story</p>
     <div class="cols c3 gap4 mt1">
       <div class="card"><div class="icb gold">${ic('home')}</div><div class="h3">Where we began</div><p>Baguio City and La Union: the company began as a family business.</p></div>
-      <div class="card"><div class="icb gold">${ic('pin')}</div><div class="h3">Where we are</div><p>Valenzuela City, Metro Manila: our office and base.</p></div>
+      <div class="card"><div class="icb gold">${ic('pin')}</div><div class="h3">Where we are</div><p>Metro Manila: our office and base.</p></div>
       <div class="card"><div class="icb gold">${ic('globe')}</div><div class="h3">Where we build</div><p>Completed projects across the Philippines, from Ilocos Sur in the north to Cebu in the Visayas.</p></div>
     </div>
     <div class="fill">${fig('ispsc-03.jpg', 'Rows of fabricated stainless-steel work tables', 'Rows of fabricated stainless-steel work tables.', 'fill')}</div>` }));

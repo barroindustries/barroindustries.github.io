@@ -347,10 +347,10 @@ describe('JSON-LD: the 15 areas served, the verified Google Maps place, and noth
     assert.ok(Array.isArray(ld.areaServed) && ld.areaServed.length === 15);
     assert.ok(ld.areaServed.every(a => a['@type'] === 'Place' && Object.keys(a).sort().join() === '@type,name'));
     assert.deepEqual(ld.areaServed.map(a => a.name), GROUPS.flatMap(g => g[1]).map(id => PLACES.find(p => p[0] === id)[1]));
-    assert.deepEqual(ld.address, { '@type': 'PostalAddress', addressLocality: 'Valenzuela City', addressRegion: 'Metro Manila', addressCountry: 'PH' });
+    assert.deepEqual(ld.address, { '@type': 'PostalAddress', addressRegion: 'Metro Manila', addressCountry: 'PH' });
   });
 
-  it('carries no Google Maps place (owner 2026-12-06: temporary facility in Valenzuela City), the owner-ruled hours, and still no rating or price range', () => {
+  it('carries no Google Maps place (owner 2026-12-06: temporary facility), the owner-ruled hours, and still no rating or price range', () => {
     for (const k of ['priceRange', 'aggregateRating', 'openingHours', 'review', 'geo', 'hasMap']) assert.ok(!(k in ld), `${k} must not be claimed`);
     // Hours (owner ruling 2026-10-29, the same as the Google Business Profile): Monday to Saturday 07:00-17:00, Sunday closed —
     // and the contact section says the same in words, so the markup describes what the page shows.
@@ -485,10 +485,10 @@ describe('Warranty & after-sales: the owner\'s two facts, exactly', () => {
 });
 
 describe('The Google listing: Contact links, JSON-LD, and no iframe', () => {
-  it('has no "Get directions" or Google Maps link while the office is the temporary Valenzuela facility (owner 2026-12-06)', () => {
+  it('has no "Get directions" or Google Maps link while the office is the temporary facility (owner 2026-12-06)', () => {
     assert.ok(!/contact-dir"|google\.com\/maps/.test(contact));
     assert.ok(!/maps\/search\/\?api=1/.test(homeSite), 'the old search link is still there');
-    assert.ok(contact.includes('<address>Valenzuela City, Metro Manila, Philippines</address>'));
+    assert.ok(contact.includes('<address>Metro Manila, Philippines</address>'));
   });
 
   it('embeds nothing from Google: no iframe in the site or head, no maps embed anywhere, and the CSP still says frame-src \'self\'', () => {

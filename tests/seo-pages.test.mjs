@@ -194,7 +194,7 @@ const MSGR = 'https://m.me/barrokitchens';   // the Messenger chat (owner 2026-1
 // the link exactly as it is written everywhere: an inline chat-bubble icon (one <path>, no image, no external file), target + rel, data-brand (the handle is the brand's)
 const MSG_ICON = '<svg class="msg-ic" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>';
 const msgLink = (cls, text) => `<a ${cls ? `class="${cls}" ` : ''}href="${MSGR}" rel="noopener" target="_blank" data-brand>${MSG_ICON}${text}</a>`;
-const ADDRESS ='Valenzuela City, Metro Manila, Philippines';
+const ADDRESS ='Metro Manila, Philippines';
 const PLACES = ['Ilocos Sur', 'La Union', 'Baguio', 'La Trinidad', 'Tarlac', 'Pampanga', 'Bulacan', 'Candelaria, Zambales', 'Iba, Zambales', 'Subic', 'Manila', 'Cavite', 'Laguna', 'Batangas', 'Cebu'];   // Cebu: owner 2026-12-06, our first project in the Visayas
 const GROUPS = [['North Luzon', ['ilocos-sur', 'la-union', 'baguio', 'la-trinidad']], ['Central Luzon', ['tarlac', 'pampanga', 'bulacan', 'candelaria-zambales', 'iba-zambales', 'subic']], ['Metro Manila & South', ['manila', 'cavite', 'laguna', 'batangas']], ['Visayas', ['cebu']]];
 const BADGES = ['PhilGEPS-registered', 'SEC-registered', 'VAT-registered'];
@@ -449,8 +449,8 @@ describe('JSON-LD: LocalBusiness, BreadcrumbList, Service / CreativeWork / ItemL
       assert.equal(b.url, BASE + '/');
       assert.equal(b.telephone, '+63 927 683 6300');
       assert.equal(b.email, 'hello@barroindustries.com');
-      assert.deepEqual(b.address, { '@type': 'PostalAddress', addressLocality: 'Valenzuela City', addressRegion: 'Metro Manila', addressCountry: 'PH' });
-      // owner 2026-12-06: the office moved to a temporary facility in Valenzuela City, so no Google Maps place, coordinates or directions link until the listing is moved
+      assert.deepEqual(b.address, { '@type': 'PostalAddress', addressRegion: 'Metro Manila', addressCountry: 'PH' });
+      // owner 2026-12-06: the office moved to a temporary facility, so no Google Maps place, coordinates or directions link until the listing is moved
       assert.deepEqual(b.sameAs, [FB]);
       assert.deepEqual(b.brand, { '@type': 'Brand', name: 'Barro Kitchens' });
       assert.deepEqual(b.areaServed, PLACES.map((name) => ({ '@type': 'Place', name })));
@@ -620,7 +620,7 @@ describe('the owner\'s content rules (every page: text, alt text, meta, JSON-LD,
     assert.ok(!/brilliant[\s\-_.]*steel/i.test(pagesCss));
   });
 
-  it('uses the one phone number, the one email address and the one office address (Valenzuela City since 2026-12-06) — never Gmail, 0960, La Union or San Fernando as an address', () => {
+  it('uses the one phone number, the one email address and the location, Metro Manila only (owner 2026-12-31) — never Gmail, 0960, La Union or San Fernando as an address', () => {
     each((p) => {
       const digits = [...p.html.matchAll(/(?:\+?63[\s-]?|0)9\d{2}[\s-]?\d{3}[\s-]?\d{4}/g)].map((m) => m[0].replace(/\D/g, '').replace(/^63/, '0'));
       assert.ok(digits.length >= 1 && digits.every((d) => d === '09276836300' || d === '09208018475'), `${p.path}: phone numbers ${digits}`);
@@ -629,7 +629,7 @@ describe('the owner\'s content rules (every page: text, alt text, meta, JSON-LD,
       assert.deepEqual(emails, ['hello@barroindustries.com'], `${p.path}: email addresses`);
       assert.ok(!/gmail/i.test(p.html));
       assert.ok(!/San\s*Fernando|purok|carlatan/i.test(p.html), `${p.path}: an old address`);
-      assert.equal((p.body.match(/Valenzuela City/g) || []).length, p.kind === 'areas' || p.kind === 'faq' ? 2 : 1, `${p.path}: the street address appears the expected number of times`);
+      assert.ok(!/Valenzuela/i.test(p.html || p.body), `${p.path}: no city or street address (owner 2026-12-31)`);
       assert.ok(p.footer.includes(`<p>by Barro Industries OPC<br>${ADDRESS}</p>`), `${p.path}: the footer address`);
       assert.ok(!/\b(Barangay|Brgy|Poblacion|Sampaloc|Makati|Pasig|Taguig|Mandaluyong|Davao)\b/.test((p.path === '/areas-we-serve/' ? p.body.replace(/\b(Pasig|Sampaloc)\b/g, '') : p.body).replace(/Makati and BGC/g, '')), `${p.path}: another address`);   // the areas page links the Manila and Pasig/Ortigas area guides (2026-11-22): place names, not addresses   // the link to the "Makati and BGC" area guide is a name, not an address
     });

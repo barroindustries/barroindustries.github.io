@@ -104,7 +104,7 @@ function build(key, { htmlOnly, lenient }) {
   if (pages.length !== nPages) throw new Error(`${key}: the PDF has ${pages.length} pages, the HTML ${nPages}`);
   const text = pages.join('\n');
   const c = compact(text);
-  if (!c.includes('valenzuelacitymetromanila') || !/hello@barroindustries\.com/.test(text.replace(/\s+/g, ''))) throw new Error(`${key}: the office address or the email is missing from the PDF text`);
+  if (!c.includes('metromanilaphilippines') || c.includes('valenzuela') || !/hello@barroindustries\.com/.test(text.replace(/\s+/g, ''))) throw new Error(`${key}: the location or the email is missing from the PDF text, or an old address is in it`);
   for (const [re, what] of NEVER) {
     const hit = re.exec(text) || re.exec(text.replace(/\s+/g, ''));
     if (hit) throw new Error(`${key}: the PDF text carries ${what}`);
