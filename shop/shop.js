@@ -148,7 +148,7 @@
     if (d.lq) { const [i, n] = d.lq.split(',').map(Number); S.lines[i].qty = Math.min(99, Math.max(1, S.lines[i].qty + n)); save(); count(); inquiry(); }
     if (d.rm) { S.lines.splice(+d.rm, 1); save(); count(); inquiry(); }
   });
-  window.ShopUI = { $, esc, session, reopen: () => { S.session = null; S.shop = null; }, submit, done, friendly, check, details, privacy, fields, form: S.form, assistant: () => !!(S.shop && S.shop.assistant) };
+  window.ShopUI = { $, esc, session, reopen: () => { S.session = null; S.shop = null; }, submit, done, friendly, check, details, privacy, fields, form: S.form, remember: (o) => { Object.assign(S.form, Object.fromEntries(Object.entries(o).filter(([, v]) => v))); save(); }, assistant: () => !!(S.shop && S.shop.assistant) };
   grid();
 
   // ---------- opening the page: nothing shows until the server says this visitor may see it ----------
