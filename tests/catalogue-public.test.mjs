@@ -1372,8 +1372,8 @@ describe('the committed homepage (index.html): a business feature first, NO prod
   it('JSON-LD parses, carries the verified address and the public email, and claims nothing unverified', () => {
     const ld = JSON.parse(homeHead.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]);
     assert.equal(ld['@type'], 'LocalBusiness');
-    assert.deepEqual(ld.address, { '@type': 'PostalAddress', addressLocality: 'Valenzuela City', addressRegion: 'Metro Manila', addressCountry: 'PH' });
-    // owner 2026-12-06: the office moved to a temporary facility in Valenzuela City, so no Google Maps place, coordinates or directions link until the listing is moved
+    assert.deepEqual(ld.address, { '@type': 'PostalAddress', addressRegion: 'Metro Manila', addressCountry: 'PH' });
+    // owner 2026-12-06: the office moved to a temporary facility, so no Google Maps place, coordinates or directions link until the listing is moved
     for (const k of ['priceRange', 'aggregateRating', 'openingHours', 'geo', 'hasMap']) assert.ok(!(k in ld), `${k} must not be claimed`);
     assert.deepEqual(ld.sameAs, ['https://www.facebook.com/barrokitchens']);
     assert.equal(ld.email, 'hello@barroindustries.com');
@@ -1541,8 +1541,8 @@ describe('the public contact details (owner ruling: hello@ and ONE address and n
     for (const [label, text] of Object.entries(surfaces)) assert.ok(!/0960/.test(text), `${label} carries 0960`);
   });
 
-  it('shows ONLY the Quezon City address; La Union is a project location (the map section, the DMMMSU project entry and areaServed), never an address, and San Fernando is never named', () => {
-    const ADDRESS = 'Valenzuela City, Metro Manila';
+  it('shows ONLY Metro Manila; La Union is a project location (the map section, the DMMMSU project entry and areaServed), never an address, and San Fernando is never named', () => {
+    const ADDRESS = 'Metro Manila';
     assert.ok(homeSite.includes(`<address>${ADDRESS}, Philippines</address>`));
     assert.ok(homeSite.includes(`<p>by Barro Industries OPC<br>${ADDRESS}, Philippines</p>`));
     assert.ok(cat.includes(`<p>by Barro Industries OPC<br>${ADDRESS}, Philippines</p>`));

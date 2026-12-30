@@ -5,7 +5,9 @@
 > History lives in [ROADMAP.md](ROADMAP.md) (frozen), plans in [docs/plans/](docs/plans/), audits in
 > [docs/reviews/](docs/reviews/), feature specs in [specs/](specs/).
 
-_Last updated: **2026-12-29**_
+_Last updated: **2026-12-31**_
+
+> **2026-12-31 — No address on the public website, only "Metro Manila, Philippines" (owner: "on the website remove address as well").** The city is out of every public page's footer, contact section and JSON-LD, llms.txt, the printed project brief and the three PDFs in downloads/ (their text was edited in place on the affected pages; scripts/downloads/ and downloads/src/ match, so a rebuild gives the same). Still carrying the 2026-12-06 city, waiting on the owner: the quote builder letterhead, js/config.js, js/forms-core.js, js/screens/sales.js, qb/d7, the email signature in functions/portal-core.js and the Chibab's project page. The tests now fail if a public page or PDF names the city.
 
 > **2026-12-29 — v15.0.78 (owner said yes): Share on an accepted quote leaves the client's page as it is, app-made passwords are 12 random characters, and `pages.yml` publishes only after the three gates pass.** Tests: `tests/review-fixes-2026-12-29.test.mjs`. No rules, functions, storage or index change in this release.
 
