@@ -16,7 +16,7 @@ const JOBSTAGES = sliceOf(PROD, 'const JOB_STAGES = [', '// COMPANY-AND-CALENDAR
 const APPROVAL = sliceOf(PROD, 'function designApprovalOf(p){', '// The gate transferOrderToProduction consults.') ;
 const GATE = sliceOf(PROD, 'window.jobDesignApproved = function(p, so){', 'async function setDesignApproval');
 const CREATE = sliceOf(PROD, 'async function createJobProject(d){', 'window.renderProjectLifecycle = async function(){');
-const ADVANCE = sliceOf(PROD, '// A fully prepaid job closes by itself once everything on it has been delivered', 'async function openProjectBillingModal(p){');
+const ADVANCE = sliceOf(PROD, '// A fully prepaid job closes by itself once everything on it has been delivered', 'async function openProjectBillingModal(p');
 const SYNC = sliceOf(PROD, 'async function syncJobFromProdStage(projectId, prodStageId) {', "// Consume a production order's materials");
 
 function makeEnv(who, opts) {

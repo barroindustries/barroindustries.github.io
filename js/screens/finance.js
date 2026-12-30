@@ -234,6 +234,9 @@ window.financeEditModal = function({ collection, docId, title, fields, onSaved, 
 // ══════════════════════════════════════════════════
 const FINANCE_GROUPS = [
   { key:'Overview',              label:'Overview',              members:['Overview'] },
+  // MONEY-PLAN-SPEC-2026-12-29 — who owes us, what we owe, the weeks ahead and the month's budget (js/screens/money-plan.js, lazy). It reads the ledger and the job
+  // balances; a payment recorded there goes through the same cash journals as Money In/Out.
+  { key:'Money Plan',            label:'Money Plan',            members:['Money Plan','Receivables','Payables','Monthly Budget'] },
   { key:'Money In/Out',          label:'Money In/Out',          members:['Ledger','Cash Receipts','Cash Disbursements','Bank Accounts'] },
   // DEPT-BUDGETS-SPEC-2026-08-11 — Finance's view of every department's
   // released/spent budgets, confirmations and reimbursements. A department's
@@ -286,7 +289,7 @@ window.renderFinance = async function(currentUser, currentRole, subtab = window.
   c.innerHTML = `
     <div class="page-header"><h2>${emojiIcon('💰',20)} Finance & HR</h2></div>
     ${window.sopPanel('How Finance works', [
-      'Screens are grouped into 7 areas: Overview · Money In/Out (Ledger, Cash Receipts, Cash Disbursements, Bank Accounts) · Reports · Payroll & HR (Payroll, Cash Advances, SSS/Gov, Sales KPI) · Purchases & Inventory · Taxes & BIR · Records.',
+      'Screens are grouped into 9 areas: Overview · Money Plan (Money Plan, Receivables, Payables, Monthly Budget) · Money In/Out (Ledger, Cash Receipts, Cash Disbursements, Bank Accounts) · Dept Budgets · Reports · Payroll & HR (Payroll, Cash Advances, SSS/Gov, Sales KPI) · Purchases & Inventory · Taxes & BIR · Records.',
       'The ledger is the single source of truth — approved expenses, cash journals and payroll all post into it automatically.',
       'Record income/expense via Money In/Out; Reports reads the ledger for the P&L, VAT, Balance Sheet, Cash Flow, Bank Reconciliation and Break-even.',
       // PAYROLL-REDESIGN-BRIEF.md — one payroll over both teams, and the words
@@ -461,6 +464,16 @@ async function loadFinanceContent(currentUser, currentRole, sub) {
     case 'Gov Rates':    await window.renderStatutoryRatesTab(content, currentUser, currentRole); break;
     case 'Ledger':       await renderLedgerTab(content, currentUser, currentRole); break;
     case 'Bank Accounts': await window.renderBankAccounts(content); break;
+    // MONEY-PLAN-SPEC-2026-12-29 — one lazy screen file for the four chips; it loads its own rules file (js/money-plan-core.js).
+    case 'Money Plan': case 'Receivables': case 'Payables': case 'Monthly Budget':
+      try { await window.ensureScript('js/screens/money-plan.js'); } catch (_) {}
+      if (window.renderMoneyPlan) {
+        await window.renderMoneyPlan(content, sub);
+      } else {
+        content.innerHTML = `<div class="empty-state"><div class="empty-icon">${emojiIcon('⚠️',44)}</div><h4>Money Plan did not load</h4><p>Reload the app and try again.</p></div>`;
+        if (window.lucide) lucide.createIcons({ nodes: [content] });
+      }
+      break;
     case 'Cash Receipts':       await renderCashReceiptJournal(content, currentUser, currentRole); break;
     case 'Cash Disbursements':  await renderCashDisbursementJournal(content, currentUser, currentRole); break;
     case 'Sales Orders':        await window.renderSalesOrders(content); break;

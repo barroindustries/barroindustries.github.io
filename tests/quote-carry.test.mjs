@@ -352,7 +352,9 @@ describe('3 · C3 in firestore.rules (bk_quotes, bs_quotes): a non-admin write t
       assert.ok(block.includes(`get(/databases/$(database)/documents/${coll}/$(request.resource.data.approvalCarriedFrom)).data.get('approvalStatus', '') == 'approved'`));
       assert.ok(block.includes(`.data.get('rootQuoteId', request.resource.data.approvalCarriedFrom) == request.resource.data.get('rootQuoteId', '_')`), 'same chain (an older root without the field is its own chain)');
       const fn = piece(block, /function approvalWriteOk\(\) \{[\s\S]*?\n      \}/, coll + ' approvalWriteOk');
-      assert.match(fn, /return figuresWriteOk\(\) && lostPrevOk\(\) && \(isAdmin\(\) \|\| request\.resource\.data\.get\('approvalStatus', ''\) != 'approved'/);   // QUOTE-PRESIDENT-FIGURES-SPEC 4.1: prefixed
+      assert.match(fn, /return approvedPriceOk\(\) && figuresWriteOk\(\) && lostPrevOk\(\) && \(isAdmin\(\) \|\| request\.resource\.data\.get\('approvalStatus', ''\) != 'approved'/);   // QUOTE-PRESIDENT-FIGURES-SPEC 4.1: prefixed
+      const frozen = piece(block, /function approvedPriceOk\(\) \{[\s\S]*?\n      \}/, coll + ' approvedPriceOk');   // 2026-12-29: the price side of an approved quote is frozen
+      for (const k of ['items', 'total', 'grandTotal', 'discountPct', 'payment', 'bankDetails', 'commissionAmount', 'editableState']) assert.ok(frozen.includes(`'${k}'`), k + ' is frozen once approved');
       assert.ok(fn.includes("(resource != null && resource.data.get('approvalStatus', '') == 'approved') || carriedApprovalOk() || figuresCarryOk()"), 'the second carry arm sits right after carriedApprovalOk()');
       // reopening a LOST quote that was approved when it was marked lost (sales.js restore) — the saved state is kept honest by lostPrevOk()
       assert.ok(fn.includes("(resource != null && resource.data.get('status', '') == 'lost' && resource.data.get('lostPrevApprovalStatus', '') == 'approved')"));

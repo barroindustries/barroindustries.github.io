@@ -2210,7 +2210,9 @@ async function advanceProjectStage(p, nextId){
   }catch(ex){ Notifs.showToast('Failed: '+(ex.message||ex.code),'error'); }
 }
 
-async function openProjectBillingModal(p){
+// opts.onDone — where to go after it is recorded; the Projects list when the caller does not say (Finance › Money Plan returns to itself).
+async function openProjectBillingModal(p, opts){
+  const afterRecord = (opts && typeof opts.onDone === 'function') ? opts.onDone : () => window.renderProjectLifecycle();
   // M7 fix — derive the balance the same way the KPI does (contract − collected,
   // ~renderProjectLifecycle's arTotal), not the stored arBalance field (known to
   // drift from the real payment history). Feeds both the displayed balance and
@@ -2357,10 +2359,10 @@ async function openProjectBillingModal(p){
         extra: { net, vatAmount, vatTreatment, ...window.BankAccounts.tag(acct,'in') },
         projectSync: { collection: 'job_projects', docId: p.id, fields: update }
       });
-      if (res.existed) { closeModal(); Notifs.showToast('This payment was already posted.','error'); window.renderProjectLifecycle(); return; }
+      if (res.existed) { closeModal(); Notifs.showToast('This payment was already posted.','error'); afterRecord(); return; }
       window.logAudit && window.logAudit('create','payment',p.id,{ amount, type, projectNo:p.projectNo });
       if(newAR<=0){ try{ await Notifs.sendToOwner({ title:'💰 Project fully paid', body:`${p.clientName} (${p.projectNo}) — ₱${window.fmtN2(p.contractAmount||0)} collected in full.`, icon:'💰', type:'project_paid', link:'projects-lifecycle' }); }catch(_){} }
-      closeModal(); Notifs.success('Payment recorded + posted to ledger'); window.renderProjectLifecycle();
+      closeModal(); Notifs.success('Payment recorded + posted to ledger'); afterRecord();
     }catch(ex){ err.textContent='Failed: '+(ex.message||ex.code); err.classList.remove('hidden'); saveBtn.disabled=false; }
   });
   // Form and listener are real now — release the footer's primary action.

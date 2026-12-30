@@ -60,7 +60,7 @@ describe('1. wiring', () => {
 // ═══════════════════════════════════════════════════════════════════════════════════════════════════════════════
 const STAGES = sliceOf(PRODSRC, 'const PROD_STAGES = window.PROD_STAGES = [', '// ── panelLive(panel)');
 const JOBSTAGES = sliceOf(PRODSRC, 'const JOB_STAGES = [', '// COMPANY-AND-CALENDAR-SPEC-2026-08-12 §1.4');
-const ADVANCE = sliceOf(PRODSRC, '// A fully prepaid job closes by itself once everything on it has been delivered', 'async function openProjectBillingModal(p){');
+const ADVANCE = sliceOf(PRODSRC, '// A fully prepaid job closes by itself once everything on it has been delivered', 'async function openProjectBillingModal(p');
 const SYNC = sliceOf(PRODSRC, 'async function syncJobFromProdStage(projectId, prodStageId) {', "// Consume a production order's materials");
 
 const acc = (o = {}) => ({ url: 'https://x.test/acc.pdf', name: 'acc.pdf', signedBy: 'Maria Cruz', date: '2026-11-19', by: 'u-prod', byName: 'Rene', at: '2026-11-19T02:00:00.000Z', ...o });

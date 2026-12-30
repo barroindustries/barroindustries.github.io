@@ -559,7 +559,7 @@ describe('Phase 3: nothing widens — the retired partner term stands in as hasP
   it('hasProfile() is the CACHED get() of users/{uid}, defined once — not exists(): exists() before get() is not cached for the get (an extra billed read and access call) and returns false where the old term errored', () => {
     const defs = RULES_STRIP(RULES, true).match(/function hasProfile\(\) \{[^}]*\}/g) || [];
     assert.equal(defs.length, 1, 'hasProfile() must be defined exactly once');
-    assert.equal(norm(defs[0]), 'function hasProfile() { return get(/databases/$(database)/documents/users/$(request.auth.uid)).data != null; }');
+    assert.equal(norm(defs[0]), 'function hasProfile() { return get(/databases/$(database)/documents/users/$(request.auth.uid)).data.get(\'removed\', false) != true; }');   // 2026-12-29: an offboarded account has no profile
     assert.ok(!/exists\(\s*\/databases\/\$\(database\)\/documents\/users\/\$\(request\.auth\.uid\)/.test(RULES_STRIP(RULES)), 'an exists() of the caller\'s own users doc is back');
   });
   it('the 111 statements that carried the retired term in HEAD still require a profile — the list is pinned (tests/fixtures/rules-profile-statements.json)', () => {
