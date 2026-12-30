@@ -155,10 +155,10 @@
   function gate() {
     const el = $('#gate'); el.innerHTML = '<img src="/shop/img/logo.webp" alt="" width="56" height="56"><p>Loading…</p>';
     return session().then(() => { document.body.classList.remove('shut'); }, (e) => {
-      const closed = /permission-denied/.test((e && e.code) || '');
+      const code = String((e && e.code) || 'no-connection').replace(/^functions\//, ''), closed = code === 'permission-denied';
       el.innerHTML = '<img src="/shop/img/logo.webp" alt="" width="56" height="56">' + (closed
         ? '<h1>This page isn\'t open yet</h1><p>You can see our products and ask for a quotation in our catalogue.</p><a class="btn dark" href="/catalogue/">Open the catalogue</a><p class="muted">Barro staff: sign in to the operating system on this browser, then open Sales, Quote requests, Test the shop.</p>'
-        : '<h1>We couldn\'t load the shop</h1><p>Please check your connection and try again.</p><button class="btn dark" type="button" id="again">Try again</button>');
+        : '<h1>We couldn\'t load the shop</h1><p>' + (code === 'resource-exhausted' ? esc(e.message) : 'Please check your connection and try again.') + '</p><button class="btn dark" type="button" id="again">Try again</button><p class="muted">Error code for Barro staff: ' + esc(code) + '</p>');
       const b = $('#again'); if (b) b.onclick = gate;
     });
   }
